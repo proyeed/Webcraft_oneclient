@@ -1,0 +1,7 @@
+﻿ok   271 present x1
+ok   272 present x1
+ok   272 adds webcraft-xml-dom.jar, bytes = B93-12-lobby-avatar\webcraft-xml-dom.jar (09de73730bb8193d)
+ok   272 switched off in the mod list: respected
+ok   272 no mods: vanilla stays vanilla
+ok   271 line: [B93-12] view: canvas backing 1960x931, CSS 1568x745, devicePixelRatio 1.25, Webcraft pixel ratio 1.25 | Window framebuffer 1960x931, screen 1568x745, GUI scale 3 | aspect backing 2.105 CSS 2.105 framebuffer 2.105 | last 0 s: game 60 FPS, browser frames 31, frames that drew to the canvas 30 (WebGL2)
+ALL PASS

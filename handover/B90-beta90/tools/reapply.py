@@ -167,7 +167,14 @@ def main():
     entries = load_ports(a.ports)
     gpu = json.load(open(a.gpu, encoding='utf-8')) if a.gpu else {}
     block = port_block(entries, gpu)
-    tag = a.tag + '-' + hashlib.sha256((block + json.dumps(recipes, sort_keys=True)).encode()).hexdigest()[:10]
+    if os.environ.get('REAPPLY_TAG_MODE') == 'jvm':
+        # S14 F1 (B93-15): the translator's Mixin cache tag depends only on what can change woven classes: the
+        # port block (ports + gpu relocations) and every jvm:* recipe. Build name and boot/js_all/inline-only
+        # recipes are left out, so a preview that changes only those reuses the previous preview's Mixin cache.
+        jvm_recipes = [r for r in recipes if str(r.get('target', '')).startswith('jvm:')]
+        tag = 'wc-' + hashlib.sha256((block + json.dumps(jvm_recipes, sort_keys=True)).encode()).hexdigest()[:10]
+    else:
+        tag = a.tag + '-' + hashlib.sha256((block + json.dumps(recipes, sort_keys=True)).encode()).hexdigest()[:10]
     subst = {'@@PORT_BLOCK@@': block, '@@CACHE_TAG@@': tag}
     h = Html(a.stock)
     print('stock', h.meta('webcraft-version'), 'ports', len(entries), 'gpu relocations', len(gpu), 'recipes', len(recipes), 'cache tag', tag, flush=True)

@@ -1,16 +1,18 @@
-# Webcraft v31 preview b93-11: source
+# Webcraft v31 preview b93-15 / b93-16: source
 
-This is the source of the two preview files JJ tested on 2026-12-27:
+This is the source of the newest preview files (2026-12-27):
 
-- `webcraft-v31-preview-b93-11.html` (plain)
-- `webcraft-v31-preview-b93-11-lithium.html` (Lithium)
+- `webcraft-v31-preview-b93-15.html` (plain) and `webcraft-v31-preview-b93-15-lithium.html` (Lithium)
+- `webcraft-v31-preview-b93-16.html` and `-lithium.html`: b93-15 plus one read-only size log recipe (`B93-16-squish/recipes`)
+
+The first commit of this repo holds the b93-11 source; the history shows what each later build added.
 
 Both previews are **Webcraft 26.3.3-beta.93** ([github.com/chiikabu/webcraft](https://github.com/chiikabu/webcraft)) with our patches applied on top. We do not change Webcraft's own source tree. Instead, a build script (`reapply.py`) opens Webcraft's single-file HTML build and applies two kinds of patches to the scripts inside it:
 
 - **Recipes** (`recipes/*.json`): find-and-replace edits on Webcraft's JavaScript (the Java-to-JS translator, the boot scripts and other engine scripts). Each recipe has an `id`, a `target` script, the text to find and the text to put in its place. The build log prints `ok`, `FAIL` or `skip` for each recipe.
 - **Ports** (`ports/**/*.json`): "source compatibility ports". Each port is a translated replacement for one mod mixin, accessor or helper class, so the mod's real code runs on 26.3 in the browser. When two port folders have an entry for the same original class, the folder listed first wins.
 
-`handover/<task>/HANDOVER.md` explains each fix: what broke, why, and how the recipe or port fixes it. Start with `handover/B93-11/HANDOVER.md` (what b93-11 adds) and `handover/B93-3/HANDOVER.md` (the base recipe set).
+`handover/<task>/HANDOVER.md` explains each fix: what broke, why, and how the recipe or port fixes it. Start with `handover/B93-15/HANDOVER.md` and `handover/B93-16-squish/HANDOVER.md` (the newest builds), then `B93-14`, `B93-13`, `B93-12-lobby-avatar` and `B93-11` (what each build added) and `handover/B93-3/HANDOVER.md` (the base recipe set).
 
 ## Folder layout
 
@@ -24,8 +26,12 @@ Everything sits under `handover/`, in the same layout as on the build PC (`C:\Us
 | `B90-beta90/gpu-relocations.json` | GPU class renames that `reapply.py` applies |
 | `B8-b93/build/*.diff` | what changed in Webcraft between beta.90 and beta.93 (reference) |
 | `B93-3/recipes`, `B93-3/recipesL` | base recipe set, plain and Lithium |
-| `B93-3/ports/*`, `B90-beta90/p1/ports/*`, `P90-4-b90-start/ports/P90-4`, `P1-pruned-injectors/ports` | all 644 ports |
+| `B93-3/ports/*`, `B90-beta90/p1/ports/*`, `P90-4-b90-start/ports/P90-4`, `P1-pruned-injectors/ports`, `NET1-polyplus-connection/ports` | all 645 ports |
 | `S7-…`, `S8-…`, `S9-…`, `S10-…`, `L1-…`, `L2-…`, `L3-…`, `B93-7`, `B93-9-alttab`, `B93-10-lobby-render`, `P1-pruned-injectors` | each `recipes/` folder holds the extra recipes from that task |
+| `B93-12-lobby-avatar`, `NET1-polyplus-connection`, `B93-13`, `S11-startup-freezes`, `S13-long-calls`, `S14-compile-cache`, `B93-15`, `B93-16-squish` | the recipes added after b93-11 (see the apply order below), with tools, tests and each HANDOVER |
+| `LAG1-lobby-lag/recipes` | LAG1's two recipes as written; the build uses B93-13's renumbered copies (`B93-13/recipes/282-*`, `283-*`) |
+| `S13-long-calls/recipes-hold` | **held**: recipe 296 is NOT on any build line (see `recipes-hold/HELD.md`) |
+| `B93-12-lobby-avatar/xmldom` | source of the XML DOM stand-in jar; recipe 272 embeds the jar bytes, so the jar itself is not in the repo |
 | `P1-preview/webcraft-awt-standins.jar` | the Webcraft AWT stand-ins jar (73,592 bytes, sha256 `2DEB14B3…`). Recipe 260 (B93-10) embeds these bytes so the build ships them |
 | other task folders (`C6`, `C8`–`C12`, `P6`, `R010`, `LO1`, `E7`, `O1`, `A2`, `A7`, `U1`, `W3`, …) | hand-written Java/JS/Python sources and tools that the ports were made from, plus each task's `HANDOVER.md` |
 
@@ -43,7 +49,7 @@ Everything sits under `handover/`, in the same layout as on the build PC (`C:\Us
 
 `build93_11.py` passes recipes to `reapply.py` in this order: every `*.json` in the first folder (sorted by file name), then every `*.json` in each extra folder, in the order given on the command line. Paths are relative to `handover/`.
 
-**Plain (b93-11):**
+**Plain (b93-15):**
 1. `B93-3/recipes`
 2. `S7-b93-startup/recipes`
 3. `S8-b93-one-reload/recipes`
@@ -55,8 +61,15 @@ Everything sits under `handover/`, in the same layout as on the build PC (`C:\Us
 9. `B93-9-alttab/recipes`
 10. `B93-10-lobby-render/recipes`
 11. `P1-pruned-injectors/recipes`
+12. `B93-12-lobby-avatar/recipes`
+13. `NET1-polyplus-connection/recipes`
+14. `B93-13/recipes`
+15. `S11-startup-freezes/recipes`
+16. `S13-long-calls/recipes`
+17. `S14-compile-cache/recipes`
+18. `B93-15/recipes`
 
-**Lithium (b93-11-lithium):**
+**Lithium (b93-15-lithium):**
 1. `B93-3/recipesL`
 2. `S7-b93-startup/recipes`
 3. `L1-lithium-blockinfo/recipes`
@@ -68,8 +81,19 @@ Everything sits under `handover/`, in the same layout as on the build PC (`C:\Us
 9. `B93-9-alttab/recipes`
 10. `B93-10-lobby-render/recipes`
 11. `P1-pruned-injectors/recipes`
+12. `B93-12-lobby-avatar/recipes`
+13. `NET1-polyplus-connection/recipes`
+14. `B93-13/recipes`
+15. `S11-startup-freezes/recipes`
+16. `S13-long-calls/recipes`
+17. `S14-compile-cache/recipes`
+18. `B93-15/recipes`
 
-**Port order** (first folder wins): `B93-3/ports/*` (sorted), `B90-beta90/p1/ports/*` (sorted), `P1-pruned-injectors/ports` (from `B93_EXTRA_PORTS`), then `P90-4-b90-start/ports/P90-4`.
+**b93-16 / b93-16-lithium:** the b93-15 list plus `B93-16-squish/recipes` as step 19.
+
+`S13-long-calls/recipes-hold` (recipe 296) is held and is on no line.
+
+**Port order** (first folder wins): `B93-3/ports/*` (sorted), `B90-beta90/p1/ports/*` (sorted), `P1-pruned-injectors/ports` and `NET1-polyplus-connection/ports` (from `B93_EXTRA_PORTS`, in that order), then `P90-4-b90-start/ports/P90-4`.
 
 ## Build commands
 
@@ -77,15 +101,19 @@ Needs Python 3 and a Node runtime for the syntax check (`NODE`; the script uses 
 
 ```powershell
 $P1 = "$PWD\P1-pruned-injectors"
-$env:B93_EXTRA_PORTS = "$P1\ports"
+$NET1 = "$PWD\NET1-polyplus-connection"
+$env:B93_EXTRA_PORTS = "$P1\ports;$NET1\ports"
+$env:REAPPLY_TAG_MODE = "jvm"   # S14 F1: cache tag from ports + jvm:* recipes only (see B93-15 HANDOVER section 2)
 
-# plain
-$env:B90_TAG = "B93-11"
-python B93-11\tools\build93_11.py B93-3\recipes webcraft-v31-preview-b93-11.html S7-b93-startup\recipes S8-b93-one-reload\recipes L2-early-ctor-plain\recipes L3-b93-6\recipes S9-b93-join-reload\recipes B93-7\recipes S10-countdown\recipes B93-9-alttab\recipes B93-10-lobby-render\recipes $P1\recipes
+# plain b93-15
+$env:B90_TAG = "B93-15"
+python B93-11\tools\build93_11.py B93-3\recipes webcraft-v31-preview-b93-15.html S7-b93-startup\recipes S8-b93-one-reload\recipes L2-early-ctor-plain\recipes L3-b93-6\recipes S9-b93-join-reload\recipes B93-7\recipes S10-countdown\recipes B93-9-alttab\recipes B93-10-lobby-render\recipes $P1\recipes B93-12-lobby-avatar\recipes $NET1\recipes B93-13\recipes S11-startup-freezes\recipes S13-long-calls\recipes S14-compile-cache\recipes B93-15\recipes
 
-# Lithium
-$env:B90_TAG = "B93-11L"
-python B93-11\tools\build93_11.py B93-3\recipesL webcraft-v31-preview-b93-11-lithium.html S7-b93-startup\recipes L1-lithium-blockinfo\recipes S8-b93-one-reload\recipes L3-b93-6\recipes S9-b93-join-reload\recipes B93-7\recipes S10-countdown\recipes B93-9-alttab\recipes B93-10-lobby-render\recipes $P1\recipes
+# Lithium b93-15
+$env:B90_TAG = "B93-15L"
+python B93-11\tools\build93_11.py B93-3\recipesL webcraft-v31-preview-b93-15-lithium.html S7-b93-startup\recipes L1-lithium-blockinfo\recipes S8-b93-one-reload\recipes L3-b93-6\recipes S9-b93-join-reload\recipes B93-7\recipes S10-countdown\recipes B93-9-alttab\recipes B93-10-lobby-render\recipes $P1\recipes B93-12-lobby-avatar\recipes $NET1\recipes B93-13\recipes S11-startup-freezes\recipes S13-long-calls\recipes S14-compile-cache\recipes B93-15\recipes
+
+# b93-16: the same two lines with B93-16-squish\recipes added at the end, output webcraft-v31-preview-b93-16.html / -lithium.html, B90_TAG B93-16 / B93-16L
 ```
 
-A good build ends with `176 ok / 0 FAIL / 1 skip` (the skip is `S1-023`, expected), `644` ports and `syntax check: ok 10 scripts`. The b93-11 builds had sha256 `D023184A…09608` (plain, 135,088,149 bytes) and `E9128FB1…0E64E` (Lithium, 135,088,153 bytes).
+A good b93-15 build ends with `199 ok / 0 FAIL / 1 skip` (the skip is `S1-023`, expected), `645` ports and `syntax check: ok 10 scripts`, cache tag `wc-a1ab31dbe1` (plain) / `wc-b1eaca9ba0` (Lithium). The b93-15 builds had sha256 `3C946076…FFF171F6` (plain, 135,150,885 bytes) and `0487ADA0…A0D98D40` (Lithium, 135,150,889 bytes). b93-16 adds one recipe entry (`B93-16-size-line`); see its HANDOVER for its build results.

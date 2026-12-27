@@ -1,0 +1,74 @@
+[
+ {
+  "id": "S14-300-funcs",
+  "target": "jvm:js_translator.js",
+  "anchor": "let ao=\"minecraft_web263_mxcache\"",
+  "replacement": "/*S14-300{*/\nglobalThis.__S14||(globalThis.__S14=(function(){\nvar S={q:0,i0:0,i1:0,w:0,wn:0,c:0,f:Object.create(null),plug:Object.create(null),sides:Object.create(null),last:null,lines:[]};\nvar PER_CLASS_MS=14.4;\nfunction now(){return(\"undefined\"!=typeof performance?performance:Date).now()}\nfunction h32(s){var h=2166136261;s=String(s||\"\");for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return(\"0000000\"+h.toString(16)).slice(-8)}\nfunction store(){try{return\"undefined\"!=typeof localStorage&&localStorage?localStorage:null}catch(e){return null}}\nfunction sec(ms){return Math.round(ms/100)/10}\nfunction out(s){S.lines.push(s);try{\"undefined\"!=typeof console&&console.log&&console.log(s)}catch(e){}}\nS.now=now;\nS.r=function(t,why,cfg){(S.f[why]||(S.f[why]=new Set)).add(t);cfg&&(S.plug[cfg]=1)};\nS.wt=function(ms){S.w+=ms;S.wn++};\nS.reset=function(){S.q=0;S.i0=0;S.i1=0;S.w=0;S.wn=0;S.c=0;S.f=Object.create(null);S.plug=Object.create(null)};\nfunction plugins(configs,Le){var n=0;try{for(var i=0;i<configs.length;i++){try{var j=Le(configs[i]);j&&\"string\"==typeof j.plugin&&j.plugin.trim()&&n++}catch(e){}}}catch(e){}return n}\nfunction count(why){return S.f[why]?S.f[why].size:0}\nS.done=function(side,te,reused,total,ae,kind,configs,Le){\ntry{\nif(S.sides[side])return;S.sides[side]=1;\nvar setup=+te.setup||0,apply=+te.apply||0,ms=setup+apply,st=store(),k=\"webcraft.s14.cold.\"+side+\".\"+h32(ae&&(ae.incKey||ae.key)||\"\"),base=null;\ntry{base=st&&JSON.parse(st.getItem(k)||\"null\")}catch(e){base=null}\nvar forced=new Set,w;for(w in S.f)S.f[w].forEach(function(t){forced.add(t)});\nvar full=\"partial\"!==kind,status,reason,saved=0,est=!1;\nif(full){status=\"hit\";reason=\"full: all \"+total+\" classes from the cache (\"+(\"full-v15\"===kind?\"whole result\":\"every class matched\")+\"), no Mixin weave\"}\nelse if(!ae){status=\"miss\";reason=\"cache off: no IndexedDB, ?nomixincache=1, or the engine digests failed\"}\nelse if(0===reused){status=\"miss\";reason=ae.incHit?\"saved classes do not match: a mod jar, the mod list, a mod config file or the engine changed since they were saved\":\"first start of this build and mod set here: nothing saved yet\"}\nelse{status=\"hit\";var rew=Math.max(0,total-reused),other=Math.max(0,rew-forced.size);\nreason=reused+\"/\"+total+\" classes from the cache, \"+rew+\" re-woven live (plugin pre/postApply \"+count(\"plugin\")+\", multi-target interface mixins \"+count(\"iface\")+\", mixin bytes missing \"+count(\"nobytes\")+\", dropped or unmatched configs \"+(count(\"dropped\")+count(\"parent\")+count(\"noconfig\"))+\", not cacheable ($Args$/synthetic/$md$) or changed \"+other+\"); Mixin setup runs live because \"+plugins(configs||[],Le)+\" config(s) have a Mixin plugin\"}\nif(\"miss\"===status&&ae&&0===reused&&st){try{st.setItem(k,JSON.stringify({s:Math.round(setup),a:Math.round(apply),t:Date.now()}))}catch(e){}}\nif(\"hit\"===status){if(base&&isFinite(base.s)&&isFinite(base.a))saved=base.s+base.a-ms;else{saved=(full?total:reused)*PER_CLASS_MS;est=!0}}\nout(\"[S14] compile cache \"+status+\" (\"+side+\") \"+reason+\" saved \"+sec(Math.max(0,saved))+\"s\"+(est?\" (estimate at \"+PER_CLASS_MS+\" ms per class: no first-start time of this build is stored here)\":base&&\"hit\"===status?\" (vs this build's first start here: \"+sec(base.s+base.a)+\" s)\":\"\"));\nvar insp=S.i1>S.i0?S.i1-S.i0:0;\nout(\"[S14] \"+side+\" compile split: setup \"+Math.round(setup)+\" ms (Mixin start and config registration \"+Math.round(S.q)+\" ms, cache check \"+Math.round(insp)+\" ms, config and mixin scan and the rest \"+Math.max(0,Math.round(setup-S.q-insp))+\" ms), apply \"+Math.round(apply)+\" ms (live Mixin transforms \"+S.wn+\" class(es) in \"+Math.round(S.w)+\" ms, \"+S.c+\" served from the cache, defining classes and the rest \"+Math.max(0,Math.round(apply-S.w))+\" ms)\"+(Object.keys(S.plug).length?\"; plugin configs with pre/postApply: \"+Object.keys(S.plug).slice(0,16).join(\", \"):\"\"));\nS.last={status:status,reason:reason,saved:Math.max(0,saved),est:est,side:side,setup:setup,apply:apply,forced:forced.size};\n}catch(e){}\n};\nreturn S})());\n/*}S14-300*/\nlet ao=\"minecraft_web263_mxcache\""
+ },
+ {
+  "id": "S14-300-why-config",
+  "target": "jvm:js_translator.js",
+  "anchor": "S&&c.add(y),u.has(y)",
+  "replacement": "S&&(c.add(y),globalThis.__S14&&__S14.r(y,!j?\"noconfig\":b?\"parent\":d.has(_)?\"dropped\":\"plugin\",!j||b||d.has(_)?null:_)),u.has(y)"
+ },
+ {
+  "id": "S14-300-why-iface",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(m.push([n,C,r,!0]),1!==r.length)for(var A of r)c.add(A);",
+  "replacement": "if(m.push([n,C,r,!0]),1!==r.length)for(var A of r)c.add(A),globalThis.__S14&&__S14.r(A,\"iface\");"
+ },
+ {
+  "id": "S14-300-why-nobytes",
+  "target": "jvm:js_translator.js",
+  "anchor": "else for(var M of r)c.add(M)}",
+  "replacement": "else for(var M of r)c.add(M),globalThis.__S14&&__S14.r(M,\"nobytes\")}"
+ },
+ {
+  "id": "S14-300-line-partial",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"ms (reused \"+oe.size+\"/\"+$.size+\")\"),re)Ie(!0);",
+  "replacement": "\"ms (reused \"+oe.size+\"/\"+$.size+\")\"),globalThis.__S14&&__S14.done(Y.side,te,oe.size,$.size,ae,\"partial\",Y.configs,Le),re)Ie(!0);"
+ },
+ {
+  "id": "S14-300-line-full15",
+  "target": "jvm:js_translator.js",
+  "anchor": "\" mixin cache hit (\"+he+\" classes in \"+Math.round(te.apply)+\" ms)\")}",
+  "replacement": "\" mixin cache hit (\"+he+\" classes in \"+Math.round(te.apply)+\" ms)\"),globalThis.__S14&&__S14.done(Y.side,te,$.size,$.size,ae,\"full-v15\",Y.configs,Le)}"
+ },
+ {
+  "id": "S14-300-line-full16",
+  "target": "jvm:js_translator.js",
+  "anchor": "\" mixin incremental cache hit (\"+he+\" classes in \"+Math.round(te.apply)+\" ms)\"),void Ie(!0)}",
+  "replacement": "\" mixin incremental cache hit (\"+he+\" classes in \"+Math.round(te.apply)+\" ms)\"),globalThis.__S14&&__S14.done(Y.side,te,$.size,$.size,ae,\"full-v16\",Y.configs,Le),void Ie(!0)}"
+ },
+ {
+  "id": "S14-300-time-qe",
+  "target": "jvm:js_translator.js",
+  "anchor": "function qe(){",
+  "replacement": "function qe(){var __s14q=_e();try{return __s14qe()}finally{globalThis.__S14&&(__S14.q+=_e()-__s14q)}}function __s14qe(){"
+ },
+ {
+  "id": "S14-300-count-served",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(ie.has(t))return e=ie.get(t),null===(u=e)?a:(",
+  "replacement": "if(ie.has(t))return globalThis.__S14&&__S14.c++,e=ie.get(t),null===(u=e)?a:("
+ },
+ {
+  "id": "S14-300-time-transform",
+  "target": "jvm:js_translator.js",
+  "anchor": "var r,i,l,s,o=pe(\"transform\",\"(Ljava/lang/String;[B)[B\",[t.replace(/\\//g,\".\"),e]);return u=void 0,",
+  "replacement": "var __s14w=_e(),r,i,l,s,o=pe(\"transform\",\"(Ljava/lang/String;[B)[B\",[t.replace(/\\//g,\".\"),e]);globalThis.__S14&&__S14.wt(_e()-__s14w);return u=void 0,"
+ },
+ {
+  "id": "S14-300-time-inspect0",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(ae&&!ne&&(qe(),ae.key)&&ae.incKey&&!Ne)try{e=(()=>{",
+  "replacement": "if(ae&&!ne&&(qe(),ae.key)&&ae.incKey&&!Ne)try{globalThis.__S14&&(__S14.i0=_e());e=(()=>{"
+ },
+ {
+  "id": "S14-300-time-inspect1",
+  "target": "jvm:js_translator.js",
+  "anchor": "})(),Ee=!0}catch(e){Y.say(\"Could not inspect prepared mixins for caching\",e)}",
+  "replacement": "})(),Ee=!0,globalThis.__S14&&(__S14.i1=_e())}catch(e){Y.say(\"Could not inspect prepared mixins for caching\",e)}"
+ }
+]

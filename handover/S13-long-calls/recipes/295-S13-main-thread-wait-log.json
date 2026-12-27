@@ -1,0 +1,14 @@
+[
+ {
+  "id": "S13-295-main-wait-log",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Ol(e){if(!U._bgActiveFiber&&!U._bgSteppingFromMain&&U.hasBackgroundWork()){U._bgSteppingFromMain=!0;try{U.stepBackgroundThreads(e)}finally{U._bgSteppingFromMain=!1}}}",
+  "replacement": "function __s13mk(){var g=globalThis;if(g.__s13)return g.__s13;var P=function(){return performance.now()},S={ep:null,last:0,pend:0,on:!0,n:0,\nacc:function(h,ms){var E=S.ep;if(!E)return;var o=h&&h.threadObj,k=String(o&&o._name||\"thread\")+(o&&1===o._priority?\" (priority 1)\":\"\");E.f.set(k,(E.f.get(k)||0)+ms)},\nflush:function(){var E=S.ep;S.ep=null;if(!E||!S.on)return;var d=S.last-E.t0;if(d<1e3)return;S.n++;var top=Array.from(E.f.entries()).sort(function(a,b){return b[1]-a[1]}).slice(0,6).map(function(x){return x[0]+\" \"+(x[1]/1e3).toFixed(1)+\" s\"}).join(\", \");\nconsole.info(\"[S13] main thread waited \"+(d/1e3).toFixed(1)+\" s from \"+(E.t0/1e3).toFixed(1)+\" s (\"+E.calls+\" wait steps, \"+(E.step/1e3).toFixed(1)+\" s of it running background threads\"+(E.held?\", priority-1 threads held back \"+E.held+\" time(s)\":\"\")+\"); main thread is waiting in: \"+(E.stack||\"?\")+\"; background threads that ran: \"+(top||\"none\"));\n300<=S.n&&(S.on=!1,console.info(\"[S13] 300 long waits logged; no more [S13] lines\"))},\nw0:function(t){var E=S.ep;if(E&&t-S.last>50)S.flush(),E=null;if(!E){E=S.ep={t0:t,step:0,calls:0,f:new Map,stack:null,held:0};S.pend||(S.pend=1,setTimeout(function(){S.pend=0;S.flush()},0))}E.calls++},\nw1:function(t0,st){var E=S.ep,t=P();if(!E)return;E.step+=t-t0;S.last=t;if(!E.stack&&1e3<t-E.t0)try{E.stack=st()}catch(x){E.stack=\"?\"}}};return g.__s13=S}\nfunction __s13st(){return tu(16).map(function(f){return f._className+\".\"+f._methodName}).filter(function(n,i,a){return 0===i||n!==a[i-1]}).slice(0,10).join(\" < \")}\nfunction Ol(e){if(!U._bgActiveFiber&&!U._bgSteppingFromMain&&U.hasBackgroundWork()){var __G=globalThis.__s13||__s13mk(),__t0=performance.now();__G.w0(__t0);U._bgSteppingFromMain=!0;U.__s13w=1;try{U.stepBackgroundThreads(e)}finally{U._bgSteppingFromMain=!1;U.__s13w=0;__G.w1(__t0,__s13st)}}}"
+ },
+ {
+  "id": "S13-295-main-wait-per-thread",
+  "target": "jvm:js_translator.js",
+  "anchor": "s+=Sa(this,h,f,l),d++,h._bgUse+=Sn()-g0+.01,",
+  "replacement": "s+=Sa(this,h,f,l),d++,this.__s13w&&globalThis.__s13&&globalThis.__s13.acc(h,Sn()-g0),h._bgUse+=Sn()-g0+.01,"
+ }
+]

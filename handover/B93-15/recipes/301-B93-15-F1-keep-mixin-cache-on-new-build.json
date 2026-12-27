@@ -1,0 +1,9 @@
+[
+ {
+  "id": "B93-15-F1-keep-mixin-cache-on-new-build",
+  "target": "boot:6",
+  "anchor": "(__s7seen.indexOf(y)<0?[\"minecraft-web-shader-cache\",\"minecraft_web263_mxcache\"]:[\"minecraft-web-shader-cache\"]).forEach(function(e){try{indexedDB.deleteDatabase(e)}catch(e){}}),0<=__s7seen.indexOf(y)&&console.info(\"[S7-211] kept the Mixin cache: this build was opened before\")",
+  "replacement": "[\"minecraft-web-shader-cache\"].forEach(function(e){try{indexedDB.deleteDatabase(e)}catch(e){}}),console.info(\"[B93-15] new build opened: kept the Mixin cache (its keys cover every translator recipe and port, so only matching classes are reused; the 8-entry prune bounds it)\"+(0<=__s7seen.indexOf(y)?\"; this build was opened before\":\"\"))",
+  "count": 1
+ }
+]

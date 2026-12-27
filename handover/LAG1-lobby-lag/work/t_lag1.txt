@@ -1,0 +1,71 @@
+﻿x11   slot4     LAG1-280-frame-time-logger         exact x1 renamed {}, +6293 chars, node --check ok
+x11   js_bridge LAG1-281-mod-debug-to-debug-log    exact x1 renamed {}, +2472 chars, node --check ok
+x11L  slot4     LAG1-280-frame-time-logger         exact x1 renamed {}, +6293 chars, node --check ok
+x11L  js_bridge LAG1-281-mod-debug-to-debug-log    exact x1 renamed {}, +2472 chars, node --check ok
+t280 x11
+  ok   logger is the first code in slot 4, anchor kept once
+  ok   starts and announces itself
+  ok   one 10 s interval
+  ok   wrapped drawElements passes args and return value through
+  ok   wrapped WebGPU calls pass through
+  ok   own rAF loop registered once, page rAF not replaced
+  line: [LAG1] 10s: browser frames 600 (60/s), canvas updates 10 (1/s), GPU tasks 600 (60/s); worst gap: frame 17 ms, canvas 1000 ms; frames >50ms 0; long frames 1 worst 120 ms (blocking 70 ms, top script 90 ms MessagePort.onmessage); input->game 2 avg/2 max ms (n=20), input->canvas 502 avg/502 max ms (n=9); canvas 1568x882 css 1568x882 dpr 1.00; webgl2
+  ok   browser frames 600
+  ok   canvas updates 10 (once a second)
+  ok   GPU tasks 600 (one per game frame)
+  ok   worst canvas gap about 1000 ms
+  ok   no browser frame gap over 50 ms
+  ok   Long Animation Frame and its top script
+  ok   input->game under one frame
+  ok   input->canvas shows the 1 s canvas gap
+  ok   canvas size and graphics API
+  ok   a squished backing size shows up
+t280 x11: ALL PASS
+t280 x11L
+  ok   logger is the first code in slot 4, anchor kept once
+  ok   starts and announces itself
+  ok   one 10 s interval
+  ok   wrapped drawElements passes args and return value through
+  ok   wrapped WebGPU calls pass through
+  ok   own rAF loop registered once, page rAF not replaced
+  line: [LAG1] 10s: browser frames 600 (60/s), canvas updates 10 (1/s), GPU tasks 600 (60/s); worst gap: frame 17 ms, canvas 1000 ms; frames >50ms 0; long frames 1 worst 120 ms (blocking 70 ms, top script 90 ms MessagePort.onmessage); input->game 2 avg/2 max ms (n=20), input->canvas 502 avg/502 max ms (n=9); canvas 1568x882 css 1568x882 dpr 1.00; webgl2
+  ok   browser frames 600
+  ok   canvas updates 10 (once a second)
+  ok   GPU tasks 600 (one per game frame)
+  ok   worst canvas gap about 1000 ms
+  ok   no browser frame gap over 50 ms
+  ok   Long Animation Frame and its top script
+  ok   input->game under one frame
+  ok   input->canvas shows the 1 s canvas gap
+  ok   canvas size and graphics API
+  ok   a squished backing size shows up
+t280 x11L: ALL PASS
+t281 x11
+  ok   patched once; the original call site is gone
+  ok   nothing else in js_bridge.js changed
+  ok   INFO: same Console line, right away
+  ok   WARN/ERROR unchanged
+  ok   original printed DEBUG to the Console inside the call
+  ok   patched: no Console line and no toString inside the call
+  ok   after idle: same text, same order, in __webcraftDebugLog
+  ok   DEBUG stays out of the Console by default (Fabric: debug.log only)
+  ok   a failing toString is recorded, not thrown into the mod
+  ok   a backlog past 5000 lines is formatted at once (bounded queue)
+  ok   no line lost, order kept
+  ok   ?moddebugconsole also prints DEBUG to the Console
+t281 x11: ALL PASS
+t281 x11L
+  ok   patched once; the original call site is gone
+  ok   nothing else in js_bridge.js changed
+  ok   INFO: same Console line, right away
+  ok   WARN/ERROR unchanged
+  ok   original printed DEBUG to the Console inside the call
+  ok   patched: no Console line and no toString inside the call
+  ok   after idle: same text, same order, in __webcraftDebugLog
+  ok   DEBUG stays out of the Console by default (Fabric: debug.log only)
+  ok   a failing toString is recorded, not thrown into the mod
+  ok   a backlog past 5000 lines is formatted at once (bounded queue)
+  ok   no line lost, order kept
+  ok   ?moddebugconsole also prints DEBUG to the Console
+t281 x11L: ALL PASS
+RESULT ALL PASS

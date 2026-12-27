@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S13-296-min-priority-yields-in-main-waits",
+  "target": "jvm:js_translator.js",
+  "anchor": "q.sort((x,y)=>x._bgUse-y._bgUse);",
+  "replacement": "this.__s13w&&(q=((q,G)=>{var lo=[],hi=[],now=Sn(),i,h,o;for(i=0;i<q.length;i++){h=q[i];o=h.threadObj;(o&&1===o._priority?lo:hi).push(h)}if(!lo.length)return q;if(!hi.length){for(i=0;i<lo.length;i++)lo[i]._s13hold=0;return q}for(i=0;i<lo.length;i++){h=lo[i];h._s13hold||(h._s13hold=now);20<=now-h._s13hold?(h._s13hold=0,hi.push(h)):G&&G.ep&&G.ep.held++}return hi})(q,globalThis.__s13));q.sort((x,y)=>x._bgUse-y._bgUse);"
+ }
+]
