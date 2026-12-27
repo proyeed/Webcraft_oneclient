@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S7-211-keep-mxcache-on-switch",
+  "target": "boot:6",
+  "anchor": "if($&&$!==y){try{\"undefined\"!=typeof sessionStorage&&sessionStorage&&sessionStorage.removeItem(\"minecraft-web.webgpuFailed\")}catch(e){}\"undefined\"!=typeof indexedDB&&indexedDB&&\"function\"==typeof indexedDB.deleteDatabase&&[\"minecraft-web-shader-cache\",\"minecraft_web263_mxcache\"].forEach(function(e){try{indexedDB.deleteDatabase(e)}catch(e){}})}$!==y&&localStorage.setItem(\"webcraft.offline.build.stamp\",y)",
+  "replacement": "var __s7seen=[];try{__s7seen=JSON.parse(localStorage.getItem(\"webcraft.offline.build.stamps.s7\")||\"[]\")}catch(e){}Array.isArray(__s7seen)||(__s7seen=[]);if($&&$!==y){try{\"undefined\"!=typeof sessionStorage&&sessionStorage&&sessionStorage.removeItem(\"minecraft-web.webgpuFailed\")}catch(e){}\"undefined\"!=typeof indexedDB&&indexedDB&&\"function\"==typeof indexedDB.deleteDatabase&&(__s7seen.indexOf(y)<0?[\"minecraft-web-shader-cache\",\"minecraft_web263_mxcache\"]:[\"minecraft-web-shader-cache\"]).forEach(function(e){try{indexedDB.deleteDatabase(e)}catch(e){}}),0<=__s7seen.indexOf(y)&&console.info(\"[S7-211] kept the Mixin cache: this build was opened before\")}$!==y&&localStorage.setItem(\"webcraft.offline.build.stamp\",y);if(__s7seen[0]!==y){__s7seen=[y].concat(__s7seen.filter(function(e){return e!==y})).slice(0,2);try{localStorage.setItem(\"webcraft.offline.build.stamps.s7\",JSON.stringify(__s7seen))}catch(e){}}"
+ },
+ {
+  "id": "S7-211-mxcache-two-builds-a",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(!(i.length<=4)){let e=r&&sn.IDBKeyRange",
+  "replacement": "if(!(i.length<=8)){let e=r&&sn.IDBKeyRange"
+ },
+ {
+  "id": "S7-211-mxcache-two-builds-b",
+  "target": "jvm:js_translator.js",
+  "anchor": "for(let e=3;e<a.length;e++)l.delete(a[e].k)",
+  "replacement": "for(let e=7;e<a.length;e++)l.delete(a[e].k)"
+ }
+]

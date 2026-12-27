@@ -1,0 +1,26 @@
+[
+ {
+  "id": "B93-3-pack-mods-not-incompatible",
+  "target": "jvm:js_translator.js",
+  "anchor": ",[\"polydium\",\"Polydium requires native desktop Vulkan or Sodium renderers and cannot run in Webcraft's browser renderer\"],[\"gla\",\"GLA bundles native macOS OpenGL libraries (libgla.dylib) that browsers cannot run\"],[\"macos-input-fixes\",\"MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run\"],[\"macos-input-fixes-helper\",\"MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run\"],[\"windows-priority-boost\",\"Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run\"],[\"windowspriorityboost\",\"Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run\"],[\"cubes-without-borders\",\"Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser\"],[\"cwb\",\"Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser\"],[\"slipstream\",\"Slipstream hooks native macOS Metal/OpenGL frame presentation, which cannot run in a browser\"],[\"irenehotwire\",\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\"],[\"hotwire\",\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\"],[\"polyplus\",\"PolyPlus bundles native desktop EOS, voice (RNNoise), and FFI cosmetic renderer binaries that cannot run in a browser\"]",
+  "replacement": ",[\"gla\",\"GLA bundles native macOS OpenGL libraries (libgla.dylib) that browsers cannot run\"],[\"irenehotwire\",\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\"],[\"hotwire\",\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\"]"
+ },
+ {
+  "id": "B93-3-modrinth-pack-mods-not-incompatible",
+  "target": "js_all:js_modrinth.js",
+  "anchor": ",polydium:\"Polydium requires native desktop Vulkan or Sodium renderers and cannot run in Webcraft's browser renderer\",gla:\"GLA bundles native macOS OpenGL libraries (libgla.dylib) that browsers cannot run\",\"macos-input-fixes\":\"MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run\",\"macos-input-fixes-helper\":\"MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run\",\"windows-priority-boost\":\"Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run\",windowspriorityboost:\"Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run\",\"cubes-without-borders\":\"Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser\",cwb:\"Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser\",slipstream:\"Slipstream hooks native macOS Metal/OpenGL frame presentation, which cannot run in a browser\",irenehotwire:\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\",hotwire:\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\",polyplus:\"PolyPlus bundles native desktop EOS, voice (RNNoise), and FFI cosmetic renderer binaries that cannot run in a browser\"",
+  "replacement": ",gla:\"GLA bundles native macOS OpenGL libraries (libgla.dylib) that browsers cannot run\",irenehotwire:\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\",hotwire:\"Hotwire live-hotswaps desktop JVM classes and hooks native mod loading, which browsers cannot run\""
+ },
+ {
+  "id": "B93-3-modrinth-pack-projects-not-incompatible",
+  "target": "js_all:js_modrinth.js",
+  "anchor": ",hbSfT032:t.polydium,I8Eiesvj:t.gla,x9BrsVME:t[\"macos-input-fixes\"],\"7ZoK90Xo\":t[\"windows-priority-boost\"],ETlrkaYF:t[\"cubes-without-borders\"],XDGYMuZ6:t.slipstream,\"6CCeZxnF\":t.irenehotwire,Iw9mZi4a:t.polyplus",
+  "replacement": ",I8Eiesvj:t.gla,\"6CCeZxnF\":t.irenehotwire"
+ },
+ {
+  "id": "B93-3-crashpatch-client-side-only",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"*\"!==String(a.json.environment||\"*\").toLowerCase())return i(!1),0;var e,n=a.json.entrypoints;",
+  "replacement": "if(\"*\"!==String(a.json.environment||\"*\").toLowerCase())return i(!1),0;if(\"crashpatch\"===String(a.json.id||\"\").toLowerCase())return i(!0),0;var e,n=a.json.entrypoints;"
+ }
+]

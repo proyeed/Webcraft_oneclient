@@ -1,0 +1,14 @@
+*.html
+*.log
+*.png
+__pycache__/
+*.pyc
+.env*
+# build output
+**/p11/
+**/p11L/
+**/x11/
+**/x11L/
+**/b93-chunks/
+**/toolchain/
+

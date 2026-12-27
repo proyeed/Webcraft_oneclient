@@ -1,0 +1,15 @@
+[
+ {
+  "id": "S7-210-load-note-funcs",
+  "target": "boot:4",
+  "anchor": "function W(e){var t;",
+  "replacement": "var __s7s={pass:0,frame:!1,done:!1,el:null,stage:\"\",hideT:0,passT:0,finT:0,inPass:!1,titleT:0};function __s7sec(t){return Math.round((performance.now()-(t||0))/1e3)+\" s\"}function __s7note(t){try{var d=__s7s.el;if(!d&&document.body){d=__s7s.el=document.createElement(\"div\");d.id=\"s7-load-note\";d.setAttribute(\"role\",\"status\");d.style.cssText=\"position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000;pointer-events:none;font:13px/1.35 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:4px 10px;border-radius:6px;max-width:92vw;text-align:center\";document.body.appendChild(d)}d&&(t?(d.textContent=t,d.hidden=!1):d.hidden=!0)}catch(e){}}function __s7stage(t){__s7s.stage=t;try{C.bootStage(t+\" \\u00b7 \"+__s7sec(),null)}catch(e){}}function __s7(e){if(__s7s.done||\"string\"!=typeof e)return;!__s7s.titleT&&C.titleSeen&&(__s7s.titleT=performance.now());if(__s7s.titleT&&!__s7s.inPass&&8e3<performance.now()-__s7s.titleT){__s7s.done=!0;__s7note(\"\");return}if(!__s7s.frame){if(0<=e.indexOf(\"MILESTONE 4: first client frame\")){__s7s.frame=!0;return}if(0<=e.indexOf(\"warm-boot mod engine hit\"))__s7stage(\"Compiling: mod engine from cache\");else if(0===e.indexOf(\"[mods] Applied source compatibility port\")&&!__s7s.stage)__s7stage(\"Compiling: preparing mods (Mixin setup)\");else if(0===e.indexOf(\"[mods] client mixin timing:\")){var m=/reused (\\d+)\\/(\\d+)/.exec(e);__s7stage(\"Compiling: \"+(m?m[2]+\" game classes woven (\"+m[1]+\" from cache)\":\"game classes woven\")+\", starting Minecraft\")}}if(0<=e.indexOf(\"Reloading ResourceManager:\")){__s7s.inPass=!0;__s7s.pass++;__s7s.passT=performance.now();clearTimeout(__s7s.hideT);__s7note(1===__s7s.pass?\"Loading resources, pass 1 (started \"+__s7sec()+\" after page open)\":\"Loading resources again, pass \"+__s7s.pass+\": Webcraft reloads once more for the mods' blocks and items, so the loading bar starts over at 0. This is not a restart. (\"+__s7sec()+\" after page open)\");return}if(0<=e.indexOf(\"Resource reload finished\")&&0<__s7s.pass){__s7s.finT=performance.now();__s7s.inPass=!1;__s7note(\"Resources pass \"+__s7s.pass+\" done in \"+__s7sec(__s7s.passT)+\" (\"+__s7sec()+\" after page open)\"+(C.titleSeen||1<__s7s.pass?\"\":\"; building the menu next\"));C.titleSeen&&(__s7s.done=!0,__s7s.hideT=setTimeout(function(){__s7note(\"\")},6e3))}}function W(e){var t;"
+ },
+ {
+  "id": "S7-210-load-note-hook",
+  "target": "boot:4",
+  "anchor": "e.length<400&&W(e)",
+  "count": 2,
+  "replacement": "(__s7(e),e.length<400)&&W(e)"
+ }
+]

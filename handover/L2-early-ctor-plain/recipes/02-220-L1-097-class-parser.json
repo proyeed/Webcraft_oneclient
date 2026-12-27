@@ -1,0 +1,24 @@
+[
+ {
+  "id": "L1-097-pass-class-parser",
+  "target": "jvm:js_translator.js",
+  "anchor": "console.warn(\"[E-010] install failed: \"+(__x&&__x.stack||__x))}})(D,ee,sn)",
+  "replacement": "console.warn(\"[E-010] install failed: \"+(__x&&__x.stack||__x))}})(D,ee,cn)",
+  "binds": {"cn": "function cn(e){let ue=oe(e),t=null,ce=0;"},
+  "count": 1
+ },
+ {
+  "id": "L1-097-refuse-missing-class-parser",
+  "target": "jvm:js_translator.js",
+  "anchor": "((V,q,parse)=>{try{if(!q||q.__e10)return;q.__e10=1;",
+  "replacement": "((V,q,parse)=>{try{if(!q||q.__e10)return;q.__e10=1;if(\"function\"!=typeof parse){\"undefined\"!=typeof console&&console.warn&&console.warn(\"[E-010] no class parser was handed in (got \"+typeof parse+\"), so no constructor of a class made before Mixin armed is woven\");return}",
+  "count": 1
+ },
+ {
+  "id": "L1-097-say-unreadable-mixin",
+  "target": "jvm:js_translator.js",
+  "anchor": "try{const b=V.classBytes(mx);c=b?parse(b):null}catch(x){}",
+  "replacement": "try{const b=V.classBytes(mx);c=b?parse(b):null}catch(x){const w=q.__e10w||(q.__e10w=new Set);w.has(mx)||(w.add(mx),\"undefined\"!=typeof console&&console.warn&&console.warn(\"[E-010] \"+t+\": mixin \"+mx+\" could not be read, its constructor injectors are not checked: \"+(x&&(x.detailMessage||x.message)||x)))}",
+  "count": 1
+ }
+]

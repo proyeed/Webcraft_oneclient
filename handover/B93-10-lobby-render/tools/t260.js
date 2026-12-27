@@ -1,0 +1,22 @@
+// Offline test of recipe 260 cut from the BUILT translator (argv[2]).
+const fs = require('fs'), crypto = require('crypto');
+const src = fs.readFileSync(process.argv[2], 'utf8');
+const r = JSON.parse(fs.readFileSync(__dirname + '/../recipes/260-B93-10-bundle-awt-standins.json', 'utf8'))[0];
+let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
+ok(src.split(r.replacement).length - 1 === 1, 'replacement present x1 in the built translator');
+const add = r.replacement.slice(0, r.replacement.length - r.anchor.length);
+const want = crypto.createHash('sha256').update(fs.readFileSync(String.raw`C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\P1-preview\webcraft-awt-standins.jar`)).digest('hex');
+const logs = [];
+const run = (L, p) => { new Function('globalThis', 'console', 'atob', 'L', 'p', add)({}, { info: m => logs.push(m), warn: m => logs.push('W ' + m) }, s => Buffer.from(s, 'base64').toString('binary'), L, p); return L; };
+let L = run([{ filename: 'polyplus-2.4.1+26.2.jar', bytes: new Uint8Array(1) }], new Set(['polyplus-2.4.1+26.2.jar']));
+const j = L.find(x => x.filename === 'webcraft-awt-standins.jar');
+ok(!!j, '1 140-jar list without the stand-ins: jar added');
+ok(j && crypto.createHash('sha256').update(Buffer.from(j.bytes)).digest('hex') === want, '1 added bytes equal P1-preview\\webcraft-awt-standins.jar (sha256 ' + want.slice(0, 16) + '...)');
+ok(logs.some(l => l.startsWith('[B93-10] Webcraft AWT stand-ins')), '1 log: ' + logs[0]);
+L = run([{ filename: 'a.jar' }, { filename: 'webcraft-awt-standins.jar' }], new Set(['a.jar', 'webcraft-awt-standins.jar']));
+ok(L.length === 2, '2 already installed: not added twice');
+L = run([{ filename: 'a.jar' }], new Set(['a.jar', 'webcraft-awt-standins.jar']));
+ok(L.length === 1, '3 installed but switched off in the mod list: respected');
+L = run([], new Set());
+ok(L.length === 0, '4 no mods at all: vanilla start stays vanilla');
+console.log(fails ? fails + ' FAILED' : 'ALL PASS');

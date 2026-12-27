@@ -1,0 +1,9 @@
+[
+ {
+  "id": "b4-cwb-launch-query",
+  "target": "jvm:js_bridge.js",
+  "anchor": "sysProps:{\"os.name\":\"Linux\",",
+  "replacement": "sysProps:{\"webcraft.location.search\":(function(){try{return String(\"undefined\"!=typeof location&&location.search||\"\")}catch(e){return\"\"}})(),\"os.name\":\"Linux\",",
+  "note": "Cubes Without Borders (B4): Webcraft's launch options are the page URL's query; this exposes location.search to Java as the system property webcraft.location.search, which the cwb-MainMixin port reads for the mod's --borderless / --windowed launch flags (?borderless, ?windowed)."
+ }
+]

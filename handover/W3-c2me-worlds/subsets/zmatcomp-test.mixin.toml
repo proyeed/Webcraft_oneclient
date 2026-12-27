@@ -1,0 +1,4 @@
+# W3 test-only config: compile a surface-rule program shape after 2 uses (default 256)
+[perf.compiler]
+invocations = 2
+

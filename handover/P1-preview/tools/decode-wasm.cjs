@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = __dirname;
+const codec = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(path.join(root,'boot-0.bin')))).exports;
+codec._initialize();
+const file = fs.readFileSync(process.argv[2]);
+const {order, mem, rawLen} = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const src = codec.malloc(file.length), dst = codec.malloc(rawLen);
+new Uint8Array(codec.memory.buffer, src, file.length).set(file);
+const result = codec.ppmd7_decode(src, file.length, dst, rawLen, order, mem * 1048576);
+if (result !== rawLen) throw new Error(`decode length ${result} != ${rawLen}`);
+fs.writeFileSync(process.argv[4], new Uint8Array(codec.memory.buffer,dst,rawLen));
+codec.free(src); codec.free(dst);
+console.log(`Webcraft original WASM decoder verified ${result} bytes`);

@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S1-030-file-creation-time",
+  "target": "jvm:js_bridge.js",
+  "anchor": "creationTime(){return l(Rg+\"file/attribute/FileTime\",{_ms:this._ms||Date.now()})}",
+  "replacement": "creationTime(){var __m=globalThis.__s1CreationTimes||(globalThis.__s1CreationTimes=new Map),__p=String(this._path||\"/\"),__t=__m.get(__p);void 0===__t&&(__t=this._ms||Date.now(),__m.set(__p,__t));return l(Rg+\"file/attribute/FileTime\",{_ms:__t})}"
+ }
+]

@@ -1,0 +1,9 @@
+changed 4
+port\net\minecraft\client\renderer\LevelRenderer.class
+port\net\minecraft\client\renderer\SectionOcclusionGraph.class
+port\net\minecraft\client\renderer\chunk\SectionRenderDispatcher.class
+port\net\minecraft\world\level\levelgen\NoiseBasedChunkGenerator.class
+added 0
+
+removed 0
+

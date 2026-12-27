@@ -1,0 +1,16 @@
+[
+ {
+  "id": "L3-097-own-woven-field-inits",
+  "target": "jvm:js_translator.js",
+  "anchor": "const hooked=E.redirect(t,keys);q._invalidateCaches&&q._invalidateCaches(!1);",
+  "replacement": "const hooked=E.redirect(t,keys);hooked===keys.length&&(globalThis.__wcE10Woven||(globalThis.__wcE10Woven=new Map)).set(t,new Set(V.mixinsTargeting(t)));q._invalidateCaches&&q._invalidateCaches(!1);",
+  "count": 1
+ },
+ {
+  "id": "L3-A4-skip-inits-the-woven-ctor-runs",
+  "target": "jvm:js_translator.js",
+  "anchor": "const key=\"__mxInit_\"+mx,run=function(e,o){if(o&&!o[key]){o[key]=!0;",
+  "replacement": "const key=\"__mxInit_\"+mx,run=function(e,o){const __w=globalThis.__wcE10Woven&&globalThis.__wcE10Woven.get(t);if(__w&&__w.has(mx)){run._s||(run._s=1,\"undefined\"!=typeof console&&console.info&&console.info(\"[L3-230] \"+t+\": field initializers of \"+mx+\" run in Mixin's woven constructor (recipe 097), not a second time here\"));return}if(o&&!o[key]){o[key]=!0;",
+  "count": 1
+ }
+]

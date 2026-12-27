@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S7-212-log-dynamic-registration-drains",
+  "target": "jvm:js_bridge.js",
+  "anchor": "e&&Array.isArray(e._pendingDynRegs)&&0!==e._pendingDynRegs.length?((e=e._pendingDynRegs.splice(0,e._pendingDynRegs.length)).sort(",
+  "replacement": "e&&Array.isArray(e._pendingDynRegs)&&0!==e._pendingDynRegs.length?((e=e._pendingDynRegs.splice(0,e._pendingDynRegs.length),(function(a){try{var c={};for(var i=0;i<a.length;i++){var k=a[i]&&(a[i].kind||a[i].type)||\"?\";c[k]=(c[k]|0)+1}console.info(\"[S7-212] mod registrations handed to the game: \"+a.length+\" \"+JSON.stringify(c)+\" at \"+Math.round(performance.now()/1e3)+\" s after page open\")}catch(x){}})(e),e).sort("
+ }
+]

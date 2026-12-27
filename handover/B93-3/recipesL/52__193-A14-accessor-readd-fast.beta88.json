@@ -1,0 +1,10 @@
+[
+ {
+  "id": "A14-193-accessor-readd-fast",
+  "target": "jvm:js_translator.js",
+  "anchor": "++k2>180&&clearInterval(iv2)},1e4)",
+  "replacement": "++k2>3600&&clearInterval(iv2)},500)",
+  "count": 1,
+  "note": "A14 (b88-3 Better Screens start failure): E-030 live re-adds a mixin accessor interface to an engine class (GuiRenderer, GameRenderState, ...) whose definition was made or replaced after the arm pass, but only checks every 10 s. E4-1838 (b88-2) re-added late accessors every 2 s from the moment the class was defined. Mod code can call the accessor in that gap (Better Screens calls GuiRendererAccessor.betterscreens$setRenderState in GameRenderer.render when container scaling is on). Check every 0.5 s for the same 30 minutes. Same work per check; nothing switched off. Applies on top of 06__030-accessor-ifaces.E-live (anchor is E-030's own text), so it carries to beta.90 wherever E-030 live is ported."
+ }
+]
