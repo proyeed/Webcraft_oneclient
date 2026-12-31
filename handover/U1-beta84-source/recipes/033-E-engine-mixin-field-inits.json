@@ -1,0 +1,16 @@
+[
+ {
+  "id": "E-engine-view-mixin-field-inits",
+  "_note": "Mixin merges a class mixin's field initializers into every target constructor. Webcraft runs them (the _mixinFieldInits that js_bridge builds from the mixin's <init>) only for plain translated objects (_getAllocFn's own allocator) and bridge objects (Wt.makeObj). Objects of engine (Wasm) classes get their JS view from the engine's view constructor Kt(n), used by allocFor (mod code doing `new ChunkMap(..)`), by wrap (objects the Wasm engine creates itself, e.g. vanilla's ChunkMap/ProtoChunk/StructureStart) and by newInstance; it set only the field defaults, so C2ME/zmatcomp @Unique fields stayed null. This wraps the view constructor once per class: after the defaults it runs every mixin field initializer of the class chain, root class first, as the native path does (same skip of no-op inits, same error log). Each init is guarded by its own __mxInit_<id> flag, so an object is never initialized twice. The chain is re-collected when js_bridge registers a new init (version counter from the second entry).",
+  "target": "jvm:js_translator.js",
+  "anchor": "(n.name,r)).prototype=Wt(n),$t.set(n,e)}return e}let qt=new Array(c)",
+  "replacement": "(n.name,r)).prototype=Wt(n),e=((B,N)=>{function W(a){B.call(this,a);var l=W._v===(globalThis.__wcMxInitVer|0)?W._l:W._c();if(0<l.length)for(let k=0;k<l.length;k++)try{l[k](z,this)}catch(x){try{var y=x&&x.__cls?x.__cls.replace(/\\//g,\".\")+(x.detailMessage?\": \"+x.detailMessage:\"\"):String(x&&x.message||x);z._logHookOnce(z.currentModId||\"mixin\",\"mixinInit:\"+N.name,x),z._recordHookSkip(z.currentModId||\"mixin\",\"mixinInit:\"+N.name,y)}catch(q){}}}W.prototype=B.prototype;W._v=-1;W._l=null;W._c=function(){W._v=globalThis.__wcMxInitVer|0;let L=[],S=new Set;for(let c=N,d=0;c&&!S.has(c.name)&&d<64;d++){S.add(c.name),L.push(c),c=c.superName?z._resolveClassNoInit(c.superName):null}let o=[];for(let k=L.length-1;0<=k;k--){var f=L[k]._mixinFieldInits;if(f&&f.length)for(let m=0;m<f.length;m++){var g=f[m];!g||g.__isNoopMixinInit||o.push(g)}}if(o.length!==W._n&&(W._n=o.length,o.length)&&\"undefined\"!=typeof console&&console.info)console.info(\"[E-032] engine view of \"+N.name+\" runs \"+o.length+\" mixin field init(s)\");return W._l=o};return W})(e,n),$t.set(n,e)}return e}let qt=new Array(c)"
+ },
+ {
+  "id": "E-engine-view-mixin-field-inits-version",
+  "_note": "Bumps the version the engine view constructors check, each time js_bridge adds a mixin field initializer to a class, so a view constructor built earlier picks up inits registered later.",
+  "target": "jvm:js_bridge.js",
+  "anchor": "nt._mixinFieldInits.push(it),xr._hasMixinFieldInits=!0,",
+  "replacement": "nt._mixinFieldInits.push(it),globalThis.__wcMxInitVer=(globalThis.__wcMxInitVer|0)+1,xr._hasMixinFieldInits=!0,"
+ }
+]

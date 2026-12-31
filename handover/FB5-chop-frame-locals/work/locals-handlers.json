@@ -1,0 +1,2296 @@
+[
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "fabric-block-api-v1.mixins.json",
+  "mod": "fabric-block-api-v1",
+  "mixin": "LivingEntityMixin",
+  "handler": "allowTaggedBlocksForTrapdoorClimbing(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "trapdoorUsableAsLadder"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/chunk/RenderRegionCache",
+  "config": "fabric-block-getter-api-v2.client.mixins.json",
+  "mod": "fabric-block-getter-api-v2",
+  "mixin": "RenderRegionCacheMixin",
+  "handler": "copyDataForChunk(Lnet/minecraft/client/multiplayer/ClientLevel;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;IIII)V",
+  "ann": "Inject",
+  "method": [
+   "createRegion"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-content-registries-v0.client.mixins.json",
+  "mod": "fabric-content-registries-v0",
+  "mixin": "HudMixin",
+  "handler": "popTheBubbleForCustomFluids(ZLnet/minecraft/world/entity/player/Player;)Z",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "extractAirBubbles"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientPacketListener",
+  "config": "fabric-data-attachment-api-v1.client.mixins.json",
+  "mod": "fabric-data-attachment-api-v1",
+  "mixin": "ClientPacketListenerMixin",
+  "handler": "copyAttachmentsOnClientRespawn(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/player/LocalPlayer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/network/protocol/game/ClientboundRespawnPacket;Lnet/minecraft/client/player/LocalPlayer;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "handleRespawn"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "fabric-entity-events-v1.mixins.json",
+  "mod": "fabric-entity-events-v1",
+  "mixin": "LivingEntityMixin",
+  "handler": "afterDamage(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;FZ)V",
+  "ann": "Inject",
+  "method": [
+   "hurtServer"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "fabric-entity-events-v1.mixins.json",
+  "mod": "fabric-entity-events-v1",
+  "mixin": "effect.LivingEntityMixin",
+  "handler": "beforeExpireRemoveEffect(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/effect/MobEffectInstance;)V",
+  "ann": "Inject",
+  "method": [
+   "tickEffects"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "onPickItemFromBlock(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/network/protocol/game/ServerboundPickItemFromBlockPacket;)Lnet/minecraft/world/item/ItemStack;",
+  "ann": "WrapOperation",
+  "method": [
+   "handlePickItemFromBlock"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "onPickItemFromEntity(Lnet/minecraft/world/entity/Entity;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/network/protocol/game/ServerboundPickItemFromEntityPacket;)Lnet/minecraft/world/item/ItemStack;",
+  "ann": "WrapOperation",
+  "method": [
+   "handlePickItemFromEntity"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "handleInteract(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "handleInteract"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerPlayerGameMode",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerPlayerGameModeMixin",
+  "handler": "breakBlock(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "destroyBlock"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerPlayerGameMode",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerPlayerGameModeMixin",
+  "handler": "onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "destroyBlock"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "onPickItemFromBlock(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/network/protocol/game/ServerboundPickItemFromBlockPacket;)Lnet/minecraft/world/item/ItemStack;",
+  "ann": "WrapOperation",
+  "method": [
+   "handlePickItemFromBlock"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "onPickItemFromEntity(Lnet/minecraft/world/entity/Entity;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/network/protocol/game/ServerboundPickItemFromEntityPacket;)Lnet/minecraft/world/item/ItemStack;",
+  "ann": "WrapOperation",
+  "method": [
+   "handlePickItemFromEntity"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "fabric-events-interaction-v0.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "ServerGamePacketListenerImplMixin",
+  "handler": "handleInteract(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "handleInteract"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/MultiPlayerGameMode",
+  "config": "fabric-events-interaction-v0.client.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "MultiPlayerGameModeMixin",
+  "handler": "fabric$onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "destroyBlock"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "fabric-events-interaction-v0.client.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "MinecraftMixin",
+  "handler": "injectUseEntityCallback(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "startUseItem"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/MouseHandler",
+  "config": "fabric-events-interaction-v0.client.mixins.json",
+  "mod": "fabric-events-interaction-v0",
+  "mixin": "MouseHandlerMixin",
+  "handler": "wrapSelectedSlot(Lnet/minecraft/world/entity/player/Inventory;ILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;DD)V",
+  "ann": "WrapOperation",
+  "method": [
+   "onScroll"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/KeyboardHandler",
+  "config": "fabric-key-mapping-api-v1.mixins.json",
+  "mod": "fabric-key-mapping-api-v1",
+  "mixin": "KeyboardHandlerMixin",
+  "handler": "setNativeKeyMappings(Lcom/mojang/blaze3d/platform/InputConstants$Key;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/gui/screens/Screen;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "keyPress"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/KeyboardHandler",
+  "config": "fabric-key-mapping-api-v1.mixins.json",
+  "mod": "fabric-key-mapping-api-v1",
+  "mixin": "KeyboardHandlerMixin",
+  "handler": "clickNativeKeyMappings(Lcom/mojang/blaze3d/platform/InputConstants$Key;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/gui/screens/Screen;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "keyPress"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ChunkMap",
+  "config": "fabric-lifecycle-events-v1.mixins.json",
+  "mod": "fabric-lifecycle-events-v1",
+  "mixin": "ChunkMapMixin",
+  "handler": "onChunkUnload(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/chunk/ChunkAccess;)V",
+  "ann": "Inject",
+  "method": [
+   "lambda$scheduleUnload$0"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "fabric-lifecycle-events-v1.mixins.json",
+  "mod": "fabric-lifecycle-events-v1",
+  "mixin": "LivingEntityMixin",
+  "handler": "getEquipmentChanges(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V",
+  "ann": "Inject",
+  "method": [
+   "collectEquipmentChanges"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/MinecraftServer",
+  "config": "fabric-lifecycle-events-v1.mixins.json",
+  "mod": "fabric-lifecycle-events-v1",
+  "mixin": "MinecraftServerMixin",
+  "handler": "onUnloadWorldAtShutdown(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/server/level/ServerLevel;)V",
+  "ann": "Inject",
+  "method": [
+   "stopServer"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerPlayer",
+  "config": "fabric-menu-api-v1.mixins.json",
+  "mod": "fabric-menu-api-v1",
+  "mixin": "ServerPlayerMixin",
+  "handler": "fabric_storeOpenedMenu(Lnet/minecraft/world/MenuProvider;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/inventory/AbstractContainerMenu;)V",
+  "ann": "Inject",
+  "method": [
+   "openMenu(Lnet/minecraft/world/MenuProvider;)Ljava/util/OptionalInt;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientPacketListener",
+  "config": "fabric-message-api-v1.client.mixins.json",
+  "mod": "fabric-message-api-v1",
+  "mixin": "ClientPacketListenerMixin",
+  "handler": "fabric_allowSendChatMessage(Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "sendChat"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientPacketListener",
+  "config": "fabric-message-api-v1.client.mixins.json",
+  "mod": "fabric-message-api-v1",
+  "mixin": "ClientPacketListenerMixin",
+  "handler": "fabric_allowSendCommandMessage(Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "sendCommand"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/model/ModelManager",
+  "config": "fabric-model-loading-api-v1.mixins.json",
+  "mod": "fabric-model-loading-api-v1",
+  "mixin": "ModelManagerMixin",
+  "handler": "resolveExtraModels(Ljava/util/Map;Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;Lnet/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/resources/model/ModelDiscovery;)V",
+  "ann": "Inject",
+  "method": [
+   "discoverModelDependencies"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/model/ModelManager",
+  "config": "fabric-model-loading-api-v1.mixins.json",
+  "mod": "fabric-model-loading-api-v1",
+  "mixin": "ModelManagerMixin",
+  "handler": "onReturnUpload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/resources/model/ModelBakery$BakingResult;)V",
+  "ann": "Inject",
+  "method": [
+   "apply"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/model/ModelManager",
+  "config": "fabric-model-loading-api-v1.mixins.json",
+  "mod": "fabric-model-loading-api-v1",
+  "mixin": "ModelManagerMixin",
+  "handler": "actuallyDeserializeModel(Ljava/lang/Object;Ljava/io/Reader;)Ljava/lang/Object;",
+  "ann": "ModifyArg",
+  "method": [
+   "lambda$loadBlockModels$2(Ljava/util/Map$Entry;)Lcom/mojang/datafixers/util/Pair;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/network/Connection",
+  "config": "fabric-networking-api-v1.mixins.json",
+  "mod": "fabric-networking-api-v1",
+  "mixin": "ConnectionMixin",
+  "handler": "injectFabricPacketSlitterHandlerInbound(Ljava/lang/Object;Lnet/minecraft/network/ProtocolInfo;)Ljava/lang/Object;",
+  "ann": "ModifyArg",
+  "method": [
+   "setupInboundProtocol"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/network/Connection",
+  "config": "fabric-networking-api-v1.mixins.json",
+  "mod": "fabric-networking-api-v1",
+  "mixin": "ConnectionMixin",
+  "handler": "injectFabricPacketSlitterHandlerOutbound(Ljava/lang/Object;Lnet/minecraft/network/ProtocolInfo;)Ljava/lang/Object;",
+  "ann": "ModifyArg",
+  "method": [
+   "setupOutboundProtocol"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/Entity",
+  "config": "fabric-particles-v1.mixins.json",
+  "mod": "fabric-particles-v1",
+  "mixin": "EntityMixin",
+  "handler": "modifyBlockStateParticleOption(Lnet/minecraft/core/particles/BlockParticleOption;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/particles/BlockParticleOption;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "spawnSprintParticle"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/worldselection/WorldOpenFlows",
+  "config": "fabric-registry-sync-v0.client.mixins.json",
+  "mod": "fabric-registry-sync-v0",
+  "mixin": "WorldOpenFlowsMixin",
+  "handler": "injectHereForCustomScreen(Lcom/mojang/serialization/Lifecycle;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/server/WorldStem;)Lcom/mojang/serialization/Lifecycle;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "openWorldCheckWorldStemCompatibility"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/extract/LevelExtractor",
+  "config": "fabric-renderer-api-v1.mixins.json",
+  "mod": "fabric-renderer-api-v1",
+  "mixin": "block.particle.LevelExtractorMixin",
+  "handler": "getParticleMaterialProxy(Lnet/minecraft/client/renderer/block/BlockStateModelSet;Lnet/minecraft/world/level/block/state/BlockState;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/player/LocalPlayer;)Lnet/minecraft/client/resources/model/sprite/Material$Baked;",
+  "ann": "WrapOperation",
+  "method": [
+   "extractPlayerState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/extract/LevelExtractor",
+  "config": "fabric-renderer-api-v1.mixins.json",
+  "mod": "fabric-renderer-api-v1",
+  "mixin": "block.render.LevelExtractorMixin",
+  "handler": "hasMaterialFlagProxy(Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;ILnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z",
+  "ann": "Redirect",
+  "method": [
+   "extractBlockOutline"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/LevelRenderer",
+  "config": "fabric-renderer-api-v1.mixins.json",
+  "mod": "fabric-renderer-api-v1",
+  "mixin": "block.render.LevelRendererMixin",
+  "handler": "submitBreakingBlockModelProxy(Lnet/minecraft/client/renderer/SubmitNodeCollector;Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/List;IZLnet/minecraft/util/RandomSource;Lnet/minecraft/client/renderer/state/level/BlockBreakingRenderState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Redirect",
+  "method": [
+   "submitBlockDestroyAnimation(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/LevelRenderState;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/chunk/SectionCompiler",
+  "config": "fabric-renderer-api-v1.mixins.json",
+  "mod": "fabric-renderer-api-v1",
+  "mixin": "block.render.SectionCompilerMixin",
+  "handler": "beforeLoopCompile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/Map;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "compile"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/block/FluidRenderer",
+  "config": "fabric-rendering-fluids-v1.mixins.json",
+  "mod": "fabric-rendering-fluids-v1",
+  "mixin": "FluidRendererMixin",
+  "handler": "modifyNonOverlayCheck(ZLnet/minecraft/world/level/block/Block;)Z",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "tesselate"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "EntityRenderDispatcherMixin",
+  "handler": "createArmorRenderers(Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V",
+  "ann": "Inject",
+  "method": [
+   "onResourceManagerReload"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "HudMixin",
+  "handler": "wrapSpectatorMenu(Lnet/minecraft/client/gui/components/spectator/SpectatorGui;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/DeltaTracker;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHotbarAndDecorations"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "HudMixin",
+  "handler": "wrapMountHealth(Lnet/minecraft/client/gui/Hud;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/DeltaTracker;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHotbarAndDecorations"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "HudMixin",
+  "handler": "wrapExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/DeltaTracker;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHotbarAndDecorations"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "HudMixin",
+  "handler": "wrapHeldItemTooltip(Lnet/minecraft/client/gui/Hud;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/DeltaTracker;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHotbarAndDecorations"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "HudMixin",
+  "handler": "wrapExtractSpectatorGui(Lnet/minecraft/client/gui/components/spectator/SpectatorGui;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/DeltaTracker;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHotbarAndDecorations"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/render/GuiRenderer",
+  "config": "fabric-rendering-v1.mixins.json",
+  "mod": "fabric-rendering-v1",
+  "mixin": "GuiRendererMixin",
+  "handler": "uploadPrimitivesIndividually(ZLcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Z",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "addElementToMesh"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/resources/SimpleReloadInstance",
+  "config": "fabric-resource-loader-v1.mixins.json",
+  "mod": "fabric-resource-loader-v1",
+  "mixin": "SimpleReloadInstanceMixin",
+  "handler": "sortSimple(Ljava/util/List;Lnet/minecraft/server/packs/resources/ResourceManager;)Ljava/util/List;",
+  "ann": "ModifyArg",
+  "method": [
+   "create(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/List;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Z)Lnet/minecraft/server/packs/resources/ReloadInstance;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/resources/SimpleReloadInstance",
+  "config": "fabric-resource-loader-v1.mixins.json",
+  "mod": "fabric-resource-loader-v1",
+  "mixin": "SimpleReloadInstanceMixin",
+  "handler": "sortProfiled(Ljava/util/List;Lnet/minecraft/server/packs/resources/ResourceManager;)Ljava/util/List;",
+  "ann": "ModifyArg",
+  "method": [
+   "create(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/List;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Z)Lnet/minecraft/server/packs/resources/ReloadInstance;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Options$3",
+  "config": "fabric-resource-loader-v1.client.mixins.json",
+  "mod": "fabric-resource-loader-v1",
+  "mixin": "GameOptionsWriteVisitorMixin",
+  "handler": "skipHiddenPacks(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+  "ann": "ModifyArg",
+  "method": [
+   "process(Ljava/lang/String;Ljava/lang/Object;Ljava/util/function/Function;Ljava/util/function/Function;)Ljava/lang/Object;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "gnetum.mixins.json",
+  "mod": "gnetum",
+  "mixin": "HudMixin",
+  "handler": "gnetum$doNotDeferSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)V",
+  "ann": "Inject",
+  "method": [
+   "extractSubtitleOverlay"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group",
+  "config": "immediatelyfast-common.mixins.json",
+  "mod": "immediatelyfast",
+  "mixin": "enhanced_batching.compat.iris.MixinRenderTypeFeatureRenderer_Group",
+  "handler": "fixOrder(ZLnet/minecraft/client/renderer/rendertype/RenderType;)Z",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "getOrAddDraw"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/GuiGraphicsExtractor",
+  "config": "immediatelyfast-common.mixins.json",
+  "mod": "immediatelyfast",
+  "mixin": "map_atlas_generation.MixinGuiGraphicsExtractor",
+  "handler": "modifyTextureCoordinates(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;IIIIFFFFILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/renderer/state/MapRenderState;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "map"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/commands/Commands",
+  "config": "adventure-platform-fabric.mixins.json",
+  "mod": "adventure-platform-fabric",
+  "mixin": "minecraft.commands.CommandsMixin",
+  "handler": "adventure$replaceArgumentType(Lcom/mojang/brigadier/builder/ArgumentBuilder;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/lang/Object;)Lcom/mojang/brigadier/tree/CommandNode;",
+  "ann": "WrapOperation",
+  "method": [
+   "fillUsableCommands"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "mixins.redaction.json",
+  "mod": "redaction",
+  "mixin": "client.TitleScreenMixin_LastJoinedServer",
+  "handler": "modifyMultiplayerWidth(ILnet/minecraft/network/chat/Component;)I",
+  "ann": "ModifyArg",
+  "method": [
+   "createNormalMenuOptions"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "mixins.redaction.json",
+  "mod": "redaction",
+  "mixin": "client.TitleScreenMixin_LastJoinedServer",
+  "handler": "addLastServerButton(IILorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/network/chat/Component;)V",
+  "ann": "Inject",
+  "method": [
+   "createNormalMenuOptions"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/item/BlockItem",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "MixinBlockItem",
+  "handler": "place(Lnet/minecraft/world/item/context/BlockPlaceContext;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/item/context/BlockPlaceContext;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "place"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/server/level/ChunkMap",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "MixinChunkMap",
+  "handler": "save(Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/util/function/BooleanSupplier;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/chunk/storage/SerializableChunkData;)V",
+  "ann": "Inject",
+  "method": [
+   "saveIfTime"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/storage/SerializableChunkData",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "MixinSerializableChunkData",
+  "handler": "load(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/ai/village/poi/PoiManager;Lnet/minecraft/world/level/chunk/storage/RegionStorageInfo;Lnet/minecraft/world/level/ChunkPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/chunk/ChunkAccess;)V",
+  "ann": "Inject",
+  "method": [
+   "read"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "MixinServerLevel",
+  "handler": "explodePre(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/ServerExplosion;)V",
+  "ann": "Inject",
+  "method": [
+   "explode"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerPlayerGameMode",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "MixinServerPlayerGameMode",
+  "handler": "onBreak(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "destroyBlock"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "client.MixinMinecraft",
+  "handler": "rightClickAir(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;[Lnet/minecraft/world/InteractionHand;IILnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V",
+  "ann": "Inject",
+  "method": [
+   "startUseItem"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/client/MouseHandler",
+  "config": "architectury.mixins.json",
+  "mod": "architectury",
+  "mixin": "client.MixinMouseHandler",
+  "handler": "onRawMouseScrolled(JDDLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;DD)V",
+  "ann": "Inject",
+  "method": [
+   "onScroll"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/GameRenderer",
+  "config": "betterscreens.mixins.json",
+  "mod": "betterscreens",
+  "mixin": "GameRendererMixin",
+  "handler": "initNewRenderer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/resources/model/sprite/AtlasManager;)V",
+  "ann": "Inject",
+  "method": [
+   "<init>"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ChunkMap",
+  "config": "c2me-rewrites-chunk-system.mixins.json",
+  "mod": "c2me-rewrites-chunk-system",
+  "mixin": "MixinThreadedAnvilChunkStorage",
+  "handler": "redirectSavingExecutor(Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/Executor;",
+  "ann": "ModifyArg",
+  "method": [
+   "saveIfTime"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/player/Player",
+  "config": "collective_fabric.mixins.json",
+  "mod": "collective",
+  "mixin": "PlayerMixin",
+  "handler": "Player_getDestroySpeed(Lnet/minecraft/world/level/block/state/BlockState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;F)V",
+  "ann": "Inject",
+  "method": [
+   "getDestroySpeed"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/worldselection/CreateWorldScreen",
+  "config": "collective_fabric.mixins.json",
+  "mod": "collective",
+  "mixin": "CreateWorldScreenMixin",
+  "handler": "onCreate(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/screens/worldselection/WorldCreationContext;Lnet/minecraft/world/level/levelgen/WorldDimensions;Lnet/minecraft/world/level/levelgen/WorldDimensions$Complete;Lnet/minecraft/core/LayeredRegistryAccess;Lnet/minecraft/world/flag/FeatureFlagSet;Lcom/mojang/serialization/Lifecycle;Lcom/mojang/serialization/Lifecycle;Lcom/mojang/serialization/Lifecycle;ZZLnet/minecraft/world/level/LevelSettings;Lnet/minecraft/world/level/gamerules/GameRules;Lnet/minecraft/world/level/storage/PrimaryLevelData;Lnet/minecraft/world/level/levelgen/WorldOptions;Lnet/minecraft/world/level/levelgen/WorldGenSettings;Lnet/minecraft/world/level/storage/LevelDataAndDimensions$WorldDataAndGenSettings;)V",
+  "ann": "Inject",
+  "method": [
+   "onCreate"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/client/resources/model/sprite/AtlasManager",
+  "config": "continuity.mixins.json",
+  "mod": "continuity",
+  "mixin": "AtlasManagerMixin",
+  "handler": "continuity$onHeadReload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/resources/model/sprite/AtlasManager$PendingStitchResults;)V",
+  "ann": "Inject",
+  "method": [
+   "reload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "debugify.mixins.json",
+  "mod": "debugify",
+  "mixin": "basic.mc131562.ServerGamePacketListenerImplMixin",
+  "handler": "checkEmptyCommandBeforeMessage(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket;)Z",
+  "ann": "WrapWithCondition",
+  "method": [
+   "handleSetCommandMinecart"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "debugify.mixins.json",
+  "mod": "debugify",
+  "mixin": "basic.mc131562.ServerGamePacketListenerImplMixin",
+  "handler": "checkEmptyCommandBeforeMessage(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket;)Z",
+  "ann": "Definition",
+  "method": [
+   "Lnet/minecraft/server/level/ServerPlayer;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientPacketListener",
+  "config": "debugify.client.mixins.json",
+  "mod": "debugify",
+  "mixin": "basic.mc143474.ClientPacketListenerMixin",
+  "handler": "persistInventorySlot2(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/client/player/LocalPlayer;)V",
+  "ann": "Inject",
+  "method": [
+   "handleRespawn"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Camera",
+  "config": "debugify.client.mixins.json",
+  "mod": "debugify",
+  "mixin": "basic.mc267376.CameraMixin",
+  "handler": "scaleNearClipDistance(FLnet/minecraft/client/player/LocalPlayer;)F",
+  "ann": "ModifyArg",
+  "method": [
+   "update"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientPacketListener",
+  "config": "debugify.client.mixins.json",
+  "mod": "debugify",
+  "mixin": "gameplay.mc159163.ClientPacketListenerMixin",
+  "handler": "removeLocalEntityPose(Lnet/minecraft/network/protocol/game/ClientboundSetEntityDataPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "handleSetEntityData"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "effecttimerplus.mixins.json",
+  "mod": "effecttimerplus",
+  "mixin": "HudMixin",
+  "handler": "CreateOverlayRunnable(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/world/effect/MobEffectInstance;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractEffects"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/player/Player",
+  "config": "entity_model_features.mixins.json",
+  "mod": "entity_model_features",
+  "mixin": "MixinPlayerEntity",
+  "handler": "emf$injected(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "interactOn"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "entity_model_features.mixins.json",
+  "mod": "entity_model_features",
+  "mixin": "rendering.MixinEntityRenderDispatcher",
+  "handler": "emf$endOfRender(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "entity_model_features.mixins.json",
+  "mod": "entity_model_features",
+  "mixin": "rendering.MixinEntityRenderDispatcher",
+  "handler": "postSubmitTweaks(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "entity_model_features.mixins.json",
+  "mod": "entity_model_features",
+  "mixin": "rendering.MixinEntityRenderDispatcher",
+  "handler": "preShadow(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "entity_model_features.mixins.json",
+  "mod": "entity_model_features",
+  "mixin": "rendering.MixinEntityRenderDispatcher",
+  "handler": "postShadow(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/player/Player",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "entity.misc.MixinPlayerEntity_DebugClick",
+  "handler": "etf$injected(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "interactOn"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/texture/SkinTextureDownloader",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "MixinPlayerSkinTexture",
+  "handler": "etf$differentAlpha(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Z)V",
+  "ann": "Inject",
+  "method": [
+   "processLegacySkin"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "entity.misc.MixinBlockEntityRenderDispatcher",
+  "handler": "etf$grabContext(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "entity.misc.MixinEntityRenderDispatcher",
+  "handler": "etf$grabContext(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/render/pip/PictureInPictureRenderer",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "submit.Mixin_GuiEntityRenderer",
+  "handler": "emf$initRender2(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/state/gui/pip/PictureInPictureRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "prepare"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/render/pip/PictureInPictureRenderer",
+  "config": "entity_texture_features.mixins.json",
+  "mod": "entity_texture_features",
+  "mixin": "submit.Mixin_GuiEntityRenderer",
+  "handler": "emf$endRender(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/state/gui/pip/PictureInPictureRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "prepare"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "spruceui.mixins.json",
+  "mod": "spruceui",
+  "mixin": "MinecraftClientMixin",
+  "handler": "spruceui$onBeforeLoadingScreenTick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/screens/LevelLoadingScreen;)V",
+  "ann": "Inject",
+  "method": [
+   "doWorldLoad"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientLevel",
+  "config": "lambdynlights.mixins.json",
+  "mod": "lambdynlights",
+  "mixin": "ClientLevelMixin",
+  "handler": "lambdynlights$onFinishRemovingEntity(ILnet/minecraft/world/entity/Entity$RemovalReason;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/entity/Entity;)V",
+  "ann": "Inject",
+  "method": [
+   "removeEntity(ILnet/minecraft/world/entity/Entity$RemovalReason;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Gui",
+  "config": "lambdynlights.mixins.json",
+  "mod": "lambdynlights",
+  "mixin": "GuiMixin",
+  "handler": "lambdynlights$onExtractRenderState(Lnet/minecraft/client/DeltaTracker;ZZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+  "ann": "Inject",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/ai/Brain",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "ai.task.launch.BrainMixin",
+  "handler": "removeStoppedTask(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;JLjava/util/Iterator;Lnet/minecraft/world/entity/ai/behavior/BehaviorControl;)V",
+  "ann": "Inject",
+  "method": [
+   "stopAll"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/world/entity/ai/Brain",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "ai.task.launch.BrainMixin",
+  "handler": "removeTaskIfStopped(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;JLjava/util/Iterator;Lnet/minecraft/world/entity/ai/behavior/BehaviorControl;)V",
+  "ann": "Inject",
+  "method": [
+   "tickEachRunningBehavior(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/world/entity/ai/Brain",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "ai.task.memory_changes.BrainMixin",
+  "handler": "increaseMemoryModCount(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/entity/ai/memory/MemorySlot;)V",
+  "ann": "Inject",
+  "method": [
+   "eraseMemory"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/PalettedContainer",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "chunk.serialization.PalettedContainerMixin",
+  "handler": "getFastCountingLambda(Ljava/util/function/IntConsumer;Lit/unimi/dsi/fastutil/ints/Int2IntOpenHashMap;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Ljava/util/function/IntConsumer;",
+  "ann": "ModifyArg",
+  "method": [
+   "count(Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/PalettedContainer",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "chunk.serialization.PalettedContainerMixin",
+  "handler": "fastForEachAndCancelMethod(Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lit/unimi/dsi/fastutil/ints/Int2IntOpenHashMap;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "count(Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/entity/EntitySectionStorage",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "entity.fast_retrieval.EntitySectionStorageMixin",
+  "handler": "forEachInBox(Lnet/minecraft/world/phys/AABB;Lnet/minecraft/util/AbortableIterationConsumer;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;IIIIII)V",
+  "ann": "Inject",
+  "method": [
+   "forEachAccessibleNonEmptySection"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "entity.inactive_navigations.ServerLevelMixin",
+  "handler": "updateActiveListeners(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;ILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Ljava/util/List;)V",
+  "ann": "Inject",
+  "method": [
+   "sendBlockUpdated(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/world/entity/Entity",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "experimental.entity.block_caching.block_support.EntityMixin",
+  "handler": "cacheSupportingBlockSearch(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Ljava/util/Optional;)V",
+  "ann": "Inject",
+  "method": [
+   "checkSupportingBlock(ZLnet/minecraft/world/phys/Vec3;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/Entity",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "experimental.entity.block_caching.suffocation.EntityMixin",
+  "handler": "isInsideWall(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;FLnet/minecraft/world/phys/AABB;)V",
+  "ann": "Inject",
+  "method": [
+   "isInWall"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/LevelChunkSection",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "util.block_tracking.LevelChunkSectionMixin",
+  "handler": "updateFlagCounters(IIILnet/minecraft/world/level/block/state/BlockState;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.chunk_ticking.precipitation.ServerLevelMixin",
+  "handler": "skipIfAllBiomesDoNotCreateIceOrSnowAtPos(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/core/BlockPos;)V",
+  "ann": "Inject",
+  "method": [
+   "tickPrecipitation(Lnet/minecraft/core/BlockPos;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/LevelChunkSection",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.chunk_ticking.random_block_ticking.LevelChunkSectionMixin",
+  "handler": "updateRandomTickableBlockCounts(IIILnet/minecraft/world/level/block/state/BlockState;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "setBlockState(IIILnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/PalettedContainer",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.chunk_ticking.random_block_ticking.PalettedContainerMixin",
+  "handler": "initializeRandomTickExtraData(Ljava/util/function/IntConsumer;Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;Lit/unimi/dsi/fastutil/ints/Int2IntOpenHashMap;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Ljava/util/function/IntConsumer;",
+  "ann": "ModifyArg",
+  "method": [
+   "count(Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.chunk_ticking.random_block_ticking.ServerLevelMixin",
+  "handler": "lithiumRandomTick(ILnet/minecraft/world/level/chunk/LevelChunkSection;IIII)I",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "tickChunk(Lnet/minecraft/world/level/chunk/LevelChunk;I)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.explosions.block_raycast.skip_air.no_air_counting.ServerLevelMixin",
+  "handler": "runDelayedExplosion(ILnet/minecraft/world/level/ServerExplosion;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)I",
+  "ann": "ModifyVariable",
+  "method": [
+   "explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "lithium.mixins.json",
+  "mod": "lithium",
+  "mixin": "world.explosions.block_raycast.skip_air.no_air_counting.ServerLevelMixin",
+  "handler": "runDelayedExplosionWithoutCountingBlocks(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/ServerExplosion;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/Level",
+  "config": "lithium-fabric.mixins.json",
+  "mod": "lithium",
+  "mixin": "block.hopper.LevelMixin",
+  "handler": "updateHopperOnUpdateSuppression(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;IILorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/chunk/LevelChunk;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;)V",
+  "ann": "Inject",
+  "method": [
+   "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/status/ChunkStatusTasks",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "bugfix.chunk_deadlock.ChunkMapLoadMixin",
+  "handler": "createSurrogateFuture(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/chunk/status/WorldGenContext;)Ljava/util/concurrent/CompletableFuture;",
+  "ann": "Redirect",
+  "method": [
+   "full"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/status/ChunkStatusTasks",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "bugfix.chunk_deadlock.ChunkMapLoadMixin",
+  "handler": "completeSurrogateFuture(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/level/chunk/LevelChunk;)V",
+  "ann": "Inject",
+  "method": [
+   "lambda$full$0"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/level/ServerLevel",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "perf.cache_strongholds.ServerLevelMixin",
+  "handler": "setCachePath(Lnet/minecraft/world/level/chunk/ChunkGeneratorStructureState;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/server/MinecraftServer;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "<init>"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/chunk/PalettedContainer",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "perf.compact_bit_storage.PalettedContainerMixin",
+  "handler": "validateData(Lnet/minecraft/network/FriendlyByteBuf;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V",
+  "ann": "Inject",
+  "method": [
+   "read(Lnet/minecraft/network/FriendlyByteBuf;)V"
+  ],
+  "capture": true
+ },
+ {
+  "target": "net/minecraft/client/gui/font/providers/UnihexProvider$ByteContents",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "perf.compress_unihex_font.UnihexProviderByteContentsMixin",
+  "handler": "useCompactIfPossible(ILit/unimi/dsi/fastutil/bytes/ByteList;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;[B)V",
+  "ann": "Inject",
+  "method": [
+   "read"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/font/providers/UnihexProvider$ShortContents",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "perf.compress_unihex_font.UnihexProviderShortContentsMixin",
+  "handler": "useCompactIfPossible(ILit/unimi/dsi/fastutil/bytes/ByteList;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;[S)V",
+  "ann": "Inject",
+  "method": [
+   "read"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/server/IntegratedServer",
+  "config": "modernfix-common.mixins.json",
+  "mod": "modernfix",
+  "mixin": "perf.thread_priorities.IntegratedServerMixin",
+  "handler": "adjustServerPriority(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Ljava/lang/Thread;)V",
+  "ann": "Inject",
+  "method": [
+   "<init>"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/PauseScreen",
+  "config": "mixins.modmenu.json",
+  "mod": "modmenu",
+  "mixin": "MixinPauseScreen",
+  "handler": "insertModMenuIconButton(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/layouts/LinearLayout;)V",
+  "ann": "Inject",
+  "method": [
+   "createPauseMenu"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/PauseScreen",
+  "config": "mixins.modmenu.json",
+  "mod": "modmenu",
+  "mixin": "MixinPauseScreen",
+  "handler": "insertModMenuFullButton(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;)V",
+  "ann": "Inject",
+  "method": [
+   "createPauseMenu"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "mixins.modmenu.json",
+  "mod": "modmenu",
+  "mixin": "MixinTitleScreen",
+  "handler": "adjustAmountOfIconButtons(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)V",
+  "ann": "Inject",
+  "method": [
+   "init"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "mixins.modmenu.json",
+  "mod": "modmenu",
+  "mixin": "MixinTitleScreen",
+  "handler": "replaceInlinedConstant(Lnet/minecraft/client/gui/screens/TitleScreen;IIILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;I)I",
+  "ann": "WrapOperation",
+  "method": [
+   "init"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "mixins.modmenu.json",
+  "mod": "modmenu",
+  "mixin": "MixinTitleScreen",
+  "handler": "addModMenuIconWidget(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;IILcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)V",
+  "ann": "Inject",
+  "method": [
+   "init"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/components/debug/DebugScreenEntryList",
+  "config": "noxesium.mixins.json",
+  "mod": "noxesium",
+  "mixin": "feature.debugoptions.RestrictDebugEntriesShownMixin",
+  "handler": "isDebugEntryAllowed(Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/resources/Identifier;)Z",
+  "ann": "WrapOperation",
+  "method": [
+   "lambda$rebuildCurrentList$0"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/KeyboardHandler",
+  "config": "noxesium.mixins.json",
+  "mod": "noxesium",
+  "mixin": "feature.debugoptions.RestrictDebugHotkeysMixin",
+  "handler": "openSettingsMenu(ZLnet/minecraft/client/input/KeyEvent;)Z",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "handleDebugKeys"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "noxesium.mixins.json",
+  "mod": "noxesium",
+  "mixin": "feature.qib.QibItemMixin",
+  "handler": "triggerUse(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/InteractionHand;)V",
+  "ann": "Inject",
+  "method": [
+   "startUseItem"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/sounds/SoundEngine",
+  "config": "noxesium.mixins.json",
+  "mod": "noxesium",
+  "mixin": "feature.sound.CustomNoxesiumSoundsMixin",
+  "handler": "advanceNoxesiumStream(Lnet/minecraft/client/sounds/SoundBufferLibrary;Lnet/minecraft/resources/Identifier;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/resources/sounds/SoundInstance;)Ljava/util/concurrent/CompletableFuture;",
+  "ann": "WrapOperation",
+  "method": [
+   "play"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/sounds/SoundEngine",
+  "config": "noxesium.mixins.json",
+  "mod": "noxesium",
+  "mixin": "feature.sound.CustomNoxesiumSoundsMixin",
+  "handler": "handleNoxesiumSounds(Lnet/minecraft/client/resources/sounds/SoundInstance;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/sounds/ChannelAccess$ChannelHandle;)V",
+  "ann": "Inject",
+  "method": [
+   "play"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/chunk/SectionCompiler",
+  "config": "obe.client.mixins.json",
+  "mod": "obe",
+  "mixin": "renderer.SectionCompilerMixin",
+  "handler": "obe$getRenderShape(Lnet/minecraft/world/level/block/state/BlockState;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lnet/minecraft/core/SectionPos;)Lnet/minecraft/world/level/block/RenderShape;",
+  "ann": "WrapOperation",
+  "method": [
+   "web263Compile"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.entity.particles.MixinLivingEntity_Particles",
+  "handler": "overflowanimations$blendPotionParticleColors(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/particles/ParticleOptions;DDDDDDLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Z)V",
+  "ann": "WrapOperation",
+  "method": [
+   "tickEffects"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.gui.MixinHud_CrosshairAndHearts",
+  "handler": "overflowanimations$fixHighAttackSpeedIndicator(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIF)Z",
+  "ann": "WrapWithCondition",
+  "method": [
+   "extractCrosshair"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/GuiGraphicsExtractor",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.gui.old_inventory_rendering.MixinGuiGraphics_ToolTipItemBar",
+  "handler": "overflowanimations$oldDurabilityBar(Lnet/minecraft/world/item/ItemStack;IILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;II)V",
+  "ann": "Inject",
+  "method": [
+   "itemBar"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/components/debug/DebugScreenEntryList",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.gui.debug.MixinDebugScreenEntryList_DebugCrosshairStyle",
+  "handler": "overflowanimations$debugCrosshairStyle(ZLnet/minecraft/resources/Identifier;)Z",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "isCurrentlyEnabled"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/GameRenderer",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.rendering.states.MixinGameRenderer",
+  "handler": "overflowanimations$setupCameraState(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+  "ann": "Inject",
+  "method": [
+   "extractCamera"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/fog/FogRenderer",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.rendering.fog.MixinFogRenderer_Darkness",
+  "handler": "overflowanimations$applyFogDarkness(Lorg/joml/Vector3fc;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;F)F",
+  "ann": "WrapOperation",
+  "method": [
+   "computeFogColor"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.rendering.items.usage.MixinMinecraft_EquipUseLogic",
+  "handler": "overflowanimations$swingOnUse(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;ZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/world/item/ItemStack;)Z",
+  "ann": "WrapOperation",
+  "method": [
+   "startUseItem"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "overflowanimations.mixins.json",
+  "mod": "overflowanimations",
+  "mixin": "v1.rendering.items.usage.MixinMinecraft_EquipUseLogic",
+  "handler": "overflowanimations$oldEquipUse(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/InteractionHand;)V",
+  "ann": "Inject",
+  "method": [
+   "startUseItem"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Options",
+  "config": "packed_packs.mixins.json",
+  "mod": "packed_packs",
+  "mixin": "aliases.OptionsMixin",
+  "handler": "remapPack(Lnet/minecraft/server/packs/repository/Pack;Ljava/util/Iterator;)Lnet/minecraft/server/packs/repository/Pack;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "loadSelectedResourcePacks"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/repository/FolderRepositorySource",
+  "config": "packed_packs.mixins.json",
+  "mod": "packed_packs",
+  "mixin": "folders.FolderRepositorySourceMixin",
+  "handler": "discoverNestedPacks(Lnet/minecraft/server/packs/repository/PackDetector;Ljava/nio/file/Path;Ljava/util/List;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/world/level/validation/DirectoryValidator;Ljava/util/function/BiConsumer;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Ljava/lang/Object;",
+  "ann": "WrapOperation",
+  "method": [
+   "discoverPacks"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/repository/FolderRepositorySource",
+  "config": "packed_packs.mixins.json",
+  "mod": "packed_packs",
+  "mixin": "folders.FolderRepositorySourceMixin",
+  "handler": "relativizePackId(Lnet/minecraft/server/packs/PackLocationInfo;Ljava/nio/file/Path;)Lnet/minecraft/server/packs/PackLocationInfo;",
+  "ann": "ModifyArg",
+  "method": [
+   "lambda$loadPacks$0"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/repository/FolderRepositorySource",
+  "config": "packed_packs.mixins.json",
+  "mod": "packed_packs",
+  "mixin": "folders.FolderRepositorySourceMixin",
+  "handler": "bindDirToNestedPack(Ljava/lang/Object;Ljava/nio/file/Path;)Ljava/lang/Object;",
+  "ann": "ModifyArg",
+  "method": [
+   "lambda$loadPacks$0"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/particle/QuadParticleGroup",
+  "config": "particle_core.mixins.json",
+  "mod": "particle_core",
+  "mixin": "ParticleGroupFrustumMixin",
+  "handler": "particle_core_cullParticles(Lnet/minecraft/client/renderer/culling/Frustum;DDDLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/particle/SingleQuadParticle;Lnet/minecraft/client/Camera;)Z",
+  "ann": "WrapOperation",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/blaze3d/vertex/BufferBuilder$FormatInfo",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinBufferBuilderElements",
+  "handler": "polydium$cachedElement(Lcom/mojang/renderpearl/api/vertex/VertexFormat;Ljava/lang/String;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;I)Lcom/mojang/renderpearl/api/vertex/VertexFormatElement;",
+  "ann": "WrapOperation",
+  "method": [
+   "<init>"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinOutlineScissorGroup",
+  "handler": "polydium$trackOutlineDraw(Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;Lnet/minecraft/client/renderer/rendertype/RenderType;)Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "getOrAddDraw"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinRenderTypeEquality",
+  "handler": "polydium$indexLookup(ILnet/minecraft/client/renderer/rendertype/PreparedRenderType;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;)I",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "getOrAddDraw"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/sounds/SoundEngine",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinSoundListenerThrottle",
+  "handler": "polydium$throttleListener(Lnet/minecraft/client/sounds/SoundEngineExecutor;Ljava/lang/Runnable;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/mojang/blaze3d/audio/ListenerTransform;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "updateSource"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/particle/QuadParticleGroup",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.sodium.MixinParticleSectionCull",
+  "handler": "polydium$cullHiddenSection(ZLnet/minecraft/client/renderer/culling/Frustum;Lnet/minecraft/client/particle/SingleQuadParticle;)Z",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/multiplayer/ClientLevel",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinAnimateTickFluid",
+  "handler": "polydium$fluidFromState(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/core/BlockPos;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/material/FluidState;",
+  "ann": "WrapOperation",
+  "method": [
+   "doAnimateTick"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinBrushableBlockSkip",
+  "handler": "polydium$skipUndustedBrushable(Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;Lnet/minecraft/world/level/block/entity/BlockEntity;)Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "tryExtractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/model/geom/ModelPart",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.sodium.MixinModelCubeWrites",
+  "handler": "polydium$writeCuboids(Ljava/util/List;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)Ljava/util/List;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "compile"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/model/geom/ModelPart",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.sodium.MixinModelCubeWrites",
+  "handler": "polydium$renderChildrenFromArray(Ljava/util/Collection;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)Ljava/util/Collection;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/ShaderManager",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinShaderSourcePatch",
+  "handler": "polydium$patchSources(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;",
+  "ann": "ModifyExpressionValue",
+  "method": [
+   "loadShader"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/FilePackResources",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinZipPackIndex",
+  "handler": "polydium$listFromIndex(Ljava/util/zip/ZipFile;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/server/packs/PackType;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Enumeration;",
+  "ann": "WrapOperation",
+  "method": [
+   "listResources"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.vulkan.MixinAutoVulkan",
+  "handler": "polydium$undoFailedVulkan(Lcom/mojang/blaze3d/systems/GpuDevice;Lnet/minecraft/client/main/GameConfig;)Lcom/mojang/blaze3d/systems/GpuDevice;",
+  "ann": "ModifyArg",
+  "method": [
+   "<init>"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.vulkan.MixinAutoVulkan",
+  "handler": "polydium$keepVulkanOnJavaCrash(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/CrashReport;)V",
+  "ann": "Inject",
+  "method": [
+   "saveReport(Ljava/io/File;Lnet/minecraft/CrashReport;I)I"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/extract/LevelExtractor",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.MixinEntityCullPartialTick",
+  "handler": "polydium$cullAtPartialTick(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/DeltaTracker;Lnet/minecraft/world/TickRateManager;)Lnet/minecraft/world/entity/Entity;",
+  "ann": "ModifyArg",
+  "method": [
+   "extractVisibleEntities"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/backend/opengl/GlDevice",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.opengl.MixinGlCreateBufferErrorSync",
+  "handler": "polydium$skipClear(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;J)V",
+  "ann": "WrapOperation",
+  "method": [
+   "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/blaze3d/buffers/GpuBuffer;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/backend/opengl/GlDevice",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.opengl.MixinGlCreateBufferErrorSync",
+  "handler": "polydium$skipCheck(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;J)I",
+  "ann": "WrapOperation",
+  "method": [
+   "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/blaze3d/buffers/GpuBuffer;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/backend/opengl/GlDevice",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.opengl.MixinGlCreateBufferErrorSync",
+  "handler": "polydium$skipClearData(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/nio/ByteBuffer;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/backend/opengl/GlDevice",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.opengl.MixinGlCreateBufferErrorSync",
+  "handler": "polydium$skipCheckData(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/nio/ByteBuffer;)I",
+  "ann": "WrapOperation",
+  "method": [
+   "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/frontend/FrontendRenderPass",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.gpuprofile.MixinGpuProfileFrontendPass",
+  "handler": "polydium$profileSeparateIndexedDraws(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V",
+  "ann": "Inject",
+  "method": [
+   "multiDrawIndexed(Lorg/lwjgl/PointerBuffer;Ljava/nio/IntBuffer;Ljava/nio/IntBuffer;I)V"
+  ],
+  "capture": false
+ },
+ {
+  "target": "com/mojang/renderpearl/frontend/FrontendRenderPass",
+  "config": "mixins.polydium.json",
+  "mod": "polydium",
+  "mixin": "client.perf.gpuprofile.MixinGpuProfileFrontendPass",
+  "handler": "polydium$profileDraws(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Ljava/util/Collection;)V",
+  "ann": "Inject",
+  "method": [
+   "drawMultipleIndexed"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/language/ClientLanguage",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.MixinClientLanguage",
+  "handler": "polyplus$skipMalformedFile(Ljava/io/InputStream;Ljava/util/function/BiConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/lang/String;Lnet/minecraft/server/packs/resources/Resource;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "appendFrom"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/language/ClientLanguage",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.MixinClientLanguageServerPacks",
+  "handler": "polyplus$trackClientTranslations(Ljava/io/InputStream;Ljava/util/function/BiConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/server/packs/resources/Resource;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "appendFrom"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/components/PlayerTabOverlay",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.MixinPlayerTabOverlay",
+  "handler": "polyplus$tabBadge(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIILcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/multiplayer/PlayerInfo;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/components/PlayerTabOverlay",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.MixinPlayerTabOverlay",
+  "handler": "polyplus$tabBadgeWidth(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/FormattedText;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/multiplayer/PlayerInfo;)I",
+  "ann": "WrapOperation",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/ShaderManager",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.lobby.MixinShaderManagerLobby",
+  "handler": "polyplus$keepPacksOnLobbyFailure(Lnet/minecraft/client/renderer/ShaderManager;Ljava/lang/Exception;Lnet/minecraft/resources/Identifier;)Z",
+  "ann": "WrapWithCondition",
+  "method": [
+   "getPostChain"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/GameRenderer",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.pause.MixinPauseRenderer",
+  "handler": "polyplus$keepPauseBob(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+  "ann": "Inject",
+  "method": [
+   "bobHurt",
+   "bobView"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/GameRenderer",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.pause.MixinPauseRenderer",
+  "handler": "polyplus$fadePauseBob(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+  "ann": "Inject",
+  "method": [
+   "bobHurt",
+   "bobView"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/language/ClientLanguage",
+  "config": "mixins.polyplus.json",
+  "mod": "polyplus",
+  "mixin": "client.privacy.MixinClientLanguage",
+  "handler": "polyplus$trackUnblockedTranslations(Ljava/io/InputStream;Ljava/util/function/BiConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/server/packs/resources/Resource;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "appendFrom"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/resources/model/cuboid/FaceBakery",
+  "config": "polytone.mixins.json",
+  "mod": "polytone",
+  "mixin": "FaceBakeryMixin",
+  "handler": "poly$applyNeoFixForArbitraryRotations([Lorg/joml/Vector3fc;[JLnet/minecraft/core/Direction;Lnet/minecraft/client/renderer/block/dispatch/ModelState;)Z",
+  "ann": "WrapWithCondition",
+  "method": [
+   "bakeQuad(Lnet/minecraft/client/resources/model/ModelBaker$Interner;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lnet/minecraft/client/resources/model/cuboid/CuboidFace$UVs;Lcom/mojang/math/Quadrant;Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;Lnet/minecraft/core/Direction;Lnet/minecraft/client/renderer/block/dispatch/ModelState;Lnet/minecraft/client/resources/model/cuboid/CuboidRotation;)Lnet/minecraft/client/resources/model/geometry/BakedQuad;"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "EntityRendererDispatcherMixin",
+  "handler": "polytone$onSubmit(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRenderer;)V",
+  "ann": "Inject",
+  "method": [
+   "submit"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "GuiMixin",
+  "handler": "polytone$renderFancyEmptyHeart(Lnet/minecraft/client/gui/Hud;Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Hud$HeartType;IIZZZLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/gui/Hud$HeartType;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "extractHearts"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/LevelRenderer",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "LevelRendererMixin",
+  "handler": "poly$addPostShaders(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;)V",
+  "ann": "Inject",
+  "method": [
+   "render"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "MinecraftMixin",
+  "handler": "polytone$changeToast(Lnet/minecraft/network/chat/Component;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+  "ann": "Inject",
+  "method": [
+   "addResourcePackLoadFailToast"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/particle/ParticleEngine",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "ParticleEngineMixin",
+  "handler": "polytone$applyModifiers(Lnet/minecraft/client/particle/Particle;Lnet/minecraft/core/particles/ParticleOptions;)Lnet/minecraft/client/particle/Particle;",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "makeParticle"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/particle/QuadParticleGroup",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "QuadParticleGroupMixin",
+  "handler": "polytone$accurateFrustumIntersect(Lnet/minecraft/client/renderer/culling/Frustum;DDDLnet/minecraft/client/particle/SingleQuadParticle;Lnet/minecraft/client/Camera;)Z",
+  "ann": "Redirect",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/renderer/texture/SpriteContents",
+  "config": "polytone-common.mixins.json",
+  "mod": "polytone",
+  "mixin": "SpriteContentsMixin",
+  "handler": "polytone$addWorldTimeTextureData(Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;Lnet/minecraft/client/resources/metadata/animation/AnimationMetadataSection;)Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "createAnimatedTexture"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/FilePackResources",
+  "config": "quick-pack.mixins.json",
+  "mod": "quick-pack",
+  "mixin": "FilePackResourcesMixin",
+  "handler": "fastListResources(Ljava/util/zip/ZipFile;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/server/packs/PackType;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Enumeration;",
+  "ann": "WrapOperation",
+  "method": [
+   "listResources"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/FilePackResources$FileResourcesSupplier",
+  "config": "quick-pack.mixins.json",
+  "mod": "quick-pack",
+  "mixin": "FileResourcesSupplierMixin",
+  "handler": "initializeFileTree(Lnet/minecraft/server/packs/PackLocationInfo;Lnet/minecraft/server/packs/repository/Pack$Metadata;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/server/packs/PackResources;Lnet/minecraft/server/packs/FilePackResources$SharedZipFileAccess;)V",
+  "ann": "Inject",
+  "method": [
+   "openResources"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/packs/FilePackResources$FileResourcesSupplier",
+  "config": "quick-pack.mixins.json",
+  "mod": "quick-pack",
+  "mixin": "FileResourcesSupplierMixin",
+  "handler": "initializeFileTrees(Lnet/minecraft/server/packs/PackLocationInfo;Lnet/minecraft/server/packs/repository/Pack$Metadata;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/server/packs/PackResources;Ljava/util/List;Lnet/minecraft/server/packs/FilePackResources$SharedZipFileAccess;)V",
+  "ann": "Inject",
+  "method": [
+   "openResources"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/font/FontManager",
+  "config": "quick-pack.mixins.json",
+  "mod": "quick-pack",
+  "mixin": "FontManagerMixin",
+  "handler": "fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "finalizeProviderLoading"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/font/FontSet",
+  "config": "quick-pack.mixins.json",
+  "mod": "quick-pack",
+  "mixin": "FontSetMixin",
+  "handler": "fastSelectProviders(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V",
+  "ann": "WrapOperation",
+  "method": [
+   "selectProviders"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Options",
+  "config": "remember-my-txt.mixins.json",
+  "mod": "remember-my-txt",
+  "mixin": "OptionsMixin",
+  "handler": "writeUnacceptedMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Ljava/io/PrintWriter;)V",
+  "ann": "Inject",
+  "method": [
+   "save"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Minecraft",
+  "config": "screencapper.mixins.json",
+  "mod": "screencapper",
+  "mixin": "input.ScreenshotKeyMixin",
+  "handler": "screencapper$onScreenshotKey(Lnet/minecraft/client/Minecraft;ZLcom/mojang/blaze3d/platform/InputConstants$Key;)Z",
+  "ann": "WrapWithCondition",
+  "method": [
+   "handleGlobalKeyPress"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "servercore.common.mixins.json",
+  "mod": "servercore",
+  "mixin": "features.misc.ServerGamePacketListenerImplMixin",
+  "handler": "servercore$handleMoveVehicle(Lnet/minecraft/network/protocol/game/ServerboundMoveVehiclePacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;DDDDD)V",
+  "ann": "Inject",
+  "method": [
+   "handleMoveVehicle"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/server/network/ServerGamePacketListenerImpl",
+  "config": "servercore.common.mixins.json",
+  "mod": "servercore",
+  "mixin": "features.misc.ServerGamePacketListenerImplMixin",
+  "handler": "servercore$handleMovePlayer(DDDFFZZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/server/level/ServerLevel;FFDDDDDD)V",
+  "ann": "Inject",
+  "method": [
+   "handlePlayerPositionChange"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "status-effect-bars.mixins.json",
+  "mod": "status-effect-bars",
+  "mixin": "HudMixin",
+  "handler": "onExtractEffects(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/effect/MobEffectInstance;II)V",
+  "ann": "Inject",
+  "method": [
+   "extractEffects"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/entity/LivingEntity",
+  "config": "status-effect-bars.mixins.json",
+  "mod": "status-effect-bars",
+  "mixin": "LivingEntityMixin",
+  "handler": "onSetStatusEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/effect/MobEffectInstance;)V",
+  "ann": "Inject",
+  "method": [
+   "forceAddEffect"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate",
+  "config": "structure_layout_optimizer.mixins.json",
+  "mod": "structure_layout_optimizer",
+  "mixin": "StructureTemplateMixin",
+  "handler": "structureLayoutOptimizer$shrinkStructureTemplateBlocksList(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$Palette;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;)Ljava/util/List;",
+  "ann": "Redirect",
+  "method": [
+   "placeInWorld(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;Lnet/minecraft/util/RandomSource;I)Z"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Gui",
+  "config": "tcdcommons.client.mixin.events.json",
+  "mod": "tcdcommons",
+  "mixin": "MixinGui",
+  "handler": "onPostRender(Lnet/minecraft/client/DeltaTracker;ZZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+  "ann": "Inject",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/GuiGraphicsExtractor",
+  "config": "toolscroll.mixins.json",
+  "mod": "tooltipscroll",
+  "mixin": "GuiGraphicsExtractorMixin",
+  "handler": "editXY(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;)V",
+  "ann": "Inject",
+  "method": [
+   "tooltip"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/PauseScreen",
+  "config": "ukulib-common.mixins.json",
+  "mod": "ukulib",
+  "mixin": "MixinPauseScreen",
+  "handler": "addUkuButton(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/gui/layouts/GridLayout;)V",
+  "ann": "Inject",
+  "method": [
+   "createPauseMenu"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "ukulib-common.mixins.json",
+  "mod": "ukulib",
+  "mixin": "MixinTitleScreen",
+  "handler": "addUkuButton(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V",
+  "ann": "Inject",
+  "method": [
+   "init"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/screens/TitleScreen",
+  "config": "ukulib-common.mixins.json",
+  "mod": "ukulib",
+  "mixin": "MixinTitleScreen",
+  "handler": "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;F)V",
+  "ann": "Inject",
+  "method": [
+   "extractRenderState"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/gui/Hud",
+  "config": "mixins.vanillahud.json",
+  "mod": "vanillahud",
+  "mixin": "elements.GuiMixinStatusEffects",
+  "handler": "vanillahud$shiftEffectRow(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalIntRef;)V",
+  "ann": "Inject",
+  "method": [
+   "extractEffects"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/world/level/levelgen/material/MaterialSystem",
+  "config": "zmatcomp.mixins.json",
+  "mod": "zmatcomp",
+  "mixin": "perf.biome.SurfaceBuilderMixin",
+  "handler": "zenxarch$setPosToBiome(Ljava/util/function/Function;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/util/Set;)Ljava/util/function/Function;",
+  "ann": "ModifyArg",
+  "method": [
+   "buildSurface"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Camera",
+  "config": "zoomify.mixins.json",
+  "mod": "zoomify",
+  "mixin": "zoom.CameraMixin",
+  "handler": "modifyFovWithZoom(FF)F",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "calculateFov"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/Camera",
+  "config": "zoomify.mixins.json",
+  "mod": "zoomify",
+  "mixin": "zoom.CameraMixin",
+  "handler": "modifyHudFovWithZoom(FF)F",
+  "ann": "ModifyReturnValue",
+  "method": [
+   "calculateHudFov"
+  ],
+  "capture": false
+ },
+ {
+  "target": "net/minecraft/client/MouseHandler",
+  "config": "zoomify.mixins.json",
+  "mod": "zoomify",
+  "mixin": "zoom.MouseMixin",
+  "handler": "scrollStepCounter(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lorg/joml/Vector2i;)V",
+  "ann": "Inject",
+  "method": [
+   "onScroll"
+  ],
+  "capture": false
+ }
+]

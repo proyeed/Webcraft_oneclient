@@ -1,0 +1,1 @@
+callarg com/noxcrew/noxesium/core/fabric/mixin/feature/config/EntityRendererExt invokeGetBoundingBoxForCulling (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/AABB; (Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/world/phys/AABB; partialtick

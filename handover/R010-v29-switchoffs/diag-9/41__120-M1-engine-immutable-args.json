@@ -1,0 +1,13 @@
+[
+ {
+  "id": "M1-engine-immutable-args",
+  "target": "jvm:js_translator.js",
+  "anchor": "var u=h?f(t,...a):f(t,e,...a);",
+  "replacement": "{var M1m=\"<clinit>()V\"===g?d._engInit:d.methodDefs[g],M1x=M1m?M1m._m1ImmArgs:null;if(M1m&&void 0===M1x){M1x=[];var M1T={\"Lcom/google/common/collect/ImmutableList;\":[\"com/google/common/collect/ImmutableList\",\"(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;\"],\"Lcom/google/common/collect/ImmutableCollection;\":[\"com/google/common/collect/ImmutableList\",\"(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;\"],\"Lcom/google/common/collect/ImmutableSet;\":[\"com/google/common/collect/ImmutableSet\",\"(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableSet;\"],\"Lcom/google/common/collect/ImmutableMap;\":[\"com/google/common/collect/ImmutableMap\",\"(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap;\"]},M1p=Jc(M1m.descriptor).params;for(let k=0;k<M1p.length;k++)Object.prototype.hasOwnProperty.call(M1T,M1p[k])&&M1x.push([k,M1T[M1p[k]][0],M1T[M1p[k]][1]]);M1m._m1ImmArgs=M1x=M1x.length?M1x:null}if(M1x)for(let k=0;k<M1x.length;k++){var M1q=M1x[k],M1v=a[M1q[0]];null!=M1v&&void 0!==M1v.__e&&!t.isInstanceOf(M1v,M1q[1])&&(a[M1q[0]]=t.invokeStatic(M1q[1],\"copyOf\",M1q[2],[M1v]))}}var u=h?f(t,...a):f(t,e,...a);",
+  "count": 1,
+  "binds": {
+   "Jc": ".accessFlags},r=Jc(n.descriptor).params",
+   "g": "\"<clinit>()V\"===g?null:((t,e,a)=>"
+  }
+ }
+]

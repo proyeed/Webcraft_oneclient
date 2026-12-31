@@ -1,0 +1,2524 @@
+{
+ "c2me-fixes-worldgen-threading-issues.mixins.json": {
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.deadlocks.MixinDataFixerType": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinChunk": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinChunkRegion": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinDesertTempleGenerator": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinJungleTempleGenerator": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinLightStorage": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinMineshaftGeneratorMineshaftCorridor": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinMineshaftGeneratorMineshaftRoom": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorBridgePlatform": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorCorridorLeftTurn": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorCorridorRightTurn": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorPiece": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorPieceData": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNetherFortressGeneratorStart": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinNoiseChunkGenerator": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinOceanMonumentGeneratorBase": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinOceanMonumentGeneratorPieceSetting": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinRandomizedIntBlockStateProvider": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinServerWorld": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinShiftableStructurePiece": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGenerator": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGeneratorChestCorridor": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGeneratorPieceData": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGeneratorPortalRoom": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGeneratorSpiralStaircase": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStrongholdGeneratorStart": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStructure": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStructureChecker": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStructurePalettedBlockInfoList": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStructurePlacementData": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinStructureStart": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinSwampHutGenerator": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinWoodlandMansionGeneratorGenerationPiece": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.MixinWoodlandMansionGeneratorMansionParameters": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading.math.MixinAffineTransformation": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading_detections.random_instances.MixinWorld": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "com.ishland.c2me.fixes.worldgen.threading_issues.mixin.threading_detections.readonly_protection.MixinChunkRegion": {
+   "postApply": [
+    [
+     "1",
+     "invokestatic",
+     "Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  }
+ },
+ "c2me-opts-allocs.mixins.json": {
+  "com.ishland.c2me.opts.allocs.mixin.MixinIdentifier": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.MixinNbtCompound": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.MixinNbtCompound1": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.MixinNbtList": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.MixinUtil": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.object_pooling_caching.MixinOreFeature": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.predicates.MixinAllOfBlockPredicate": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.predicates.MixinAnyOfBlockPredicate": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.predicates.MixinCombinedBlockPredicate": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.predicates.MixinOffsetPredicate": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.surfacebuilder.MixinMaterialRulesSequenceBlockStateRule": "inert",
+  "com.ishland.c2me.opts.allocs.mixin.surfacebuilder.MixinMaterialRulesSequenceMaterialRule": "inert"
+ },
+ "mixins.crashpatch.json": {
+  "org.polyfrost.crashpatch.mixin.Mixin_AccessDisconnectReason": "inert",
+  "org.polyfrost.crashpatch.mixin.Mixin_IdentifySuspiciousMod": "inert",
+  "org.polyfrost.crashpatch.mixin.Mixin_WarnIfConnectionStuck": "inert",
+  "org.polyfrost.crashpatch.mixin.Mixin_DebugRequestedCrash": "inert",
+  "org.polyfrost.crashpatch.mixin.Mixin_OverrideDisconnectedScreen": "inert",
+  "org.polyfrost.crashpatch.mixin.Mixin_PreInitializeCrashPatch": "inert"
+ },
+ "modernfix-fabric.mixins.json": {
+  "org.embeddedt.modernfix.fabric.mixin.perf.faster_command_suggestions.SuggestionsBuilderMixin": "inert",
+  "org.embeddedt.modernfix.fabric.mixin.core.MinecraftServerMixin": "inert",
+  "org.embeddedt.modernfix.fabric.mixin.core.ClientCommonPacketListenerImplMixin": "inert",
+  "org.embeddedt.modernfix.fabric.mixin.core.ClientMinecraftServerMixin": "inert",
+  "org.embeddedt.modernfix.fabric.mixin.core.MCMixin_Fabric": "inert",
+  "org.embeddedt.modernfix.fabric.mixin.feature.measure_time.MinecraftMixin_Fabric": "inert"
+ },
+ "modernfix-common.mixins.json": {
+  "org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock.EntityMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock.ChunkMapLoadMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock.ServerChunkCacheAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.cofh_core_crash.FlagManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock.ServerLevelMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.extra_experimental_screen.CreateWorldScreenMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches.SortedArraySetMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.restore_old_dragon_movement.EnderDragonMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.unsafe_modded_shape_caches.ShapeCacheCyclicMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.unsafe_modded_shape_caches.ShapeCacheRSMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.core.BootstrapMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.core.MinecraftServerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.blockentity_incorrect_thread.ChunkAccessMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.blockentity_incorrect_thread.LevelThreadAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.cause_lag_by_disabling_threads.UtilMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.direct_stack_trace.CrashReportMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.mcfunction_profiling.ServerFunctionManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.BootstrapMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.ProfiledReloadInstanceMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.SimpleReloadInstanceMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.WorldLoaderMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.stalled_chunk_load_detection.ServerChunkCacheMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.cache_blockstate_cache_arrays.AbstractBlockStateCacheMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.cache_strongholds.ChunkGeneratorMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.cache_strongholds.ConcentricRingsStructurePlacementMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.cache_strongholds.ServerLevelMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.attribute_supplier_dedup.AttributeSupplierMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_bit_storage.PalettedContainerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_imposterprotochunks.ChunkAccessMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_imposterprotochunks.ImposterProtoChunkMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_mojang_registries.BlockStateDataMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_mojang_registries.MappedRegistryMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_mojang_registries.VanillaRegistriesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.datapack_reload_exceptions.RecipeManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor.MinecraftServerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.deduplicate_climate_parameters.ParameterMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.deduplicate_location.MixinIdentifier": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.deduplicate_wall_shapes.WallBlockMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_dfu.DataFixersMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_dfu.DataFixTypesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_structure_manager.StructureManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak.DataComponentsAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak.EncoderCacheAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak.ReloadableServerResourcesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.mojang_registry_size.ResourceKeyInvoker": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.mojang_registry_size.ResourceKeyMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.release_protochunks.GenerationChunkHolderAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.release_protochunks.ChunkHolderMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.release_protochunks.ChunkMapMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.release_protochunks.ImposterProtoChunkMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.resourcepacks.FilePackResourcesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.resourcepacks.SharedZipFileAccessAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.resourcepacks.PathPackResourcesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.remove_biome_temperature_cache.BiomeMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.state_definition_construct.StateDefinitionMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.tag_id_caching.TagEntryMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.tag_id_caching.TagOrElementLocationMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.thread_priorities.UtilMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.ticking_chunk_alloc.BatMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.ticking_chunk_alloc.ChunkAccessMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation.NoiseChunkMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation.SequenceRuleMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation.SurfaceRulesContextMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.concurrency.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.missing_block_entities.LevelChunkMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.world_leaks.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.world_screen_skipped.WorldSelectionListMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.core.ClientPlayNetHandlerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.devenv.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.devenv.NarratorMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.branding.DebugScreenEntriesInvoker": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.branding.DebugScreenEntriesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.cause_lag_by_disabling_threads.ChunkRenderDispatcherMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.ConnectScreenMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.measure_time.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.suppress_narrator_stacktrace.GameNarratorMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.remove_chat_signing.ChatTrustLevelMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.remove_chat_signing.ProfileKeyPairManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.remove_telemetry.ClientTelemetryManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.remove_telemetry.MinecraftMixin_Telemetry": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.spark_profile_world_join.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.feature.spark_profile_world_join.WorldLoaderMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.cache_profile_texture_url.SkinManagerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.chunk_meshing.RebuildTaskMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compact_entity_models.CubeDefinitionMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compress_unihex_font.GlyphProviderTypeMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compress_unihex_font.UnihexProviderByteContentsMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.compress_unihex_font.UnihexProviderShortContentsMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor.CreateWorldScreenMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor.WorldOpenFlowsMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_entity_renderers.EntityRenderDispatcherMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_entity_renderers.EntityRenderersMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_languages.ClientLanguageMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.BlockStateDefinitionsAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.IdMapperAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinBlockState": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinBlockStateModelLoader": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinClientItemInfoLoader": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinModelBakery": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinModelManager": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.MixinTextureSlots": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.ModelDiscoveryAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.dynamic_sounds.SoundBufferLibraryMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak.ClientConfigurationPacketListenerImplMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak.MinecraftMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.faster_item_rendering.GameRendererMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.faster_item_rendering.ItemStackRenderStateAccessor": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.faster_texture_stitching.StitcherMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.bugfix.recipe_book_type_desync.RecipeBookSettingsMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.lazy_search_tree_registry.SessionSearchTreesMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.memoize_creative_tab_build.CreativeModeTabMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.model_optimizations.PropertyMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.model_optimizations.TransformationMatrixMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.perf.thread_priorities.IntegratedServerMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.safety.BlockColorsMixin": "inert",
+  "org.embeddedt.modernfix.common.mixin.safety.LivingEntityRendererMixin": "inert"
+ },
+ "particle_core.mixins.json": {
+  "me.fzzyhmstrs.particle_core.mixins.ClientLevelDecreaseMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.FireworksSparkParticleMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.FrustumAccessor": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.LivingEntityMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleAccessor": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleBrightnessCacheMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleCachePosMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineAsyncMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineCachedLightMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineCreatorMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineFrustumMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineRenderDistanceMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleEngineTypeMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleFrustumBlacklistMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupAccessor": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupBrightnessTickMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupCachedPosMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupFrustumMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupRenderDistanceMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleGroupCountMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  },
+  "me.fzzyhmstrs.particle_core.mixins.ParticleMoveAdjustMixin": {
+   "preApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ],
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;"
+    ]
+   ]
+  }
+ },
+ "mixins.polycompose.json": {
+  "org.polyfrost.compose.minecraft.mixin.fixes.Mixin_ComposeImageResources": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.fixes.Mixin_ComposePostDelayedDispatcher": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.fixes.Mixin_ComposeStringHelpers": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.fixes.Mixin_ComposeSvgResources": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.render.Mixin_PreUiFrameHook": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  }
+ },
+ "mixins.polycompose.optional.json": {
+  "org.polyfrost.compose.minecraft.mixin.host.Mixin_HudDrawCounter": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.render.Mixin_PreviewNameTag": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  },
+  "org.polyfrost.compose.minecraft.mixin.screen.Mixin_ScreenGuard": {
+   "postApply": [
+    [
+     "0",
+     "getstatic",
+     "Field APPLIED:Ljava/util/Set;"
+    ]
+   ]
+  }
+ },
+ "polycrosshair.mixins.json": {
+  "org.polyfrost.crosshair.mixin.CrosshairMixin": {
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.crosshair.mixin.DebugCrosshairMixin": {
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.crosshair.mixin.EntityCrosshairMixin": {
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.crosshair.mixin.MinecraftAccessor": {
+   "postApply": [
+    [
+     "1",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  }
+ },
+ "mixins.polydium.json": {
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreciseFrameLimiter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinYieldSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAnimateTickRandom": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBufferGrowth": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinCutoutTypeCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinCutoutTypeCacheClear": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinModernFixModelCacheReset": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinTaskWakeCoalesce": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinUtilPlatformCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDebugEntryCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDebugChartMerge": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDebugChartMergeState": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinNameTagSortPrimitive": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiIntersectionIndexed": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBatchPipelineSortModels": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFullCubeShape": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPaneCapCull": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.CameraNearPlaneAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSectionAirCount": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSpriteMipUpscale": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.SpriteContentsAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSpriteContentsUpscale": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemModelUpscale": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ItemBoundsLayerAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBareArmorStand": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityRendererCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBufferBuilderElements": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBufferBuilderElementsFormat": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinCameraFluidCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlocksParallelCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBootstrapParallelCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFerriteCoreCacheLock": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinMainStartupBackground": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinInventoryClassPreload": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinInitialScreensProfile": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MinecraftProfileFutureAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDebugEntrySet": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDebugLineFastPath": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityRendererCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityRendererCacheHolder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityShadowBlockCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEnvironmentAttributeMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFeatureRendererList": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFrustumBoxTest": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlowSpectatorCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinWindowMinimizedPoll": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinExperimentalBorderless": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinMainPassExpose": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinUnboundKeyPoll": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemBoundsCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLtrTextFastPath": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinMapColorTable": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGradientRandomRoll": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinClimateSearchScratch": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.c2me.MixinC2meSamplePoolKeep": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.flashback.MixinReplayEntityTickets": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDensityPoolContexts": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSamplerContextCacheRelease": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.XoroshiroPositionalFactoryAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinModelPoseReset": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleAirCollision": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.EntityCollideShapesInvoker": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleCollisionReach": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleCollisionReachSection": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleCollisionReachChunk": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleCollisionReachViewRadius": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleLightCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleRotationReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPrecipitationCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPrecipitationCacheInvalidation": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPrecipitationCacheWeather": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinQuadParticleLayerCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSpriteContentsTransparency": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOpaqueSpriteParticle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOpaqueParticleRenderOrder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFaceCullCacheFix": {
+   "postApply": [
+    [
+     "1099",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinOpaqueItemCutout": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ItemTintLayerAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOpaqueItemCutoutModel": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinRainFogTickCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.BaseSpawnerSpinAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ChestLidControllerAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ChestLidHolderAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.EnderChestLidHolderAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinIdleBlockEntityTick": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiSharedVertexMap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleTickCycle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleReservoirCap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorDraw": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorGameRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorGroup": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorLevelRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorPostChain": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorPostPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorPreparedType": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorRenderTarget": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOutlineScissorRenderType": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.OutlineScissorDispatcherAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.OutlineScissorGroupAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.OutlineScissorRendererAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinRenderTypeEquality": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSoundListenerThrottle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSubmitCollectionReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSubmitPosePool": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSubmitPosePoolFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEtfSubmitDataPool": {
+   "postApply": [
+    [
+     "151",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.etf.MixinEtfSubmitDataMap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.emf.MixinEmfTypeStringCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTransitionRefHolder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTransitionRefShare": {
+   "postApply": [
+    [
+     "1019",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityStateHolder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityStateReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityStateReusePass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTransformDirectWrite": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlobalSettingsUniformRing": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLevelProjectionRing": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLevelProjectionRingOwner": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTransformEquality": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTransformSharedDefaults": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTranslationTemplateCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTranslucentSortCentroids": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTranslucentModelSortKeys": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ParticleBufferBuilderAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.QuadParticleStorageAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinStagedVertexBufferPool": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedFrameRecover": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.PreparedFrameAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.StagedVertexBufferAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinClientLevelData": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinFogRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinGlCommandEncoder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinHandRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinIrisOverrideBaseClose": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinIrisRenderingPipeline": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinIrisReloadWithoutPack": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinIrisTimeUniforms": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.BufferSourceAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinIrisShadowOutlineDrop": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.OutlineBufferSourceAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinLevelRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinSkyRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinSpriteContents": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.iris.MixinVanillaRenderingPipeline": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.overflow.MixinAbstractRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.overflow.MixinLegacySkyRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.skyboxify.MixinEventManager": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.skyboxify.MixinSkyboxManager": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.skyboxify.MixinSkyFeatureRenderer": {
+   "postApply": [
+    [
+     "31",
+     "putstatic",
+     "#29                 // Field skyboxifyRenderer:Lorg/objectweb/asm/tree/ClassNode;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.xaero.MixinMinimapFBORenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.xaero.MixinMinimapPipRenderer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.xaero.MixinRadarIconManager": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.xaero.MixinMapProcessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksAnimationState": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksManager": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksRegion": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSpriteSetManager": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSpriteSetRegion": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSpriteSetSection": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.v08.MixinAnimatedSpriteMarksRegion": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.v08.MixinSpriteSetRegion": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.v08.MixinSpriteSetSection": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinCuboidNormals": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinCullTaskTreePool": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinCullTreeArray": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinCullTreeRelease": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinDirectVertexCuboid": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinDirectVertexGlyph": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinDirectVertexItemQuad": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSkinLayersBatchWrite": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinTransitionVertexWrite": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinParticleSectionCull": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumVisibleChunkCount": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinParticleSectionTick": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinIndirectTerrainDraws": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinIndirectRingRotate": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinGlIndirectTerrainBatch": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinGlIndirectTerrainPrepare": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinGlIndirectTerrainQueue": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumIntelGlStaging": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinGlRenderPassIrisTessellation": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinMatrixHelperSharedTrig": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinModelPartIdentity": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinQuadParticleBatchWrite": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinRegionList": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinRegionPassArrays": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumBoxPredicate": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumPerFrameChecksEstimator": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSortReuse": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinTranslucentSortSmall": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinTerrainRgssSkip": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendList": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinSodiumExtraMacReducedResolution": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinSodiumExtraMacWindow": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListRenderSystem": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListWindow": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVkInstanceDeviceExtensions": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListVertexAlign": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinGlfwContextlessWindowInput": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinGraphicsApiOption": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinIrisVulkanApiConfig": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinIrisVulkanConfig": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinIrisVulkanModMenu": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.GuiRendererDrawAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanOwoBlur": {
+   "postApply": [
+    [
+     "1727",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinGraphicsApiOptionSodium": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanBufferStorage": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanChunkRendererInvoker": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanFrameEnd": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanGlBuffer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanRenderAhead": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanRenderDevice": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanSodium08ChunkFades": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanSodium08ChunkRenderer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanSodiumGuard": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanSodiumOptions": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanStagingBuffer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinMinecraftPresentThreadBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListAsyncParticles": {
+   "postApply": [
+    [
+     "1150",
+     "new",
+     "class org/objectweb/asm/tree/ClassNode"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListDistantHorizons": {
+   "postApply": [
+    [
+     "1210",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListFlashbackExport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListGlState": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListImGui": {
+   "postApply": [
+    [
+     "3526",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackendListLeakedPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackgroundDestroyBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBackgroundDestroyDrainBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBindSkipBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBufferMappingBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanBufferMappingUnmapBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanCommandEncoderPresentThreadBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinGpuProfileVulkanEncoderBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanCubesWithoutBorders": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDeferralBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanSampledAttachmentBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDescriptorPushSkipBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDescriptorWriteBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDhLightmap": {
+   "postApply": [
+    [
+     "1517",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDynamicStateBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanDynamicStateResetBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanFancyMenu": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanFancyMenuScissor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanGpuSurfacePresentThreadBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanImGui": {
+   "postApply": [
+    [
+     "3715",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanJourneyMap": {
+   "postApply": [
+    [
+     "4742",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanLazyTransientBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanLazyTransientEncoderAccessorBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanLazyTransientStageAccessorBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanLazyTransientSubmissionBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanModGl": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanPipelineCacheBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanPipelineCacheUseBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanQueuePresentDrainBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanReflex": {
+   "postApply": [
+    [
+     "3381",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanRenderPassTexelViewBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanSemaphoreCounterReadBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanSubmissionPresentDrainBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanTexelViewCacheBackport": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanUniversalCraft": {
+   "postApply": [
+    [
+     "5456",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanXaero": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanXaeroWorldMap": {
+   "postApply": [
+    [
+     "4942",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanChunkRenderer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanGlTexelBuffer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.vulkan.MixinVulkanGpuBufferHandle": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanOdin": {
+   "postApply": [
+    [
+     "2904",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanOwoBraid": {
+   "postApply": [
+    [
+     "2045",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanShine": {
+   "postApply": [
+    [
+     "3173",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.backport.MixinVulkanStella": {
+   "postApply": [
+    [
+     "2624",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinStagedRecyclePoll": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBindSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBufferMapping": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVmaAllocatorPolicy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVmaBufferPolicy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVmaImagePolicy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBufferMappingUnmap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDynamicState": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDynamicStateReset": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanFencePollAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanRenderPassTexelView": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanSemaphoreCounterRead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanTexelViewCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSodiumExtraFrameCounter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitOptions": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitDebugEntry": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitMinecraft": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitSodium": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitSodiumFormatter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFpsLimitSodiumFormatterInterface": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSparkBackgroundProfiler": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAnimateTickFluid": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityRenderDistance": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBrushableBlockSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDecalRotationCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEnchantmentEmptyIteration": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullBoxReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullBoxMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.AABBAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLeashHolderLookup": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.LeashDataAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSyncedDataStore": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntitySyncedDataCopy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDisplayViewRange": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEquipmentCullingHead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLivingEntityCullingHead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLivingRendererCullingHead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemLayersOnDemand": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemFrameRenderOffset": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemFramePreparedModel": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ItemFrameRenderStateAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockDisplaySharedModel": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.BlockDisplayRenderStateAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.BlockStateModelWrapperAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemVertexBuilderReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleDrawMapPool": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinModelCubeWrites": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinModelPartCallbackPool": {
+   "postApply": [
+    [
+     "99",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinRenderThreadStack": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinRenderThreadStackCapture": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEmptyFeaturePhase": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEmptyFeaturePhaseFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleOitFallback": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOitlessRenderTypeFallback": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.RenderTypeSetupAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.RenderSetupOitAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBatchPipelineSort": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGizmoCollectorCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGizmoCollectorCacheTemporary": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.DrawableGizmoPrimitivesAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGizmoCollectionReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDefaultTextureMatrix": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinRenderTypeTextures": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedTextureBinding": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinRenderTypeTexturesVersion": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.RenderSetupBindingAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiTextureSetupReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiGlyphMatrixReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinProjectionUploadSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinWholeBufferSlice": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinWholeBufferSliceHolder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSortCentroidPool": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSortCentroidScope": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSortSharedOrder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinUnusedRegionCache": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinDeferredSky": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSkyFarPlane": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinShaderSourcePatch": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.cirrus.MixinCirrusSkyRenderer": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.cirrus.MixinCirrusVertexBuffer": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.nuit.MixinNuitRenderBackend": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.nuit.MixinNuitSkyDisc": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.voxy.MixinVoxyShaderLoader": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.dh.MixinDhBlazeMetaRenderer": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.dh.MixinDhGlMetaRenderer": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.dh.MixinDhGlShader": {
+   "postApply": [
+    [
+     "71",
+     "getstatic",
+     "Field FAR_SKY_TARGETS:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSectionCopyCacheCleanup": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSharedStateUnpack": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSharedStateUnpackSection": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSectionCacheSize": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSectionCacheSizeBlockEntities": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinVanillaGraphSkip": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinFrontendRenderPassUniforms": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinFrontendRenderPipelineUniforms": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDescriptorPushSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDescriptorWrite": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanClosedTextureSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.VulkanTextureBindingAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBindGroupLayoutSlots": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanPushConstantCall": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.GlBufferAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.GlBufferDirectAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.GizmoLineAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.DirectStateAccessInvoker": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinMappableRingBufferPersistentMap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinDynamicGpuDataPersistentWrite": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinStagedDrawAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinStagedPoolMappable": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinStagedVertexDirectCopy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinLevelRendererVertexCopy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanVertexCopyFinish": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBackgroundDestroy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBackgroundDestroyDrain": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDeferPipelineDestroy": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanPipelineCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanPipelineCacheUse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSpirvCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinShaderConfigsIncludesDigest": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLazyPipelines": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.PipelineCacheAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.RenderSystemPipelineCacheAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinShaderModuleBackgroundClose": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinUnifontCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedLanguage": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedLanguageReload": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAudioDeviceReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAudioDeviceReuseLibrary": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSoundChannelSpin": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAtlasScratchView": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinModelWarningsBackground": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinZipPackIndex": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinHideReloadOverlay": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLevelLoadCloseDelay": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinHideTitleFade": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinGpuSurfaceDiscard": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinMinecraftPresentThread": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinAutoVulkan": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlSdlContextApi": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinKeepVulkanOptions": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinIrisUppercasePaths": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinTransientBlockRecycle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinTransientHeapPlacement": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDepthBiasEnable": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityOutlineGate": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinItemLayerSharedQuads": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinCuboidItemSharedQuads": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullPartialTick": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinHitboxCullPartialTick": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullLerp": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDisplayCullLerp": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinScissorRenderAreaY": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinUnfocusedFullscreenThrottle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.WindowExclusiveFullscreenAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTranslucentFeatureStableSort": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinWorldBorderInset": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDecoratedPotSpriteCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinMaterialSpriteHandoff": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFontProviderInvalidate": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlBufferStorageCoherent": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlBufferMapFlags": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlBufferNoUnmapFlush": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlBlendEnableIndexed": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.GlBooleanStateAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlDrawSetupDedup": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlRenderPassDirty": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlTexBufferCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlFallbackCloseFree": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlColorReadBuffer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinVertexArrayLookup": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanCommandEncoderPresentThread": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanGpuSurfacePresentThread": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanQueuePresentDrain": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanSubmissionPresentDrain": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSkipFirstMainClear": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanDeferral": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanSampledAttachment": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanBlitLayout": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanTextureViewsAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinGraphicsApiTooltip": "inert",
+  "org.polyfrost.polydium.mixin.client.MixinVulkanStartupProbe": "inert",
+  "org.polyfrost.polydium.mixin.client.MixinLegacyCoreShaderFallback": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyBindGroupLayout": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyDescriptors": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyDevice": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanRawGl": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyEncoder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyFeatures": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanCheckpointsOff": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyPipeline": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacyRenderPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacySubmission": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLegacySurface": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLazyTransient": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLazyTransientSubmission": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLazyTransientStageAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.vulkan.MixinVulkanLazyTransientEncoderAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOrderedRecyclePolling": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinOcclusionDepthCapture": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlSwapWaitMeter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFenceBatchFlush": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinImmediateDrawRing": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinImmediateDrawRingSeparate": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinImmediateDrawRingEmulated": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinImmediateDrawRingFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinImmediateDrawRingClose": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFenceBatchRingBuffer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlPresentWaitMeter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlRecycleSubmitIndex": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGlSubmitWaitMeter": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.opengl.MixinGlCreateBufferErrorSync": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionCull": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsBuffers": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsConsumer": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsInfo": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsSection": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsSprite": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsSpriteFluid": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionBoundsVertex": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionListAccessor": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionRegion": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionReset": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinOcclusionSectionFilter": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityCullBox": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityLightCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBobbySkyFog": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBobbySkyFogUpdate": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullingBlockEntityBox": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullingPrefetch": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityCullingPrefetchChunk": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityLightCacheChunks": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityLightCacheCombiner": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityLightCacheHolder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockEntityLightCacheLevel": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFontGeneration": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFontrastConfig": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTextWidthCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTextWidthCacheManager": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedTextCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPreparedTextCacheManager": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBake": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBakeModel": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBakeState": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBakeTick": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBakeSlot": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemBakeAtlas": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinGuiItemAtlasReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.GuiAtlasPositionAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSpriteMipRelease": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.SpriteContentsMipAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTextEffectMerge": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinDynamicAtlasTreeFreeSpace": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinFontTextureNodeFreeSpace": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinTextDisplaySplitter": {
+   "postApply": [
+    [
+     "899",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityNameTagMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityNameStripMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPlayerPassengerCount": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinVillagerTextureCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEntityRendererNameTagMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAvatarScoreTextMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinPlayerScoreTextMemo": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinNameTagWidthCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinEnclosedFluid": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumEnclosedFluid": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinSodiumNearestPlaneOrder": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinAnimatedSpriteOrder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAnimatedSpriteOrderState": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinAnimatedSpriteOrderTexture": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.BakedGlyphEffectAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSinglePassTextShadow": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinSinglePassTextShadowOutput": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.wwaypoints.MixinClientDimensionUtils": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.wwaypoints.MixinHideWaypointCycle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.wwaypoints.MixinSharingContextResolver": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.wwaypoints.MixinEssentialSharingContextResolver": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyBlacklistCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.tiertagger.MixinTierTaggerModeCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.shieldstatus.MixinShieldStatusIdentityCheck": "inert",
+  "org.polyfrost.polydium.mixin.client.compat.mountopacity.MixinMountOpacityAlpha": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.immediatelyfast.MixinBatchableBufferSetPool": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.polytone.MixinPolytoneTypelessMenu": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLinkFsExists": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinLinkFsExistsPath": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.ixeris.MixinIxerisSdlEventReuse": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gammautils.MixinGammaOptionGate": {
+   "postApply": [
+    [
+     "217",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.MixinDynamicLightOptimisticRead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.MixinLightSourceSetRemove": {
+   "postApply": [
+    [
+     "349",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.MixinLightEntryPosition": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.cullfewerleaves.MixinLeafCullScratchPos": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdabettergrass.MixinLayerAlternateScanSkip": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdabettergrass.MixinLayerMatchLoop": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.TextureManagerAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.HttpTextureAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.skinlayers.MixinSkinTextureNoPackProbe": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinClientLightBudget": {
+   "postApply": [
+    [
+     "818",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinClientLightBudgetTick": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinClientLightBudgetFlush": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinSkyLightSourcesFallback": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinSkyLightSourcesUpdate": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.ChunkSkyLightSourcesAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinChunkLoadDirtyOnce": {
+   "postApply": [
+    [
+     "684",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodiumextra.MixinExpandedCylindricalGate": {
+   "postApply": [
+    [
+     "751",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.scalablelux.MixinLightNibbleView": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinClonedLightView": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleCoreFinalizeCycle": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleCoreFinalizeDead": {
+   "postApply": [
+    [
+     "519",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleCoreLightCacheRead": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleTickOverlap": {
+   "postApply": [
+    [
+     "429",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleTickOverlapFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleExtractDefer": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleExtractDeferSubmit": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleCoreAsyncThreshold": {
+   "postApply": [
+    [
+     "599",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.particle_core.MixinParticleGroupVanillaOnly": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.MixinParticleSoundClientThread": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.ParticleLightSourceInvoker": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.ParticleLevelAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.MixinParticleLightBatch": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.lambdynlights.MixinParticleLightDrain": {
+   "postApply": [
+    [
+     "519",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinBlockRendererLambdaCache": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.RegularTQuadAccessor": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinFullTQuadPackedVertices": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.BitArrayAccessor": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinVisGraphScratch": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.sodium.MixinFluidDefaultDirect": {
+   "postApply": [
+    [
+     "17",
+     "invokestatic",
+     "Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinBlockModelHookPrecheck": {
+   "postApply": [
+    [
+     "280",
+     "getfield",
+     "Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;"
+    ]
+   ]
+  },
+  "org.polyfrost.polydium.mixin.client.perf.MixinPerfClockFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileGlSwap": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileIrisComposite": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileIrisCompute": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileFrame": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileFrontendPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileFrontendEncoder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileVulkanSurface": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileVulkanDevice": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.VulkanQueryPoolAccessor": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.VulkanCommandEncoderInvoker": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileSodiumGl": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileSodiumPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileGlPass": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileGlEncoder": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileLegacyDraw": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileLegacyRenderType": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.gpuprofile.MixinGpuProfileLegacyShader": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyAnimationMergeCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyArmorArmCloneCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyIrisHandRendererCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyIrisShaderPackCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchyMixOptionCache": "inert",
+  "org.polyfrost.polydium.mixin.client.perf.punchy.MixinPunchySlimeCheckCache": "inert",
+  "org.polyfrost.polydium.mixin.client.MixinAlertScreen": "inert"
+ },
+ "spark.mixins.json": {
+  "me.lucko.spark.fabric.mixin.LevelAccessor": "inert",
+  "me.lucko.spark.fabric.mixin.PersistentEntitySectionManagerAccessor": "inert",
+  "me.lucko.spark.fabric.mixin.ServerLevelAccessor": "inert",
+  "me.lucko.spark.fabric.mixin.ClientLevelAccessor": "inert",
+  "me.lucko.spark.fabric.mixin.MinecraftAccessor": "inert",
+  "me.lucko.spark.fabric.mixin.TransientEntitySectionManagerAccessor": "inert"
+ }
+}

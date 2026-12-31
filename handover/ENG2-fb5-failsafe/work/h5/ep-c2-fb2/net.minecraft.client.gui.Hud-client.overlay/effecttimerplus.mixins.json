@@ -1,0 +1,18 @@
+{
+ "required": true,
+ "minVersion": "0.8.0",
+ "package": "dev.terminalmc.effecttimerplus.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "mixins": [],
+ "client": [
+  "HudMixin",
+  "accessor.HudAccessor"
+ ],
+ "server": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

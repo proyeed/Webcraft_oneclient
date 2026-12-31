@@ -1,0 +1,318 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/polydium-MixinEntityRendererCache-original.class
+  Last modified Dec 28, 2026; size 3788 bytes
+  SHA-256 checksum ae3721d243b136338f9fda425abd86397f4f513d97d7dcbb5f506a9882bf16a7
+  Compiled from "MixinEntityRendererCache.java"
+public class org.polyfrost.polydium.mixin.client.perf.MixinEntityRendererCache
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #8                          // org/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 4, attributes: 3
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Fieldref           #8.#9         // org/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache.renderers:Ljava/util/Map;
+    #8 = Class              #10           // org/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache
+    #9 = NameAndType        #11:#12       // renderers:Ljava/util/Map;
+   #10 = Utf8               org/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache
+   #11 = Utf8               renderers
+   #12 = Utf8               Ljava/util/Map;
+   #13 = Class              #14           // net/minecraft/world/entity/EntityType
+   #14 = Utf8               net/minecraft/world/entity/EntityType
+   #15 = InterfaceMethodref #16.#17       // com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+   #16 = Class              #18           // com/llamalad7/mixinextras/injector/wrapoperation/Operation
+   #17 = NameAndType        #19:#20       // call:([Ljava/lang/Object;)Ljava/lang/Object;
+   #18 = Utf8               com/llamalad7/mixinextras/injector/wrapoperation/Operation
+   #19 = Utf8               call
+   #20 = Utf8               ([Ljava/lang/Object;)Ljava/lang/Object;
+   #21 = InterfaceMethodref #22.#23       // org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+   #22 = Class              #24           // org/polyfrost/polydium/client/perf/EntityRendererCacheHolder
+   #23 = NameAndType        #25:#26       // lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+   #24 = Utf8               org/polyfrost/polydium/client/perf/EntityRendererCacheHolder
+   #25 = Utf8               lookup
+   #26 = Utf8               (Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+   #27 = Fieldref           #28.#29       // net/minecraft/core/registries/BuiltInRegistries.ENTITY_TYPE:Lnet/minecraft/core/DefaultedRegistry;
+   #28 = Class              #30           // net/minecraft/core/registries/BuiltInRegistries
+   #29 = NameAndType        #31:#32       // ENTITY_TYPE:Lnet/minecraft/core/DefaultedRegistry;
+   #30 = Utf8               net/minecraft/core/registries/BuiltInRegistries
+   #31 = Utf8               ENTITY_TYPE
+   #32 = Utf8               Lnet/minecraft/core/DefaultedRegistry;
+   #33 = InterfaceMethodref #34.#35       // net/minecraft/core/DefaultedRegistry.iterator:()Ljava/util/Iterator;
+   #34 = Class              #36           // net/minecraft/core/DefaultedRegistry
+   #35 = NameAndType        #37:#38       // iterator:()Ljava/util/Iterator;
+   #36 = Utf8               net/minecraft/core/DefaultedRegistry
+   #37 = Utf8               iterator
+   #38 = Utf8               ()Ljava/util/Iterator;
+   #39 = InterfaceMethodref #40.#41       // java/util/Iterator.hasNext:()Z
+   #40 = Class              #42           // java/util/Iterator
+   #41 = NameAndType        #43:#44       // hasNext:()Z
+   #42 = Utf8               java/util/Iterator
+   #43 = Utf8               hasNext
+   #44 = Utf8               ()Z
+   #45 = InterfaceMethodref #40.#46       // java/util/Iterator.next:()Ljava/lang/Object;
+   #46 = NameAndType        #47:#48       // next:()Ljava/lang/Object;
+   #47 = Utf8               next
+   #48 = Utf8               ()Ljava/lang/Object;
+   #49 = InterfaceMethodref #22.#50       // org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.polydium$setRendererCache:(Lorg/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry;)V
+   #50 = NameAndType        #51:#52       // polydium$setRendererCache:(Lorg/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry;)V
+   #51 = Utf8               polydium$setRendererCache
+   #52 = Utf8               (Lorg/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry;)V
+   #53 = Utf8               Signature
+   #54 = Utf8               Ljava/util/Map<Lnet/minecraft/world/entity/EntityType<*>;*>;
+   #55 = Utf8               RuntimeVisibleAnnotations
+   #56 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+   #57 = Utf8               Code
+   #58 = Utf8               LineNumberTable
+   #59 = Utf8               LocalVariableTable
+   #60 = Utf8               this
+   #61 = Utf8               Lorg/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache;
+   #62 = Utf8               polydium$cachedRenderer
+   #63 = Utf8               (Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+   #64 = Utf8               map
+   #65 = Utf8               type
+   #66 = Utf8               Ljava/lang/Object;
+   #67 = Utf8               original
+   #68 = Utf8               Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+   #69 = Utf8               LocalVariableTypeTable
+   #70 = Utf8               Ljava/util/Map<**>;
+   #71 = Utf8               Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;
+   #72 = Utf8               StackMapTable
+   #73 = Utf8               (Ljava/util/Map<**>;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;)Ljava/lang/Object;
+   #74 = Utf8               Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;
+   #75 = Utf8               method
+   #76 = Utf8               getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+   #77 = Utf8               at
+   #78 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+   #79 = Utf8               value
+   #80 = Utf8               INVOKE
+   #81 = Utf8               target
+   #82 = Utf8               Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;
+   #83 = Utf8               require
+   #84 = Integer            0
+   #85 = Utf8               polydium$cachedStateRenderer
+   #86 = Utf8               getRenderer(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+   #87 = Utf8               polydium$clearTypeCaches
+   #88 = Utf8               (Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+   #89 = Utf8               Lnet/minecraft/world/entity/EntityType;
+   #90 = Utf8               manager
+   #91 = Utf8               Lnet/minecraft/server/packs/resources/ResourceManager;
+   #92 = Utf8               ci
+   #93 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+   #94 = Utf8               Lnet/minecraft/world/entity/EntityType<*>;
+   #95 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+   #96 = Utf8               onResourceManagerReload
+   #97 = Utf8               TAIL
+   #98 = Utf8               SourceFile
+   #99 = Utf8               MixinEntityRendererCache.java
+  #100 = Utf8               RuntimeInvisibleAnnotations
+  #101 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #102 = Utf8               Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+  #103 = Utf8               InnerClasses
+  #104 = Class              #105          // org/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry
+  #105 = Utf8               org/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry
+  #106 = Utf8               Entry
+{
+  private java.util.Map<net.minecraft.world.entity.EntityType<?>, ?> renderers;
+    descriptor: Ljava/util/Map;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #54                          // Ljava/util/Map<Lnet/minecraft/world/entity/EntityType<*>;*>;
+    RuntimeVisibleAnnotations:
+      0: #56()
+        org.spongepowered.asm.mixin.Shadow
+
+  public org.polyfrost.polydium.mixin.client.perf.MixinEntityRendererCache();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 20: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache;
+
+  private java.lang.Object polydium$cachedRenderer(java.util.Map<?, ?>, java.lang.Object, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Object>);
+    descriptor: (Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=4, args_size=4
+         0: aload_1
+         1: aload_0
+         2: getfield      #7                  // Field renderers:Ljava/util/Map;
+         5: if_acmpne     15
+         8: aload_2
+         9: instanceof    #13                 // class net/minecraft/world/entity/EntityType
+        12: ifne          34
+        15: aload_3
+        16: iconst_2
+        17: anewarray     #2                  // class java/lang/Object
+        20: dup
+        21: iconst_0
+        22: aload_1
+        23: aastore
+        24: dup
+        25: iconst_1
+        26: aload_2
+        27: aastore
+        28: invokeinterface #15,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        33: areturn
+        34: aload_2
+        35: aload_1
+        36: aload_2
+        37: aload_3
+        38: invokestatic  #21                 // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        41: areturn
+      LineNumberTable:
+        line 30: 0
+        line 31: 15
+        line 33: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache;
+            0      42     1   map   Ljava/util/Map;
+            0      42     2  type   Ljava/lang/Object;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      42     1   map   Ljava/util/Map<**>;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 15 /* same */
+        frame_type = 18 /* same */
+    Signature: #73                          // (Ljava/util/Map<**>;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;)Ljava/lang/Object;
+    RuntimeVisibleAnnotations:
+      0: #74(#75=[s#76],#77=[@#78(#79=s#80,#81=s#82)],#83=I#84)
+        com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(
+          method=["getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"
+          )]
+          require=0
+        )
+
+  private java.lang.Object polydium$cachedStateRenderer(java.util.Map<?, ?>, java.lang.Object, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Object>);
+    descriptor: (Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=4, args_size=4
+         0: aload_1
+         1: aload_0
+         2: getfield      #7                  // Field renderers:Ljava/util/Map;
+         5: if_acmpne     15
+         8: aload_2
+         9: instanceof    #13                 // class net/minecraft/world/entity/EntityType
+        12: ifne          34
+        15: aload_3
+        16: iconst_2
+        17: anewarray     #2                  // class java/lang/Object
+        20: dup
+        21: iconst_0
+        22: aload_1
+        23: aastore
+        24: dup
+        25: iconst_1
+        26: aload_2
+        27: aastore
+        28: invokeinterface #15,  2           // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        33: areturn
+        34: aload_2
+        35: aload_1
+        36: aload_2
+        37: aload_3
+        38: invokestatic  #21                 // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        41: areturn
+      LineNumberTable:
+        line 43: 0
+        line 44: 15
+        line 46: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache;
+            0      42     1   map   Ljava/util/Map;
+            0      42     2  type   Ljava/lang/Object;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      42     1   map   Ljava/util/Map<**>;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 15 /* same */
+        frame_type = 18 /* same */
+    Signature: #73                          // (Ljava/util/Map<**>;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Object;>;)Ljava/lang/Object;
+    RuntimeVisibleAnnotations:
+      0: #74(#75=[s#86],#77=[@#78(#79=s#80,#81=s#82)],#83=I#84)
+        com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(
+          method=["getRenderer(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"
+          )]
+          require=0
+        )
+
+  private void polydium$clearTypeCaches(net.minecraft.server.packs.resources.ResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    descriptor: (Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=5, args_size=3
+         0: getstatic     #27                 // Field net/minecraft/core/registries/BuiltInRegistries.ENTITY_TYPE:Lnet/minecraft/core/DefaultedRegistry;
+         3: invokeinterface #33,  1           // InterfaceMethod net/minecraft/core/DefaultedRegistry.iterator:()Ljava/util/Iterator;
+         8: astore_3
+         9: aload_3
+        10: invokeinterface #39,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          43
+        18: aload_3
+        19: invokeinterface #45,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #13                 // class net/minecraft/world/entity/EntityType
+        27: astore        4
+        29: aload         4
+        31: checkcast     #22                 // class org/polyfrost/polydium/client/perf/EntityRendererCacheHolder
+        34: aconst_null
+        35: invokeinterface #49,  2           // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.polydium$setRendererCache:(Lorg/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry;)V
+        40: goto          9
+        43: return
+      LineNumberTable:
+        line 52: 0
+        line 53: 29
+        line 54: 43
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           29      11     4  type   Lnet/minecraft/world/entity/EntityType;
+            0      44     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEntityRendererCache;
+            0      44     1 manager   Lnet/minecraft/server/packs/resources/ResourceManager;
+            0      44     2    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           29      11     4  type   Lnet/minecraft/world/entity/EntityType<*>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 9
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 33
+    RuntimeVisibleAnnotations:
+      0: #95(#75=[s#96],#77=[@#78(#79=s#97)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["onResourceManagerReload"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="TAIL"
+          )]
+        )
+}
+SourceFile: "MixinEntityRendererCache.java"
+RuntimeInvisibleAnnotations:
+  0: #101(#79=[c#102])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;]
+    )
+InnerClasses:
+  public static final #106= #104 of #22;  // Entry=class org/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry of class org/polyfrost/polydium/client/perf/EntityRendererCacheHolder

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S2-080-semaphore-blocks-acquire",
+  "target": "jvm:js_translator.js",
+  "anchor": "acquire:se,\"acquire()V\"(){this._permits=(0|this._permits)-1},\"acquire(I)V\":se,acquireUninterruptibly:se,\"acquireUninterruptibly()V\"(){this._permits=(0|this._permits)-1},\"acquireUninterruptibly(I)V\":se,",
+  "replacement": "acquire:(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),\"acquire()V\":(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),\"acquire(I)V\":(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),acquireUninterruptibly:(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),\"acquireUninterruptibly()V\":(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),\"acquireUninterruptibly(I)V\":(function(){var __f=function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);if((0|this._permits)>=n){this._permits=(0|this._permits)-n;return}var f=Z._bgActiveFiber;if(f&&0===Z._bgNativeDepth&&\"function\"==typeof Z._bgYieldWait){f._retryInvoke=!0;Z._bgYieldWait(this._s2wait||(this._s2wait={}),0)}this._permits=(0|this._permits)-n};return __f.__waits=!0,__f})(),",
+  "binds": {
+   "Z": "=function(e,t){if(Z.nativeClasses.has(e))"
+  }
+ },
+ {
+  "id": "S2-080-semaphore-blocks-release",
+  "target": "jvm:js_translator.js",
+  "anchor": "release:ue,\"release()V\"(){this._permits=1+(0|this._permits)},\"release(I)V\":ue,",
+  "replacement": "release:function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);this._permits=(0|this._permits)+n;this._s2wait&&Z._bgNotifyObject(this._s2wait,!0)},\"release()V\":function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);this._permits=(0|this._permits)+n;this._s2wait&&Z._bgNotifyObject(this._s2wait,!0)},\"release(I)V\":function(e){var n=void 0===e?1:0|e;if(n<0)throw Z.makeException(\"java/lang/IllegalArgumentException\",null);this._permits=(0|this._permits)+n;this._s2wait&&Z._bgNotifyObject(this._s2wait,!0)},",
+  "binds": {
+   "Z": "=function(e,t){if(Z.nativeClasses.has(e))"
+  }
+ }
+]

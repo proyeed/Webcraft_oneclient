@@ -1,0 +1,72 @@
+[
+{
+"id": "architectury",
+"filename": "architectury-fabric-21.2.14.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "collective",
+"filename": "collective-26.2.0-8.67.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "entityculling",
+"filename": "entityculling-fabric-1.12.2-mc26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "libjf",
+"filename": "libjf-26.2.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "lithium",
+"filename": "lithium-fabric-0.25.3+mc26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "respackopts",
+"filename": "respackopts-26.2.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "servercore",
+"filename": "servercore-fabric-1.5.19+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "vmp",
+"filename": "vmp-fabric-mc26.2-0.2.0+beta.7.236-all.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

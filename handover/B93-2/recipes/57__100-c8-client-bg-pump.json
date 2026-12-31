@@ -1,0 +1,18 @@
+[
+ {
+  "id": "C8-client-bg-work-epoch",
+  "target": "jvm:js_bridge.js",
+  "count": 1,
+  "_note": "Webcraft steps mod background threads (rt._bgThreads fibers, e.g. C2ME's flowsched workers) from bridge events: on a server through serverWorkEpoch, which flips the hook epoch when background work appears and sets server mask bit 0 so every tick reaches stepBgThreadsForEvent; on a client only from frameStart/tick dispatch, which Java (WebMods.onFrameStart) sends only when some mod registered a frameStart hook. A client mod that starts threads without such a hook (C2ME) had its threads stepped once and never again (bg virtual clock stuck at 16 ms; worker RUNNABLE with a queued task), so work it took over (SectionRenderDispatcher compile pump) never ran. Client side now uses the same work epoch, and the high mask carries the frameStart bit (1<<7) while background work exists, so Java dispatches frameStart and the bridge's existing frameStart budget steps the threads. No hook is added for mods; nothing is switched off.",
+  "anchor": "getHookEpoch(){var e=og;return e?\"SERVER\"===e._envSide?ct(e):0|e._hookEpoch:0}",
+  "replacement": "getHookEpoch(){var e=og;return e?ct(e):0}"
+ },
+ {
+  "id": "C8-client-bg-frame-pump",
+  "target": "jvm:js_bridge.js",
+  "count": 1,
+  "_note": "See C8-client-bg-work-epoch.",
+  "anchor": "0<mp.registeredMappings.length&&(t|=1<<27),",
+  "replacement": "\"SERVER\"!==r._envSide&&r._serverBgPending&&(t|=128),0<mp.registeredMappings.length&&(t|=1<<27),"
+ }
+]

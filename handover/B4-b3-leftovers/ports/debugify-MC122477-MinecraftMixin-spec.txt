@@ -1,0 +1,2 @@
+exact run runFrame
+str Lcom/mojang/blaze3d/systems/RenderSystem;pollEvents()V Lcom/mojang/blaze3d/systems/RenderSystem;pollEvents(Lcom/mojang/blaze3d/platform/SDLEventHandler;)V

@@ -1,0 +1,5 @@
+args polyblur$tickFrameClock (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -,-,0
+args polyblur$applyPhosphorBlur (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -,-,0
+args polyblur$applyReprojectBlur (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -,-,0
+args polyblur$stashResourcePool (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -,-,0
+str renderLevel(Lnet/minecraft/client/DeltaTracker;)V renderLevel()V

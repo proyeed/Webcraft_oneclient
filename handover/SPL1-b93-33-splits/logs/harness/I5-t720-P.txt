@@ -1,0 +1,30 @@
+# command: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\PX1-polyplus-proxy\tools\t720.mjs C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\inline_auth_vault.js 8791 8790   (workerd mock 8791 / real 8790 from C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\px1-t720)
+# sha256 translator 306CF190261874DA8DADD21DDA2BB6A2D2D26052DD216F1A3381790E2BB0F137  vault A4417DC48F8BCF4BCE2CFA4AE0FAEDB5B7B846071E2689317E860301CAC193F2
+ok   720: native class webcraft/net/BrowserWs is defined with its static methods
+ok   canBlock() is __waits and true on a background fiber at depth 0
+ok   setting "https://webcraft-px1.jj.workers.dev/?key=<key>" -> accepted (wss://webcraft-px1.jj.workers.dev/socket/?token=<key>); vault and translator agree
+ok   setting "https://webcraft-px1.jj.workers.dev?key=<key>" -> accepted (wss://webcraft-px1.jj.workers.dev/socket/?token=<key>); vault and translator agree
+ok   setting "http://127.0.0.1:8791/?key=<key>" -> accepted (ws://127.0.0.1:8791/socket/?token=<key>); vault and translator agree
+ok   setting "http://evil.example/?key=<key>" -> refused; vault and translator agree
+ok   setting "https://webcraft-px1.jj.workers.dev/?key=short" -> refused; vault and translator agree
+ok   setting "https://webcraft-px1.jj.workers.dev/fwd?key=<key>" -> refused; vault and translator agree
+ok   setting "javascript:alert(1)//?key=<key>" -> refused; vault and translator agree
+ok   setting "" -> refused; vault and translator agree
+ok   721a: #px1=<link> is stored, removed from the address bar (/webcraft.html#x=1), and the key is not printed: "[PX1] proxy set to https://webcraft-px1.jj.workers.dev/ (key stored, not shown)"
+ok   no proxy set -> state -1 with the reason
+ok   ia() auth-domain guard runs before anything else
+ok   MOCK: handshake through the local PX1 Worker -> state 1, status 101
+ok   Console line names the target and proxy host, not the key
+ok   server's first text arrives as an unmasked FIN text frame
+ok   masked client text frame -> sent unmasked -> echo comes back as a text frame
+ok   a fragmented text message split across two send() calls is joined and sent once
+ok   a 70,000-byte binary frame (64-bit length) goes both ways unchanged
+ok   Ktor ping -> pong with the same payload on the local hop
+ok   client close 1000 -> browser close -> close frame back, inboundDone
+ok   MOCK: upstream refusal -> state -1, status 401, message "Authorization header was invalid"
+ok   wrong proxy key -> the Worker refuses the handshake, state -1 with no upstream status
+ok   363+720: PolyPlus POST through the PX1 /fwd -> 200 "mock POST plus.polyfrost.org/account/mods auth=Bearer PP-good cookie=-"
+ok   a host 363 does not forward (status.polyfrost.org, CORS-open) still uses the plain browser fetch
+ok   REAL 363+720: ToS document through the PX1 Worker -> 200, version 2
+t720: 26 ok, 0 FAIL, ALL PASS
+# exit: 0

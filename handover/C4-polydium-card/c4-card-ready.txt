@@ -1,0 +1,23 @@
+C4 OneClient black-frame fix, 2026-12-25 23:22 PST, CORRECTED 23:59 PST (Polydium task). Read-only for other tasks.
+
+CORRECTION: the 23:22 version said the card draws. It does not show that. What c4a shows is the OneClient loading
+splash (logo + progress bar) drawn where every Polydium-running build before drew a fully black frame. The welcome card
+with its buttons was NOT seen: c4a took its shot 40 s after the first Screen, and the 140-jar run c4f (beta.70) stayed
+on the same splash for about 4 minutes (all six shots), with no card and no buttons. So this fix ends the black frame
+only; the card/buttons are still open (next: long-wait run c4b on the lobby set, then a 140-jar bisect).
+
+What is fixed: Polydium's vulkan/MixinStagedPoolMappable added MAP_WRITE to StagedVertexBuffer's per-frame vertex/index
+pool buffers on every device. Webcraft's GL device reports no persistent mapping (DeviceInfo.features().persistentMapping()
+= false, logged at run time), and 26.3 then fills those buffers with CommandEncoder.writeToBuffer; with the mappable usage
+every OneClient/PolyCompose frame was black. Bisect: C3 b1-b4, C4 b5-b8 (b8 = this class alone off draws the splash).
+
+Port (real, the mixin stays applied and runs): MAP_WRITE is added only when the device reports persistent mapping, the
+same answer 26.3's StagedVertexBuffer.uploadDrawsToBuffers reads; VmaPolicy.pooled is kept for every pool buffer.
+
+Entries (reapply.py --ports): C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\C4-polydium-card\ports\C4-entries.json
+  (38 = C2's 37 + "Polydium: MixinStagedPoolMappable adds MAP_WRITE ... only when the device reports persistent mapping ...")
+Source: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\C4-polydium-card\src\MixinStagedPoolMappable.java
+
+Evidence: OUT\C2-c4a.html (no DIAG_OFF; v29 entries kept 65), set webcraft-C\lobby-pd.json; log
+webcraft-C\logs\C2-c4a-lobby-pd-s2.log ("StagedPoolMappable: device persistentMapping=false"); shot
+OUT\C2-c4a-lobby-pd-s2-lobby.png (splash drawn). 140 jars: webcraft-C\logs\C2-c4f-all.log, OUT\C2-c4f-all-*.png (splash only).

@@ -1,0 +1,2 @@
+retype net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise java/lang/Object
+require 1

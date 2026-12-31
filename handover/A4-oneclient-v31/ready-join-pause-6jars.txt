@@ -1,0 +1,14 @@
+A4 ready (6 jars): join from the OneClient lobby and from vanilla Multiplayer, in game, then the OneClient in-server pause screen (2026-12-26 03:54 PST).
+Build OUT\A2-all24.html (see ready-lobby-140.txt). Jars WORK\webcraft-A2\a-pp6.json. Relay as JJ's real servers use it (M1 hand-over, 03:30):
+Relays = ws://127.0.0.1:8765/socket/ (a-test RELAY_URL sets the same localStorage keys), server address localhost:25599 (M1's server, untouched).
+Run a4m9 (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\a4m9.*, steps C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-m9.json, steps-m9b.json):
+  Boot 1, lobby: All servers, Add server (name typed, Ctrl+A, "Relay Test", address localhost:25599, Save), Play:
+    "A3: startConnecting HEAD handler polyplus$blockWhileConnecting fires", "... polyplus$trackConnectAttempt fires",
+    "disconnectWithProgressScreen inside startConnecting: polyplus$keepLobbyScene -> skip", "Connecting to localhost, 25599",
+    then the brand packet, entities and probe screen null = in game (shots\a4m9-pause3.png: snowy spawn, hotbar, the
+    "Press 'Right Shift' to open OneConfig" toast, so the A3 key-name port shows the right name).
+  Escape: org/polyfrost/polyplus/client/gui/pausescreen/OneClientPauseScreen drawn (shots\a4m9-pause2.png: ONECLIENT bar,
+    Back to Game, Options, Advancements, Statistics, Mods, More, Disconnect).
+  Boot 2 (reload), vanilla path: "Use vanilla...", Multiplayer, JoinMultiplayerScreen, select, Enter: both handlers fire,
+    keepLobbyScene -> call, "Connecting to localhost, 25599" (log line 3498).
+Not done (time): clicking Disconnect, edit server, and the same at 140 jars.

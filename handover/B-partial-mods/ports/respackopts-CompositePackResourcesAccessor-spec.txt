@@ -1,0 +1,2 @@
+rename getPrimaryPackResources getPrimaryPackMetadataResources
+callarg dev/jfronny/respackopts/mixin/CompositePackResourcesAccessor getPrimaryPackMetadataResources ()Lnet/minecraft/server/packs/PackResources; ()Lnet/minecraft/server/packs/PackMetadataResources;

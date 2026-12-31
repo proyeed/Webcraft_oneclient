@@ -1,0 +1,241 @@
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/WebSaves.java b/target_teavm_263/src/main/java/net/minecraft/client/web/WebSaves.java
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/WebSaves.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/WebSaves.java
+@@ -740,6 +740,8 @@
+ 		if (current != null && !(current instanceof TrackingVirtualFileSystem)) {
+ 			VirtualFileSystemProvider.setInstance(new TrackingVirtualFileSystem(current));
+ 		}
++		// RL2: every later file-system call goes through a tracker, so stored-mod writes are now counted.
++		net.minecraft.client.web.mods.StoredModWrites.startWatching();
+ 	}
+ 
+ 	public static void markDirtyRange(final String path, final int offset, final int length) {
+@@ -960,6 +962,9 @@
+ 		@Override
+ 		public VirtualFileAccessor createAccessor(final boolean readable, final boolean writable, final boolean append) {
+ 			VirtualFileAccessor inner = this.delegate.createAccessor(readable, writable, append);
++			if (inner != null && writable) {
++				net.minecraft.client.web.mods.StoredModWrites.touched(this.path);
++			}
+ 			if (inner == null || !writable || !isCandidateRoot(this.path)) {
+ 				return inner;
+ 			}
+@@ -972,6 +977,7 @@
+ 		@Override
+ 		public boolean createFile(final String name) throws IOException {
+ 			boolean created = this.delegate.createFile(name);
++			net.minecraft.client.web.mods.StoredModWrites.touched(childPath(this.path, name));
+ 			if (created) {
+ 				markFullDirty(childPath(this.path, name));
+ 			}
+@@ -980,12 +986,14 @@
+ 
+ 		@Override
+ 		public boolean createDirectory(final String name) {
++			net.minecraft.client.web.mods.StoredModWrites.touched(childPath(this.path, name));
+ 			return this.delegate.createDirectory(name);
+ 		}
+ 
+ 		@Override
+ 		public boolean delete() {
+ 			boolean deleted = this.delegate.delete();
++			net.minecraft.client.web.mods.StoredModWrites.touched(this.path);
+ 			if (deleted) {
+ 				markFullDirty(this.path);
+ 			}
+@@ -997,6 +1005,9 @@
+ 			VirtualFile raw = file instanceof TrackingVirtualFile ? ((TrackingVirtualFile) file).delegate : file;
+ 			boolean isDir = raw != null && raw.isDirectory();
+ 			boolean adopted = this.delegate.adopt(raw, newName);
++			net.minecraft.client.web.mods.StoredModWrites.movedTo(childPath(this.path, newName));
++			net.minecraft.client.web.mods.StoredModWrites.touched(
++				file instanceof TrackingVirtualFile ? ((TrackingVirtualFile) file).path : null);
+ 			if (adopted) {
+ 				if (isDir) {
+ 					markAllFullDirty();
+@@ -1045,9 +1056,12 @@
+ 		private final VirtualFileAccessor delegate;
+ 		private final String path;
+ 
++		private final boolean storedMod;
++
+ 		TrackingVirtualFileAccessor(final VirtualFileAccessor delegate, final String path) {
+ 			this.delegate = delegate;
+ 			this.path = path;
++			this.storedMod = path == null || net.minecraft.client.web.mods.StoredModWrites.mayTouch(path);
+ 		}
+ 
+ 		@Override
+@@ -1059,6 +1073,9 @@
+ 		public void write(final byte[] buffer, final int offset, final int length) throws IOException {
+ 			int start = this.delegate.tell();
+ 			int prevSize = this.delegate.size();
++			if (this.storedMod) {
++				net.minecraft.client.web.mods.StoredModWrites.touched(null);
++			}
+ 			this.delegate.write(buffer, offset, length);
+ 			if (length > 0) {
+ 				int rangeStart = Math.max(0, Math.min(start, prevSize));
+@@ -1092,6 +1109,9 @@
+ 		@Override
+ 		public void resize(final int size) throws IOException {
+ 			int prevSize = this.delegate.size();
++			if (this.storedMod) {
++				net.minecraft.client.web.mods.StoredModWrites.touched(null);
++			}
+ 			this.delegate.resize(size);
+ 			if (size < prevSize) {
+ 				if (size <= 0) {
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
+@@ -6102,12 +6102,14 @@
+ 				byte[] bytes;
+ 				ModJarInspector.ModInfo info;
+ 				try {
++					// RL2: read before the file, so an equal reading next scan proves the same bytes.
++					long writes = StoredModWrites.generation();
+ 					bytes = WebSaves.readFile(DIR + "/" + name);
+ 					if (bytes == null || bytes.length == 0) {
+ 						mods.put(name, unreadableMod(name, "Mod file is empty or could not be read"));
+ 						continue;
+ 					}
+-					info = ModJarInspector.inspect(name, bytes);
++					info = ModJarInspector.inspectStored(name, bytes, writes);
+ 				} catch (Throwable t) {
+ 					mods.put(name, unreadableMod(name, "Could not read mod file: " + t));
+ 					continue;
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
+@@ -360,6 +360,51 @@
+ 		}
+ 	}
+ 
++	/**
++	 * RL2: the last {@link #inspect} result per stored mod file name, with the {@link StoredModWrites}
++	 * reading taken before that file was read, its length, and the S34 records inspect made for it.
++	 * A11's fold scans the mod folder before the first resource load and install() scans it again about
++	 * 30 s later; with no write to the folder in between, both read the same bytes, and inspect (a pure
++	 * function of name and bytes) gives an equal result. ModInfo is immutable, so the same object is handed back.
++	 */
++	private static final class StoredInspect {
++		final long writes;
++		final int length;
++		final ModInfo info;
++		final Map<Integer, int[]> blockstateFree;
++
++		StoredInspect(final long writes, final int length, final ModInfo info, final Map<Integer, int[]> blockstateFree) {
++			this.writes = writes;
++			this.length = length;
++			this.info = info;
++			this.blockstateFree = blockstateFree;
++		}
++	}
++
++	private static final Map<String, StoredInspect> storedInspects = new HashMap<>();
++
++	/**
++	 * {@link #inspect} for a file of the stored mod folder. {@code writes} is the {@link StoredModWrites}
++	 * reading taken just before {@code bytes} were read (-1: nothing proven, always inspects).
++	 */
++	public static ModInfo inspectStored(final String name, final byte[] bytes, final long writes) {
++		StoredInspect known = storedInspects.remove(name);
++		if (known != null && writes >= 0 && known.writes == writes && bytes != null && known.length == bytes.length) {
++			// The S34 records go to this array, as inspect on it would have made them.
++			if (known.blockstateFree != null) {
++				blockstateFreeNestedJars.put(bytes, new HashMap<>(known.blockstateFree));
++			}
++			storedInspects.put(name, known);
++			return known.info;
++		}
++		ModInfo info = inspect(name, bytes);
++		if (writes >= 0 && bytes != null) {
++			Map<Integer, int[]> free = blockstateFreeNestedJars.get(bytes);
++			storedInspects.put(name, new StoredInspect(writes, bytes.length, info, free == null ? null : new HashMap<>(free)));
++		}
++		return info;
++	}
++
+ 	/** Inspect a {@code .js}, {@code .mjs}, {@code .mcmod.zip}, {@code .zip}, or {@code .jar} mod. */
+ 	public static ModInfo inspect(final String rawFilename, final byte[] bytes) {
+ 		String filename = rawFilename == null ? "" : rawFilename.trim();
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/StoredModWrites.java b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/StoredModWrites.java
+new file mode 100644
+--- /dev/null
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/StoredModWrites.java
+@@ -0,0 +1,74 @@
++// minecraft-web by chiikabu (https://github.com/chiikabu)
++
++package net.minecraft.client.web.mods;
++
++/**
++ * RL2: a count of every write the tracking file system sees that may touch the stored mod folder
++ * ({@link WebMods#DIR}, its files, or a folder above it). Two {@link #generation()} readings that are equal
++ * and not -1 prove that no file under the folder was written, created, deleted or moved in between, so a
++ * stored mod file read at both points has the same bytes. -1 means no tracker is installed yet and nothing
++ * is proven. WebSaves' tracker is the only route to the file system once installed (it wraps the provider,
++ * and the provider is only ever replaced by wrappers that delegate to it).
++ */
++public final class StoredModWrites {
++	/** Same text as {@link WebMods#DIR}; kept literal so this class loads nothing else. */
++	static final String DIR = "/config/mods";
++
++	private static long count;
++	private static boolean watching;
++	private static boolean unproven;
++
++	private StoredModWrites() {
++	}
++
++	/** Called once the tracking file system is the provider. */
++	public static void startWatching() {
++		watching = true;
++	}
++
++	public static long generation() {
++		return watching && !unproven ? count : -1L;
++	}
++
++	/**
++	 * A file or folder was moved to this path. An accessor opened before the move keeps writing to the moved
++	 * file under its old path, which the tracker cannot see as a stored-mod write, so a move into the folder
++	 * ends every proof for the rest of the session (generation() is -1 from then on). Nothing in the start-up
++	 * sequence moves files into the folder; acceptLocal and the JS bridge write them in place.
++	 */
++	public static void movedTo(final String path) {
++		if (path == null || mayTouch(path)) {
++			unproven = true;
++		}
++		count++;
++	}
++
++	/** A write, create, delete or move at this (normalized) path; an unknown path counts. */
++	public static void touched(final String path) {
++		if (path == null || mayTouch(path)) {
++			count++;
++		}
++	}
++
++	/**
++	 * True for the folder, each file directly in it, any folder above it, and any path with a . or ..
++	 * segment or a backslash. False for paths deeper in the folder (the datapacks folder) and for WebMods'
++	 * two bookkeeping files: a write there cannot change the bytes of a file directly in the folder.
++	 */
++	public static boolean mayTouch(final String path) {
++		if (path.contains("/./") || path.contains("/../") || path.endsWith("/.") || path.endsWith("/..")
++				|| path.startsWith("./") || path.startsWith("../") || path.equals(".") || path.equals("..")
++				|| path.indexOf('\\') >= 0 || !path.startsWith("/")) {
++			return true;
++		}
++		if (path.equals(DIR) || path.equals("/") || DIR.startsWith(path + "/")) {
++			return true;
++		}
++		if (!path.startsWith(DIR + "/")) {
++			return false;
++		}
++		String rest = path.substring(DIR.length() + 1);
++		// shortcut: these two names are WebMods.STATE_FILE and MODPACKS_FILE; keep them in step if those move.
++		return rest.indexOf('/') < 0 && !rest.equals("state.txt") && !rest.equals("modpacks.json");
++	}
++}

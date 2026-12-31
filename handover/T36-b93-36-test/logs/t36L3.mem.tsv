@@ -1,0 +1,13 @@
+STARTUP first first-screens(s)={"GenericMessageScreen": 64.0, "Screen": 115.5} peak_tree_MB=6812 peak_renderer_MB=6275
+16:14:46	235	lobby	heapMB=179	totalHeapMB=179	rendererMB=5253	treeMB=6074	raf=3026	screen=TitleScreen	errors=105	pruned=4	leftout=10	
+16:14:46	RAF-FPS	51.1
+16:15:16	265	lobby	heapMB=179	totalHeapMB=179	rendererMB=5251	treeMB=6091	raf=4794	screen=TitleScreen	errors=105	pruned=4	leftout=10	
+16:15:16	RAF-FPS	59.1
+16:16:46	355	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5238	treeMB=6080	raf=6666	screen=TitleScreen	errors=108	pruned=4	leftout=10	
+16:16:46	RAF-FPS	60.0
+16:17:16	385	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5291	treeMB=6153	raf=8464	screen=TitleScreen	errors=108	pruned=4	leftout=10	
+16:17:16	RAF-FPS	59.9
+16:17:46	415	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5341	treeMB=6223	raf=10265	screen=TitleScreen	errors=108	pruned=4	leftout=10	
+16:17:46	RAF-FPS	60.0
+16:18:16	445	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5207	treeMB=6042	raf=12036	screen=TitleScreen	errors=108	pruned=4	leftout=10	
+16:18:16	RAF-FPS	59.1

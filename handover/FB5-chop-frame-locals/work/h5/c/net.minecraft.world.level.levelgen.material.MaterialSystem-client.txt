@@ -1,0 +1,13 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] zfastsurface.mixins.json:perf.surface.NoiseChunkGeneratorMixin from mod zfastsurface->@Inject::zenxarch$buildSurface(Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;Ljava/util/Set;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
+[log 4] zmatcomp.mixins.json:perf.compiler.SurfaceBuilderMixin from mod zmatcomp->@Inject::zenxarch$compileRule(Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;Lnet/minecraft/world/level/levelgen/material/MaterialRuleContext;Lnet/minecraft/world/level/levelgen/densityfunction/DensitySamplerSet;Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;Ljava/util/Set;IILnet/minecraft/world/level/levelgen/WorldGenerationContext;Ljava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

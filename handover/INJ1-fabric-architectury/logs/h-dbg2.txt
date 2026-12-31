@@ -1,0 +1,156 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Initialising Mixin Platform Manager
+[log 4] Adding mixin platform agents for container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Compatibility level JAVA_25 specified by fabric-mod-protocol-api-v1.client.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level set to JAVA_25
+[log 4] Mixin config fabric-mod-protocol-api-v1.client.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Compatibility level JAVA_21 specified by mixins.polyplus.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 4] Preparing mixins for MixinEnvironment[DEFAULT]
+[log 4] Selecting config fabric-mod-protocol-api-v1.client.mixins.json
+[log 4] Selecting config mixins.polyplus.json
+2026-12-28T18:47:09.480440100Z main ERROR Log4j API could not find a logging provider.
+[log 4] Preparing fabric-mod-protocol-api-v1.client.mixins.json (6)
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/screens/DisconnectedScreen to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ServerData to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ServerStatusPinger$1 to metadata cache
+[log 4] Preparing mixins.polyplus.json (192)
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[log 5] Added class metadata for net/minecraft/CrashReport to metadata cache
+[log 5] Added class metadata for net/minecraft/SystemReport to metadata cache
+[log 5] Added class metadata for net/minecraft/core/Holder$Reference to metadata cache
+[log 5] Added class metadata for net/minecraft/core/MappedRegistry to metadata cache
+[log 5] Added class metadata for net/minecraft/network/chat/contents/TranslatableContents to metadata cache
+[log 5] Added class metadata for net/minecraft/network/Connection to metadata cache
+[log 5] Added class metadata for net/minecraft/server/network/ServerConnectionListener to metadata cache
+[log 5] Added class metadata for net/minecraft/server/network/ServerGamePacketListenerImpl to metadata cache
+[log 5] Catching java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/ClientApi :: java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/ClientApi
+[log 2] Error loading class: com/seibel/distanthorizons/core/api/internal/ClientApi (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/ClientApi)
+[log 5] Added class metadata for com/seibel/distanthorizons/core/api/internal/ClientApi to metadata cache
+[log 4] Skipping virtual target com.seibel.distanthorizons.core.api.internal.ClientApi for mixins.polyplus.json:compat.distanthorizons.MixinDhClientApi from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientWorld :: java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientWorld
+[log 2] Error loading class: com/seibel/distanthorizons/core/world/DhClientWorld (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientWorld)
+[log 5] Added class metadata for com/seibel/distanthorizons/core/world/DhClientWorld to metadata cache
+[log 4] Skipping virtual target com.seibel.distanthorizons.core.world.DhClientWorld for mixins.polyplus.json:compat.distanthorizons.MixinDhClientWorlds from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientServerWorld :: java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientServerWorld
+[log 2] Error loading class: com/seibel/distanthorizons/core/world/DhClientServerWorld (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientServerWorld)
+[log 5] Added class metadata for com/seibel/distanthorizons/core/world/DhClientServerWorld to metadata cache
+[log 4] Skipping virtual target com.seibel.distanthorizons.core.world.DhClientServerWorld for mixins.polyplus.json:compat.distanthorizons.MixinDhClientWorlds from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/SharedApi :: java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/SharedApi
+[log 2] Error loading class: com/seibel/distanthorizons/core/api/internal/SharedApi (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/SharedApi)
+[log 5] Added class metadata for com/seibel/distanthorizons/core/api/internal/SharedApi to metadata cache
+[log 4] Skipping virtual target com.seibel.distanthorizons.core.api.internal.SharedApi for mixins.polyplus.json:compat.distanthorizons.MixinDhSharedApi from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon :: java.lang.ClassNotFoundException: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon
+[log 2] Error loading class: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon (java.lang.ClassNotFoundException: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon)
+[log 5] Added class metadata for com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon to metadata cache
+[log 4] Skipping virtual target com.seibel.distanthorizons.common.commonMixins.MixinVanillaFogCommon for mixins.polyplus.json:compat.distanthorizons.MixinDhVanillaFog from mod polyplus
+[log 5] Added class metadata for net/minecraft/client/gui/components/BossHealthOverlay to metadata cache
+[log 5] Catching java.lang.ClassNotFoundException: me/shedaniel/autoconfig/serializer/GsonConfigSerializer :: java.lang.ClassNotFoundException: me/shedaniel/autoconfig/serializer/GsonConfigSerializer
+[log 2] Error loading class: me/shedaniel/autoconfig/serializer/GsonConfigSerializer (java.lang.ClassNotFoundException: me/shedaniel/autoconfig/serializer/GsonConfigSerializer)
+[log 5] Added class metadata for me/shedaniel/autoconfig/serializer/GsonConfigSerializer to metadata cache
+[log 4] Skipping virtual target me.shedaniel.autoconfig.serializer.GsonConfigSerializer for mixins.polyplus.json:compat.clothconfig.MixinGsonConfigSerializer from mod polyplus
+[log 5] Added class metadata for net/minecraft/client/gui/screens/PauseScreen to metadata cache
+[log 5] Catching java.lang.ClassNotFoundException: dynamic_fps/impl/DynamicFPSMod :: java.lang.ClassNotFoundException: dynamic_fps/impl/DynamicFPSMod
+[log 2] Error loading class: dynamic_fps/impl/DynamicFPSMod (java.lang.ClassNotFoundException: dynamic_fps/impl/DynamicFPSMod)
+[log 5] Added class metadata for dynamic_fps/impl/DynamicFPSMod to metadata cache
+[log 4] Skipping virtual target dynamic_fps.impl.DynamicFPSMod for mixins.polyplus.json:compat.dynamicfps.MixinDynamicFPSMod from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: gg/essential/partnermod/EssentialPartner :: java.lang.ClassNotFoundException: gg/essential/partnermod/EssentialPartner
+[log 2] Error loading class: gg/essential/partnermod/EssentialPartner (java.lang.ClassNotFoundException: gg/essential/partnermod/EssentialPartner)
+[log 5] Added class metadata for gg/essential/partnermod/EssentialPartner to metadata cache
+[log 4] Skipping virtual target gg.essential.partnermod.EssentialPartner for mixins.polyplus.json:compat.essential.MixinEssentialPartner from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: gg/essential/partnermod/modal/ModalManager :: java.lang.ClassNotFoundException: gg/essential/partnermod/modal/ModalManager
+[log 2] Error loading class: gg/essential/partnermod/modal/ModalManager (java.lang.ClassNotFoundException: gg/essential/partnermod/modal/ModalManager)
+[log 5] Added class metadata for gg/essential/partnermod/modal/ModalManager to metadata cache
+[log 4] Skipping virtual target gg.essential.partnermod.modal.ModalManager for mixins.polyplus.json:compat.essential.MixinModalManager from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: gg/essential/partnermod/PartnerModConfig :: java.lang.ClassNotFoundException: gg/essential/partnermod/PartnerModConfig
+[log 2] Error loading class: gg/essential/partnermod/PartnerModConfig (java.lang.ClassNotFoundException: gg/essential/partnermod/PartnerModConfig)
+[log 5] Added class metadata for gg/essential/partnermod/PartnerModConfig to metadata cache
+[log 4] Skipping virtual target gg.essential.partnermod.PartnerModConfig for mixins.polyplus.json:compat.essential.MixinPartnerModConfig from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: dev/tr7zw/entityculling/NMSCullingHelper :: java.lang.ClassNotFoundException: dev/tr7zw/entityculling/NMSCullingHelper
+[log 2] Error loading class: dev/tr7zw/entityculling/NMSCullingHelper (java.lang.ClassNotFoundException: dev/tr7zw/entityculling/NMSCullingHelper)
+[log 5] Added class metadata for dev/tr7zw/entityculling/NMSCullingHelper to metadata cache
+[log 4] Skipping virtual target dev.tr7zw.entityculling.NMSCullingHelper for mixins.polyplus.json:compat.entityculling.MixinNMSCullingHelper from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: dev/tr7zw/entityculling/util/NMSCullingHelper :: java.lang.ClassNotFoundException: dev/tr7zw/entityculling/util/NMSCullingHelper
+[log 2] Error loading class: dev/tr7zw/entityculling/util/NMSCullingHelper (java.lang.ClassNotFoundException: dev/tr7zw/entityculling/util/NMSCullingHelper)
+[log 5] Added class metadata for dev/tr7zw/entityculling/util/NMSCullingHelper to metadata cache
+[log 4] Skipping virtual target dev.tr7zw.entityculling.util.NMSCullingHelper for mixins.polyplus.json:compat.entityculling.MixinNMSCullingHelper from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole :: java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole
+[log 2] Error loading class: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole (java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole)
+[log 5] Added class metadata for com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole to metadata cache
+[log 4] Skipping virtual target com.euphoriapatches.euphoria_patcher.integration.sodium.SodiumConsole for mixins.polyplus.json:compat.euphoria.MixinSodiumConsole from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole :: java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole
+[log 2] Error loading class: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole (java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole)
+[log 5] Added class metadata for com/euphoriapatches/euphoria_patcher/integration/SodiumConsole to metadata cache
+[log 4] Skipping virtual target com.euphoriapatches.euphoria_patcher.integration.SodiumConsole for mixins.polyplus.json:compat.euphoria.MixinSodiumConsole from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: org/polyfrost/evergreenhud/client/hud/media/MediaHud :: java.lang.ClassNotFoundException: org/polyfrost/evergreenhud/client/hud/media/MediaHud
+[log 2] Error loading class: org/polyfrost/evergreenhud/client/hud/media/MediaHud (java.lang.ClassNotFoundException: org/polyfrost/evergreenhud/client/hud/media/MediaHud)
+[log 5] Added class metadata for org/polyfrost/evergreenhud/client/hud/media/MediaHud to metadata cache
+[log 4] Skipping virtual target org.polyfrost.evergreenhud.client.hud.media.MediaHud for mixins.polyplus.json:compat.evergreenhud.MixinEvergreenMediaHud from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: net/irisshaders/iris/uniforms/CommonUniforms :: java.lang.ClassNotFoundException: net/irisshaders/iris/uniforms/CommonUniforms
+[log 2] Error loading class: net/irisshaders/iris/uniforms/CommonUniforms (java.lang.ClassNotFoundException: net/irisshaders/iris/uniforms/CommonUniforms)
+[log 5] Added class metadata for net/irisshaders/iris/uniforms/CommonUniforms to metadata cache
+[log 4] Skipping virtual target net.irisshaders.iris.uniforms.CommonUniforms for mixins.polyplus.json:compat.iris.MixinIrisCommonUniforms from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: net/irisshaders/iris/compat/dh/DHCompat :: java.lang.ClassNotFoundException: net/irisshaders/iris/compat/dh/DHCompat
+[log 2] Error loading class: net/irisshaders/iris/compat/dh/DHCompat (java.lang.ClassNotFoundException: net/irisshaders/iris/compat/dh/DHCompat)
+[log 5] Added class metadata for net/irisshaders/iris/compat/dh/DHCompat to metadata cache
+[log 4] Skipping virtual target net.irisshaders.iris.compat.dh.DHCompat for mixins.polyplus.json:compat.iris.MixinIrisDHCompat from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/IrisRenderingPipeline :: java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/IrisRenderingPipeline
+[log 2] Error loading class: net/irisshaders/iris/pipeline/IrisRenderingPipeline (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/IrisRenderingPipeline)
+[log 5] Added class metadata for net/irisshaders/iris/pipeline/IrisRenderingPipeline to metadata cache
+[log 4] Skipping virtual target net.irisshaders.iris.pipeline.IrisRenderingPipeline for mixins.polyplus.json:compat.iris.MixinIrisFinalPass from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/PipelineManager :: java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/PipelineManager
+[log 2] Error loading class: net/irisshaders/iris/pipeline/PipelineManager (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/PipelineManager)
+[log 5] Added class metadata for net/irisshaders/iris/pipeline/PipelineManager to metadata cache
+[log 4] Skipping virtual target net.irisshaders.iris.pipeline.PipelineManager for mixins.polyplus.json:compat.iris.MixinIrisPipelineManager from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/transform/TransformPatcher :: java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/transform/TransformPatcher
+[log 2] Error loading class: net/irisshaders/iris/pipeline/transform/TransformPatcher (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/transform/TransformPatcher)
+[log 5] Added class metadata for net/irisshaders/iris/pipeline/transform/TransformPatcher to metadata cache
+[log 4] Skipping virtual target net.irisshaders.iris.pipeline.transform.TransformPatcher for mixins.polyplus.json:compat.iris.MixinIrisTransformPatcher from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: dev/lambdaurora/lambdynlights/LambDynLights :: java.lang.ClassNotFoundException: dev/lambdaurora/lambdynlights/LambDynLights
+[log 2] Error loading class: dev/lambdaurora/lambdynlights/LambDynLights (java.lang.ClassNotFoundException: dev/lambdaurora/lambdynlights/LambDynLights)
+[log 5] Added class metadata for dev/lambdaurora/lambdynlights/LambDynLights to metadata cache
+[log 4] Skipping virtual target dev.lambdaurora.lambdynlights.LambDynLights for mixins.polyplus.json:compat.lambdynlights.MixinLambDynLights from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: dev/microcontrollers/mountopacity/hook/EntityHook :: java.lang.ClassNotFoundException: dev/microcontrollers/mountopacity/hook/EntityHook
+[log 2] Error loading class: dev/microcontrollers/mountopacity/hook/EntityHook (java.lang.ClassNotFoundException: dev/microcontrollers/mountopacity/hook/EntityHook)
+[log 5] Added class metadata for dev/microcontrollers/mountopacity/hook/EntityHook to metadata cache
+[log 4] Skipping virtual target dev.microcontrollers.mountopacity.hook.EntityHook for mixins.polyplus.json:compat.mountopacity.MixinEntityHook from mod polyplus
+[log 5] Catching java.lang.ClassNotFoundException: org/polyfrost/oneconfig/api/event/v1/EventManager :: java.lang.ClassNotFoundException: org/polyfrost/oneconfig/api/event/v1/EventManager
+[log 2] Error loading class: org/polyfrost/oneconfig/api/event/v1/EventManager (java.lang.ClassNotFoundException: org/polyfrost/oneconfig/api/event/v1/EventManager)
+[log 5] Added class metadata for org/polyfrost/oneconfig/api/event/v1/EventManager to metadata cache
+[log 1] @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 3] Instancing error handler class net.minecraft.client.web.mixin.WebMixin$Errors
+[FAILED] target=null mixin=org.polyfrost.polyplus.mixin.compat.oneconfig.MixinEventManager config=mixins.polyplus.json :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 2] Mixin prepare for mod polyplus failed preparing compat.oneconfig.MixinEventManager in mixins.polyplus.json: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 5] Added class metadata for net/minecraft/client/gui/screens/Screen to metadata cache
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[log 4] Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[log 4] Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[log 4] Mixing ServerSelectionListOnlineServerEntryMixin from fabric-mod-protocol-api-v1.client.mixins.json into net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry
+[log 5] Added class metadata for net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/components/ObjectSelectionList$Entry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/components/AbstractSelectionList$Entry to metadata cache
+[log 3] Instancing error handler class net.minecraft.client.web.mixin.WebMixin$Errors
+[log 0] Mixin apply for mod fabric-mod-protocol-api-v1 failed fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @ModifyArg annotation on markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase -> fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections -> modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multiplayer/ServerData$State; -> Parse ->  -> Validate Targets] :: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @ModifyArg annotation on markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase -> fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections -> modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multiplayer/ServerData$State; -> Parse ->  -> Validate Targets]
+[log 4] Mixing ServerSelectionListOnlineServerEntryMixin from fabric-mod-protocol-api-v1.client.mixins.json into net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=1 restored=[extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$0()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$1()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$2()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V]

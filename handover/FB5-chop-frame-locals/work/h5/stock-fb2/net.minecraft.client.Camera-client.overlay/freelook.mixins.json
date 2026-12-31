@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "package": "org.codeberg.chromatic.freelook.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "MixinCamera"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

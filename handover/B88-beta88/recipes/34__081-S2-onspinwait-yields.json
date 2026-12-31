@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S2-081-onspinwait-yields",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"yield()V\":de,\"onSpinWait()V\":dc",
+  "replacement": "\"yield()V\":de,\"onSpinWait()V\":de"
+ }
+]

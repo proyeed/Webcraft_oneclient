@@ -1,0 +1,76 @@
+Webcraft preview b93-33 (stage build) - what to test  [DRAFT]
+==============================================================
+
+DRAFT. This build is NOT delivered yet. It ships only after b93-32 has been
+tested. Files (check builds, not on the Desktop):
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\build\webcraft-v31-preview-b93-33s-lithium.html   (try this one first)
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\build\webcraft-v31-preview-b93-33s.html
+
+Load your 140 mods plus webcraft-awt-standins.jar as usual. Nobody has
+started this build in a browser yet. Keep the Webcraft tab in front while
+it starts; a background tab starts much slower.
+
+What is new since b93-32
+- Faster start: nested mod jars unpack in the fast (wasm) unzipper (645/646),
+  hooked-method listener lookups are reused (620), String.replace results
+  are remembered (633), 270 fewer re-weaves on a warm start (650), and the
+  weave cache is no longer thrown away by recipes that cannot change woven
+  classes (S35 cache key).
+- Mods: Fabric model-loading reload hooks (FB4), Fabric protocol-api and
+  Architectury break hooks (INJ1), Lithium/debugify/zfastnoise server mixins
+  (FB2), SectionCompiler/ParticleGroup/ClientLevel render mixins (FB3), and
+  Indigo/gizmo/block-tint hooks now wake as on a PC (710).
+- Online: mods' plain web requests (OneConfig sounds, CrashData, VanillaHUD)
+  now reach the internet (700). PolyPlus can use your own proxy (720/721).
+- Not in this build (needs the engine build): the engine-side halves of FB2
+  and FB3 (LivingEntity/ServerLevel/ChunkMap bodies, EntityRenderDispatcher
+  mod boats), FB5 and S34's mod-scan unzip fix.
+
+Please try
+1. Cold start and the loading-screen countdown: clear site data first
+   (empty storage), then open the Lithium file. Watch the loading box: under
+   the step text it should show "about M:SS left" and count down. Write down
+   the countdown shown at the start and the real time from opening the file
+   to the OneClient lobby. It should reach the lobby on WebGPU, with no
+   reload into WebGL2 and no "Resource reload failed".
+2. F5 timing: in the lobby press F5 and time again until the lobby is back.
+   Write both times down (cold and F5). F5 should be clearly faster than
+   cold, and faster than b93-32's F5.
+3. Settings after F5: click Settings; Options must open. Change FOV, GUI
+   scale and render distance. Press F5. After the game is back, check they
+   stayed. Right Shift must open OneConfig. (If the PolyPlus card "Where to
+   change this later" shows after F5, press "Got it" first.)
+4. Server: "All servers" -> "Direct connect" -> localhost:25599. Join and
+   stay 5 minutes. Break a few blocks, look at a boat or a mob, and note any
+   disconnect, crash, "Ticking entity" error, missing textures or sounds.
+5. PolyPlus proxy address (only after your Cloudflare Worker is set up, see
+   PX1-polyplus-proxy\SETUP.md): open the page once with
+   #px1=https://<your-worker>/?key=<your-key> at the end of the address.
+   The address bar should drop the #px1 part straight away. Console must
+   show "[PX1] proxy set to https://<your-worker>/ (key stored, not shown)"
+   and the key must never be printed. After Agree on the ToS card and a
+   Microsoft link, look for "[PX1] WebSocket wss://plus.polyfrost.org/websocket
+   -> 101 through the PX1 proxy" and no "Reconnecting to PolyPlus" loop.
+   After F5 the proxy should still be set (no need to add #px1 again).
+6. Repeat steps 1-4 with the plain file if you have time.
+
+Console lines to look for (F12 -> Console, type the tag in the filter box)
+- [CMP1] zip inflate / [CMP1] wasm inflate   once each
+- [S32] hooked-method wrapper                once per page or worker
+- [S33] String.replace(char,char)            once per page or worker
+- [CMP2] <plugin>: analyzed plugin matched   once per plugin; a line saying
+                                             "bytes differ" is a finding
+- [net] NET2 URLConnection GET ... -> HTTP 200   for OneConfig sounds;
+                                             count lines ending "[sync XHR]"
+- "Offline sandbox"                          should show 0 times
+- "fit Mojang's bodies" for Lithium no_air_counting / debugify / zfastnoise /
+  SectionCompiler / ParticleGroup / ClientLevel   should show 0 times
+- [S29], [S26], [S27], [S28]                 once each (as in b93-32)
+- [S3-leaf] SUSPEND                          0 times
+
+Notes (same as b93-32)
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not
+  come back after F5.
+- SmartSearch may print "Failed to load native libraries ... OnnxRuntime:
+  Unsupported arch:wasm". That is the mod's own fallback.
+- Without a Microsoft sign-in, PolyPlus friends/chat say "not signed in".

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "S5-160-hold-finds-nest-readers",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Bt(t,e){t=t+\".\"+e;if(!kt.has(t)){kt.add(t);var r,i,l=Ft(t),s=new Map;",
+  "replacement": "function S5ins(b){const at=[];let p=0;const n=b.length;while(p<n){at.push(p);const op=b[p];if(op===170||op===171){let q=p+1;q+=(4-q%4)%4;const r=(i)=>(b[i]<<24|b[i+1]<<16|b[i+2]<<8|b[i+3]);if(op===170){const lo=r(q+4),hi=r(q+8);p=q+12+4*(hi-lo+1)}else{const np=r(q+4);p=q+8+8*np}continue}if(op===196){p+=b[p+1]===132?6:4;continue}p+=op===16||op===18||op>=21&&op<=25||op>=54&&op<=58||op===169||op===188?2:op===17||op===19||op===20||op===132||op>=153&&op<=168||op>=178&&op<=184||op===187||op===189||op===192||op===193||op===198||op===199?3:op===197?4:op===185||op===186||op===200||op===201?5:1}return at}function S5r(key){const dot=key.lastIndexOf(\".\"),cn=key.slice(0,dot),fn=key.slice(dot+1),d=cn.indexOf(\"$\"),top=d<0?cn:cn.slice(0,d),out=[];for(const[nm,ci]of $){if(nm!==top&&!nm.startsWith(top+\"$\")||Y(ci))continue;let c=null;try{c=yt(ci)}catch(x){continue}if(!c||!c.cp||!c.methodDefs)continue;for(const k of Object.keys(c.methodDefs)){const md=c.methodDefs[k];if(!md||!md.code||!md.code.bytes)continue;const b=md.code.bytes,at=S5ins(b);for(let i=0;i<at.length;i++){const op=b[at[i]];if(op!==180&&op!==178)continue;const ref=c.cp[b[at[i]+1]<<8|b[at[i]+2]];if(ref&&ref.owner===cn&&ref.name===fn){out.push(nm+\".\"+k);break}}}}if(out.length&&\"undefined\"!=typeof console&&console.info)console.info(\"[S5-160] \"+key+\" is kept here; readers in its nest: \"+out.join(\", \"));return out.length?out:void 0}function Bt(t,e){t=t+\".\"+e;if(!kt.has(t)){kt.add(t);var r,i,l=Ft(t)||S5r(t),s=new Map;",
+  "count": 1
+ },
+ {
+  "id": "S5-160-no-setter-keeps-value",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"L\"!==a||null!==o||null===l||ct(t))return{get:",
+  "replacement": "if(\"L\"!==a||null!==o||ct(t))return{get:",
+  "count": 1
+ },
+ {
+  "id": "S5-160-no-setter-holds",
+  "target": "jvm:js_translator.js",
+  "anchor": "set(t){if(Rt(t)){let e=!1;try{l.f(l.lo,this.__e,null===s?t:s(t)),e=!0}catch(e){}if(!e)return Object.defineProperty(this,a,{value:t,writable:!0,configurable:!0,enumerable:!1}),void Bt(n,r)}else try{",
+  "replacement": "set(t){if(null===l||Rt(t)){let e=!1;if(null!==l)try{l.f(l.lo,this.__e,null===s?t:s(t)),e=!0}catch(e){}if(!e)return Object.defineProperty(this,a,{value:t,writable:!0,configurable:!0,enumerable:!1}),void Bt(n,r)}else try{",
+  "count": 1
+ }
+]

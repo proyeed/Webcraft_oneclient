@@ -1,0 +1,17 @@
+﻿S3 ready: compiled background calls by receiver class + parent-config Mixin reuse (04:40 PST Dec 26)
+
+Recipes (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes3\), add AFTER S1 (010-040) and S2 (050-081) in this order:
+  100-S3-compiled-calls-by-receiver.json  (3 entries; requires S2's 060 applied first, it replaces 060's rule)
+  110-S3-mixin-reuse-parent-configs.json  (1 entry)
+Reasons for each: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\tools\mkrecipes2.py (S3 section).
+Build script on the newest combined set (A4 all24 + Polydium C6): C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\s3-build.py
+  (pinned inputs: ...\webcraft-S1\pinned3\). Test build: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\S1-c2.html
+
+Checks:
+- Suspension test mod C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\s3test\s3test.jar: [S3TEST] PASS with 100
+  (Future.join / contended lock / Object.wait reached through virtual calls on a background thread, exact results),
+  0 "[S3-leaf] SUSPEND" lines. Harness field s3_violations counts those lines in 140-jar runs: 0 in every run.
+- 140 jars unthrottled: records 96/42/4, 456 left-out lines, unchanged by 100 and 110. Warm Mixin reuse client 817 -> 933/1290,
+  server 381 -> 475/578 with 110.
+- Unthrottled warm, one run each (other tasks loaded the machine): c1 (100) menu 125.5 s; c2 (100+110) usable 188.3 s, menu 114.6 s.
+- 4x medians: see HANDOVER.md (t4c0 vs t4c2).

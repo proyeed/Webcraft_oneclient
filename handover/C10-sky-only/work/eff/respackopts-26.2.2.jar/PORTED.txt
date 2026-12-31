@@ -1,0 +1,7 @@
+dev/jfronny/respackopts/mixin/CompositePackResourcesAccessor.class	20-B4.json	Respackopts: CompositePackResourcesAccessor reads 26.3 OverlayedPackResources.primaryPackMetadataResources
+dev/jfronny/respackopts/mixin/GlslPreprocessorMixin.class	30-X4.json	Respackopts: shader option #defines replace "//include respackopts:config_supplier" in every shader program and include 26.3 ShaderManager reads (loadShader, loadInclude, listAllIncludes; 26.2 GlslPreprocessor is gone)
+dev/jfronny/respackopts/mixin/LanguageManagerMixin.class	20-B4.json	Respackopts: LanguageManagerMixin appends translations where 26.3 injects the new ClientLanguage
+dev/jfronny/respackopts/mixin/PackRepositoryMixin.class	20-B4.json	Respackopts: PackRepositoryMixin (v29 Pack.open port + 26.3 primary pack accessor)
+dev/jfronny/respackopts/mixin/cachetag/CompositePackResourcesMixin.class	20-B4.json	Respackopts: cache tag mixin shadows 26.3 OverlayedPackResources.primaryPackMetadataResources
+dev/jfronny/respackopts/mixin/cachetag/VanillaPackResourcesMixin.class	20-B4.json	Respackopts: vanilla cache tag from the 26.3 VanillaPackResources.fullResources paths
+dev/jfronny/respackopts/util/FallbackI18n.class	000-v29-ports-nopolydium.json	26.3 Pack.open() stream: respackopts FallbackI18n

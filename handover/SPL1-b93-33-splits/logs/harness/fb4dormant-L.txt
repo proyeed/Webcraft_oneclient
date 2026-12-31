@@ -1,0 +1,35 @@
+﻿cmd: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\fb4\fb4dormant.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\jvm_js_translator.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB4-modelmanager-port\work\h\ModelManager-client-base-out.class C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB4-modelmanager-port\work\h\ModelManager-client-good-out.class [--mutant]
+translator: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\jvm_js_translator.js
+r625 replacement (web263Reload rule) count: 1  anchor (old reload rule) count: 0
+Ra rows: 72  model_loading rows: 8
+Ra[reload] = absent  Wa: false
+Ra[web263Reload] = {"g":"model_loading","m":["fabric-model-loading-api-v1"]}  Wa: false
+Pa[ModelManager] = {"g":"model_loading","m":["fabric-model-loading-api-v1"]}
+base (fallback) reload: Ga handler calls=7 rule=none -> always woven
+good (FB4)      reload: Ga handler calls=1 rule=none -> always woven
+good (FB4)      web263Reload: Ga handler calls=6 rule="model_loading" -> PARKED (woken with model_loading)
+PASS base reload scan=7 (Java copy: calls=7)
+PASS good reload scan=1 (Java copy: calls=1)
+PASS good web263Reload scan=6 (Java copy: calls=6)
+PASS good reload always woven (no rule)
+PASS good web263Reload parked with model_loading
+fb4dormant: 5 pass, 0 fail
+exit 0
+--- control: same run with recipe 625 reverted in memory (--mutant), must FAIL
+translator: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\jvm_js_translator.js
+r625 replacement (web263Reload rule) count: 1  anchor (old reload rule) count: 0
+MUTANT: 625 reverted in memory -> replacement 0 anchor 1
+Ra rows: 72  model_loading rows: 8
+Ra[reload] = {"g":"model_loading","m":["fabric-model-loading-api-v1"]}  Wa: false
+Ra[web263Reload] = absent  Wa: false
+Pa[ModelManager] = {"g":"model_loading","m":["fabric-model-loading-api-v1"]}
+base (fallback) reload: Ga handler calls=7 rule="model_loading" -> PARKED (woken with model_loading)
+good (FB4)      reload: Ga handler calls=1 rule="model_loading" -> PARKED (woken with model_loading)
+good (FB4)      web263Reload: Ga handler calls=6 rule=none -> always woven
+PASS base reload scan=7 (Java copy: calls=7)
+PASS good reload scan=1 (Java copy: calls=1)
+PASS good web263Reload scan=6 (Java copy: calls=6)
+FAIL good reload always woven (no rule)
+FAIL good web263Reload parked with model_loading
+fb4dormant: 3 pass, 2 fail
+exit 1

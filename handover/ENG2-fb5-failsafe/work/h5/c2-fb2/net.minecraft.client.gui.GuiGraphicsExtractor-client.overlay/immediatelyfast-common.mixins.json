@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "net.raphimc.immediatelyfast.injection.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "map_atlas_generation.MixinGuiGraphicsExtractor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

@@ -1,0 +1,1 @@
+str GameRenderer;setPostEffect(Lnet/minecraft/resources/Identifier;)V GameRenderer;setSpectatedEntityPostEffect(Lnet/minecraft/resources/Identifier;)V

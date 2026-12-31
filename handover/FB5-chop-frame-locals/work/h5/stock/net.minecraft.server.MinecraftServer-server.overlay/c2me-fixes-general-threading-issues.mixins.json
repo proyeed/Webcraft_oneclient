@@ -1,0 +1,9 @@
+{
+ "parent": "c2me.mixins.json",
+ "required": true,
+ "package": "com.ishland.c2me.fixes.general.threading_issues.mixin",
+ "mixins": [
+  "asynccatchers.MixinMinecraftServer",
+  "shutdown.MixinMinecraftServer"
+ ]
+}

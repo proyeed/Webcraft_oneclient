@@ -1,0 +1,26 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "alloc.chunk_random.ServerLevelMixin",
+  "entity.inactive_navigations.ServerLevelMixin",
+  "minimal_nonvanilla.spawning.ServerLevelAccessor",
+  "util.accessors.ServerLevelAccessor",
+  "util.entity_movement_tracking.ServerLevelAccessor",
+  "world.block_entity_ticking.sleeping.ServerLevelMixin",
+  "world.chunk_ticking.precipitation.ServerLevelMixin",
+  "world.chunk_ticking.random_block_ticking.ServerLevelMixin",
+  "world.explosions.block_raycast.skip_air.no_air_counting.ServerLevelMixin"
+ ],
+ "client": []
+}

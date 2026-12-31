@@ -1,0 +1,2 @@
+replcall com/mojang/blaze3d/pipeline/RenderPipeline getFragmentShader ()Lnet/minecraft/resources/Identifier; invokevirtual:com/mojang/blaze3d/pipeline/RenderPipeline:getShaders:()Ljava/util/Map;,getstatic:com/mojang/blaze3d/shaders/ShaderType:FRAGMENT:Lcom/mojang/blaze3d/shaders/ShaderType;,invokeinterface:java/util/Map:get:(Ljava/lang/Object;)Ljava/lang/Object;,checkcast:net/minecraft/resources/Identifier
+require 1

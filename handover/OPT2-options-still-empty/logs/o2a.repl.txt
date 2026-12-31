@@ -1,0 +1,46 @@
+click:499,418
+sleep:8
+shot:a1
+click:142,547
+sleep:8
+shot:a2
+click:574,646
+sleep:5
+shot:lobby
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\OPT2-options-still-empty\tools\probe-screen.js
+sleep:20
+click:800,20
+sleep:6
+shot:set1
+click:420,77
+sleep:3
+shot:set2
+click:341,249
+sleep:6
+shot:set3
+click:659,229
+sleep:4
+click:575,501
+sleep:3
+shot:set4
+click:530,250
+sleep:3
+shot:set5
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\OPT2-options-still-empty\tools\probe-options.js
+click:579,663
+sleep:4
+key:Escape
+sleep:40
+shot:set6
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\OPT2-options-still-empty\tools\probe-options.js
+eval:(()=>{const v=localStorage.getItem('mc:/options.txt')||'';const L=v.split('\n');return {len:v.length,lines:L.length,empty:L.filter(l=>/:\s*$/.test(l)).length,sample:L.filter(l=>/^(fov|guiScale|renderDistance|simulationDistance|maxFps|ao|enableVsync|graphicsMode|lang|version):/.test(l))}})()
+eval:(()=>{window.__o2=window.__o2||[];window.__o2.push(localStorage.getItem('mc:/options.txt')||'');console.info('[OPT2-raw] '+JSON.stringify(localStorage.getItem('mc:/options.txt')||''));return 'dumped'})()
+reload
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\OPT2-options-still-empty\tools\probe-ready.js:900
+startup:reload
+sleep:20
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\OPT2-options-still-empty\tools\probe-options.js
+eval:(()=>{const v=localStorage.getItem('mc:/options.txt')||'';const L=v.split('\n');return {len:v.length,lines:L.length,empty:L.filter(l=>/:\s*$/.test(l)).length,sample:L.filter(l=>/^(fov|guiScale|renderDistance|simulationDistance|maxFps|ao|enableVsync|graphicsMode|lang|version):/.test(l))}})()
+eval:(()=>{window.__o2=window.__o2||[];window.__o2.push(localStorage.getItem('mc:/options.txt')||'');console.info('[OPT2-raw] '+JSON.stringify(localStorage.getItem('mc:/options.txt')||''));return 'dumped'})()
+shot:f5
+end

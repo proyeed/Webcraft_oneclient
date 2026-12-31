@@ -1,0 +1,39 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 2] Error loading class: com/seibel/distanthorizons/core/api/internal/ClientApi (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/ClientApi)
+[log 2] Error loading class: com/seibel/distanthorizons/core/world/DhClientWorld (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientWorld)
+[log 2] Error loading class: com/seibel/distanthorizons/core/world/DhClientServerWorld (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/world/DhClientServerWorld)
+[log 2] Error loading class: com/seibel/distanthorizons/core/api/internal/SharedApi (java.lang.ClassNotFoundException: com/seibel/distanthorizons/core/api/internal/SharedApi)
+[log 2] Error loading class: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon (java.lang.ClassNotFoundException: com/seibel/distanthorizons/common/commonMixins/MixinVanillaFogCommon)
+[log 2] Error loading class: me/shedaniel/autoconfig/serializer/GsonConfigSerializer (java.lang.ClassNotFoundException: me/shedaniel/autoconfig/serializer/GsonConfigSerializer)
+[log 2] Error loading class: dynamic_fps/impl/DynamicFPSMod (java.lang.ClassNotFoundException: dynamic_fps/impl/DynamicFPSMod)
+[log 2] Error loading class: gg/essential/partnermod/EssentialPartner (java.lang.ClassNotFoundException: gg/essential/partnermod/EssentialPartner)
+[log 2] Error loading class: gg/essential/partnermod/modal/ModalManager (java.lang.ClassNotFoundException: gg/essential/partnermod/modal/ModalManager)
+[log 2] Error loading class: gg/essential/partnermod/PartnerModConfig (java.lang.ClassNotFoundException: gg/essential/partnermod/PartnerModConfig)
+[log 2] Error loading class: dev/tr7zw/entityculling/NMSCullingHelper (java.lang.ClassNotFoundException: dev/tr7zw/entityculling/NMSCullingHelper)
+[log 2] Error loading class: dev/tr7zw/entityculling/util/NMSCullingHelper (java.lang.ClassNotFoundException: dev/tr7zw/entityculling/util/NMSCullingHelper)
+[log 2] Error loading class: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole (java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/sodium/SodiumConsole)
+[log 2] Error loading class: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole (java.lang.ClassNotFoundException: com/euphoriapatches/euphoria_patcher/integration/SodiumConsole)
+[log 2] Error loading class: org/polyfrost/evergreenhud/client/hud/media/MediaHud (java.lang.ClassNotFoundException: org/polyfrost/evergreenhud/client/hud/media/MediaHud)
+[log 2] Error loading class: net/irisshaders/iris/uniforms/CommonUniforms (java.lang.ClassNotFoundException: net/irisshaders/iris/uniforms/CommonUniforms)
+[log 2] Error loading class: net/irisshaders/iris/compat/dh/DHCompat (java.lang.ClassNotFoundException: net/irisshaders/iris/compat/dh/DHCompat)
+[log 2] Error loading class: net/irisshaders/iris/pipeline/IrisRenderingPipeline (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/IrisRenderingPipeline)
+[log 2] Error loading class: net/irisshaders/iris/pipeline/PipelineManager (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/PipelineManager)
+[log 2] Error loading class: net/irisshaders/iris/pipeline/transform/TransformPatcher (java.lang.ClassNotFoundException: net/irisshaders/iris/pipeline/transform/TransformPatcher)
+[log 2] Error loading class: dev/lambdaurora/lambdynlights/LambDynLights (java.lang.ClassNotFoundException: dev/lambdaurora/lambdynlights/LambDynLights)
+[log 2] Error loading class: dev/microcontrollers/mountopacity/hook/EntityHook (java.lang.ClassNotFoundException: dev/microcontrollers/mountopacity/hook/EntityHook)
+[log 2] Error loading class: org/polyfrost/oneconfig/api/event/v1/EventManager (java.lang.ClassNotFoundException: org/polyfrost/oneconfig/api/event/v1/EventManager)
+[log 1] @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 3] Instancing error handler class net.minecraft.client.web.mixin.WebMixin$Errors
+[FAILED] target=null mixin=org.polyfrost.polyplus.mixin.compat.oneconfig.MixinEventManager config=mixins.polyplus.json :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 2] Mixin prepare for mod polyplus failed preparing compat.oneconfig.MixinEventManager in mixins.polyplus.json: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Mixin target org.polyfrost.oneconfig.api.event.v1.EventManager was not found mixins.polyplus.json:compat.oneconfig.MixinEventManager from mod polyplus
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=1 restored=null

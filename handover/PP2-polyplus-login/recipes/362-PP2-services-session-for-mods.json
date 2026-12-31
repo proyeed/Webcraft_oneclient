@@ -1,0 +1,10 @@
+[
+ {
+  "id": "PP2-362-services-session",
+  "target": "jvm:js_translator.js",
+  "why": "PP2: mods' Services.sessionService() gets the bridge's session service (recipe 361) instead of 'is not for mods'",
+  "anchor": "break}}Xa(\"com/mojang/blaze3d/platform/TextureUtil\"",
+  "replacement": "break}}(function(pp2Fn){Xa(\"net/minecraft/server/Services\",\"sessionService()Lcom/mojang/authlib/minecraft/SessionService;\",pp2Fn),Xa(\"net/minecraft/server/Services\",\"sessionService()Lcom/mojang/authlib/minecraft/MinecraftSessionService;\",pp2Fn)})(function(e){if(\"function\"!=typeof e._pp2SessionService)throw e.makeException(lc+\"SecurityException\",\"net/minecraft/server/Services.sessionService is not for mods\");return e._pp2SessionService()});Xa(\"com/mojang/blaze3d/platform/TextureUtil\"",
+  "count": 1
+ }
+]

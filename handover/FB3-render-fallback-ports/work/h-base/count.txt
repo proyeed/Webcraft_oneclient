@@ -1,0 +1,105 @@
+== EntityRenderDispatcher ( base )
+   APPLIED     fabric-rendering-v1 EntityRenderDispatcherMixin.createArmorRenderers @Inject method=onResourceManagerReload  <- onResourceManagerReload
+   APPLIED     entity_model_features MixinEntityRenderDispatcher.emf$endOfRender @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     entity_model_features MixinEntityRenderDispatcher.postSubmitTweaks @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     entity_model_features MixinEntityRenderDispatcher.preShadow @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     entity_model_features MixinEntityRenderDispatcher.postShadow @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     entity_texture_features MixinEntityRenderDispatcher.etf$grabContext @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     entity_texture_features MixinEntityRenderDispatcher.etf$clearContext @Inject method=submit  <- submit$mixinextras$wrapped$40
+   APPLIED     modernfix EntityRenderDispatcherMixin.checkNullnessFromEntity @Inject method=getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/  <- getRenderer
+   APPLIED     modernfix EntityRenderDispatcherMixin.checkNullnessFromState @Inject method=getRenderer(Lnet/minecraft/client/renderer/entity/state/EntityRenderSt  <- getRenderer
+   APPLIED     modernfix EntityRenderDispatcherMixin.setRendererField @Redirect method=onResourceManagerReload  <- onResourceManagerReload
+   APPLIED     mountopacity EntityRenderDispatcherMixin.setEntityOpacity @WrapMethod method=submit  <- submit
+   APPLIED     polydium MixinEntityRendererCache.polydium$cachedRenderer @WrapOperation method=web263GetOrRefreshRenderer(Lnet/minecraft/world/entity/EntityType;)Lne  <- web263GetOrRefreshRenderer
+   APPLIED     polydium MixinEntityRendererCache.polydium$cachedStateRenderer @WrapOperation method=web263GetOrRefreshRenderer(Lnet/minecraft/world/entity/EntityType;)Lne  <- web263GetOrRefreshRenderer
+   APPLIED     polydium MixinEntityRendererCache.polydium$clearTypeCaches @Inject method=onResourceManagerReload  <- onResourceManagerReload
+   APPLIED     polytone EntityRendererDispatcherMixin.polytone$onSubmit @Inject method=submit  <- submit$mixinextras$wrapped$40
+  handlers applied: 15 / 15
+  PORT CHECK onResourceManagerReload( MISSING WEB263_LAZY,web263DeferredManager,web263LoadRenderers (WEB263_LAZY, web263DeferredManager, web263LoadRenderers)
+  PORT CHECK web263LoadRenderers( ok (webDynamicEntityRenderersHook, web263LastContext, createEntityRenderers)
+  PORT CHECK web263GetOrRefreshRenderer( ok (webDynamicEntityRenderersHook)
+== SectionCompiler ( base )
+   APPLIED     fabric-renderer-api-v1 SectionCompilerMixin.beforeLoopCompile @Inject method=compile  <- compile
+   APPLIED     fabric-renderer-api-v1 SectionCompilerMixin.tesselateBlockProxy @Redirect method=compile  <- compile
+   APPLIED     modernfix RebuildTaskMixin.fastBetweenClosed @Redirect method=compile  <- compile
+   APPLIED     obe SectionCompilerMixin.obe$getBlockEntity @ModifyExpressionValue method=web263Compile  <- web263Compile
+   APPLIED     obe SectionCompilerMixin.obe$getRenderShape @WrapOperation method=web263Compile  <- web263Compile
+   APPLIED     obe SectionCompilerMixin.obe$wrapRenderModel @WrapOperation method=web263Compile  <- web263Compile
+   APPLIED     polydium MixinEnclosedFluid.polydium$skipEnclosedFluid @WrapWithCondition method=web263Compile  <- web263Compile
+  handlers applied: 7 / 7
+  PORT CHECK compile( MISSING ShaderBlockIds.active,web263Compile (ShaderBlockIds.active, web263Compile)
+  PORT CHECK web263Compile( ok (ShaderBlockIds.bitsFor, web263SortTranslucent, BlockModelLighter.clearCache)
+  PORT CHECK lambda$web263Compile$0( ok (addAnimatedSprite)
+== ParticleGroup ( base )
+   APPLIED     lambdynlights ParticleGroupMixin.lambdynlights$onTick @Inject method=tickParticle  <- tickParticle
+   APPLIED     particle_core ParticleGroupBrightnessTickMixin.particle_core_tickParticleLightUpdates @WrapOperation method=tickParticle  <- tickParticle
+   APPLIED     particle_core ParticleGroupCachedPosMixin.particle_core_tickParticlePositions @WrapOperation method=tickParticle  <- tickParticle
+   APPLIED     particle_core ParticleGroupCountMixin.particle_core_modifyParticleMaxCount @ModifyConstant method=<init>  <- <init>
+   APPLIED     polydium MixinParticleTickCycle.polydium$cycleQueue @WrapOperation method=tickParticles  <- tickParticles
+   APPLIED     polydium MixinParticleGroupVanillaOnly.polydium$flagModded @Inject method=add  <- add
+   APPLIED     polytone ParticleGroupMixin.polytone$increaseEvictingQueueSize @ModifyArg method=<init>  <- <init>
+   MERGED-ONLY polytone ParticleGroupMixin.polytone$increaseParticleLimit @ModifyConstant method=add  <- 
+   MERGED-ONLY polytone ParticleGroupMixin.polytone$increaseParticleBand @ModifyConstant method=add  <- 
+  handlers applied: 7 / 9
+  PORT CHECK ParticleGroup(net.minecraft.client.particle.ParticleEngine) MISSING WEB263_LOW_MEM (WEB263_LOW_MEM)
+  PORT CHECK add( ok (WEB263_MAX_PARTICLES, WEB263_RESERVOIR_START)
+== ClientLevel ( base )
+   APPLIED     fabric-lifecycle-events-v1 ClientLevelMixin.startLevelTick @Inject method=tickEntities  <- tickEntities
+   APPLIED     fabric-lifecycle-events-v1 ClientLevelMixin.endLevelTick @Inject method=tick  <- tick
+   APPLIED     fabric-rendering-v1 ClientLevelMixin.onResetChunkColor @Inject method=onChunkLoaded(Lnet/minecraft/world/level/ChunkPos;)V  <- onChunkLoaded
+   APPLIED     fabric-rendering-v1 ClientLevelMixin.onReloadColor @Inject method=clearTintCaches()V  <- clearTintCaches
+   APPLIED     fabric-rendering-v1 ClientLevelMixin.modifyNullCache @ModifyExpressionValue method=getBlockTint(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/C  <- getBlockTint
+   APPLIED     oneconfig Mixin_WorldLoadEvent.worldLoadCallback @Inject method=<init>  <- <init>
+   APPLIED     architectury MixinClientLevel.construct @Inject method=<init>  <- <init>
+   APPLIED     architectury MixinClientLevel.addEntity @Inject method=addEntity  <- addEntity
+   APPLIED     collective ClientLevelMixin.ClientLevelMixin_init @Inject method=<init>(Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/min  <- <init>
+   APPLIED     entity_sound_features MixinClientLevel.esf$discoverEntity @Inject method=playSound  <- playSound
+   APPLIED     entity_sound_features MixinClientLevel.esf$clearEntity @Inject method=playSound  <- playSound
+   APPLIED     entityculling ClientWorldMixin.tickEntity @Inject method=tickNonPassenger  <- tickNonPassenger
+   APPLIED     lambdynlights ClientLevelMixin.lambdynlights$onStartWorldTick @Inject method=tickEntities  <- tickEntities
+   APPLIED     lambdynlights ClientLevelMixin.lambdynlights$onEndWorldTick @Inject method=tickEntities  <- tickEntities
+   APPLIED     lambdynlights ClientLevelMixin.lambdynlights$onTickNonPassenger @Inject method=tickNonPassenger  <- tickNonPassenger
+   APPLIED     lambdynlights ClientLevelMixin.lambdynlights$onTickPassenger @Inject method=tickPassenger  <- tickPassenger
+   APPLIED     lambdynlights ClientLevelMixin.lambdynlights$onFinishRemovingEntity @Inject method=removeEntity(ILnet/minecraft/world/entity/Entity$RemovalReason;)V  <- removeEntity
+   APPLIED     lithium ClientLevelMixin.evaluateChanceEarly @Redirect method=doAnimateTick  <- doAnimateTick
+   APPLIED     overflowanimations MixinClientLevel_VoidParticles.overflowanimations$voidParticles @WrapOperation method=doAnimateTick  <- doAnimateTick
+   APPLIED     overflowanimations MixinClientLevel_DontTickSkyBrightness.overflowanimations$disableBrightnessUpdate @WrapWithCondition method=tick  <- tick
+   APPLIED     overflowparticles Mixin_CancelBreakingParticles.overflowparticles$cancelBlockDestroy @Inject method=addDestroyBlockEffect  <- addDestroyBlockEffect
+   APPLIED     overflowparticles Mixin_CancelDiggingParticles.overflowparticles$cancelBlockHit @Inject method=addBreakingParticles(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/  <- addBreakingParticles
+   APPLIED     overflowparticles Mixin_CustomParticleSpawner.overflowparticles$useCustomSpawner @Inject method=addParticle(Lnet/minecraft/core/particles/ParticleOptions;ZZDDDDDD)V  <- addParticle
+   APPLIED     overflowparticles Mixin_CustomParticleSpawner.overflowparticles$useCustomSpawnerNoRange @Inject method=addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V  <- addParticle
+   APPLIED     particle_core ClientLevelDecreaseMixin.particle_core_reduceParticleSpawnType @WrapOperation method=calculateParticleLevel  <- calculateParticleLevel
+   APPLIED     polydium MixinParticleCollisionReachChunk.polydium$invalidateSections @Inject method=unload  <- unload
+   APPLIED     polydium MixinPrecipitationCache.polydium$cachedBiome @WrapOperation method=getPrecipitationAt  <- getPrecipitationAt
+   APPLIED     polydium MixinPrecipitationCache.polydium$cachedPrecipitation @WrapOperation method=getPrecipitationAt  <- getPrecipitationAt
+   APPLIED     polydium MixinAnimateTickFluid.polydium$fluidFromState @WrapOperation method=doAnimateTick  <- doAnimateTick
+   APPLIED     polydium MixinBlockEntityLightCacheLevel.polydium$newLevel @Inject method=<init>  <- <init>
+   APPLIED     polydium MixinBlockEntityLightCacheLevel.polydium$lightDataReceived @Inject method=setSectionDirtyWithNeighbors  <- setSectionDirtyWithNeighbors
+   APPLIED     polydium MixinBlockEntityLightCacheLevel.polydium$chunkLightEnabled @Inject method=setSectionRangeDirty  <- setSectionRangeDirty
+   APPLIED     polydium MixinClientLightBudgetFlush.polydium$flushLightForBreak @Inject method=addDestroyBlockEffect  <- addDestroyBlockEffect
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$playOnClientThread @Inject method=playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/soun  <- playLocalSound
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$playEntityOnClientThread @Inject method=playLocalSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/sound  <- playLocalSound
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$playPlayerOnClientThread @Inject method=playPlayerSound  <- playPlayerSound
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$playSeededEntityOnClientThread @Inject method=playSeededSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/worl  <- playSeededSound
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$playSeededOnClientThread @Inject method=playSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/So  <- playSound
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$addOnClientThread @Inject method=addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V  <- addParticle
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$addFlagsOnClientThread @Inject method=addParticle(Lnet/minecraft/core/particles/ParticleOptions;ZZDDDDDD)V  <- addParticle
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$addAlwaysVisibleOnClientThread @Inject method=addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions  <- addAlwaysVisibleParticle
+   APPLIED     polydium MixinParticleSoundClientThread.polydium$addAlwaysVisibleFlagOnClientThread @Inject method=addAlwaysVisibleParticle(Lnet/minecraft/core/particles/ParticleOptions  <- addAlwaysVisibleParticle
+   APPLIED     polyhitbox BlockCacheMixin.polyhitbox$blockChanged @Inject method=setBlocksDirty  <- setBlocksDirty
+   APPLIED     polyhitbox BlockCacheMixin.polyhitbox$chunkLoaded @Inject method=onChunkLoaded  <- onChunkLoaded
+   APPLIED     polyhitbox BlockCacheMixin.polyhitbox$chunkUnloaded @Inject method=unload  <- unload
+   APPLIED     polytime Mixin_ClientLevel.polytime$scopeAnimateTick @WrapMethod method=animateTick  <- animateTick
+   APPLIED     polytone ClientLevelFabricMixin.clearTintCaches @Inject method=clearTintCaches  <- clearTintCaches
+   APPLIED     polytone ClientLevelMixin.polytone$extraParticles @WrapOperation method=doAnimateTick  <- doAnimateTick
+   APPLIED     polytone ClientLevelMixin.polytone$addExtraDestroyParticles @Inject method=addDestroyBlockEffect  <- addDestroyBlockEffect
+   APPLIED     polytone ClientLevelMixin.polytone$addExtraBreakingParticles @Inject method=addBreakingBlockEffects  <- addBreakingBlockEffects
+   APPLIED     polytone ClientLevelMixin.polytone$modifySkyLightSampler @ModifyExpressionValue method=addEnvironmentAttributeLayers  <- addEnvironmentAttributeLayers
+   APPLIED     polytone ColorResolverMixin.polytone$makeCachesForColormaps @Inject method=getBlockTint  <- getBlockTint
+   APPLIED     polytone ColorResolverMixin.polytone$resetCustomColorResolvers @Inject method=clearTintCaches  <- clearTintCaches
+   APPLIED     polyweather Mixin_AllowWeatherEverywhere.changeWeather @ModifyReturnValue method=getPrecipitationAt  <- getPrecipitationAt
+   APPLIED     polyweather Mixin_CancelGroundParticles.cancelGroundParticles @Inject method=tickWeatherEffects  <- tickWeatherEffects
+   APPLIED     polyweather Mixin_WeatherSound.modifyPrecipitationSoundStrength @WrapOperation method=tickWeatherEffects  <- tickWeatherEffects
+   APPLIED     tcdcommons MixinClientLevel.onInit @Inject method=<init>  <- <init>
+  handlers applied: 57 / 57
+  PORT CHECK doAnimateTick( MISSING LevelChunkSection.getBlockState,web263AmbientParticlesFromSection,isOutsideBuildHeight (LevelChunkSection.getBlockState, web263AmbientParticlesFromSection, isOutsideBuildHeight)

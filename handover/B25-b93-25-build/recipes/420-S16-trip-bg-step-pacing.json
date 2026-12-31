@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S16-420-trip-bg-step-pacing",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(!n._bgActiveFiber&&!n._bgSteppingFromMain&&!n._bgSteppingInSpin&&n.hasBackgroundWork()){var s=kc.nowMs()-t;n._bgSteppingInSpin=!0;",
+  "replacement": "var __s16n=kc.nowMs(),__s16s=__s16n-t;if(!n._bgActiveFiber&&!n._bgSteppingFromMain&&!n._bgSteppingInSpin&&(2<=__s16s||16<=__s16n-(n.__s16last||0)||(n.__s16skip=(n.__s16skip||0)+1,1===n.__s16skip&&console.info(\"[S16] background threads are stepped from short main-thread loops at most once per 16 ms (a loop running 2 ms or more steps them as before)\"),!1))&&n.hasBackgroundWork()){n.__s16last=__s16n;var s=__s16s;n._bgSteppingInSpin=!0;"
+ }
+]

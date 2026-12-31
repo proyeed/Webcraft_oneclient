@@ -1,0 +1,2 @@
+callins net/minecraft/client/renderer/fog/environment/FogEnvironment getBaseColor (Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/Camera;IF)I (Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/Camera;IF)Lorg/joml/Vector3fc; invokestatic:net/minecraft/util/ARGB:colorFromVector3f:(Lorg/joml/Vector3fc;)I after
+require 1

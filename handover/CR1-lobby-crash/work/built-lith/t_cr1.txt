@@ -1,0 +1,42 @@
+ok   start line printed
+ok   no crash warning on a first start
+ok   console.log passes through (same args, same return)
+ok   lines reach IndexedDB store a
+ok   redacted: abcdefghijklmnopqr
+ok   redacted: SflKxwRJSMeKKF2QT4
+ok   redacted: secretvalue123456
+ok   redacted: abcdefghijklmnopqr
+ok   redacted: M.C507_BAY
+ok   redacted: 0.AAAAabcdefghijkl
+ok   redacted: 1234567890;eyJ
+ok   redacted: EwB4A8l6BAAUxxxx
+ok   redacted: rejected Bearer ab
+ok   redaction keeps normal lines
+ok   uncaught error recorded
+ok   unhandled rejection recorded
+ok   context loss logged with reason and step
+ok   WebGL wrapper passes return value
+ok   5 s sample printed when heap > 80%
+ok   sample has GL counters and uploads
+ok   ring holds exactly 20000 lines
+ok   ring keeps the newest lines in order
+ok   pending lines capped at 4000 (drops counted)
+ok   crash detected on the next start
+ok   crash line names time, step and heap
+ok   session two writes to the other store
+ok   red button shown
+ok   previous log downloads as a .log file
+ok   downloaded log has session one's last line and a header
+ok   downloaded log has no secrets
+ok   WebGPU device.lost logged with reason
+ok   pagehide marks a clean exit
+ok   instanceof WebAssembly.Memory still true
+ok   sample counts WebAssembly memory (10 MB + 2 MB)
+ok   no crash warning after a clean exit
+ok   ?crashlog downloads the previous session's log
+ok   session three went back to store a
+marker before s4: {"sid":"my6isma2v2h7","store":"b","page":"webcraft-v31-preview-b93-21-lithium.ht s3 store a s2 sid my6isma2v2h7 s3 sid my6isma8ptwi s3 prev {"sid":"my6isma2v2h7","store":"b","page":"webcraft-v31-previ
+s4 store a lines 2
+ok   guard still freezes console after cr1 (console.log not writable)
+ok   line through the guard reaches the ring scrubbed
+ALL PASS (39 ok, 0 failed)

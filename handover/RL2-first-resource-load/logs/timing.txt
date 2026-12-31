@@ -1,0 +1,28 @@
+== old run 1
+round 0: fold 883 ms, install inspect 820 ms, blockstates 12 ms
+round 1: fold 808 ms, install inspect 796 ms, blockstates 10 ms
+round 2: fold 809 ms, install inspect 762 ms, blockstates 10 ms
+round 3: fold 782 ms, install inspect 799 ms, blockstates 9 ms
+round 4: fold 834 ms, install inspect 781 ms, blockstates 12 ms
+round 5: fold 791 ms, install inspect 837 ms, blockstates 9 ms
+== new run 1
+round 0: fold 868 ms, install inspect 54 ms, blockstates 13 ms
+round 1: fold 45 ms, install inspect 52 ms, blockstates 9 ms
+round 2: fold 48 ms, install inspect 40 ms, blockstates 15 ms
+round 3: fold 64 ms, install inspect 49 ms, blockstates 10 ms
+round 4: fold 63 ms, install inspect 57 ms, blockstates 19 ms
+round 5: fold 40 ms, install inspect 45 ms, blockstates 19 ms
+== old run 2
+round 0: fold 869 ms, install inspect 872 ms, blockstates 12 ms
+round 1: fold 781 ms, install inspect 897 ms, blockstates 9 ms
+round 2: fold 822 ms, install inspect 822 ms, blockstates 10 ms
+round 3: fold 815 ms, install inspect 808 ms, blockstates 10 ms
+round 4: fold 765 ms, install inspect 859 ms, blockstates 17 ms
+round 5: fold 805 ms, install inspect 847 ms, blockstates 9 ms
+== new run 2
+round 0: fold 881 ms, install inspect 53 ms, blockstates 12 ms
+round 1: fold 45 ms, install inspect 49 ms, blockstates 10 ms
+round 2: fold 47 ms, install inspect 45 ms, blockstates 10 ms
+round 3: fold 43 ms, install inspect 46 ms, blockstates 9 ms
+round 4: fold 42 ms, install inspect 44 ms, blockstates 11 ms
+round 5: fold 46 ms, install inspect 43 ms, blockstates 11 ms

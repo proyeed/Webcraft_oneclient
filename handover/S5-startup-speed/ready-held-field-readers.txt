@@ -1,0 +1,23 @@
+READY for the integrator (S5, 2026-12-26): fix 160, values JavaScript keeps for engine fields keep their readers here too.
+Details and evidence: HANDOVER.md in this folder, section 1.
+
+What it fixes: Options.save() threw an NPE in Options$3.writePrefix on every save, so options.txt was never written. Webcraft's
+selection of its 4 mod asset packs, and all game settings, were lost on every page load, and every start paid a second full
+resource reload (about 240 s at 4x).
+
+beta.70 recipe (on top of the S4 set: S2 080/081, S3 100/110, 033/130/131, 140, 150):
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes5\160-S5-held-field-readers.json (3 parts; all exact x1 on beta.70)
+  Built: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\S1-c8.html = c6 + 150 + 160 (syntax check ok, 9 scripts)
+beta.88 source patch (against 13d9d33, target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js, 49+ / 5-):
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S5-startup-speed\source\160-held-field-readers.beta88.patch
+  Apply in a beta.88 checkout: git apply 160-held-field-readers.beta88.patch
+
+Checks done (no browser):
+- unit: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\tools\t160.js on Minecraft 26.3's real Options nest -> ALL PASS
+  (readers found = javap getfield list; accessor keeps and holds without a setter; old behaviour for everything else)
+- beta.88: node --check ok; 33 translator test files 254 pass / 1 fail, identical to the unpatched tree (run_packs.test.mjs fails in both)
+Not done: a browser run. The proof is queued in C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\chain-t4c8.ps1 (writes logs\chain-t4c8.check.txt):
+  - no "Failed to save options";
+  - /options.txt saved;
+  - one "Reloading ResourceManager" on the warm starts.
+No mod code is changed, skipped or stubbed.

@@ -1,0 +1,9 @@
+()=>{try{const rt=__minecraftEngineSite.engine.runtime;
+const M='net/minecraft/client/Minecraft';
+const mc=rt.invokeStatic(M,'getInstance','()L'+M+';',[]);
+const s=rt.getField(mc,M,'screen','Lnet/minecraft/client/gui/screens/Screen;');
+const o=rt.invokeVirtual(mc,'getOverlay','()Lnet/minecraft/client/gui/screens/Overlay;',[]);
+let lvl=null;try{lvl=rt.getField(mc,M,'level','Lnet/minecraft/client/multiplayer/ClientLevel;')}catch(e){}
+let conn=null;try{conn=rt.invokeVirtual(mc,'getConnection','()Lnet/minecraft/client/multiplayer/ClientPacketListener;',[])}catch(e){}
+return {screen:s?String(s.__cls||'?'):null,overlay:o?(o.__cls||'yes'):null,level:!!lvl,connection:!!conn,lt:globalThis.__minecraftRelayLastTransport||null}}
+catch(e){return {err:String(e&&(e.message||e)).slice(0,200)}}}

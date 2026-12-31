@@ -1,0 +1,194 @@
+[
+ {
+  "id": "x2-member-ports",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(A.name===\"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder\"){",
+  "replacement": "/* X2 26.2 member ports */if(\"net/minecraft/client/input/KeyEvent\"===A.name){void 0===A.methodDefs[\"scancode()I\"]&&q(M).has(\"keycode()I\")&&(A.methodDefs[\"scancode()I\"]={name:\"scancode\",descriptor:\"()I\",accessFlags:Ka,code:null},ne.set(A.name+\".scancode()I\",ae(function(e,t){return e.invokeVirtual(t,\"keycode\",\"()I\",[])})));}if(\"net/minecraft/client/gui/GuiGraphicsExtractor\"===A.name){void 0===A.methodDefs[\"tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V\"]&&q(M).has(\"tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V\")&&(A.methodDefs[\"tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V\"]={name:\"tooltip\",descriptor:\"(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V\",accessFlags:Ka,code:null},ne.set(A.name+\".tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V\",ae(function(e,t,f,l,x,y,p,b){return e.invokeVirtual(t,\"tooltip\",\"(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V\",[f,l,0|x,0|y,p,b,1])})));}if(\"net/minecraft/client/gui/screens/ConfirmLinkScreen\"===A.name){void 0===A.methodDefs[\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V\"]&&q(M).has(\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/net/URI;Z)V\")&&(A.methodDefs[\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V\"]={name:\"confirmLinkNow\",descriptor:\"(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V\",ae(function(e,s,u,w){var r=e.invokeStatic(\"java/net/URI\",\"create\",\"(Ljava/lang/String;)Ljava/net/URI;\",[u]);return e.invokeStatic(A.name,\"confirmLinkNow\",\"(Lnet/minecraft/client/gui/screens/Screen;Ljava/net/URI;Z)V\",[s,r,w?1:0])})));void 0===A.methodDefs[\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V\"]&&q(M).has(\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/net/URI;Z)V\")&&(A.methodDefs[\"confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V\"]={name:\"confirmLinkNow\",descriptor:\"(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V\",ae(function(e,s,u){var r=e.invokeStatic(\"java/net/URI\",\"create\",\"(Ljava/lang/String;)Ljava/net/URI;\",[u]);return e.invokeStatic(A.name,\"confirmLinkNow\",\"(Lnet/minecraft/client/gui/screens/Screen;Ljava/net/URI;Z)V\",[s,r,1])})));}if(\"net/minecraft/util/Mth\"===A.name){void 0===A.methodDefs[\"smoothstep(D)D\"]&&(A.methodDefs[\"smoothstep(D)D\"]={name:\"smoothstep\",descriptor:\"(D)D\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".smoothstep(D)D\",ae(function(e,x){return x*x*x*(x*(x*6-15)+10)})));void 0===A.methodDefs[\"smoothstepDerivative(D)D\"]&&(A.methodDefs[\"smoothstepDerivative(D)D\"]={name:\"smoothstepDerivative\",descriptor:\"(D)D\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".smoothstepDerivative(D)D\",ae(function(e,x){return 30*x*x*(x-1)*(x-1)})));}if(\"net/minecraft/client/player/LocalPlayer\"===A.name){void 0===A.methodDefs[\"swing(Lnet/minecraft/world/InteractionHand;)V\"]&&q(M).has(\"swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z\")&&(A.methodDefs[\"swing(Lnet/minecraft/world/InteractionHand;)V\"]={name:\"swing\",descriptor:\"(Lnet/minecraft/world/InteractionHand;)V\",accessFlags:Ka,code:null},ne.set(A.name+\".swing(Lnet/minecraft/world/InteractionHand;)V\",ae(function(e,t,h){var s=e.invokeVirtual(t,\"getItemInHand\",\"(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;\",[h]);var a=e.invokeVirtual(s,\"getAttackAnimation\",\"()Lnet/minecraft/world/item/component/SwingAnimation;\",[]);e.invokeVirtual(t,\"swing\",\"(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z\",[h,a,0])})));}if(\"net/minecraft/world/level/block/entity/SignBlockEntity\"===A.name){void 0===A.methodDefs[\"getFrontText()Lnet/minecraft/world/level/block/entity/SignText;\"]&&q(M).has(\"getText(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\")&&(A.methodDefs[\"getFrontText()Lnet/minecraft/world/level/block/entity/SignText;\"]={name:\"getFrontText\",descriptor:\"()Lnet/minecraft/world/level/block/entity/SignText;\",accessFlags:Ka,code:null},ne.set(A.name+\".getFrontText()Lnet/minecraft/world/level/block/entity/SignText;\",ae(function(e,t){return e.invokeVirtual(t,\"getText\",\"(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\",[e.getStatic(\"net/minecraft/world/level/block/entity/SignTextSlot\",\"FRONT\",\"Lnet/minecraft/world/level/block/entity/SignTextSlot;\")])})));void 0===A.methodDefs[\"getBackText()Lnet/minecraft/world/level/block/entity/SignText;\"]&&q(M).has(\"getText(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\")&&(A.methodDefs[\"getBackText()Lnet/minecraft/world/level/block/entity/SignText;\"]={name:\"getBackText\",descriptor:\"()Lnet/minecraft/world/level/block/entity/SignText;\",accessFlags:Ka,code:null},ne.set(A.name+\".getBackText()Lnet/minecraft/world/level/block/entity/SignText;\",ae(function(e,t){return e.invokeVirtual(t,\"getText\",\"(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\",[e.getStatic(\"net/minecraft/world/level/block/entity/SignTextSlot\",\"BACK\",\"Lnet/minecraft/world/level/block/entity/SignTextSlot;\")])})));void 0===A.methodDefs[\"getText(Z)Lnet/minecraft/world/level/block/entity/SignText;\"]&&q(M).has(\"getText(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\")&&(A.methodDefs[\"getText(Z)Lnet/minecraft/world/level/block/entity/SignText;\"]={name:\"getText\",descriptor:\"(Z)Lnet/minecraft/world/level/block/entity/SignText;\",accessFlags:Ka,code:null},ne.set(A.name+\".getText(Z)Lnet/minecraft/world/level/block/entity/SignText;\",ae(function(e,t,f){return e.invokeVirtual(t,\"getText\",\"(Lnet/minecraft/world/level/block/entity/SignTextSlot;)Lnet/minecraft/world/level/block/entity/SignText;\",[e.getStatic(\"net/minecraft/world/level/block/entity/SignTextSlot\",f?\"FRONT\":\"BACK\",\"Lnet/minecraft/world/level/block/entity/SignTextSlot;\")])})));}if(\"net/minecraft/core/RegistrySetBuilder\"===A.name){void 0===A.methodDefs[\"build(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;\"]&&q(M).has(\"build(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/core/HolderLookup$Provider;\")&&(A.methodDefs[\"build(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;\"]={name:\"build\",descriptor:\"(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;\",accessFlags:Ka,code:null},ne.set(A.name+\".build(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;\",ae(function(e,t,r){return e.invokeVirtual(t,\"build\",\"(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/core/HolderLookup$Provider;\",[r])})));}if(\"net/minecraft/data/registries/VanillaRegistries\"===A.name){void 0===A.methodDefs[\"createLookup()Lnet/minecraft/core/HolderLookup$Provider;\"]&&q(M).has(\"createWorldLookup()Lnet/minecraft/core/HolderLookup$Provider;\")&&(A.methodDefs[\"createLookup()Lnet/minecraft/core/HolderLookup$Provider;\"]={name:\"createLookup\",descriptor:\"()Lnet/minecraft/core/HolderLookup$Provider;\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".createLookup()Lnet/minecraft/core/HolderLookup$Provider;\",ae(function(e,){return e.invokeStatic(A.name,\"createWorldLookup\",\"()Lnet/minecraft/core/HolderLookup$Provider;\",[])})));}if(\"net/minecraft/world/level/biome/BiomeSource\"===A.name){void 0===A.methodDefs[\"getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;\"]&&q(M).has(\"createResolver(Lnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/world/level/biome/BiomeResolver;\")&&(A.methodDefs[\"getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;\"]={name:\"getNoiseBiome\",descriptor:\"(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;\",accessFlags:Ka,code:null},ne.set(A.name+\".getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;\",ae(function(e,t,x,y,z,s){var r=e.invokeVirtual(t,\"createResolver\",\"(Lnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/world/level/biome/BiomeResolver;\",[s]);return e.invokeInterface(r,\"net/minecraft/world/level/biome/BiomeResolver\",\"getNoiseBiome\",\"(III)Lnet/minecraft/core/Holder;\",[0|x,0|y,0|z])})));}if(\"net/minecraft/world/clock/ServerClockManager\"===A.name){void 0===A.methodDefs[\"getTotalTicks(Lnet/minecraft/core/Holder;)J\"]&&(A.methodDefs[\"getTotalTicks(Lnet/minecraft/core/Holder;)J\"]={name:\"getTotalTicks\",descriptor:\"(Lnet/minecraft/core/Holder;)J\",accessFlags:Ka,code:null},ne.set(A.name+\".getTotalTicks(Lnet/minecraft/core/Holder;)J\",ae(function(e,t,h){var i=e.invokeVirtual(t,\"getInstance\",\"(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;\",[h]);return e.invokeVirtual(i,\"totalTicks\",\"()J\",[])})));}if(\"net/minecraft/world/level/block/entity/SignText\"===A.name){void 0===A.methodDefs[\"hasMessage(Lnet/minecraft/world/entity/player/Player;)Z\"]&&q(M).has(\"hasMessage(Z)Z\")&&(A.methodDefs[\"hasMessage(Lnet/minecraft/world/entity/player/Player;)Z\"]={name:\"hasMessage\",descriptor:\"(Lnet/minecraft/world/entity/player/Player;)Z\",accessFlags:Ka,code:null},ne.set(A.name+\".hasMessage(Lnet/minecraft/world/entity/player/Player;)Z\",ae(function(e,t,p){var f=e.invokeVirtual(p,\"isTextFilteringEnabled\",\"()Z\",[]);return e.invokeVirtual(t,\"hasMessage\",\"(Z)Z\",[f?1:0])})));}if(\"net/minecraft/world/phys/Vec3\"===A.name){void 0===A.methodDefs[\"applyLocalCoordinatesToRotation(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\"]&&(A.methodDefs[\"applyLocalCoordinatesToRotation(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\"]={name:\"applyLocalCoordinatesToRotation\",descriptor:\"(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\",accessFlags:Ka|yo,code:null},ne.set(A.name+\".applyLocalCoordinatesToRotation(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\",ae(function(e,r,l){var F=Math.fround,D=0.017453292,M=\"net/minecraft/util/Mth\",V2=\"net/minecraft/world/phys/Vec2\",rx=e.getField(r,V2,\"x\",\"F\"),ry=e.getField(r,V2,\"y\",\"F\"),c2=e.invokeStatic(M,\"cos\",\"(D)F\",[F(F(ry+90)*F(D))]),s3=e.invokeStatic(M,\"sin\",\"(D)F\",[F(F(ry+90)*F(D))]),c4=e.invokeStatic(M,\"cos\",\"(D)F\",[F(-rx*F(D))]),s5=e.invokeStatic(M,\"sin\",\"(D)F\",[F(-rx*F(D))]),c6=e.invokeStatic(M,\"cos\",\"(D)F\",[F(F(-rx+90)*F(D))]),s7=e.invokeStatic(M,\"sin\",\"(D)F\",[F(F(-rx+90)*F(D))]),ax=F(c2*c4),ay=s5,az=F(s3*c4),bx=F(c2*c6),by=s7,bz=F(s3*c6),nx=-(ay*bz-az*by),ny=-(az*bx-ax*bz),nz=-(ax*by-ay*bx),lx=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"x\",\"D\"),ly=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"y\",\"D\"),lz=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"z\",\"D\");return e.newInstance(\"net/minecraft/world/phys/Vec3\",\"(DDD)V\",[ax*lz+bx*ly+nx*lx,ay*lz+by*ly+ny*lx,az*lz+bz*ly+nz*lx])})));void 0===A.methodDefs[\"addLocalCoordinates(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\"]&&q(M).has(\"rotation()Lnet/minecraft/world/phys/Vec2;\")&&(A.methodDefs[\"addLocalCoordinates(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\"]={name:\"addLocalCoordinates\",descriptor:\"(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\",accessFlags:Ka,code:null},ne.set(A.name+\".addLocalCoordinates(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;\",ae(function(e,t,l){var r=e.invokeVirtual(t,\"rotation\",\"()Lnet/minecraft/world/phys/Vec2;\",[]);var F=Math.fround,D=0.017453292,M=\"net/minecraft/util/Mth\",V2=\"net/minecraft/world/phys/Vec2\",rx=e.getField(r,V2,\"x\",\"F\"),ry=e.getField(r,V2,\"y\",\"F\"),c2=e.invokeStatic(M,\"cos\",\"(D)F\",[F(F(ry+90)*F(D))]),s3=e.invokeStatic(M,\"sin\",\"(D)F\",[F(F(ry+90)*F(D))]),c4=e.invokeStatic(M,\"cos\",\"(D)F\",[F(-rx*F(D))]),s5=e.invokeStatic(M,\"sin\",\"(D)F\",[F(-rx*F(D))]),c6=e.invokeStatic(M,\"cos\",\"(D)F\",[F(F(-rx+90)*F(D))]),s7=e.invokeStatic(M,\"sin\",\"(D)F\",[F(F(-rx+90)*F(D))]),ax=F(c2*c4),ay=s5,az=F(s3*c4),bx=F(c2*c6),by=s7,bz=F(s3*c6),nx=-(ay*bz-az*by),ny=-(az*bx-ax*bz),nz=-(ax*by-ay*bx),lx=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"x\",\"D\"),ly=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"y\",\"D\"),lz=e.getField(l,\"net/minecraft/world/phys/Vec3\",\"z\",\"D\");return e.newInstance(\"net/minecraft/world/phys/Vec3\",\"(DDD)V\",[ax*lz+bx*ly+nx*lx,ay*lz+by*ly+ny*lx,az*lz+bz*ly+nz*lx])})));}if(\"com/mojang/renderpearl/api/device/GpuDevice\"===A.name){void 0===A.methodDefs[\"precompilePipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;\"]&&(A.methodDefs[\"precompilePipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;\"]={name:\"precompilePipeline\",descriptor:\"(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;\",accessFlags:Ka,code:null},ne.set(A.name+\".precompilePipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;\",ae(function(e,t,p){return e.invokeStatic(\"com/mojang/blaze3d/systems/RenderSystem\",\"getCompiledPipeline\",\"(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;\",[p])})));}if(\"com/mojang/blaze3d/resource/RenderTargetDescriptor\"===A.name){void 0===A.methodDefs[\"<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V\"]&&q(M).has(\"<init>(IILcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;)V\")&&(A.methodDefs[\"<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V\"]={name:\"<init>\",descriptor:\"(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V\",accessFlags:Ka,code:null},ne.set(A.name+\".<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V\",ae(function(e,t,w,h,d,c,f){var P=\"com/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties\",col=e.newInstance(P,\"(Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V\",[c,f]),dep=d?e.getStatic(P,\"DEFAULT_DEPTH\",\"Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;\"):null;e.invokeSpecial(t,A.name,\"<init>\",\"(IILcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;)V\",[0|w,0|h,col,dep])})));}if(\"net/minecraft/world/entity/Display\"===A.name){void 0===A.methodDefs[\"getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;\"]&&(A.methodDefs[\"getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;\"]={name:\"getBoundingBoxForCulling\",descriptor:\"()Lnet/minecraft/world/phys/AABB;\",accessFlags:Ka,code:null},ne.set(A.name+\".getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;\",ae(function(e,t){return e.getField(t,A.name,\"cullingBoundingBox\",\"Lnet/minecraft/world/phys/AABB;\")})));}if(\"net/minecraft/client/gui/screens/options/OptionsScreen\"===A.name){void 0===A.methodDefs[\"<init>(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V\"]&&q(M).has(\"<init>(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;)V\")&&(A.methodDefs[\"<init>(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V\"]={name:\"<init>\",descriptor:\"(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V\",accessFlags:Ka,code:null},ne.set(A.name+\".<init>(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V\",ae(function(e,t,s,o,b){e.invokeSpecial(t,A.name,\"<init>\",\"(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;)V\",[s,o])})));}if(A.name===\"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder\"){",
+  "count": 2,
+  "adds": [
+   [
+    "net/minecraft/client/input/KeyEvent",
+    "scancode",
+    "()I"
+   ],
+   [
+    "net/minecraft/client/gui/GuiGraphicsExtractor",
+    "tooltip",
+    "(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V"
+   ],
+   [
+    "net/minecraft/client/gui/screens/ConfirmLinkScreen",
+    "confirmLinkNow",
+    "(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V"
+   ],
+   [
+    "net/minecraft/client/gui/screens/ConfirmLinkScreen",
+    "confirmLinkNow",
+    "(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;)V"
+   ],
+   [
+    "net/minecraft/util/Mth",
+    "smoothstep",
+    "(D)D"
+   ],
+   [
+    "net/minecraft/util/Mth",
+    "smoothstepDerivative",
+    "(D)D"
+   ],
+   [
+    "net/minecraft/client/player/LocalPlayer",
+    "swing",
+    "(Lnet/minecraft/world/InteractionHand;)V"
+   ],
+   [
+    "net/minecraft/world/level/block/entity/SignBlockEntity",
+    "getFrontText",
+    "()Lnet/minecraft/world/level/block/entity/SignText;"
+   ],
+   [
+    "net/minecraft/world/level/block/entity/SignBlockEntity",
+    "getBackText",
+    "()Lnet/minecraft/world/level/block/entity/SignText;"
+   ],
+   [
+    "net/minecraft/world/level/block/entity/SignBlockEntity",
+    "getText",
+    "(Z)Lnet/minecraft/world/level/block/entity/SignText;"
+   ],
+   [
+    "net/minecraft/core/RegistrySetBuilder",
+    "build",
+    "(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;"
+   ],
+   [
+    "net/minecraft/data/registries/VanillaRegistries",
+    "createLookup",
+    "()Lnet/minecraft/core/HolderLookup$Provider;"
+   ],
+   [
+    "net/minecraft/world/level/biome/BiomeSource",
+    "getNoiseBiome",
+    "(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;"
+   ],
+   [
+    "net/minecraft/world/clock/ServerClockManager",
+    "getTotalTicks",
+    "(Lnet/minecraft/core/Holder;)J"
+   ],
+   [
+    "net/minecraft/world/level/block/entity/SignText",
+    "hasMessage",
+    "(Lnet/minecraft/world/entity/player/Player;)Z"
+   ],
+   [
+    "net/minecraft/world/phys/Vec3",
+    "applyLocalCoordinatesToRotation",
+    "(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
+   ],
+   [
+    "net/minecraft/world/phys/Vec3",
+    "addLocalCoordinates",
+    "(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
+   ],
+   [
+    "com/mojang/renderpearl/api/device/GpuDevice",
+    "precompilePipeline",
+    "(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;"
+   ],
+   [
+    "com/mojang/blaze3d/resource/RenderTargetDescriptor",
+    "<init>",
+    "(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V"
+   ],
+   [
+    "net/minecraft/world/entity/Display",
+    "getBoundingBoxForCulling",
+    "()Lnet/minecraft/world/phys/AABB;"
+   ],
+   [
+    "net/minecraft/client/gui/screens/options/OptionsScreen",
+    "<init>",
+    "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V"
+   ]
+  ],
+  "notes": {
+   "net/minecraft/client/input/KeyEvent.scancode()I": "26.2 KeyEvent(key, scancode, modifiers) became (key, keycode, modifiers): the second component",
+   "net/minecraft/client/gui/GuiGraphicsExtractor.tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V": "26.3 added a boolean; true keeps the 26.2 single-line -2 offset (bytecode compared)",
+   "net/minecraft/client/gui/screens/ConfirmLinkScreen.confirmLinkNow(Lnet/minecraft/client/gui/screens/Screen;Ljava/lang/String;Z)V": "26.2 String overload; 26.3 keeps only URI",
+   "net/minecraft/util/Mth.smoothstep(D)D": "26.2 double overload (26.3 kept only float); same expression as 26.2 bytecode",
+   "net/minecraft/util/Mth.smoothstepDerivative(D)D": "26.2 double overload",
+   "net/minecraft/client/player/LocalPlayer.swing(Lnet/minecraft/world/InteractionHand;)V": "26.3 swings are server-driven (ServerboundSwingPacket is gone); Minecraft itself calls swing(hand, stack.getAttackAnimation(), false)",
+   "net/minecraft/world/level/block/entity/SignBlockEntity.getFrontText()Lnet/minecraft/world/level/block/entity/SignText;": "26.3 SignTextSlot replaces the front/back boolean",
+   "net/minecraft/world/level/block/entity/SignBlockEntity.getBackText()Lnet/minecraft/world/level/block/entity/SignText;": "26.3 SignTextSlot replaces the front/back boolean",
+   "net/minecraft/core/RegistrySetBuilder.build(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/core/HolderLookup$Provider;": "26.3 takes the HolderLookup.Provider that RegistryAccess already is",
+   "net/minecraft/data/registries/VanillaRegistries.createLookup()Lnet/minecraft/core/HolderLookup$Provider;": "26.3 split the builder; the world registries are what 26.2 createLookup built (same reading as task B modernfix-VanillaRegistriesMixin)",
+   "net/minecraft/world/level/biome/BiomeSource.getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;": "26.3 moved per-position lookup to BiomeSource.createResolver(sampler).getNoiseBiome(x, y, z)",
+   "net/minecraft/world/clock/ServerClockManager.getTotalTicks(Lnet/minecraft/core/Holder;)J": "26.2 getInstance(clock).totalTicks; 26.3 keeps it as ServerClockInstance.totalTicks()",
+   "net/minecraft/world/level/block/entity/SignText.hasMessage(Lnet/minecraft/world/entity/player/Player;)Z": "26.2 hasMessage(player) = any non-empty line of getMessages(player.isTextFilteringEnabled())",
+   "net/minecraft/world/phys/Vec3.applyLocalCoordinatesToRotation(Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;": "26.2 static removed in 26.3; same float steps as the 26.2 bytecode (Mth.sin/cos, float products, cross * -1)",
+   "net/minecraft/world/phys/Vec3.addLocalCoordinates(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;": "26.2: applyLocalCoordinatesToRotation(this.rotation(), local)",
+   "com/mojang/renderpearl/api/device/GpuDevice.precompilePipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;": "26.2 GpuDevice.precompilePipeline(pipeline) compiled and cached a pipeline with its default shaders; 26.3 does that in RenderSystem.getCompiledPipeline (same device)",
+   "com/mojang/blaze3d/resource/RenderTargetDescriptor.<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V": "26.2 (width, height, useDepth, clearColor, format) -> 26.3 (width, height, color TextureProperties(clearColor, format), depth DEFAULT_DEPTH or none)",
+   "net/minecraft/world/entity/Display.getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;": "26.2 getter of the cullingBoundingBox field 26.3 still keeps (26.3 only exposes getInterpolatedBoundingBox(partialTick))",
+   "net/minecraft/client/gui/screens/options/OptionsScreen.<init>(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/Options;Z)V": "26.2 third argument (in-game flag) is gone; 26.3 OptionsScreen decides from the running game itself"
+  }
+ },
+ {
+  "id": "x2-static-field-ports",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"com/mojang/blaze3d/platform/InputConstants$Type\"===A.name)for(var H of[\"KEYSYM\",\"SCANCODE\"])",
+  "replacement": "/* X2 26.2 static field ports */if(\"net/minecraft/client/renderer/texture/TextureManager\"===A.name){mc.call(A.staticFields,\"INTENTIONAL_MISSING_TEXTURE\")||(Object.defineProperty(A.staticFields,\"INTENTIONAL_MISSING_TEXTURE\",{enumerable:!0,configurable:!0,get:function(){var v=this.__x2cINTENTIONAL_MISSING_TEXTURE;return void 0!==v?v:(this.__x2cINTENTIONAL_MISSING_TEXTURE=z.invokeStatic(\"net/minecraft/resources/Identifier\",\"withDefaultNamespace\",\"(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;\",[\"\"]))}}),A.staticFieldSet&&A.staticFieldSet.add(\"INTENTIONAL_MISSING_TEXTURE\"));}if(\"net/minecraft/core/component/DataComponents\"===A.name){mc.call(A.staticFields,\"SWING_ANIMATION\")||(Object.defineProperty(A.staticFields,\"SWING_ANIMATION\",{enumerable:!0,configurable:!0,get:function(){var v=this.__x2cSWING_ANIMATION;return void 0!==v?v:(this.__x2cSWING_ANIMATION=z.getStatic(A.name,\"ATTACK_ANIMATION\",\"Lnet/minecraft/core/component/DataComponentType;\"))}}),A.staticFieldSet&&A.staticFieldSet.add(\"SWING_ANIMATION\"));}if(\"net/minecraft/world/InteractionResult$SwingSource\"===A.name){mc.call(A.staticFields,\"CLIENT\")||(Object.defineProperty(A.staticFields,\"CLIENT\",{enumerable:!0,configurable:!0,get:function(){var v=this.__x2cCLIENT;return void 0!==v?v:(this.__x2cCLIENT=z.getStatic(A.name,\"PREDICTED\",\"Lnet/minecraft/world/InteractionResult$SwingSource;\"))}}),A.staticFieldSet&&A.staticFieldSet.add(\"CLIENT\"));mc.call(A.staticFields,\"SERVER\")||(Object.defineProperty(A.staticFields,\"SERVER\",{enumerable:!0,configurable:!0,get:function(){var v=this.__x2cSERVER;return void 0!==v?v:(this.__x2cSERVER=z.getStatic(A.name,\"SERVER_ONLY\",\"Lnet/minecraft/world/InteractionResult$SwingSource;\"))}}),A.staticFieldSet&&A.staticFieldSet.add(\"SERVER\"));}if(\"com/mojang/blaze3d/platform/InputConstants$Type\"===A.name)for(var H of[\"KEYSYM\",\"SCANCODE\"])",
+  "count": 1,
+  "adds": [
+   [
+    "net/minecraft/client/renderer/texture/TextureManager",
+    "INTENTIONAL_MISSING_TEXTURE",
+    "Lnet/minecraft/resources/Identifier;"
+   ],
+   [
+    "net/minecraft/core/component/DataComponents",
+    "SWING_ANIMATION",
+    "Lnet/minecraft/core/component/DataComponentType;"
+   ],
+   [
+    "net/minecraft/world/InteractionResult$SwingSource",
+    "CLIENT",
+    "Lnet/minecraft/world/InteractionResult$SwingSource;"
+   ],
+   [
+    "net/minecraft/world/InteractionResult$SwingSource",
+    "SERVER",
+    "Lnet/minecraft/world/InteractionResult$SwingSource;"
+   ]
+  ],
+  "notes": {
+   "net/minecraft/client/renderer/texture/TextureManager.INTENTIONAL_MISSING_TEXTURE": "26.2 <clinit>: Identifier.withDefaultNamespace(\"\")",
+   "net/minecraft/core/component/DataComponents.SWING_ANIMATION": "26.3 renamed the swing_animation component to attack_animation (same SwingAnimation value; 26.3 also added interact_animation)",
+   "net/minecraft/world/InteractionResult$SwingSource.CLIENT": "enum constant renamed in 26.3",
+   "net/minecraft/world/InteractionResult$SwingSource.SERVER": "enum constant renamed in 26.3"
+  }
+ },
+ {
+  "id": "x2-narrator-speech-synthesis",
+  "target": "jvm:js_bridge.js",
+  "anchor": "methods:{say:eg,clear:eg,destroy:eg,active:Qm},staticMethods:{getNarrator(){return e}}",
+  "replacement": "methods:{say(m,i,v){try{var S=globalThis.speechSynthesis,U=globalThis.SpeechSynthesisUtterance;if(!S||!U||null==m)return;var s=typeof m===\"string\"?m:typeof Zm===\"function\"?Zm(m):String(m);if(!s)return;if(i)S.cancel();var u=new U(s);if(typeof v===\"number\"&&isFinite(v))u.volume=Math.max(0,Math.min(1,v));S.speak(u)}catch(x){}},clear(){try{globalThis.speechSynthesis&&globalThis.speechSynthesis.cancel()}catch(x){}},destroy(){try{globalThis.speechSynthesis&&globalThis.speechSynthesis.cancel()}catch(x){}},active(){return globalThis.speechSynthesis&&globalThis.SpeechSynthesisUtterance?1:0}},staticMethods:{getNarrator(){return e}}",
+  "count": 1,
+  "adds": [
+   [
+    "com/mojang/text2speech/Narrator",
+    "say",
+    null
+   ],
+   [
+    "com/mojang/text2speech/Narrator",
+    "active",
+    "()Z"
+   ]
+  ],
+  "notes": {
+   "com/mojang/text2speech/Narrator": "Narrator.say/clear/destroy/active backed by window.speechSynthesis (stock: no-ops); say(msg, interrupt, volume)"
+  }
+ }
+]

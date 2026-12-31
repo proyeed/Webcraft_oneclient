@@ -1,0 +1,139 @@
+registry lookups 0
+== s1-mixed.jar
+  filename = s1-mixed.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s1
+  name = s1
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 4
+  assetFileCount = 7
+  dataFileCount = 0
+  nestedJarCount = 7
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s1.Main, main:x.free.Main, main:x.innerbs.Main, main:x.holdsdeep.Main, main:x.deep.Main, main:x.odd.Main, main:x.storedbs.Main]
+  compatibilitySummary = Fabric mod (4 classes, 7 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [free, innerbs, holdsdeep, deep, odd, storedbs]
+  environment = *
+  props 1 {s1:a={age=[1, 2, 3], north=[false, true]}}
+== s2-rootprefix.jar
+  filename = s2-rootprefix.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s2
+  name = s2
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 3
+  assetFileCount = 2
+  dataFileCount = 0
+  nestedJarCount = 2
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s2.Main, main:x.free.Main, main:x.innerbs.Main]
+  compatibilitySummary = Fabric mod (3 classes, 2 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [free, innerbs]
+  environment = *
+  props 0 {}
+== s3-cap.jar
+  filename = s3-cap.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s3
+  name = s3
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 128
+  assetFileCount = 128
+  dataFileCount = 0
+  nestedJarCount = 132
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s3.Main, main:x.free.Main]
+  compatibilitySummary = Fabric mod (128 classes, 132 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [free]
+  environment = *
+  props 0 {}
+== s4-notzip-nested.jar
+  filename = s4-notzip-nested.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s4
+  name = s4
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 1
+  assetFileCount = 1
+  dataFileCount = 0
+  nestedJarCount = 2
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s4.Main, main:x.innerbs.Main]
+  compatibilitySummary = Fabric mod (1 class, 2 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [innerbs]
+  environment = *
+  props 0 {}
+== s5-count.jar
+  filename = s5-count.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s5
+  name = s5
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 126
+  assetFileCount = 126
+  dataFileCount = 0
+  nestedJarCount = 130
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s5.Main, main:x.a1.Main, main:x.free.Main, main:x.a2.Main]
+  compatibilitySummary = Fabric mod (126 classes, 130 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [a1, free, a2]
+  environment = *
+  props 0 {}
+== s6-count-under.jar
+  filename = s6-count-under.jar
+  kind = FABRIC_NEEDS_BAKE
+  id = s6
+  name = s6
+  version = 1.0
+  description = 
+  author = 
+  loader = fabric
+  jsEntrypoint = 
+  classCount = 64
+  assetFileCount = 65
+  dataFileCount = 0
+  nestedJarCount = 67
+  hasPackMcmeta = false
+  hasMixins = false
+  entrypoints = [main:x.s6.Main, main:x.a1.Main, main:x.free.Main, main:x.holdsdeep.Main, main:x.deep.Main, main:x.innerbs.Main]
+  compatibilitySummary = Fabric mod (64 classes, 67 nested jars) - requires ahead-of-time WASM bake; assets/data extractable
+  depends = []
+  provides = []
+  embeddedIds = [a1, free, holdsdeep, deep, innerbs]
+  environment = *
+  props 0 {}

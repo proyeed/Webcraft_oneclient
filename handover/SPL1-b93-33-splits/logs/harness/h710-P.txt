@@ -1,0 +1,30 @@
+﻿cmd: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\HOOK2-dormant-ports\tools\h710.mjs C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js --mutants
+node --check exit 0
+PASS T1 Indigo's registerRenderer wakes rows 8/16/17, row 18 stays parked | woken 8/16/17/18 = true,true,true,false calls renderer_api
+PASS T2 another renderer wakes renderer_api and row 18 | calls renderer_api,renderer_api_mesh
+PASS T3 MeshQuadCollection.<init> wakes row 18 (as before) | calls renderer_api,renderer_api_mesh
+PASS T4 registerPlugin wakes model_loading + renderer_api + row 18 (as before) | calls model_loading,renderer_api,renderer_api_mesh
+PASS T5 vanilla submitGizmoPrimitives(..,true) wakes row 11 at the frame end, not mid-frame | false-path asleep true, mid-frame asleep true, after frame end true, wakes 1
+PASS T6 DrawableGizmoPrimitives.submit(..,true) of a non-empty set wakes at the frame end | empty asleep true, false asleep true, mid-frame asleep true, after true
+PASS T7 Fabric ALWAYS_ON_TOP getter (lambda$static$13) is deferred to the frame end too | mid-frame asleep true, after true
+PASS T8 a LevelRenderEvents listener still wakes at once and the gizmo watches drop themselves | woken true, wakes 1, SNC watch left false
+PASS T9 BlockColorRegistryImpl.register (both overloads) wakes block_tint | impl overloads wake: true,true
+suite on C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js: 9 pass, 0 fail
+  mutant M1 Indigo still excluded (entry d reverted): 8 pass, 1 fail
+  CAUGHT M1 Indigo still excluded (entry d reverted) (1 failing tests)
+  mutant M2 Indigo wakes through r (row 18 would wake): 8 pass, 1 fail
+  CAUGHT M2 Indigo wakes through r (row 18 would wake) (1 failing tests)
+  mutant M3 SimpleModelWrapper rules left in renderer_api (entries b+c reverted): 8 pass, 1 fail
+  CAUGHT M3 SimpleModelWrapper rules left in renderer_api (entries b+c reverted) (1 failing tests)
+  mutant M4 gizmo wake mid-frame (no deferral): 8 pass, 1 fail
+  CAUGHT M4 gizmo wake mid-frame (no deferral) (1 failing tests)
+  mutant M5 boolean argument ignored: 8 pass, 1 fail
+  CAUGHT M5 boolean argument ignored (1 failing tests)
+  mutant M6 no frame-end flush installed: 6 pass, 3 fail
+  CAUGHT M6 no frame-end flush installed (3 failing tests)
+  mutant M7 DrawableGizmoPrimitives isEmpty check dropped: 8 pass, 1 fail
+  CAUGHT M7 DrawableGizmoPrimitives isEmpty check dropped (1 failing tests)
+  mutant M8 block-tint impl watches missing (entry f reverted): 8 pass, 1 fail
+  CAUGHT M8 block-tint impl watches missing (entry f reverted) (1 failing tests)
+exit 0
+exit 0

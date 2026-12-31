@@ -1,0 +1,11 @@
+[
+ {
+  "id": "S3-110-mixin-reuse-parent-configs",
+  "target": "jvm:js_translator.js",
+  "anchor": "b=!j||j.parent||d.has(_)||L&&function e(t,a){",
+  "replacement": "b=!j||j.parent&&function(pn){try{var pj=Q({name:String(pn),mod:p&&p.mod});return!pj||\"string\"==typeof pj.plugin&&!!pj.plugin.trim()||!!pj.parent}catch(x){return!0}}(j.parent)||d.has(_)||L&&function e(t,a){",
+  "binds": {
+   "Q": "p=o.get(_),j=p&&Q(p),L=j&&\"string"
+  }
+ }
+]

@@ -1,0 +1,3 @@
+type net/minecraft/server/level/ServerChunkCache net/minecraft/world/level/NaturalSpawner
+exact tickChunks(Lnet/minecraft/util/profiling/ProfilerFiller;J)V createState
+makestatic iterateEntitiesChunkAware

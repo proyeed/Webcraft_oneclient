@@ -1,0 +1,10 @@
+[
+ "entity_model_features-3.3.13-26.2-fabric.jar",
+ "overflowanimations-5.1.13+26.2-fabric.jar",
+ "overlaytweaks-2.0.4+26.2-fabric.jar",
+ "fabric-api-0.161.0+26.2.jar",
+ "OneConfig-26.2-fabric-1.9.5.jar",
+ "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+ "polycompose-26.2-fabric-3.0.10.jar",
+ "entity_texture_features-7.2.8-26.2-fabric.jar"
+]

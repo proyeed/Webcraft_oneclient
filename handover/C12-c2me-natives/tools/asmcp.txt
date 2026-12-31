@@ -1,0 +1,1 @@
+C:\Users\JJ\FabricServer\backend\libraries\org\ow2\asm\asm\9.11\asm-9.11.jar;C:\Users\JJ\FabricServer\backend\libraries\org\ow2\asm\asm-tree\9.11\asm-tree-9.11.jar;C:\Users\JJ\FabricServer\backend\libraries\org\ow2\asm\asm-commons\9.11\asm-commons-9.11.jar;C:\Users\JJ\FabricServer\backend\libraries\org\ow2\asm\asm-analysis\9.11\asm-analysis-9.11.jar

@@ -1,0 +1,137 @@
+{
+ "fabric-rendering-EntityRenderDispatcherMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\fabric-rendering-EntityRenderDispatcherMixin-original.class",
+   "sha256": "34DCB365E0FFB35649A3D632BA1991BD389C6F9D60F11DF70D9D3BD33B0A0206",
+   "srcs": [
+    "webcraft-fabric-api!fabric-rendering-v1-27.3.4+12f409e25d.jar",
+    "fabric-api-0.161.0+26.2.jar!fabric-rendering-v1-25.3.3+515ac5339e.jar",
+    "sodium-fabric-0.9.2+mc26.2.jar!fabric-rendering-v1-25.1.6+46a6d00c9c.jar",
+    "voicechat-fabric-2.6.27+26.2.jar!fabric-rendering-v1-25.1.6+46a6d00c9c.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "modernfix-EntityRenderDispatcherMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\modernfix-EntityRenderDispatcherMixin-original.class",
+   "sha256": "7BF0D1AE818DC5B3554EA184ED05CBE675B5B1E5587E4F1A90C7F9C978493FFA",
+   "srcs": [
+    "modernfix-5.27.19-build.2.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "modernfix-EntityRenderersMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\modernfix-EntityRenderersMixin-original.class",
+   "sha256": "B7CAE186FC1DB9BBE3E13A8DF2297FE2EA2A0ACAA203721E4FF5740BB707CED0",
+   "srcs": [
+    "modernfix-5.27.19-build.2.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "polydium-MixinEntityRendererCache": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\polydium-MixinEntityRendererCache-original.class",
+   "sha256": "AE3721D243B136338F9FDA425ABD86397F4F513D97D7DCBB5F506A9882BF16A7",
+   "srcs": [
+    "polydium-1.4.25+26.2.jar"
+   ],
+   "existing_port": {
+    "dir": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B93-3\\ports\\50-c6-final",
+    "name": "Polydium: MixinEntityRendererCache caches the per-type renderer at the renderers.get in Webcraft's EntityRenderDispatcher.web263GetOrRefreshRenderer (26.2: in both getRenderer overloads)",
+    "ported_sha256": "81123BA689F2BB6A2A0E75D1D6DB087BBF74589BE06A26D935F3BD4F83C62338",
+    "ported_equals_modcp": true
+   }
+  }
+ ],
+ "fabric-renderer-SectionCompilerMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\fabric-renderer-SectionCompilerMixin-original.class",
+   "sha256": "68CE1CE88A540D5FC02A85FAE29FBB659902CB4A715C7D2E85AF4E8DC366E0E1",
+   "srcs": [
+    "webcraft-fabric-api!fabric-renderer-api-v1-17.0.22+79385d0b5d.jar",
+    "fabric-api-0.161.0+26.2.jar!fabric-renderer-api-v1-14.1.4+2b0d8a229e.jar",
+    "sodium-fabric-0.9.2+mc26.2.jar!fabric-renderer-api-v1-14.0.1+eec4cc519c.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "modernfix-RebuildTaskMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\modernfix-RebuildTaskMixin-original.class",
+   "sha256": "F83E15FED39088A32A06B35FBB99C003B9F0508BE1175E5BAA9FA81C5FDD284E",
+   "srcs": [
+    "modernfix-5.27.19-build.2.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "obe-SectionCompilerMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\obe-SectionCompilerMixin-original.class",
+   "sha256": "F4C2749B4501E68BE05A600EBBB60FC016EED55F059033785FCA5ECDCD0FF5B5",
+   "srcs": [
+    "obe+26.2-1.2.16.jar"
+   ],
+   "existing_port": {
+    "dir": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B90-beta90\\p1\\ports\\11-U1-40-X3",
+    "name": "OBE: section-mesh hooks moved into Webcraft's SectionCompiler.web263Compile (v30's compile() hands the whole section to web263Compile, which makes the getBlockEntity / getRenderShape / tesselateBlock calls OBE wraps)",
+    "ported_sha256": "E16353D259C3117ECB4DDD91B0EDF6BE80AF0279FE2991ACB96D3EE9FCF58EDF",
+    "ported_equals_modcp": true
+   }
+  }
+ ],
+ "polydium-MixinEnclosedFluid": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\polydium-MixinEnclosedFluid-original.class",
+   "sha256": "66D62650636FBBA8BF66FDF94274592E36C65986B2C87140E9D0B327C1DD9E40",
+   "srcs": [
+    "polydium-1.4.25+26.2.jar"
+   ],
+   "existing_port": {
+    "dir": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B93-3\\ports\\50-c6-final",
+    "name": "Polydium: MixinEnclosedFluid skips enclosed fluid faces at FluidRenderer.tesselate in Webcraft's SectionCompiler.web263Compile (26.2: compile)",
+    "ported_sha256": "FDDDA4E42AA58AFE418CF07B18B00649321527D19E40D1EEEEA9A4B96E8404A0",
+    "ported_equals_modcp": true
+   }
+  }
+ ],
+ "particle_core-ParticleGroupCountMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\particle_core-ParticleGroupCountMixin-original.class",
+   "sha256": "6B1F038F975B1D4CF81737091B67156FE3073748066C576F440E5C34700CAC43",
+   "srcs": [
+    "particle_core-0.3.3+fix1+26.2.jar"
+   ],
+   "existing_port": null
+  }
+ ],
+ "polytone-ParticleGroupMixin": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\polytone-ParticleGroupMixin-original.class",
+   "sha256": "52D9DE98222292E67BE0FA09D4E8948A680303B86569F156D67C9CF7F9F5AEEE",
+   "srcs": [
+    "polytone-fabric-26.2-5.10.2.jar"
+   ],
+   "existing_port": {
+    "dir": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B90-beta90\\p1\\ports\\09-U1-20-B4",
+    "name": "Polytone: 50x particle limit on Webcraft's ParticleGroup (ArrayDeque capacity and add()'s 16384/12288/4096 limits)",
+    "ported_sha256": "322C529B76D508BA0AFEC2CE6367553378CB7BF504184A688C04E2C3F785C578",
+    "ported_equals_modcp": true
+   }
+  }
+ ],
+ "polydium-MixinAnimateTickFluid": [
+  {
+   "file": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\FB3-render-fallback-ports\\classes\\polydium-MixinAnimateTickFluid-original.class",
+   "sha256": "B67F75F0AD563FB97488AABF27E7D85055F241A8761DC9FBB8513521457F7E09",
+   "srcs": [
+    "polydium-1.4.25+26.2.jar"
+   ],
+   "existing_port": null
+  }
+ ]
+}

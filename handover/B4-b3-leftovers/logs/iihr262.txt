@@ -1,0 +1,2309 @@
+﻿Compiled from "ItemInHandRenderer.java"
+public class net.minecraft.client.renderer.ItemInHandRenderer {
+  private static final net.minecraft.client.renderer.rendertype.RenderType MAP_BACKGROUND;
+
+  private static final net.minecraft.client.renderer.rendertype.RenderType MAP_BACKGROUND_CHECKERBOARD;
+
+  private static final float ITEM_SWING_X_POS_SCALE;
+
+  private static final float ITEM_SWING_Y_POS_SCALE;
+
+  private static final float ITEM_SWING_Z_POS_SCALE;
+
+  private static final float ITEM_HEIGHT_SCALE;
+
+  private static final float ITEM_POS_X;
+
+  private static final float ITEM_POS_Y;
+
+  private static final float ITEM_POS_Z;
+
+  private static final float ITEM_PRESWING_ROT_Y;
+
+  private static final float ITEM_SWING_X_ROT_AMOUNT;
+
+  private static final float ITEM_SWING_Y_ROT_AMOUNT;
+
+  private static final float ITEM_SWING_Z_ROT_AMOUNT;
+
+  private static final float EAT_JIGGLE_X_ROT_AMOUNT;
+
+  private static final float EAT_JIGGLE_Y_ROT_AMOUNT;
+
+  private static final float EAT_JIGGLE_Z_ROT_AMOUNT;
+
+  private static final float EAT_JIGGLE_X_POS_SCALE;
+
+  private static final float EAT_JIGGLE_Y_POS_SCALE;
+
+  private static final float EAT_JIGGLE_Z_POS_SCALE;
+
+  private static final double EAT_JIGGLE_EXPONENT;
+
+  private static final float EAT_EXTRA_JIGGLE_CUTOFF;
+
+  private static final float EAT_EXTRA_JIGGLE_SCALE;
+
+  private static final float ARM_SWING_X_POS_SCALE;
+
+  private static final float ARM_SWING_Y_POS_SCALE;
+
+  private static final float ARM_SWING_Z_POS_SCALE;
+
+  private static final float ARM_SWING_Y_ROT_AMOUNT;
+
+  private static final float ARM_SWING_Z_ROT_AMOUNT;
+
+  private static final float ARM_HEIGHT_SCALE;
+
+  private static final float ARM_POS_SCALE;
+
+  private static final float ARM_POS_X;
+
+  private static final float ARM_POS_Y;
+
+  private static final float ARM_POS_Z;
+
+  private static final float ARM_PRESWING_ROT_Y;
+
+  private static final float ARM_PREROTATION_X_OFFSET;
+
+  private static final float ARM_PREROTATION_Y_OFFSET;
+
+  private static final float ARM_PREROTATION_Z_OFFSET;
+
+  private static final float ARM_POSTROTATION_X_OFFSET;
+
+  private static final int ARM_ROT_X;
+
+  private static final int ARM_ROT_Y;
+
+  private static final int ARM_ROT_Z;
+
+  private static final float MAP_SWING_X_POS_SCALE;
+
+  private static final float MAP_SWING_Z_POS_SCALE;
+
+  private static final float MAP_HANDS_POS_X;
+
+  private static final float MAP_HANDS_POS_Y;
+
+  private static final float MAP_HANDS_POS_Z;
+
+  private static final float MAP_HANDS_HEIGHT_SCALE;
+
+  private static final float MAP_HANDS_TILT_SCALE;
+
+  private static final float MAP_PLAYER_PITCH_SCALE;
+
+  private static final float MAP_HANDS_Z_ROT_AMOUNT;
+
+  private static final float MAPHAND_X_ROT_AMOUNT;
+
+  private static final float MAPHAND_Y_ROT_AMOUNT;
+
+  private static final float MAPHAND_Z_ROT_AMOUNT;
+
+  private static final float MAP_HAND_X_POS;
+
+  private static final float MAP_HAND_Y_POS;
+
+  private static final float MAP_HAND_Z_POS;
+
+  private static final float MAP_SWING_X_ROT_AMOUNT;
+
+  private static final float MAP_PRE_ROT_SCALE;
+
+  private static final float MAP_GLOBAL_X_POS;
+
+  private static final float MAP_GLOBAL_Y_POS;
+
+  private static final float MAP_GLOBAL_Z_POS;
+
+  private static final float MAP_FINAL_SCALE;
+
+  private static final int MAP_BORDER;
+
+  private static final int MAP_HEIGHT;
+
+  private static final int MAP_WIDTH;
+
+  private static final float BOW_CHARGE_X_POS_SCALE;
+
+  private static final float BOW_CHARGE_Y_POS_SCALE;
+
+  private static final float BOW_CHARGE_Z_POS_SCALE;
+
+  private static final float BOW_CHARGE_SHAKE_X_SCALE;
+
+  private static final float BOW_CHARGE_SHAKE_Y_SCALE;
+
+  private static final float BOW_CHARGE_SHAKE_Z_SCALE;
+
+  private static final float BOW_CHARGE_Z_SCALE;
+
+  private static final float BOW_MIN_SHAKE_CHARGE;
+
+  private final net.minecraft.client.Minecraft minecraft;
+
+  private final net.minecraft.client.renderer.state.MapRenderState mapRenderState;
+
+  private net.minecraft.world.item.ItemStack mainHandItem;
+
+  private net.minecraft.world.item.ItemStack offHandItem;
+
+  private float mainHandHeight;
+
+  private float oMainHandHeight;
+
+  private float offHandHeight;
+
+  private float oOffHandHeight;
+
+  private final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+
+  public net.minecraft.client.renderer.ItemInHandRenderer(net.minecraft.client.Minecraft, net.minecraft.client.renderer.entity.EntityRenderDispatcher, net.minecraft.client.renderer.item.ItemModelResolver);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class net/minecraft/client/renderer/state/MapRenderState
+         8: dup
+         9: invokespecial #9                  // Method net/minecraft/client/renderer/state/MapRenderState."<init>":()V
+        12: putfield      #10                 // Field mapRenderState:Lnet/minecraft/client/renderer/state/MapRenderState;
+        15: aload_0
+        16: getstatic     #16                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+        19: putfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+        22: aload_0
+        23: getstatic     #16                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+        26: putfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+        29: aload_0
+        30: aload_1
+        31: putfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        34: aload_0
+        35: aload_2
+        36: putfield      #32                 // Field entityRenderDispatcher:Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+        39: aload_0
+        40: aload_3
+        41: putfield      #36                 // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        44: return
+
+  public void renderItem(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+    Code:
+         0: aload_2
+         1: invokevirtual #40                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+         4: ifeq          8
+         7: return
+         8: new           #44                 // class net/minecraft/client/renderer/item/ItemStackRenderState
+        11: dup
+        12: invokespecial #46                 // Method net/minecraft/client/renderer/item/ItemStackRenderState."<init>":()V
+        15: astore        7
+        17: aload_0
+        18: getfield      #36                 // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        21: aload         7
+        23: aload_2
+        24: aload_3
+        25: aload_1
+        26: invokevirtual #47                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+        29: aload_1
+        30: aload_1
+        31: invokevirtual #53                 // Method net/minecraft/world/entity/LivingEntity.getId:()I
+        34: aload_3
+        35: invokevirtual #57                 // Method net/minecraft/world/item/ItemDisplayContext.ordinal:()I
+        38: iadd
+        39: invokevirtual #62                 // Method net/minecraft/client/renderer/item/ItemModelResolver.updateForTopItem:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/ItemOwner;I)V
+        42: aload         7
+        44: aload         4
+        46: aload         5
+        48: iload         6
+        50: getstatic     #68                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        53: iconst_0
+        54: invokevirtual #76                 // Method net/minecraft/client/renderer/item/ItemStackRenderState.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+        57: return
+
+  private float calculateMapTilt(float);
+    Code:
+         0: fconst_1
+         1: fload_1
+         2: ldc           #80                 // float 45.0f
+         4: fdiv
+         5: fsub
+         6: ldc           #81                 // float 0.1f
+         8: fadd
+         9: fstore_2
+        10: fload_2
+        11: fconst_0
+        12: fconst_1
+        13: invokestatic  #82                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+        16: fstore_2
+        17: fload_2
+        18: ldc           #88                 // float 3.1415927f
+        20: fmul
+        21: f2d
+        22: invokestatic  #89                 // Method net/minecraft/util/Mth.cos:(D)F
+        25: fneg
+        26: ldc           #93                 // float 0.5f
+        28: fmul
+        29: ldc           #93                 // float 0.5f
+        31: fadd
+        32: fstore_2
+        33: fload_2
+        34: freturn
+
+  private void renderMapHand(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.world.entity.HumanoidArm);
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field entityRenderDispatcher:Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+         4: aload_0
+         5: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+         8: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        11: invokevirtual #100                // Method net/minecraft/client/renderer/entity/EntityRenderDispatcher.getPlayerRenderer:(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        14: astore        5
+        16: aload_1
+        17: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        20: aload         4
+        22: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+        25: if_acmpne     32
+        28: fconst_1
+        29: goto          34
+        32: ldc           #117                // float -1.0f
+        34: fstore        6
+        36: aload_1
+        37: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        40: ldc           #124                // float 92.0f
+        42: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        47: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        50: aload_1
+        51: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        54: ldc           #80                 // float 45.0f
+        56: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        61: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        64: aload_1
+        65: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        68: fload         6
+        70: ldc           #139                // float -41.0f
+        72: fmul
+        73: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        78: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        81: aload_1
+        82: fload         6
+        84: ldc           #140                // float 0.3f
+        86: fmul
+        87: ldc           #141                // float -1.1f
+        89: ldc           #142                // float 0.45f
+        91: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        94: aload_0
+        95: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        98: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       101: invokevirtual #147                // Method net/minecraft/client/player/LocalPlayer.getSkin:()Lnet/minecraft/world/entity/player/PlayerSkin;
+       104: invokevirtual #153                // Method net/minecraft/world/entity/player/PlayerSkin.body:()Lnet/minecraft/core/ClientAsset$Texture;
+       107: invokeinterface #159,  1          // InterfaceMethod net/minecraft/core/ClientAsset$Texture.texturePath:()Lnet/minecraft/resources/Identifier;
+       112: astore        7
+       114: aload         4
+       116: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+       119: if_acmpne     148
+       122: aload         5
+       124: aload_1
+       125: aload_2
+       126: iload_3
+       127: aload         7
+       129: aload_0
+       130: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       133: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       136: getstatic     #165                // Field net/minecraft/world/entity/player/PlayerModelPart.RIGHT_SLEEVE:Lnet/minecraft/world/entity/player/PlayerModelPart;
+       139: invokevirtual #171                // Method net/minecraft/client/player/LocalPlayer.isModelPartShown:(Lnet/minecraft/world/entity/player/PlayerModelPart;)Z
+       142: invokevirtual #175                // Method net/minecraft/client/renderer/entity/player/AvatarRenderer.renderRightHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V
+       145: goto          171
+       148: aload         5
+       150: aload_1
+       151: aload_2
+       152: iload_3
+       153: aload         7
+       155: aload_0
+       156: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       159: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       162: getstatic     #181                // Field net/minecraft/world/entity/player/PlayerModelPart.LEFT_SLEEVE:Lnet/minecraft/world/entity/player/PlayerModelPart;
+       165: invokevirtual #171                // Method net/minecraft/client/player/LocalPlayer.isModelPartShown:(Lnet/minecraft/world/entity/player/PlayerModelPart;)Z
+       168: invokevirtual #184                // Method net/minecraft/client/renderer/entity/player/AvatarRenderer.renderLeftHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V
+       171: aload_1
+       172: invokevirtual #187                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       175: return
+
+  private void renderOneHandedMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, net.minecraft.world.entity.HumanoidArm, float, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload         5
+         2: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+         5: if_acmpne     12
+         8: fconst_1
+         9: goto          14
+        12: ldc           #117                // float -1.0f
+        14: fstore        8
+        16: aload_1
+        17: fload         8
+        19: ldc           #190                // float 0.125f
+        21: fmul
+        22: ldc           #191                // float -0.125f
+        24: fconst_0
+        25: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        28: aload_0
+        29: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        32: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        35: invokevirtual #192                // Method net/minecraft/client/player/LocalPlayer.isInvisible:()Z
+        38: ifne          79
+        41: aload_1
+        42: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        45: aload_1
+        46: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        49: fload         8
+        51: ldc           #195                // float 10.0f
+        53: fmul
+        54: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        59: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        62: aload_0
+        63: aload_1
+        64: aload_2
+        65: iload_3
+        66: fload         4
+        68: fload         6
+        70: aload         5
+        72: invokevirtual #196                // Method renderPlayerArm:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFLnet/minecraft/world/entity/HumanoidArm;)V
+        75: aload_1
+        76: invokevirtual #187                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+        79: aload_1
+        80: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        83: aload_1
+        84: fload         8
+        86: ldc           #200                // float 0.51f
+        88: fmul
+        89: ldc           #201                // float -0.08f
+        91: fload         4
+        93: ldc           #202                // float -1.2f
+        95: fmul
+        96: fadd
+        97: ldc           #203                // float -0.75f
+        99: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       102: fload         6
+       104: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+       107: fstore        9
+       109: fload         9
+       111: ldc           #88                 // float 3.1415927f
+       113: fmul
+       114: f2d
+       115: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       118: fstore        10
+       120: ldc           #211                // float -0.5f
+       122: fload         10
+       124: fmul
+       125: fstore        11
+       127: ldc           #212                // float 0.4f
+       129: fload         9
+       131: ldc           #213                // float 6.2831855f
+       133: fmul
+       134: f2d
+       135: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       138: fmul
+       139: fstore        12
+       141: ldc           #214                // float -0.3f
+       143: fload         6
+       145: ldc           #88                 // float 3.1415927f
+       147: fmul
+       148: f2d
+       149: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       152: fmul
+       153: fstore        13
+       155: aload_1
+       156: fload         8
+       158: fload         11
+       160: fmul
+       161: fload         12
+       163: ldc           #140                // float 0.3f
+       165: fload         10
+       167: fmul
+       168: fsub
+       169: fload         13
+       171: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       174: aload_1
+       175: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       178: fload         10
+       180: ldc           #215                // float -45.0f
+       182: fmul
+       183: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       188: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       191: aload_1
+       192: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       195: fload         8
+       197: fload         10
+       199: fmul
+       200: ldc           #216                // float -30.0f
+       202: fmul
+       203: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       208: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       211: aload_0
+       212: aload_1
+       213: aload_2
+       214: iload_3
+       215: aload         7
+       217: invokevirtual #217                // Method renderMap:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/item/ItemStack;)V
+       220: aload_1
+       221: invokevirtual #187                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       224: return
+
+  private void renderTwoHandedMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, float);
+    Code:
+         0: fload         6
+         2: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+         5: fstore        7
+         7: ldc           #221                // float -0.2f
+         9: fload         6
+        11: ldc           #88                 // float 3.1415927f
+        13: fmul
+        14: f2d
+        15: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        18: fmul
+        19: fstore        8
+        21: ldc           #222                // float -0.4f
+        23: fload         7
+        25: ldc           #88                 // float 3.1415927f
+        27: fmul
+        28: f2d
+        29: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        32: fmul
+        33: fstore        9
+        35: aload_1
+        36: fconst_0
+        37: fload         8
+        39: fneg
+        40: fconst_2
+        41: fdiv
+        42: fload         9
+        44: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        47: aload_0
+        48: fload         4
+        50: invokevirtual #223                // Method calculateMapTilt:(F)F
+        53: fstore        10
+        55: aload_1
+        56: fconst_0
+        57: ldc           #226                // float 0.04f
+        59: fload         5
+        61: ldc           #202                // float -1.2f
+        63: fmul
+        64: fadd
+        65: fload         10
+        67: ldc           #211                // float -0.5f
+        69: fmul
+        70: fadd
+        71: ldc           #227                // float -0.72f
+        73: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        76: aload_1
+        77: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        80: fload         10
+        82: ldc           #228                // float -85.0f
+        84: fmul
+        85: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        90: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        93: aload_0
+        94: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        97: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       100: invokevirtual #192                // Method net/minecraft/client/player/LocalPlayer.isInvisible:()Z
+       103: ifne          148
+       106: aload_1
+       107: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+       110: aload_1
+       111: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       114: ldc           #229                // float 90.0f
+       116: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       121: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       124: aload_0
+       125: aload_1
+       126: aload_2
+       127: iload_3
+       128: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+       131: invokevirtual #230                // Method renderMapHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;)V
+       134: aload_0
+       135: aload_1
+       136: aload_2
+       137: iload_3
+       138: getstatic     #234                // Field net/minecraft/world/entity/HumanoidArm.LEFT:Lnet/minecraft/world/entity/HumanoidArm;
+       141: invokevirtual #230                // Method renderMapHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/entity/HumanoidArm;)V
+       144: aload_1
+       145: invokevirtual #187                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       148: fload         7
+       150: ldc           #88                 // float 3.1415927f
+       152: fmul
+       153: f2d
+       154: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       157: fstore        11
+       159: aload_1
+       160: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       163: fload         11
+       165: ldc           #237                // float 20.0f
+       167: fmul
+       168: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       173: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       176: aload_1
+       177: fconst_2
+       178: fconst_2
+       179: fconst_2
+       180: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       183: aload_0
+       184: aload_1
+       185: aload_2
+       186: iload_3
+       187: aload_0
+       188: getfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+       191: invokevirtual #217                // Method renderMap:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/world/item/ItemStack;)V
+       194: return
+
+  private void renderMap(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+         4: ldc           #241                // float 180.0f
+         6: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        11: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        14: aload_1
+        15: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        18: ldc           #241                // float 180.0f
+        20: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        25: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        28: aload_1
+        29: ldc           #242                // float 0.38f
+        31: ldc           #242                // float 0.38f
+        33: ldc           #242                // float 0.38f
+        35: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        38: aload_1
+        39: ldc           #211                // float -0.5f
+        41: ldc           #211                // float -0.5f
+        43: fconst_0
+        44: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        47: aload_1
+        48: ldc           #243                // float 0.0078125f
+        50: ldc           #243                // float 0.0078125f
+        52: ldc           #243                // float 0.0078125f
+        54: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        57: aload         4
+        59: getstatic     #244                // Field net/minecraft/core/component/DataComponents.MAP_ID:Lnet/minecraft/core/component/DataComponentType;
+        62: invokevirtual #250                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        65: checkcast     #254                // class net/minecraft/world/level/saveddata/maps/MapId
+        68: astore        5
+        70: aload         5
+        72: aload_0
+        73: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        76: getfield      #256                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        79: invokestatic  #259                // Method net/minecraft/world/item/MapItem.getSavedData:(Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;
+        82: astore        6
+        84: aload         6
+        86: ifnonnull     95
+        89: getstatic     #265                // Field MAP_BACKGROUND:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        92: goto          98
+        95: getstatic     #269                // Field MAP_BACKGROUND_CHECKERBOARD:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        98: astore        7
+       100: aload_2
+       101: aload_1
+       102: aload         7
+       104: iload_3
+       105: invokedynamic #272,  0            // InvokeDynamic #0:render:(I)Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;
+       110: invokeinterface #276,  4          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitCustomGeometry:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V
+       115: aload         6
+       117: ifnull        155
+       120: aload_0
+       121: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       124: invokevirtual #282                // Method net/minecraft/client/Minecraft.getMapRenderer:()Lnet/minecraft/client/renderer/MapRenderer;
+       127: astore        8
+       129: aload         8
+       131: aload         5
+       133: aload         6
+       135: aload_0
+       136: getfield      #10                 // Field mapRenderState:Lnet/minecraft/client/renderer/state/MapRenderState;
+       139: invokevirtual #286                // Method net/minecraft/client/renderer/MapRenderer.extractRenderState:(Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;Lnet/minecraft/client/renderer/state/MapRenderState;)V
+       142: aload         8
+       144: aload_0
+       145: getfield      #10                 // Field mapRenderState:Lnet/minecraft/client/renderer/state/MapRenderState;
+       148: aload_1
+       149: aload_2
+       150: iconst_0
+       151: iload_3
+       152: invokevirtual #292                // Method net/minecraft/client/renderer/MapRenderer.render:(Lnet/minecraft/client/renderer/state/MapRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ZI)V
+       155: return
+
+  private void renderPlayerArm(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, net.minecraft.world.entity.HumanoidArm);
+    Code:
+         0: aload         6
+         2: getstatic     #234                // Field net/minecraft/world/entity/HumanoidArm.LEFT:Lnet/minecraft/world/entity/HumanoidArm;
+         5: if_acmpeq     12
+         8: iconst_1
+         9: goto          13
+        12: iconst_0
+        13: istore        7
+        15: iload         7
+        17: ifeq          24
+        20: fconst_1
+        21: goto          26
+        24: ldc           #117                // float -1.0f
+        26: fstore        8
+        28: fload         5
+        30: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+        33: fstore        9
+        35: ldc           #214                // float -0.3f
+        37: fload         9
+        39: ldc           #88                 // float 3.1415927f
+        41: fmul
+        42: f2d
+        43: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        46: fmul
+        47: fstore        10
+        49: ldc           #212                // float 0.4f
+        51: fload         9
+        53: ldc           #213                // float 6.2831855f
+        55: fmul
+        56: f2d
+        57: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        60: fmul
+        61: fstore        11
+        63: ldc           #222                // float -0.4f
+        65: fload         5
+        67: ldc           #88                 // float 3.1415927f
+        69: fmul
+        70: f2d
+        71: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        74: fmul
+        75: fstore        12
+        77: aload_1
+        78: fload         8
+        80: fload         10
+        82: ldc_w         #295                // float 0.64000005f
+        85: fadd
+        86: fmul
+        87: fload         11
+        89: ldc_w         #296                // float -0.6f
+        92: fadd
+        93: fload         4
+        95: ldc_w         #296                // float -0.6f
+        98: fmul
+        99: fadd
+       100: fload         12
+       102: ldc_w         #297                // float -0.71999997f
+       105: fadd
+       106: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       109: aload_1
+       110: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       113: fload         8
+       115: ldc           #80                 // float 45.0f
+       117: fmul
+       118: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       123: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       126: fload         5
+       128: fload         5
+       130: fmul
+       131: ldc           #88                 // float 3.1415927f
+       133: fmul
+       134: f2d
+       135: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       138: fstore        13
+       140: fload         9
+       142: ldc           #88                 // float 3.1415927f
+       144: fmul
+       145: f2d
+       146: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       149: fstore        14
+       151: aload_1
+       152: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       155: fload         8
+       157: fload         14
+       159: fmul
+       160: ldc_w         #298                // float 70.0f
+       163: fmul
+       164: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       169: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       172: aload_1
+       173: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       176: fload         8
+       178: fload         13
+       180: fmul
+       181: ldc_w         #299                // float -20.0f
+       184: fmul
+       185: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       190: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       193: aload_0
+       194: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       197: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+       200: astore        15
+       202: aload_1
+       203: fload         8
+       205: ldc           #117                // float -1.0f
+       207: fmul
+       208: ldc_w         #300                // float 3.6f
+       211: ldc_w         #301                // float 3.5f
+       214: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       217: aload_1
+       218: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       221: fload         8
+       223: ldc_w         #302                // float 120.0f
+       226: fmul
+       227: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       232: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       235: aload_1
+       236: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       239: ldc_w         #303                // float 200.0f
+       242: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       247: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       250: aload_1
+       251: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       254: fload         8
+       256: ldc_w         #304                // float -135.0f
+       259: fmul
+       260: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       265: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       268: aload_1
+       269: fload         8
+       271: ldc_w         #305                // float 5.6f
+       274: fmul
+       275: fconst_0
+       276: fconst_0
+       277: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       280: aload_0
+       281: getfield      #32                 // Field entityRenderDispatcher:Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+       284: aload         15
+       286: invokevirtual #100                // Method net/minecraft/client/renderer/entity/EntityRenderDispatcher.getPlayerRenderer:(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+       289: astore        16
+       291: aload         15
+       293: invokevirtual #306                // Method net/minecraft/client/player/AbstractClientPlayer.getSkin:()Lnet/minecraft/world/entity/player/PlayerSkin;
+       296: invokevirtual #153                // Method net/minecraft/world/entity/player/PlayerSkin.body:()Lnet/minecraft/core/ClientAsset$Texture;
+       299: invokeinterface #159,  1          // InterfaceMethod net/minecraft/core/ClientAsset$Texture.texturePath:()Lnet/minecraft/resources/Identifier;
+       304: astore        17
+       306: iload         7
+       308: ifeq          332
+       311: aload         16
+       313: aload_1
+       314: aload_2
+       315: iload_3
+       316: aload         17
+       318: aload         15
+       320: getstatic     #165                // Field net/minecraft/world/entity/player/PlayerModelPart.RIGHT_SLEEVE:Lnet/minecraft/world/entity/player/PlayerModelPart;
+       323: invokevirtual #309                // Method net/minecraft/client/player/AbstractClientPlayer.isModelPartShown:(Lnet/minecraft/world/entity/player/PlayerModelPart;)Z
+       326: invokevirtual #175                // Method net/minecraft/client/renderer/entity/player/AvatarRenderer.renderRightHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V
+       329: goto          350
+       332: aload         16
+       334: aload_1
+       335: aload_2
+       336: iload_3
+       337: aload         17
+       339: aload         15
+       341: getstatic     #181                // Field net/minecraft/world/entity/player/PlayerModelPart.LEFT_SLEEVE:Lnet/minecraft/world/entity/player/PlayerModelPart;
+       344: invokevirtual #309                // Method net/minecraft/client/player/AbstractClientPlayer.isModelPartShown:(Lnet/minecraft/world/entity/player/PlayerModelPart;)Z
+       347: invokevirtual #184                // Method net/minecraft/client/renderer/entity/player/AvatarRenderer.renderLeftHand:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V
+       350: return
+
+  private void applyEatTransform(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.world.entity.HumanoidArm, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+    Code:
+         0: aload         5
+         2: invokevirtual #310                // Method net/minecraft/world/entity/player/Player.getUseItemRemainingTicks:()I
+         5: i2f
+         6: fload_2
+         7: fsub
+         8: fconst_1
+         9: fadd
+        10: fstore        6
+        12: fload         6
+        14: aload         4
+        16: aload         5
+        18: invokevirtual #315                // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+        21: i2f
+        22: fdiv
+        23: fstore        7
+        25: fload         7
+        27: ldc_w         #319                // float 0.8f
+        30: fcmpg
+        31: ifge          63
+        34: fload         6
+        36: ldc_w         #320                // float 4.0f
+        39: fdiv
+        40: ldc           #88                 // float 3.1415927f
+        42: fmul
+        43: f2d
+        44: invokestatic  #89                 // Method net/minecraft/util/Mth.cos:(D)F
+        47: ldc           #81                 // float 0.1f
+        49: fmul
+        50: invokestatic  #321                // Method net/minecraft/util/Mth.abs:(F)F
+        53: fstore        8
+        55: aload_1
+        56: fconst_0
+        57: fload         8
+        59: fconst_0
+        60: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        63: fconst_1
+        64: fload         7
+        66: f2d
+        67: ldc2_w        #324                // double 27.0d
+        70: invokestatic  #326                // Method java/lang/Math.pow:(DD)D
+        73: d2f
+        74: fsub
+        75: fstore        8
+        77: aload_3
+        78: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+        81: if_acmpne     88
+        84: iconst_1
+        85: goto          89
+        88: iconst_m1
+        89: istore        9
+        91: aload_1
+        92: fload         8
+        94: ldc_w         #332                // float 0.6f
+        97: fmul
+        98: iload         9
+       100: i2f
+       101: fmul
+       102: fload         8
+       104: ldc           #211                // float -0.5f
+       106: fmul
+       107: fload         8
+       109: fconst_0
+       110: fmul
+       111: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       114: aload_1
+       115: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       118: iload         9
+       120: i2f
+       121: fload         8
+       123: fmul
+       124: ldc           #229                // float 90.0f
+       126: fmul
+       127: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       132: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       135: aload_1
+       136: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       139: fload         8
+       141: ldc           #195                // float 10.0f
+       143: fmul
+       144: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       149: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       152: aload_1
+       153: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       156: iload         9
+       158: i2f
+       159: fload         8
+       161: fmul
+       162: ldc_w         #333                // float 30.0f
+       165: fmul
+       166: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       171: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       174: return
+
+  private void applyBrushTransform(com.mojang.blaze3d.vertex.PoseStack, float, net.minecraft.world.entity.HumanoidArm, net.minecraft.world.entity.player.Player);
+    Code:
+         0: aload         4
+         2: invokevirtual #310                // Method net/minecraft/world/entity/player/Player.getUseItemRemainingTicks:()I
+         5: bipush        10
+         7: irem
+         8: i2f
+         9: fstore        5
+        11: fload         5
+        13: fload_2
+        14: fsub
+        15: fconst_1
+        16: fadd
+        17: fstore        6
+        19: fconst_1
+        20: fload         6
+        22: ldc           #195                // float 10.0f
+        24: fdiv
+        25: fsub
+        26: fstore        7
+        28: ldc_w         #336                // float -90.0f
+        31: fstore        8
+        33: ldc_w         #337                // float 60.0f
+        36: fstore        9
+        38: ldc_w         #338                // float 150.0f
+        41: fstore        10
+        43: ldc_w         #339                // float -15.0f
+        46: fstore        11
+        48: iconst_2
+        49: istore        12
+        51: ldc_w         #339                // float -15.0f
+        54: ldc_w         #340                // float 75.0f
+        57: fload         7
+        59: fconst_2
+        60: fmul
+        61: ldc           #88                 // float 3.1415927f
+        63: fmul
+        64: f2d
+        65: invokestatic  #89                 // Method net/minecraft/util/Mth.cos:(D)F
+        68: fmul
+        69: fadd
+        70: fstore        13
+        72: aload_3
+        73: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+        76: if_acmpeq     152
+        79: aload_1
+        80: ldc2_w        #341                // double 0.1d
+        83: ldc2_w        #343                // double 0.83d
+        86: ldc2_w        #345                // double 0.35d
+        89: invokevirtual #347                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+        92: aload_1
+        93: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        96: ldc_w         #350                // float -80.0f
+        99: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       104: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       107: aload_1
+       108: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       111: ldc_w         #336                // float -90.0f
+       114: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       119: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       122: aload_1
+       123: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       126: fload         13
+       128: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       133: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       136: aload_1
+       137: ldc2_w        #351                // double -0.3d
+       140: ldc2_w        #353                // double 0.22d
+       143: ldc2_w        #345                // double 0.35d
+       146: invokevirtual #347                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       149: goto          221
+       152: aload_1
+       153: ldc2_w        #355                // double -0.25d
+       156: ldc2_w        #353                // double 0.22d
+       159: ldc2_w        #345                // double 0.35d
+       162: invokevirtual #347                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       165: aload_1
+       166: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       169: ldc_w         #350                // float -80.0f
+       172: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       177: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       180: aload_1
+       181: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       184: ldc           #229                // float 90.0f
+       186: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       191: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       194: aload_1
+       195: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       198: fconst_0
+       199: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       204: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       207: aload_1
+       208: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       211: fload         13
+       213: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       218: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       221: return
+
+  private void applyItemArmAttackTransform(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.HumanoidArm, float);
+    Code:
+         0: aload_2
+         1: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_m1
+        12: istore        4
+        14: fload_3
+        15: fload_3
+        16: fmul
+        17: ldc           #88                 // float 3.1415927f
+        19: fmul
+        20: f2d
+        21: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        24: fstore        5
+        26: aload_1
+        27: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        30: iload         4
+        32: i2f
+        33: ldc           #80                 // float 45.0f
+        35: fload         5
+        37: ldc_w         #299                // float -20.0f
+        40: fmul
+        41: fadd
+        42: fmul
+        43: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        48: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        51: fload_3
+        52: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+        55: ldc           #88                 // float 3.1415927f
+        57: fmul
+        58: f2d
+        59: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        62: fstore        6
+        64: aload_1
+        65: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        68: iload         4
+        70: i2f
+        71: fload         6
+        73: fmul
+        74: ldc_w         #299                // float -20.0f
+        77: fmul
+        78: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        83: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        86: aload_1
+        87: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        90: fload         6
+        92: ldc_w         #350                // float -80.0f
+        95: fmul
+        96: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       101: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       104: aload_1
+       105: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       108: iload         4
+       110: i2f
+       111: ldc           #215                // float -45.0f
+       113: fmul
+       114: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       119: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       122: return
+
+  private void applyItemArmTransform(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.entity.HumanoidArm, float);
+    Code:
+         0: aload_2
+         1: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_m1
+        12: istore        4
+        14: aload_1
+        15: iload         4
+        17: i2f
+        18: ldc_w         #357                // float 0.56f
+        21: fmul
+        22: ldc_w         #358                // float -0.52f
+        25: fload_3
+        26: ldc_w         #296                // float -0.6f
+        29: fmul
+        30: fadd
+        31: ldc           #227                // float -0.72f
+        33: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        36: return
+
+  public void submitHandsWithItems(float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.player.LocalPlayer, int);
+    Code:
+         0: aload         4
+         2: fload_1
+         3: invokevirtual #359                // Method net/minecraft/client/player/LocalPlayer.getAttackAnim:(F)F
+         6: fstore        6
+         8: aload         4
+        10: getfield      #362                // Field net/minecraft/client/player/LocalPlayer.swingingArm:Lnet/minecraft/world/InteractionHand;
+        13: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+        16: invokestatic  #371                // Method com/google/common/base/MoreObjects.firstNonNull:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        19: checkcast     #367                // class net/minecraft/world/InteractionHand
+        22: astore        7
+        24: aload         4
+        26: fload_1
+        27: invokevirtual #377                // Method net/minecraft/client/player/LocalPlayer.getXRot:(F)F
+        30: fstore        8
+        32: aload         4
+        34: invokestatic  #380                // Method evaluateWhichHandsToRender:(Lnet/minecraft/client/player/LocalPlayer;)Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        37: astore        9
+        39: fload_1
+        40: aload         4
+        42: getfield      #384                // Field net/minecraft/client/player/LocalPlayer.xBobO:F
+        45: aload         4
+        47: getfield      #388                // Field net/minecraft/client/player/LocalPlayer.xBob:F
+        50: invokestatic  #391                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        53: fstore        10
+        55: fload_1
+        56: aload         4
+        58: getfield      #394                // Field net/minecraft/client/player/LocalPlayer.yBobO:F
+        61: aload         4
+        63: getfield      #397                // Field net/minecraft/client/player/LocalPlayer.yBob:F
+        66: invokestatic  #391                // Method net/minecraft/util/Mth.lerp:(FFF)F
+        69: fstore        11
+        71: aload_2
+        72: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        75: aload         4
+        77: fload_1
+        78: invokevirtual #400                // Method net/minecraft/client/player/LocalPlayer.getViewXRot:(F)F
+        81: fload         10
+        83: fsub
+        84: ldc           #81                 // float 0.1f
+        86: fmul
+        87: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        92: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+        95: aload_2
+        96: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        99: aload         4
+       101: fload_1
+       102: invokevirtual #403                // Method net/minecraft/client/player/LocalPlayer.getViewYRot:(F)F
+       105: fload         11
+       107: fsub
+       108: ldc           #81                 // float 0.1f
+       110: fmul
+       111: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       116: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       119: aload         9
+       121: getfield      #406                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.renderMainHand:Z
+       124: ifeq          195
+       127: aload         7
+       129: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+       132: if_acmpne     140
+       135: fload         6
+       137: goto          141
+       140: fconst_0
+       141: fstore        12
+       143: aload_0
+       144: getfield      #36                 // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+       147: aload_0
+       148: getfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+       151: invokevirtual #412                // Method net/minecraft/client/renderer/item/ItemModelResolver.swapAnimationScale:(Lnet/minecraft/world/item/ItemStack;)F
+       154: fconst_1
+       155: fload_1
+       156: aload_0
+       157: getfield      #416                // Field oMainHandHeight:F
+       160: aload_0
+       161: getfield      #419                // Field mainHandHeight:F
+       164: invokestatic  #391                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       167: fsub
+       168: fmul
+       169: fstore        13
+       171: aload_0
+       172: aload         4
+       174: fload_1
+       175: fload         8
+       177: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+       180: fload         12
+       182: aload_0
+       183: getfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+       186: fload         13
+       188: aload_2
+       189: aload_3
+       190: iload         5
+       192: invokevirtual #422                // Method submitArmWithItem:(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+       195: aload         9
+       197: getfield      #426                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.renderOffHand:Z
+       200: ifeq          271
+       203: aload         7
+       205: getstatic     #429                // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+       208: if_acmpne     216
+       211: fload         6
+       213: goto          217
+       216: fconst_0
+       217: fstore        12
+       219: aload_0
+       220: getfield      #36                 // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+       223: aload_0
+       224: getfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+       227: invokevirtual #412                // Method net/minecraft/client/renderer/item/ItemModelResolver.swapAnimationScale:(Lnet/minecraft/world/item/ItemStack;)F
+       230: fconst_1
+       231: fload_1
+       232: aload_0
+       233: getfield      #432                // Field oOffHandHeight:F
+       236: aload_0
+       237: getfield      #435                // Field offHandHeight:F
+       240: invokestatic  #391                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       243: fsub
+       244: fmul
+       245: fstore        13
+       247: aload_0
+       248: aload         4
+       250: fload_1
+       251: fload         8
+       253: getstatic     #429                // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+       256: fload         12
+       258: aload_0
+       259: getfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+       262: fload         13
+       264: aload_2
+       265: aload_3
+       266: iload         5
+       268: invokevirtual #422                // Method submitArmWithItem:(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+       271: return
+
+  static net.minecraft.client.renderer.ItemInHandRenderer$HandRenderSelection evaluateWhichHandsToRender(net.minecraft.client.player.LocalPlayer);
+    Code:
+         0: aload_0
+         1: invokevirtual #438                // Method net/minecraft/client/player/LocalPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+         4: astore_1
+         5: aload_0
+         6: invokevirtual #442                // Method net/minecraft/client/player/LocalPlayer.getOffhandItem:()Lnet/minecraft/world/item/ItemStack;
+         9: astore_2
+        10: aload_1
+        11: getstatic     #445                // Field net/minecraft/world/item/Items.BOW:Lnet/minecraft/world/item/Item;
+        14: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        17: ifne          30
+        20: aload_2
+        21: getstatic     #445                // Field net/minecraft/world/item/Items.BOW:Lnet/minecraft/world/item/Item;
+        24: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        27: ifeq          34
+        30: iconst_1
+        31: goto          35
+        34: iconst_0
+        35: istore_3
+        36: aload_1
+        37: getstatic     #455                // Field net/minecraft/world/item/Items.CROSSBOW:Lnet/minecraft/world/item/Item;
+        40: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        43: ifne          56
+        46: aload_2
+        47: getstatic     #455                // Field net/minecraft/world/item/Items.CROSSBOW:Lnet/minecraft/world/item/Item;
+        50: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        53: ifeq          60
+        56: iconst_1
+        57: goto          61
+        60: iconst_0
+        61: istore        4
+        63: iload_3
+        64: ifne          76
+        67: iload         4
+        69: ifne          76
+        72: getstatic     #458                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.RENDER_BOTH_HANDS:Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        75: areturn
+        76: aload_0
+        77: invokevirtual #462                // Method net/minecraft/client/player/LocalPlayer.isUsingItem:()Z
+        80: ifeq          88
+        83: aload_0
+        84: invokestatic  #465                // Method selectionUsingItemWhileHoldingBowLike:(Lnet/minecraft/client/player/LocalPlayer;)Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        87: areturn
+        88: aload_1
+        89: invokestatic  #468                // Method isChargedCrossbow:(Lnet/minecraft/world/item/ItemStack;)Z
+        92: ifeq          99
+        95: getstatic     #472                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.RENDER_MAIN_HAND_ONLY:Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        98: areturn
+        99: getstatic     #458                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.RENDER_BOTH_HANDS:Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+       102: areturn
+
+  private static net.minecraft.client.renderer.ItemInHandRenderer$HandRenderSelection selectionUsingItemWhileHoldingBowLike(net.minecraft.client.player.LocalPlayer);
+    Code:
+         0: aload_0
+         1: invokevirtual #475                // Method net/minecraft/client/player/LocalPlayer.getUseItem:()Lnet/minecraft/world/item/ItemStack;
+         4: astore_1
+         5: aload_0
+         6: invokevirtual #478                // Method net/minecraft/client/player/LocalPlayer.getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+         9: astore_2
+        10: aload_1
+        11: getstatic     #445                // Field net/minecraft/world/item/Items.BOW:Lnet/minecraft/world/item/Item;
+        14: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        17: ifne          30
+        20: aload_1
+        21: getstatic     #455                // Field net/minecraft/world/item/Items.CROSSBOW:Lnet/minecraft/world/item/Item;
+        24: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        27: ifeq          35
+        30: aload_2
+        31: invokestatic  #482                // Method net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.onlyForHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        34: areturn
+        35: aload_2
+        36: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+        39: if_acmpne     58
+        42: aload_0
+        43: invokevirtual #442                // Method net/minecraft/client/player/LocalPlayer.getOffhandItem:()Lnet/minecraft/world/item/ItemStack;
+        46: invokestatic  #468                // Method isChargedCrossbow:(Lnet/minecraft/world/item/ItemStack;)Z
+        49: ifeq          58
+        52: getstatic     #472                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.RENDER_MAIN_HAND_ONLY:Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        55: goto          61
+        58: getstatic     #458                // Field net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection.RENDER_BOTH_HANDS:Lnet/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection;
+        61: areturn
+
+  private static boolean isChargedCrossbow(net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_0
+         1: getstatic     #455                // Field net/minecraft/world/item/Items.CROSSBOW:Lnet/minecraft/world/item/Item;
+         4: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+         7: ifeq          21
+        10: aload_0
+        11: invokestatic  #486                // Method net/minecraft/world/item/CrossbowItem.isCharged:(Lnet/minecraft/world/item/ItemStack;)Z
+        14: ifeq          21
+        17: iconst_1
+        18: goto          22
+        21: iconst_0
+        22: ireturn
+
+  private void submitArmWithItem(net.minecraft.client.player.AbstractClientPlayer, float, float, net.minecraft.world.InteractionHand, float, net.minecraft.world.item.ItemStack, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int);
+    Code:
+         0: aload_1
+         1: invokevirtual #491                // Method net/minecraft/client/player/AbstractClientPlayer.isScoping:()Z
+         4: ifeq          8
+         7: return
+         8: aload         4
+        10: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+        13: if_acmpne     20
+        16: iconst_1
+        17: goto          21
+        20: iconst_0
+        21: istore        11
+        23: iload         11
+        25: ifeq          35
+        28: aload_1
+        29: invokevirtual #494                // Method net/minecraft/client/player/AbstractClientPlayer.getMainArm:()Lnet/minecraft/world/entity/HumanoidArm;
+        32: goto          42
+        35: aload_1
+        36: invokevirtual #494                // Method net/minecraft/client/player/AbstractClientPlayer.getMainArm:()Lnet/minecraft/world/entity/HumanoidArm;
+        39: invokevirtual #498                // Method net/minecraft/world/entity/HumanoidArm.getOpposite:()Lnet/minecraft/world/entity/HumanoidArm;
+        42: astore        12
+        44: aload         8
+        46: invokevirtual #106                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        49: aload         6
+        51: invokevirtual #40                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        54: ifeq          88
+        57: iload         11
+        59: ifeq          1524
+        62: aload_1
+        63: invokevirtual #501                // Method net/minecraft/client/player/AbstractClientPlayer.isInvisible:()Z
+        66: ifne          1524
+        69: aload_0
+        70: aload         8
+        72: aload         9
+        74: iload         10
+        76: fload         7
+        78: fload         5
+        80: aload         12
+        82: invokevirtual #196                // Method renderPlayerArm:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFLnet/minecraft/world/entity/HumanoidArm;)V
+        85: goto          1524
+        88: aload         6
+        90: getstatic     #244                // Field net/minecraft/core/component/DataComponents.MAP_ID:Lnet/minecraft/core/component/DataComponentType;
+        93: invokevirtual #502                // Method net/minecraft/world/item/ItemStack.has:(Lnet/minecraft/core/component/DataComponentType;)Z
+        96: ifeq          153
+        99: iload         11
+       101: ifeq          132
+       104: aload_0
+       105: getfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+       108: invokevirtual #40                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       111: ifeq          132
+       114: aload_0
+       115: aload         8
+       117: aload         9
+       119: iload         10
+       121: fload_3
+       122: fload         7
+       124: fload         5
+       126: invokevirtual #506                // Method renderTwoHandedMap:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFF)V
+       129: goto          1524
+       132: aload_0
+       133: aload         8
+       135: aload         9
+       137: iload         10
+       139: fload         7
+       141: aload         12
+       143: fload         5
+       145: aload         6
+       147: invokevirtual #510                // Method renderOneHandedMap:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFLnet/minecraft/world/entity/HumanoidArm;FLnet/minecraft/world/item/ItemStack;)V
+       150: goto          1524
+       153: aload         6
+       155: getstatic     #455                // Field net/minecraft/world/item/Items.CROSSBOW:Lnet/minecraft/world/item/Item;
+       158: invokevirtual #451                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+       161: ifeq          556
+       164: aload_0
+       165: aload         8
+       167: aload         12
+       169: fload         7
+       171: invokevirtual #514                // Method applyItemArmTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+       174: aload         6
+       176: invokestatic  #486                // Method net/minecraft/world/item/CrossbowItem.isCharged:(Lnet/minecraft/world/item/ItemStack;)Z
+       179: istore        13
+       181: aload         12
+       183: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+       186: if_acmpne     193
+       189: iconst_1
+       190: goto          194
+       193: iconst_0
+       194: istore        14
+       196: iload         14
+       198: ifeq          205
+       201: iconst_1
+       202: goto          206
+       205: iconst_m1
+       206: istore        15
+       208: aload_1
+       209: invokevirtual #518                // Method net/minecraft/client/player/AbstractClientPlayer.isUsingItem:()Z
+       212: ifeq          462
+       215: aload_1
+       216: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+       219: ifle          462
+       222: aload_1
+       223: invokevirtual #520                // Method net/minecraft/client/player/AbstractClientPlayer.getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+       226: aload         4
+       228: if_acmpne     462
+       231: iload         13
+       233: ifne          462
+       236: aload         8
+       238: iload         15
+       240: i2f
+       241: ldc_w         #521                // float -0.4785682f
+       244: fmul
+       245: ldc_w         #522                // float -0.094387f
+       248: ldc_w         #523                // float 0.05731531f
+       251: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       254: aload         8
+       256: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       259: ldc_w         #524                // float -11.935f
+       262: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       267: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       270: aload         8
+       272: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       275: iload         15
+       277: i2f
+       278: ldc_w         #525                // float 65.3f
+       281: fmul
+       282: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       287: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       290: aload         8
+       292: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       295: iload         15
+       297: i2f
+       298: ldc_w         #526                // float -9.785f
+       301: fmul
+       302: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       307: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       310: aload         6
+       312: aload_1
+       313: invokevirtual #315                // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+       316: i2f
+       317: aload_1
+       318: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+       321: i2f
+       322: fload_2
+       323: fsub
+       324: fconst_1
+       325: fadd
+       326: fsub
+       327: fstore        16
+       329: fload         16
+       331: aload         6
+       333: aload_1
+       334: invokestatic  #527                // Method net/minecraft/world/item/CrossbowItem.getChargeDuration:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)I
+       337: i2f
+       338: fdiv
+       339: fstore        17
+       341: fload         17
+       343: fconst_1
+       344: fcmpl
+       345: ifle          351
+       348: fconst_1
+       349: fstore        17
+       351: fload         17
+       353: ldc           #81                 // float 0.1f
+       355: fcmpl
+       356: ifle          407
+       359: fload         16
+       361: ldc           #81                 // float 0.1f
+       363: fsub
+       364: ldc_w         #531                // float 1.3f
+       367: fmul
+       368: f2d
+       369: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       372: fstore        18
+       374: fload         17
+       376: ldc           #81                 // float 0.1f
+       378: fsub
+       379: fstore        19
+       381: fload         18
+       383: fload         19
+       385: fmul
+       386: fstore        20
+       388: aload         8
+       390: fload         20
+       392: fconst_0
+       393: fmul
+       394: fload         20
+       396: ldc_w         #532                // float 0.004f
+       399: fmul
+       400: fload         20
+       402: fconst_0
+       403: fmul
+       404: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       407: aload         8
+       409: fload         17
+       411: fconst_0
+       412: fmul
+       413: fload         17
+       415: fconst_0
+       416: fmul
+       417: fload         17
+       419: ldc           #226                // float 0.04f
+       421: fmul
+       422: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       425: aload         8
+       427: fconst_1
+       428: fconst_1
+       429: fconst_1
+       430: fload         17
+       432: ldc_w         #533                // float 0.2f
+       435: fmul
+       436: fadd
+       437: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       440: aload         8
+       442: getstatic     #534                // Field com/mojang/math/Axis.YN:Lcom/mojang/math/Axis;
+       445: iload         15
+       447: i2f
+       448: ldc           #80                 // float 45.0f
+       450: fmul
+       451: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       456: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       459: goto          526
+       462: aload_0
+       463: fload         5
+       465: aload         8
+       467: iload         15
+       469: aload         12
+       471: invokevirtual #537                // Method swingArm:(FLcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/entity/HumanoidArm;)V
+       474: iload         13
+       476: ifeq          526
+       479: fload         5
+       481: ldc_w         #541                // float 0.001f
+       484: fcmpg
+       485: ifge          526
+       488: iload         11
+       490: ifeq          526
+       493: aload         8
+       495: iload         15
+       497: i2f
+       498: ldc_w         #542                // float -0.641864f
+       501: fmul
+       502: fconst_0
+       503: fconst_0
+       504: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       507: aload         8
+       509: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       512: iload         15
+       514: i2f
+       515: ldc           #195                // float 10.0f
+       517: fmul
+       518: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       523: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       526: aload_0
+       527: aload_1
+       528: aload         6
+       530: iload         14
+       532: ifeq          541
+       535: getstatic     #543                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
+       538: goto          544
+       541: getstatic     #547                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_LEFT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
+       544: aload         8
+       546: aload         9
+       548: iload         10
+       550: invokevirtual #550                // Method renderItem:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+       553: goto          1524
+       556: aload         12
+       558: getstatic     #111                // Field net/minecraft/world/entity/HumanoidArm.RIGHT:Lnet/minecraft/world/entity/HumanoidArm;
+       561: if_acmpne     568
+       564: iconst_1
+       565: goto          569
+       568: iconst_0
+       569: istore        13
+       571: iload         13
+       573: ifeq          580
+       576: iconst_1
+       577: goto          581
+       580: iconst_m1
+       581: istore        14
+       583: aload_1
+       584: invokevirtual #518                // Method net/minecraft/client/player/AbstractClientPlayer.isUsingItem:()Z
+       587: ifeq          1342
+       590: aload_1
+       591: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+       594: ifle          1342
+       597: aload_1
+       598: invokevirtual #520                // Method net/minecraft/client/player/AbstractClientPlayer.getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+       601: aload         4
+       603: if_acmpne     1342
+       606: aload         6
+       608: invokevirtual #554                // Method net/minecraft/world/item/ItemStack.getUseAnimation:()Lnet/minecraft/world/item/ItemUseAnimation;
+       611: astore        15
+       613: aload         15
+       615: invokevirtual #558                // Method net/minecraft/world/item/ItemUseAnimation.hasCustomArmTransform:()Z
+       618: ifne          631
+       621: aload_0
+       622: aload         8
+       624: aload         12
+       626: fload         7
+       628: invokevirtual #514                // Method applyItemArmTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+       631: getstatic     #563                // Field net/minecraft/client/renderer/ItemInHandRenderer$1.$SwitchMap$net$minecraft$world$item$ItemUseAnimation:[I
+       634: aload         15
+       636: invokevirtual #569                // Method net/minecraft/world/item/ItemUseAnimation.ordinal:()I
+       639: iaload
+       640: tableswitch   { // 1 to 9
+
+                       1: 692
+
+                       2: 695
+
+                       3: 695
+
+                       4: 720
+
+                       5: 808
+
+                       6: 1045
+
+                       7: 1259
+
+                       8: 1272
+
+                       9: 1287
+                 default: 1339
+            }
+       692: goto          1339
+       695: aload_0
+       696: aload         8
+       698: fload_2
+       699: aload         12
+       701: aload         6
+       703: aload_1
+       704: invokevirtual #570                // Method applyEatTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;FLnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V
+       707: aload_0
+       708: aload         8
+       710: aload         12
+       712: fload         7
+       714: invokevirtual #514                // Method applyItemArmTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+       717: goto          1339
+       720: aload         6
+       722: invokevirtual #574                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       725: instanceof    #578                // class net/minecraft/world/item/ShieldItem
+       728: ifne          1339
+       731: aload         8
+       733: iload         14
+       735: i2f
+       736: ldc_w         #580                // float -0.14142136f
+       739: fmul
+       740: ldc_w         #581                // float 0.08f
+       743: ldc_w         #582                // float 0.14142136f
+       746: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       749: aload         8
+       751: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       754: ldc_w         #583                // float -102.25f
+       757: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       762: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       765: aload         8
+       767: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       770: iload         14
+       772: i2f
+       773: ldc_w         #584                // float 13.365f
+       776: fmul
+       777: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       782: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       785: aload         8
+       787: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       790: iload         14
+       792: i2f
+       793: ldc_w         #585                // float 78.05f
+       796: fmul
+       797: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       802: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       805: goto          1339
+       808: aload         8
+       810: iload         14
+       812: i2f
+       813: ldc_w         #586                // float -0.2785682f
+       816: fmul
+       817: ldc_w         #587                // float 0.18344387f
+       820: ldc_w         #588                // float 0.15731531f
+       823: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       826: aload         8
+       828: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+       831: ldc_w         #589                // float -13.935f
+       834: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       839: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       842: aload         8
+       844: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       847: iload         14
+       849: i2f
+       850: ldc_w         #590                // float 35.3f
+       853: fmul
+       854: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       859: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       862: aload         8
+       864: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       867: iload         14
+       869: i2f
+       870: ldc_w         #526                // float -9.785f
+       873: fmul
+       874: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+       879: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+       882: aload         6
+       884: aload_1
+       885: invokevirtual #315                // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+       888: i2f
+       889: aload_1
+       890: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+       893: i2f
+       894: fload_2
+       895: fsub
+       896: fconst_1
+       897: fadd
+       898: fsub
+       899: fstore        16
+       901: fload         16
+       903: ldc           #237                // float 20.0f
+       905: fdiv
+       906: fstore        17
+       908: fload         17
+       910: fload         17
+       912: fmul
+       913: fload         17
+       915: fconst_2
+       916: fmul
+       917: fadd
+       918: ldc_w         #593                // float 3.0f
+       921: fdiv
+       922: fstore        17
+       924: fload         17
+       926: fconst_1
+       927: fcmpl
+       928: ifle          934
+       931: fconst_1
+       932: fstore        17
+       934: fload         17
+       936: ldc           #81                 // float 0.1f
+       938: fcmpl
+       939: ifle          990
+       942: fload         16
+       944: ldc           #81                 // float 0.1f
+       946: fsub
+       947: ldc_w         #531                // float 1.3f
+       950: fmul
+       951: f2d
+       952: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+       955: fstore        18
+       957: fload         17
+       959: ldc           #81                 // float 0.1f
+       961: fsub
+       962: fstore        19
+       964: fload         18
+       966: fload         19
+       968: fmul
+       969: fstore        20
+       971: aload         8
+       973: fload         20
+       975: fconst_0
+       976: fmul
+       977: fload         20
+       979: ldc_w         #532                // float 0.004f
+       982: fmul
+       983: fload         20
+       985: fconst_0
+       986: fmul
+       987: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       990: aload         8
+       992: fload         17
+       994: fconst_0
+       995: fmul
+       996: fload         17
+       998: fconst_0
+       999: fmul
+      1000: fload         17
+      1002: ldc           #226                // float 0.04f
+      1004: fmul
+      1005: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1008: aload         8
+      1010: fconst_1
+      1011: fconst_1
+      1012: fconst_1
+      1013: fload         17
+      1015: ldc_w         #533                // float 0.2f
+      1018: fmul
+      1019: fadd
+      1020: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+      1023: aload         8
+      1025: getstatic     #534                // Field com/mojang/math/Axis.YN:Lcom/mojang/math/Axis;
+      1028: iload         14
+      1030: i2f
+      1031: ldc           #80                 // float 45.0f
+      1033: fmul
+      1034: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1039: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1042: goto          1339
+      1045: aload         8
+      1047: iload         14
+      1049: i2f
+      1050: ldc           #211                // float -0.5f
+      1052: fmul
+      1053: ldc_w         #594                // float 0.7f
+      1056: ldc           #81                 // float 0.1f
+      1058: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1061: aload         8
+      1063: getstatic     #133                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+      1066: ldc_w         #595                // float -55.0f
+      1069: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1074: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1077: aload         8
+      1079: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+      1082: iload         14
+      1084: i2f
+      1085: ldc_w         #590                // float 35.3f
+      1088: fmul
+      1089: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1094: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1097: aload         8
+      1099: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+      1102: iload         14
+      1104: i2f
+      1105: ldc_w         #526                // float -9.785f
+      1108: fmul
+      1109: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1114: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1117: aload         6
+      1119: aload_1
+      1120: invokevirtual #315                // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+      1123: i2f
+      1124: aload_1
+      1125: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+      1128: i2f
+      1129: fload_2
+      1130: fsub
+      1131: fconst_1
+      1132: fadd
+      1133: fsub
+      1134: fstore        16
+      1136: fload         16
+      1138: ldc           #195                // float 10.0f
+      1140: fdiv
+      1141: fstore        17
+      1143: fload         17
+      1145: fconst_1
+      1146: fcmpl
+      1147: ifle          1153
+      1150: fconst_1
+      1151: fstore        17
+      1153: fload         17
+      1155: ldc           #81                 // float 0.1f
+      1157: fcmpl
+      1158: ifle          1209
+      1161: fload         16
+      1163: ldc           #81                 // float 0.1f
+      1165: fsub
+      1166: ldc_w         #531                // float 1.3f
+      1169: fmul
+      1170: f2d
+      1171: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+      1174: fstore        18
+      1176: fload         17
+      1178: ldc           #81                 // float 0.1f
+      1180: fsub
+      1181: fstore        19
+      1183: fload         18
+      1185: fload         19
+      1187: fmul
+      1188: fstore        20
+      1190: aload         8
+      1192: fload         20
+      1194: fconst_0
+      1195: fmul
+      1196: fload         20
+      1198: ldc_w         #532                // float 0.004f
+      1201: fmul
+      1202: fload         20
+      1204: fconst_0
+      1205: fmul
+      1206: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1209: aload         8
+      1211: fconst_0
+      1212: fconst_0
+      1213: fload         17
+      1215: ldc_w         #533                // float 0.2f
+      1218: fmul
+      1219: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1222: aload         8
+      1224: fconst_1
+      1225: fconst_1
+      1226: fconst_1
+      1227: fload         17
+      1229: ldc_w         #533                // float 0.2f
+      1232: fmul
+      1233: fadd
+      1234: invokevirtual #238                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+      1237: aload         8
+      1239: getstatic     #534                // Field com/mojang/math/Axis.YN:Lcom/mojang/math/Axis;
+      1242: iload         14
+      1244: i2f
+      1245: ldc           #80                 // float 45.0f
+      1247: fmul
+      1248: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1253: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1256: goto          1339
+      1259: aload_0
+      1260: aload         8
+      1262: fload_2
+      1263: aload         12
+      1265: aload_1
+      1266: invokevirtual #598                // Method applyBrushTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;FLnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/world/entity/player/Player;)V
+      1269: goto          1339
+      1272: aload_0
+      1273: fload         5
+      1275: aload         8
+      1277: iload         14
+      1279: aload         12
+      1281: invokevirtual #537                // Method swingArm:(FLcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/entity/HumanoidArm;)V
+      1284: goto          1339
+      1287: aload         8
+      1289: iload         14
+      1291: i2f
+      1292: ldc_w         #357                // float 0.56f
+      1295: fmul
+      1296: ldc_w         #358                // float -0.52f
+      1299: ldc           #227                // float -0.72f
+      1301: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1304: aload         6
+      1306: aload_1
+      1307: invokevirtual #315                // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+      1310: i2f
+      1311: aload_1
+      1312: invokevirtual #519                // Method net/minecraft/client/player/AbstractClientPlayer.getUseItemRemainingTicks:()I
+      1315: i2f
+      1316: fload_2
+      1317: fsub
+      1318: fconst_1
+      1319: fadd
+      1320: fsub
+      1321: fstore        16
+      1323: aload_1
+      1324: fload_2
+      1325: invokevirtual #602                // Method net/minecraft/client/player/AbstractClientPlayer.getTicksSinceLastKineticHitFeedback:(F)F
+      1328: aload         8
+      1330: fload         16
+      1332: aload         12
+      1334: aload         6
+      1336: invokestatic  #605                // Method net/minecraft/client/model/effects/SpearAnimations.firstPersonUse:(FLcom/mojang/blaze3d/vertex/PoseStack;FLnet/minecraft/world/entity/HumanoidArm;Lnet/minecraft/world/item/ItemStack;)V
+      1339: goto          1497
+      1342: aload_1
+      1343: invokevirtual #611                // Method net/minecraft/client/player/AbstractClientPlayer.isAutoSpinAttack:()Z
+      1346: ifeq          1417
+      1349: aload_0
+      1350: aload         8
+      1352: aload         12
+      1354: fload         7
+      1356: invokevirtual #514                // Method applyItemArmTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+      1359: aload         8
+      1361: iload         14
+      1363: i2f
+      1364: ldc           #222                // float -0.4f
+      1366: fmul
+      1367: ldc_w         #319                // float 0.8f
+      1370: ldc           #140                // float 0.3f
+      1372: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+      1375: aload         8
+      1377: getstatic     #118                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+      1380: iload         14
+      1382: i2f
+      1383: ldc_w         #614                // float 65.0f
+      1386: fmul
+      1387: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1392: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1395: aload         8
+      1397: getstatic     #136                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+      1400: iload         14
+      1402: i2f
+      1403: ldc           #228                // float -85.0f
+      1405: fmul
+      1406: invokeinterface #125,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+      1411: invokevirtual #129                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lorg/joml/Quaternionfc;)V
+      1414: goto          1497
+      1417: aload_0
+      1418: aload         8
+      1420: aload         12
+      1422: fload         7
+      1424: invokevirtual #514                // Method applyItemArmTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+      1427: getstatic     #615                // Field net/minecraft/client/renderer/ItemInHandRenderer$1.$SwitchMap$net$minecraft$world$item$SwingAnimationType:[I
+      1430: aload         6
+      1432: invokevirtual #618                // Method net/minecraft/world/item/ItemStack.getSwingAnimation:()Lnet/minecraft/world/item/component/SwingAnimation;
+      1435: invokevirtual #622                // Method net/minecraft/world/item/component/SwingAnimation.type:()Lnet/minecraft/world/item/SwingAnimationType;
+      1438: invokevirtual #628                // Method net/minecraft/world/item/SwingAnimationType.ordinal:()I
+      1441: iaload
+      1442: tableswitch   { // 1 to 3
+
+                       1: 1468
+
+                       2: 1471
+
+                       3: 1486
+                 default: 1497
+            }
+      1468: goto          1497
+      1471: aload_0
+      1472: fload         5
+      1474: aload         8
+      1476: iload         14
+      1478: aload         12
+      1480: invokevirtual #537                // Method swingArm:(FLcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/entity/HumanoidArm;)V
+      1483: goto          1497
+      1486: fload         5
+      1488: aload         8
+      1490: iload         14
+      1492: aload         12
+      1494: invokestatic  #631                // Method net/minecraft/client/model/effects/SpearAnimations.firstPersonAttack:(FLcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/entity/HumanoidArm;)V
+      1497: aload_0
+      1498: aload_1
+      1499: aload         6
+      1501: iload         13
+      1503: ifeq          1512
+      1506: getstatic     #543                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_RIGHT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
+      1509: goto          1515
+      1512: getstatic     #547                // Field net/minecraft/world/item/ItemDisplayContext.FIRST_PERSON_LEFT_HAND:Lnet/minecraft/world/item/ItemDisplayContext;
+      1515: aload         8
+      1517: aload         9
+      1519: iload         10
+      1521: invokevirtual #550                // Method renderItem:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V
+      1524: aload         8
+      1526: invokevirtual #187                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+      1529: return
+
+  private void swingArm(float, com.mojang.blaze3d.vertex.PoseStack, int, net.minecraft.world.entity.HumanoidArm);
+    Code:
+         0: ldc           #222                // float -0.4f
+         2: fload_1
+         3: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+         6: ldc           #88                 // float 3.1415927f
+         8: fmul
+         9: f2d
+        10: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        13: fmul
+        14: fstore        5
+        16: ldc_w         #533                // float 0.2f
+        19: fload_1
+        20: invokestatic  #204                // Method net/minecraft/util/Mth.sqrt:(F)F
+        23: ldc           #213                // float 6.2831855f
+        25: fmul
+        26: f2d
+        27: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        30: fmul
+        31: fstore        6
+        33: ldc           #221                // float -0.2f
+        35: fload_1
+        36: ldc           #88                 // float 3.1415927f
+        38: fmul
+        39: f2d
+        40: invokestatic  #208                // Method net/minecraft/util/Mth.sin:(D)F
+        43: fmul
+        44: fstore        7
+        46: aload_2
+        47: iload_3
+        48: i2f
+        49: fload         5
+        51: fmul
+        52: fload         6
+        54: fload         7
+        56: invokevirtual #143                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        59: aload_0
+        60: aload_2
+        61: aload         4
+        63: fload_1
+        64: invokevirtual #634                // Method applyItemArmAttackTransform:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+        67: return
+
+  private boolean shouldInstantlyReplaceVisibleItem(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokedynamic #637,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+         7: invokestatic  #641                // Method net/minecraft/world/item/ItemStack.matchesIgnoringComponents:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Ljava/util/function/Predicate;)Z
+        10: ifeq          15
+        13: iconst_1
+        14: ireturn
+        15: aload_0
+        16: getfield      #36                 // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        19: aload_2
+        20: invokevirtual #645                // Method net/minecraft/client/renderer/item/ItemModelResolver.shouldPlaySwapAnimation:(Lnet/minecraft/world/item/ItemStack;)Z
+        23: ifne          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+
+  public void tick();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #419                // Field mainHandHeight:F
+         5: putfield      #416                // Field oMainHandHeight:F
+         8: aload_0
+         9: aload_0
+        10: getfield      #435                // Field offHandHeight:F
+        13: putfield      #432                // Field oOffHandHeight:F
+        16: aload_0
+        17: getfield      #28                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        20: getfield      #94                 // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+        23: astore_1
+        24: aload_1
+        25: invokevirtual #438                // Method net/minecraft/client/player/LocalPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+        28: astore_2
+        29: aload_1
+        30: invokevirtual #442                // Method net/minecraft/client/player/LocalPlayer.getOffhandItem:()Lnet/minecraft/world/item/ItemStack;
+        33: astore_3
+        34: aload_0
+        35: aload_0
+        36: getfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+        39: aload_2
+        40: invokevirtual #648                // Method shouldInstantlyReplaceVisibleItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        43: ifeq          51
+        46: aload_0
+        47: aload_2
+        48: putfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+        51: aload_0
+        52: aload_0
+        53: getfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+        56: aload_3
+        57: invokevirtual #648                // Method shouldInstantlyReplaceVisibleItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        60: ifeq          68
+        63: aload_0
+        64: aload_3
+        65: putfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+        68: aload_1
+        69: invokevirtual #652                // Method net/minecraft/client/player/LocalPlayer.isHandsBusy:()Z
+        72: ifeq          110
+        75: aload_0
+        76: aload_0
+        77: getfield      #419                // Field mainHandHeight:F
+        80: ldc           #212                // float 0.4f
+        82: fsub
+        83: fconst_0
+        84: fconst_1
+        85: invokestatic  #82                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+        88: putfield      #419                // Field mainHandHeight:F
+        91: aload_0
+        92: aload_0
+        93: getfield      #435                // Field offHandHeight:F
+        96: ldc           #212                // float 0.4f
+        98: fsub
+        99: fconst_0
+       100: fconst_1
+       101: invokestatic  #82                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+       104: putfield      #435                // Field offHandHeight:F
+       107: goto          200
+       110: aload_1
+       111: fconst_1
+       112: invokevirtual #655                // Method net/minecraft/client/player/LocalPlayer.getItemSwapScale:(F)F
+       115: fstore        4
+       117: aload_0
+       118: getfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+       121: aload_2
+       122: if_acmpeq     129
+       125: fconst_0
+       126: goto          137
+       129: fload         4
+       131: fload         4
+       133: fmul
+       134: fload         4
+       136: fmul
+       137: fstore        5
+       139: aload_0
+       140: getfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+       143: aload_3
+       144: if_acmpeq     151
+       147: fconst_0
+       148: goto          152
+       151: fconst_1
+       152: fstore        6
+       154: aload_0
+       155: dup
+       156: getfield      #419                // Field mainHandHeight:F
+       159: fload         5
+       161: aload_0
+       162: getfield      #419                // Field mainHandHeight:F
+       165: fsub
+       166: ldc           #222                // float -0.4f
+       168: ldc           #212                // float 0.4f
+       170: invokestatic  #82                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+       173: fadd
+       174: putfield      #419                // Field mainHandHeight:F
+       177: aload_0
+       178: dup
+       179: getfield      #435                // Field offHandHeight:F
+       182: fload         6
+       184: aload_0
+       185: getfield      #435                // Field offHandHeight:F
+       188: fsub
+       189: ldc           #222                // float -0.4f
+       191: ldc           #212                // float 0.4f
+       193: invokestatic  #82                 // Method net/minecraft/util/Mth.clamp:(FFF)F
+       196: fadd
+       197: putfield      #435                // Field offHandHeight:F
+       200: aload_0
+       201: getfield      #419                // Field mainHandHeight:F
+       204: ldc           #81                 // float 0.1f
+       206: fcmpg
+       207: ifge          215
+       210: aload_0
+       211: aload_2
+       212: putfield      #22                 // Field mainHandItem:Lnet/minecraft/world/item/ItemStack;
+       215: aload_0
+       216: getfield      #435                // Field offHandHeight:F
+       219: ldc           #81                 // float 0.1f
+       221: fcmpg
+       222: ifge          230
+       225: aload_0
+       226: aload_3
+       227: putfield      #25                 // Field offHandItem:Lnet/minecraft/world/item/ItemStack;
+       230: return
+
+  public void itemUsed(net.minecraft.world.InteractionHand);
+    Code:
+         0: aload_1
+         1: getstatic     #366                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+         4: if_acmpne     15
+         7: aload_0
+         8: fconst_0
+         9: putfield      #419                // Field mainHandHeight:F
+        12: goto          20
+        15: aload_0
+        16: fconst_0
+        17: putfield      #435                // Field offHandHeight:F
+        20: return
+
+  private static void lambda$renderMap$0(int, com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+    Code:
+         0: aload_2
+         1: aload_1
+         2: ldc_w         #658                // float -7.0f
+         5: ldc_w         #659                // float 135.0f
+         8: fconst_0
+         9: invokeinterface #660,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        14: iconst_m1
+        15: invokeinterface #668,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        20: fconst_0
+        21: fconst_1
+        22: invokeinterface #672,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        27: iload_0
+        28: invokeinterface #676,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        33: pop
+        34: aload_2
+        35: aload_1
+        36: ldc_w         #659                // float 135.0f
+        39: ldc_w         #659                // float 135.0f
+        42: fconst_0
+        43: invokeinterface #660,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        48: iconst_m1
+        49: invokeinterface #668,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        54: fconst_1
+        55: fconst_1
+        56: invokeinterface #672,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        61: iload_0
+        62: invokeinterface #676,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        67: pop
+        68: aload_2
+        69: aload_1
+        70: ldc_w         #659                // float 135.0f
+        73: ldc_w         #658                // float -7.0f
+        76: fconst_0
+        77: invokeinterface #660,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        82: iconst_m1
+        83: invokeinterface #668,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        88: fconst_1
+        89: fconst_0
+        90: invokeinterface #672,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+        95: iload_0
+        96: invokeinterface #676,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       101: pop
+       102: aload_2
+       103: aload_1
+       104: ldc_w         #658                // float -7.0f
+       107: ldc_w         #658                // float -7.0f
+       110: fconst_0
+       111: invokeinterface #660,  5          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.addVertex:(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       116: iconst_m1
+       117: invokeinterface #668,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setColor:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       122: fconst_0
+       123: fconst_0
+       124: invokeinterface #672,  3          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setUv:(FF)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       129: iload_0
+       130: invokeinterface #676,  2          // InterfaceMethod com/mojang/blaze3d/vertex/VertexConsumer.setLight:(I)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+       135: pop
+       136: return
+
+  static {};
+    Code:
+         0: ldc_w         #679                // String textures/map/map_background.png
+         3: invokestatic  #681                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+         6: invokestatic  #687                // Method net/minecraft/client/renderer/rendertype/RenderTypes.text:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+         9: putstatic     #265                // Field MAP_BACKGROUND:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        12: ldc_w         #693                // String textures/map/map_background_checkerboard.png
+        15: invokestatic  #681                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        18: invokestatic  #687                // Method net/minecraft/client/renderer/rendertype/RenderTypes.text:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        21: putstatic     #269                // Field MAP_BACKGROUND_CHECKERBOARD:Lnet/minecraft/client/renderer/rendertype/RenderType;
+        24: return
+}

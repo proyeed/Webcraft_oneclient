@@ -1,0 +1,9 @@
+[
+ {
+  "id": "S3-bg-idle-time-steps",
+  "target": "jvm:js_translator.js",
+  "anchor": "setTimeout(tick,25)};setTimeout(tick,25);}catch(__x){console.warn(\"[E-033] install failed: \"+__x)}})(V,ee)",
+  "replacement": "setTimeout(tick,25)};setTimeout(tick,25);if(side===\"client/page\"&&typeof requestIdleCallback===\"function\"){let idleMs=0,idleN=0;const idle=d=>{try{if(!q._bgSteppingFromMain&&!q._bgActiveFiber&&!(q._bgNativeDepth>0)&&!(q._execDepth>0)&&q.hasBackgroundWork()){const t0=performance.now();let left=d&&typeof d.timeRemaining===\"function\"?d.timeRemaining():0;if(d&&d.didTimeout&&left<2)left=2;q._bgSteppingFromMain=!0;try{while(left>1.5&&q.hasBackgroundWork()){q.stepBackgroundThreads(Math.min(10,left-1));if(!(d&&typeof d.timeRemaining===\"function\"))break;left=d.didTimeout?0:d.timeRemaining()}}finally{q._bgSteppingFromMain=!1}idleMs+=performance.now()-t0;idleN++;if(idleN===1||idleN===1000||idleN%20000===0)console.info(\"[S3-131] background threads stepped in idle time \"+idleN+\" time(s), \"+Math.round(idleMs)+\" ms in all\")}}catch(x){console.warn(\"[S3-131] idle step failed: \"+x)}requestIdleCallback(idle,{timeout:100})};requestIdleCallback(idle,{timeout:100})}}catch(__x){console.warn(\"[E-033] install failed: \"+__x)}})(V,ee)",
+  "count": 1
+ }
+]

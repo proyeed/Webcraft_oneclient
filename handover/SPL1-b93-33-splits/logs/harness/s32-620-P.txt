@@ -1,0 +1,83 @@
+﻿cmd A (as in S32 HANDOVER.md:151, recipe texts only): KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S32-resource-pass1\tools\test620.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\r620\620-S32-hook-listener-gen.json
+[S32] hooked-method wrapper: before/after listener lists are looked up again only after a new listener key is added
+{"variant":"recipe","seed":1,"ops":200000,"calls":199251,"adds":749,"presentChecks":164475,"diffs":0,"first":null}
+{"variant":"recipe","seed":2,"ops":200000,"calls":199217,"adds":783,"presentChecks":174363,"diffs":0,"first":null}
+{"variant":"recipe","seed":3,"ops":200000,"calls":199197,"adds":803,"presentChecks":183699,"diffs":0,"first":null}
+{"variant":"recipe","seed":42,"ops":200000,"calls":199173,"adds":827,"presentChecks":184882,"diffs":0,"first":null}
+{"variant":"recipe","seed":620,"ops":200000,"calls":199191,"adds":809,"presentChecks":178391,"diffs":0,"first":null}
+{"variant":"noBump","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":80888,"first":{"op":1674,"f":"net/minecraft/c0.m28(I)V","j":0,"old":"[\"L891\"]"}}
+{"variant":"cacheAbsent","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":80888,"first":{"op":1674,"f":"net/minecraft/c0.m28(I)V","j":0,"old":"[\"L891\"]"}}
+{"variant":"swap","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":125479,"first":{"op":280,"f":"net/minecraft/c3.m269(I)V","j":1,"new":"[\"L203\"]"}}
+recipe diffs 0 broken variants caught 3/3
+exit 0
+cmd B (combined texts): KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\s32\test620c.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\r620\620-S32-hook-listener-gen.json C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js
+combined S32-620a-gen-vars: replacement x1 at 16151934, anchor x0
+combined S32-620b-after-set: replacement x1 at 16151976, anchor x0
+combined S32-620c-before-set: replacement x1 at 16409552, anchor x0
+combined S32-620d-wrapper-slots: replacement x1 at 16148042, anchor x0
+combined S32-620e-wrapper-lookup: replacement x1 at 16149046, anchor x0
+[S32] hooked-method wrapper: before/after listener lists are looked up again only after a new listener key is added
+{"variant":"recipe","seed":1,"ops":200000,"calls":199251,"adds":749,"presentChecks":164475,"diffs":0,"first":null}
+{"variant":"recipe","seed":2,"ops":200000,"calls":199217,"adds":783,"presentChecks":174363,"diffs":0,"first":null}
+{"variant":"recipe","seed":3,"ops":200000,"calls":199197,"adds":803,"presentChecks":183699,"diffs":0,"first":null}
+{"variant":"recipe","seed":42,"ops":200000,"calls":199173,"adds":827,"presentChecks":184882,"diffs":0,"first":null}
+{"variant":"recipe","seed":620,"ops":200000,"calls":199191,"adds":809,"presentChecks":178391,"diffs":0,"first":null}
+{"variant":"noBump","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":80888,"first":{"op":1674,"f":"net/minecraft/c0.m28(I)V","j":0,"old":"[\"L891\"]"}}
+{"variant":"cacheAbsent","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":80888,"first":{"op":1674,"f":"net/minecraft/c0.m28(I)V","j":0,"old":"[\"L891\"]"}}
+{"variant":"swap","seed":7,"ops":200000,"calls":199231,"adds":769,"presentChecks":171218,"diffs":125479,"first":{"op":280,"f":"net/minecraft/c3.m269(I)V","j":1,"new":"[\"L203\"]"}}
+recipe diffs 0 broken variants caught 3/3
+exit 0
+cmd C (as in S32 HANDOVER.md:154, static refs): KiroCrew.exe --max-old-space-size=8192 C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S32-resource-pass1\tools\refs.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js "tn,an,S32tg,S32ag" "let tn=new Map,an=new Map,S32tg=0,S32ag=0;" 400 5
+== tn declared at 16151938 refs 6
+  call .get        @16149116  l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=
+  WRITE            @16151938  xception(lc+"SecurityException",e+" is not for mods")})}let tn=new Map,an=new Map,S32tg=0,S32ag=0;function nn(e,t,a){let
+  read .size       @16402300  ):null},compile:function(i,l){let e=l.name+l.descriptor,s=0<tn.size?tn.get(i.name+"."+e):void 0,o=0<an.size?an.get(i.nam
+  call .get        @16402308  compile:function(i,l){let e=l.name+l.descriptor,s=0<tn.size?tn.get(i.name+"."+e):void 0,o=0<an.size?an.get(i.name+"."+e)
+  call .get        @16409593  e e.methods[s],!0},preWatch:function(e,t,a){let n=e+"."+t,r=tn.get(n);r||(r=[],tn.set(n,r),S32tg++),r.push(a);a=z.define
+  call .set        @16409612  preWatch:function(e,t,a){let n=e+"."+t,r=tn.get(n);r||(r=[],tn.set(n,r),S32tg++),r.push(a);a=z.definedClasses&&z.defined
+  kinds {"call .get":3,"WRITE":1,"read .size":1,"call .set":1}
+== an declared at 16151949 refs 6
+  call .get        @16149187  s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var o=h?a:[e].concat(a);for(let e=0;e<l.len
+  WRITE            @16151949  +"SecurityException",e+" is not for mods")})}let tn=new Map,an=new Map,S32tg=0,S32ag=0;function nn(e,t,a){let n=e+"."+t,
+  call .get        @16152011  =new Map,S32tg=0,S32ag=0;function nn(e,t,a){let n=e+"."+t,r=an.get(n);r||(r=[],an.set(n,r),S32ag++),r.push(a);a=z.define
+  call .set        @16152030  2ag=0;function nn(e,t,a){let n=e+"."+t,r=an.get(n);r||(r=[],an.set(n,r),S32ag++),r.push(a);a=z.definedClasses&&z.defined
+  read .size       @16402340  me+l.descriptor,s=0<tn.size?tn.get(i.name+"."+e):void 0,o=0<an.size?an.get(i.name+"."+e):void 0;function t(e){return(s||
+  call .get        @16402348  criptor,s=0<tn.size?tn.get(i.name+"."+e):void 0,o=0<an.size?an.get(i.name+"."+e):void 0;function t(e){return(s||o)&&e?(t
+  kinds {"call .get":3,"WRITE":1,"call .set":1,"read .size":1}
+== S32tg declared at 16151960 refs 4
+  ESCAPE BinaryExpression @16149085  )(d,n._callSites,g));var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S3
+  ESCAPE AssignmentExpression @16149105  ;var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?voi
+  WRITE            @16151960  xception",e+" is not for mods")})}let tn=new Map,an=new Map,S32tg=0,S32ag=0;function nn(e,t,a){let n=e+"."+t,r=an.get(n)
+  WRITE            @16409624  ction(e,t,a){let n=e+"."+t,r=tn.get(n);r||(r=[],tn.set(n,r),S32tg++),r.push(a);a=z.definedClasses&&z.definedClasses.get(
+  kinds {"ESCAPE BinaryExpression":1,"ESCAPE AssignmentExpression":1,"WRITE":2}
+== S32ag declared at 16151968 refs 4
+  ESCAPE BinaryExpression @16149156  0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var o=h?a:[e
+  ESCAPE AssignmentExpression @16149176  tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var o=h?a:[e].concat(a);for(let 
+  WRITE            @16151968  ",e+" is not for mods")})}let tn=new Map,an=new Map,S32tg=0,S32ag=0;function nn(e,t,a){let n=e+"."+t,r=an.get(n);r||(r=[
+  WRITE            @16152042  on nn(e,t,a){let n=e+"."+t,r=an.get(n);r||(r=[],an.set(n,r),S32ag++),r.push(a);a=z.definedClasses&&z.definedClasses.get(
+  kinds {"ESCAPE BinaryExpression":1,"ESCAPE AssignmentExpression":1,"WRITE":2}
+exit 0
+cmd C (as in S32 HANDOVER.md:154, static refs): KiroCrew.exe --max-old-space-size=8192 C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S32-resource-pass1\tools\refs.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js "S32l,S32lv,S32s,S32sv" "g=null,S32l=(globalThis.__s32hl" 400 5
+== S32l declared at 16148049 refs 4
+  WRITE            @16148049  <=m.indexOf("Lcom/google/common/collect/Immutable")),g=null,S32l=(globalThis.__s32hl||(globalThis.__s32hl=1,console.info
+  ESCAPE BinaryExpression @16149067  ,...l,t,...a])})}})(d,n._callSites,g));var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),
+  ESCAPE ConditionalExpression @16149072  ,t,...a])})}})(d,n._callSites,g));var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=voi
+  WRITE            @16149111  ,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S
+  kinds {"WRITE":2,"ESCAPE BinaryExpression":1,"ESCAPE ConditionalExpression":1}
+== S32lv declared at 16148238 refs 3
+  WRITE            @16148238   up again only after a new listener key is added")),void 0),S32lv=-1,S32s=void 0,S32sv=-1,r=(null!==C&&C.set(f,0),functi
+  ESCAPE BinaryExpression @16149077  .a])})}})(d,n._callSites,g));var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!=
+  WRITE            @16149099  es,g));var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32
+  kinds {"WRITE":2,"ESCAPE BinaryExpression":1}
+== S32s declared at 16148247 refs 4
+  WRITE            @16148247   only after a new listener key is added")),void 0),S32lv=-1,S32s=void 0,S32sv=-1,r=(null!==C&&C.set(f,0),function(t,e,..
+  ESCAPE BinaryExpression @16149138  32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));
+  ESCAPE ConditionalExpression @16149143  ==S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l)
+  WRITE            @16149182  (f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var o=h?a:[e].concat(a);for(let e=0;e<
+  kinds {"WRITE":2,"ESCAPE BinaryExpression":1,"ESCAPE ConditionalExpression":1}
+== S32sv declared at 16148259 refs 3
+  WRITE            @16148259  a new listener key is added")),void 0),S32lv=-1,S32s=void 0,S32sv=-1,r=(null!==C&&C.set(f,0),function(t,e,...a){h&&d._re
+  ESCAPE BinaryExpression @16149148  tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var 
+  WRITE            @16149170  ,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));if(l){var o=h?a:[e].concat(a);fo
+  kinds {"WRITE":2,"ESCAPE BinaryExpression":1}
+exit 0

@@ -1,0 +1,2354 @@
+{
+ "CrashPatch-2.3.0+26.2.jar": {
+  "sites": {
+   "Pattern.matcher": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "gs/mclo/api/internal/filter/RegexFilter.apply",
+    "gs/mclo/api/internal/filter/RegexFilter.apply"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "gs/mclo/api/MclogsClient.getLog"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "DetailArmorBarReconstructed-5.3.2-26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/redlimerl/detailab/mixins/OverflowingBarsMixinPlugin.shouldApplyMixin"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "Gnetum-4.6.5+26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/decce/gnetum/util/Beautifier.beautify"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "ImmediatelyFast-Fabric-1.16.5+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/raphimc/immediatelyfast/ImmediatelyFast.onRenderSystemInit",
+    "net/raphimc/immediatelyfast/ImmediatelyFast.onRenderSystemInit"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "Ixeris-4.6.11+26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 6,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/decce/ixeris/core/MixinHelper.shouldApply",
+    "me/decce/ixeris/core/MixinHelper.shouldApply",
+    "me/decce/ixeris/core/MixinHelper.shouldApply"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "me/decce/ixeris/core/shadow/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString"
+   ]
+  },
+  "cs_classes": [
+   "me/decce/ixeris/core/shadow/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "NBTac-FABRIC-26.2-2.1.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 5,
+   "Pattern.matcher": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/mt1006/nbtac/autocomplete/loader/SuggestionDataParser.parseType",
+    "net/mt1006/nbtac/autocomplete/loader/SuggestionDataParser.parseNbtEntryName",
+    "net/mt1006/nbtac/autocomplete/loader/SuggestionDataParser.parseNbtEntryName"
+   ],
+   "Pattern.matcher": [
+    "net/mt1006/nbtac/config/ConfigFields.loadDefaultLanguageKeys",
+    "net/mt1006/nbtac/utils/Utils.findExecuteAs"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "OneConfig-26.2-fabric-1.9.5.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 10,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 26,
+   "String.contains(Ljava/lang/CharSequence;)": 52,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 6,
+   "Pattern.matcher": 48,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 3,
+   "Pattern.matches": 1,
+   "Pattern.split": 1,
+   "Appendable.append(CS..)": 8,
+   "Character.codePointAt(CS..)": 1,
+   "StringJoiner.<init>": 1,
+   "StringJoiner.add": 1,
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": 1,
+   "StringBuffer.<init>(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/oneconfig/api/commands/v1/factories/annotated/AnnotationCommandFactory.setup",
+    "org/polyfrost/oneconfig/api/commands/v1/factories/annotated/AnnotationCommandFactory.setup",
+    "com/twelvemonkeys/lang/StringUtil.pad"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/polyfrost/oneconfig/api/ui/v1/api/internal/TinyFdApiImpl.strip",
+    "net/kyori/adventure/text/minimessage/MiniMessageParser.processTokens",
+    "net/kyori/adventure/text/minimessage/MiniMessageParser.processTokens"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/oneconfig/api/ui/v1/api/internal/TinyFdApiImpl.<clinit>",
+    "org/polyfrost/oneconfig/api/ui/v1/api/internal/TinyFdApiImpl.<clinit>",
+    "org/polyfrost/oneconfig/api/ui/v1/api/internal/TinyFdApiImpl.<clinit>"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "org/polyfrost/oneconfig/api/ui/v1/keybind/internal/MinecraftKeybindBridgeImpl.fullComboText",
+    "org/polyfrost/oneconfig/api/ui/v1/keybind/internal/MinecraftKeybindBridgeImpl.comboLabel",
+    "org/polyfrost/oneconfig/internal/OneConfigMixinInit.getMixins"
+   ],
+   "Pattern.matcher": [
+    "org/polyfrost/oneconfig/internal/utils/LegacyVideoModeFormat.toJson",
+    "org/polyfrost/oneconfig/internal/utils/LegacyVideoModeFormat.toSize",
+    "net/kyori/adventure/text/BlockNBTComponent$Pos.fromString"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/kyori/adventure/internal/properties/AdventurePropertiesImpl.systemPropertyName",
+    "com/electronwill/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString",
+    "net/kyori/adventure/internal/properties/AdventurePropertiesImpl.systemPropertyName"
+   ],
+   "Pattern.matches": [
+    "com/twelvemonkeys/lang/StringUtil.matches"
+   ],
+   "Pattern.split": [
+    "com/twelvemonkeys/lang/StringUtil.split"
+   ],
+   "Appendable.append(CS..)": [
+    "org/commonmark/renderer/html/HtmlWriter.append",
+    "org/commonmark/renderer/markdown/MarkdownWriter.write",
+    "org/commonmark/renderer/markdown/MarkdownWriter.write"
+   ],
+   "Character.codePointAt(CS..)": [
+    "org/commonmark/text/Characters.isLetter"
+   ],
+   "StringJoiner.<init>": [
+    "org/polyfrost/oneconfig/api/event/v1/internal/EventClassValidator.describeProblem"
+   ],
+   "StringJoiner.add": [
+    "org/polyfrost/oneconfig/api/event/v1/internal/EventClassValidator.describeProblem"
+   ],
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/oneconfig/api/hud/v1/HudCloningKt.copyContainer"
+   ],
+   "StringBuffer.<init>(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/oneconfig/api/hud/v1/HudCloningKt.copyContainer"
+   ]
+  },
+  "cs_classes": [
+   "com/electronwill/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "ResourcefulConfig-5.0.1.jar": {
+  "sites": {
+   "Pattern.matcher": 3,
+   "String.contains(Ljava/lang/CharSequence;)": 6,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 6
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "com/teamresourceful/resourcefulconfig/api/types/entries/ResourcefulConfigFieldBackedValueEntry.setString",
+    "com/teamresourceful/resourcefulconfig/client/components/options/types/NumberOptionWidget.lambda$setResponder$0",
+    "com/teamresourceful/resourcefulconfig/common/loader/entries/ParsedListItemValueEntry.setString"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/teamresourceful/resourcefulconfig/client/ConfigScreenContext.fulfillsSearch",
+    "com/teamresourceful/resourcefulconfig/client/ConfigScreenContext.fulfillsSearch",
+    "com/teamresourceful/resourcefulconfig/client/ConfigScreenContext.fulfillsSearch"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "com/teamresourceful/resourcefulconfig/client/components/options/Options.lambda$entryWidgets$0"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "com/teamresourceful/resourcefulconfig/common/jsonc/JsoncObject.parse",
+    "com/teamresourceful/resourcefulconfig/common/loader/JavaConfigParser.assertAccessibleEntry",
+    "com/teamresourceful/resourcefulconfig/common/loader/JavaConfigParser.assertValidClass"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "Resourcify (26.2-fabric)-1.8.7.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 14,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 13,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 5,
+   "Character.codePointAt(CS..)": 1,
+   "Appendable.append(CS..)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/dediamondpro/resourcify/libs/minemark/MineMarkCore.getMineMarkWrapper",
+    "dev/dediamondpro/resourcify/libs/minemark/elements/formatting/impl/CssStyleElement.canBeInline",
+    "dev/dediamondpro/resourcify/libs/minemark/elements/formatting/impl/CssStyleElement.appliesTo"
+   ],
+   "Pattern.matcher": [
+    "dev/dediamondpro/resourcify/libs/minemark/elements/impl/ImageElement.calculateDimensions",
+    "dev/dediamondpro/resourcify/libs/minemark/elements/impl/ImageElement.calculateDimensions",
+    "dev/dediamondpro/resourcify/libs/minemark/elements/impl/TextElement.wrapText"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "dev/dediamondpro/resourcify/libs/minemark/utils/HtmlWhiteSpaceUtil$Collapser.appendText",
+    "dev/dediamondpro/resourcify/libs/minemark/utils/HtmlWhiteSpaceUtil$Collapser.appendWord",
+    "dev/dediamondpro/resourcify/libs/minemark/utils/HtmlWhiteSpaceUtil$Collapser.appendMarkup"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/dediamondpro/resourcify/libs/commonmark/internal/BlockContent.add",
+    "dev/dediamondpro/resourcify/libs/commonmark/internal/DocumentParser.addLine",
+    "dev/dediamondpro/resourcify/libs/commonmark/internal/FencedCodeBlockParser.addLine"
+   ],
+   "Character.codePointAt(CS..)": [
+    "dev/dediamondpro/resourcify/libs/commonmark/internal/util/Parsing.isLetter"
+   ],
+   "Appendable.append(CS..)": [
+    "dev/dediamondpro/resourcify/libs/commonmark/renderer/html/HtmlWriter.append",
+    "dev/dediamondpro/resourcify/libs/commonmark/renderer/text/TextContentWriter.append"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "Searchables-fabric-26.2-1.0.1.jar": {
+  "sites": {
+   "StringJoiner.<init>": 1,
+   "StringJoiner.add": 1
+  },
+  "examples": {
+   "StringJoiner.<init>": [
+    "com/blamejared/searchables/api/SearchableComponent.toString"
+   ],
+   "StringJoiner.add": [
+    "com/blamejared/searchables/api/SearchableComponent.toString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "UniLib-1.2.1+26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 66,
+   "Appendable.append(CS..)": 3,
+   "Pattern.matcher": 26,
+   "Pattern.split": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2,
+   "Pattern.matches": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 9
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/gitlab/cdagaming/unilib/core/impl/TranslationConverter.convertId",
+    "com/gitlab/cdagaming/unilib/utils/ImageUtils.getTextureFromUrl",
+    "com/gitlab/cdagaming/unilib/utils/ImageUtils.getTextureFromUrl"
+   ],
+   "Appendable.append(CS..)": [
+    "io/github/cdagaming/unicore/integrations/logging/LoggingImpl.printStackTrace",
+    "io/github/cdagaming/unicore/integrations/logging/LoggingImpl.printStackTrace",
+    "io/github/cdagaming/unicore/integrations/logging/LoggingImpl.printStackTrace"
+   ],
+   "Pattern.matcher": [
+    "io/github/cdagaming/unicore/utils/StringUtils.isValidColor",
+    "io/github/cdagaming/unicore/utils/StringUtils.getMatches",
+    "io/github/cdagaming/unicore/utils/StringUtils.getMatch"
+   ],
+   "Pattern.split": [
+    "io/github/cdagaming/unicore/utils/StringUtils.splitTextByNewLine",
+    "unilib/external/com/twelvemonkeys/lang/StringUtil.split"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "unilib/external/com/twelvemonkeys/lang/StringUtil.pad",
+    "unilib/external/nonapi/io/github/classgraph/utils/FileUtils.sanitizeEntryPath"
+   ],
+   "Pattern.matches": [
+    "unilib/external/com/twelvemonkeys/lang/StringUtil.matches"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "unilib/external/com/twelvemonkeys/xml/XMLSerializer.appendAndEscape"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "unilib/external/net/lenni0451/reflect/Agents.<clinit>",
+    "unilib/external/net/lenni0451/reflect/bytecode/impl/asm/ASMBuilder.forName",
+    "unilib/external/net/lenni0451/reflect/exceptions/ConstructorInvocationException.<init>"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "WalksyLib-2.0.7+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 12,
+   "Pattern.matcher": 5,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 9
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "main/walksy/lib/api/config/PathUtils.globalRoot",
+    "main/walksy/lib/api/config/PathUtils.globalRoot",
+    "main/walksy/lib/api/config/option/Option.searched"
+   ],
+   "Pattern.matcher": [
+    "main/walksy/lib/api/config/option/EntryNameRule.lambda$allow$0",
+    "main/walksy/lib/core/mods/remote/SuggestedMods.iconCandidates",
+    "main/walksy/lib/core/mods/remote/SupersededJars.neoForgeSummary"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "main/walksy/lib/core/config/internal/ChangelogConfig.describe",
+    "main/walksy/lib/core/gui/widget/options/ChangelogPaneWidget.versions",
+    "main/walksy/lib/core/gui/widget/options/OptionWidgetFactory$ShownWatch.conflictKey"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "WindowsPriorityBoost-1.0.0.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 4,
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/girlboss/minecraftmmcss/MinecraftMMCSS.onInitializeClient",
+    "com/sun/jna/Native.extractFromResourcePath",
+    "com/sun/jna/NativeLibrary.matchFramework"
+   ],
+   "Pattern.matcher": [
+    "com/sun/jna/platform/win32/COM/tlb/imp/TlbBase.replaceVariable"
+   ]
+  },
+  "cs_classes": [
+   "com/sun/jna/NativeString",
+   "com/sun/jna/WString"
+  ],
+  "likely_wrong": true,
+  "strong": {
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "strong_examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/girlboss/minecraftmmcss/MinecraftMMCSS.onInitializeClient <- WString"
+   ]
+  }
+ },
+ "appleskin-fabric-mc26.2-3.0.10.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "squeek/appleskin/shadowed/blue/endless/jankson/impl/serializer/CommentSerializer.print",
+    "squeek/appleskin/shadowed/blue/endless/jankson/impl/serializer/CommentSerializer.print"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "architectury-fabric-21.2.14.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "dev/architectury/platform/fabric/PlatformImpl$ModImpl.findResource"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "asynclogger-2.2.3+26.1.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/decce/asynclogger/core/FilterImpl.checkStrings"
+   ],
+   "Pattern.matcher": [
+    "me/decce/asynclogger/core/FilterImpl.checkRegexes"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "me/decce/asynclogger/shadow/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString"
+   ]
+  },
+  "cs_classes": [
+   "me/decce/asynclogger/shadow/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "betternarratorerror-1.1.0-dev.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/awakenedredstone/betternarratorerror/ExceptionFixer.replacePath",
+    "com/awakenedredstone/betternarratorerror/ExceptionFixer.replacePath"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "com/awakenedredstone/betternarratorerror/ExceptionFixer.replacePath"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "betterscreens-4.0.4+26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/microcontrollers/betterscreens/hook/ContainerScaleHook.shouldScale"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "betterstats-5.5.6+fn-26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "StringJoiner.<init>": 1,
+   "StringJoiner.add": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/thecsdev/betterstats/mcbs/view/statsview/StatsViewGoals.lambda$initGoals$1",
+    "com/thecsdev/betterstats/resource/dto/BetterStatsRestAPI.lambda$fetchAsync$0",
+    "com/thecsdev/betterstats/resource/dto/BetterStatsRestAPI.lambda$fetchCreditsAsync$0"
+   ],
+   "StringJoiner.<init>": [
+    "com/thecsdev/betterstats/resource/dto/BetterStatsRestAPI$RateLimitingInfo.computeNicMacAddr"
+   ],
+   "StringJoiner.add": [
+    "com/thecsdev/betterstats/resource/dto/BetterStatsRestAPI$RateLimitingInfo.computeNicMacAddr"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "blur-fabric-6.3.1+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "eu/midnightdust/lib/config/ButtonEntry.<init>",
+    "eu/midnightdust/lib/config/EntryInfo.updateConditions",
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1"
+   ],
+   "Pattern.matcher": [
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1",
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "CharBuffer.wrap(CS..)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "com/ishland/c2me/base/common/ModuleMixinPlugin.onLoad"
+   ],
+   "Pattern.matcher": [
+    "com/ishland/c2me/fixes/worldgen/threading_issues/common/debug/SMAPSourceDebugExtension.<init>"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/github/benmanes/caffeine/cache/CaffeineSpec.parseDuration",
+    "com/github/benmanes/caffeine/cache/CaffeineSpec.parseDuration",
+    "io/reactivex/rxjava3/exceptions/CompositeException.getCause"
+   ],
+   "CharBuffer.wrap(CS..)": [
+    "com/electronwill/nightconfig/core/file/WriteAsyncFileConfig.save"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "io/reactivex/rxjava3/observers/BaseTestConsumer.fail"
+   ]
+  },
+  "cs_classes": [
+   "com/electronwill/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {
+   "CharBuffer.wrap(CS..)": 1
+  },
+  "strong_examples": {
+   "CharBuffer.wrap(CS..)": [
+    "com/electronwill/nightconfig/core/file/WriteAsyncFileConfig.save <- CharsWrapper"
+   ]
+  }
+ },
+ "chatting-3.2.7+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2,
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/chatting/chat/ChatScreenshot.allowAwtClipboard",
+    "org/polyfrost/chatting/mixin/ChatScreenMixin.<clinit>"
+   ],
+   "Pattern.matcher": [
+    "org/polyfrost/chatting/chat/ChatScreenshot.copyText"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "chattweaks-1.2.5+26.2.jar": {
+  "sites": {
+   "Pattern.matcher": 9,
+   "String.contains(Ljava/lang/CharSequence;)": 9,
+   "Pattern.split": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 2
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "org/polyfrost/chattweaks/features/ChatHistoryStorage.fileFor",
+    "org/polyfrost/chattweaks/features/ImagePreview.findImage",
+    "org/polyfrost/chattweaks/features/ImagePreview.findImage"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/chattweaks/features/ImagePreview.resolveImgur",
+    "org/polyfrost/chattweaks/features/ImagePreview.resolveImgur",
+    "org/polyfrost/chattweaks/features/ImagePreview.resolveImgur"
+   ],
+   "Pattern.split": [
+    "org/polyfrost/chattweaks/features/ImagePreview.isTrusted"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/polyfrost/chattweaks/util/ChatUtils.cleanColor",
+    "org/polyfrost/chattweaks/util/Spacing.strip"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "cloth-config-26.2.155.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 8,
+   "Pattern.matcher": 16,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1,
+   "Appendable.append(CS..)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/shedaniel/cloth/clothconfig/shadowed/blue/endless/jankson/JsonObject.toJson",
+    "me/shedaniel/cloth/clothconfig/shadowed/blue/endless/jankson/impl/serializer/CommentSerializer.print",
+    "me/shedaniel/cloth/clothconfig/shadowed/blue/endless/jankson/impl/serializer/CommentSerializer.print"
+   ],
+   "Pattern.matcher": [
+    "me/shedaniel/cloth/clothconfig/shadowed/com/moandjiezana/toml/DateValueReaderWriter.read",
+    "me/shedaniel/cloth/clothconfig/shadowed/com/moandjiezana/toml/MapValueWriter.quoteKey",
+    "me/shedaniel/cloth/clothconfig/shadowed/com/moandjiezana/toml/StringValueReaderWriter.replaceUnicodeCharacters"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "me/shedaniel/cloth/clothconfig/shadowed/com/moandjiezana/toml/Results$Errors.add"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "me/shedaniel/cloth/clothconfig/shadowed/org/yaml/snakeyaml/emitter/Emitter.prepareTagPrefix"
+   ],
+   "Appendable.append(CS..)": [
+    "me/shedaniel/cloth/clothconfig/shadowed/org/yaml/snakeyaml/external/com/google/gdata/util/common/base/UnicodeEscaper$1.append"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "collective-26.2.0-8.67.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 93,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 30,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 6
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/natamus/collective/fabric/bundle/FabricBundleJarJarCheck.isModJarJard",
+    "com/natamus/collective/fabric/mixin/plugin/FabricMixinConfigPlugin.shouldApplyMixin",
+    "com/natamus/collective/fabric/mixin/plugin/FabricMixinConfigPlugin.shouldApplyMixin"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "com/natamus/collective_common_fabric/cmds/CommandCollectiveConfig.showConfigMods",
+    "com/natamus/collective_common_fabric/config/DuskConfigEntry.getComment",
+    "com/natamus/collective_common_fabric/config/DuskConfigEntry.getComment"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/natamus/collective_common_fabric/functions/GearFunctions.getGearStringFromPlayer",
+    "com/natamus/collective_common_forge/functions/GearFunctions.getGearStringFromPlayer",
+    "com/natamus/collective_common_neoforge/functions/GearFunctions.getGearStringFromPlayer"
+   ],
+   "Pattern.matcher": [
+    "com/natamus/collective_common_fabric/functions/StringFunctions.escapeSpecialRegexChars",
+    "com/natamus/collective_common_fabric/functions/StringFunctions.sequenceCount",
+    "com/natamus/collective_common_forge/functions/StringFunctions.escapeSpecialRegexChars"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "confirmdisconnect-1.1.9+26.2-fabric.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "confirmresetkeys-1.0.1+26.2-fabric.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "continuity-3.0.1+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 4,
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/pepperbell/continuity/client/properties/BaseCtmProperties.parseTiles",
+    "me/pepperbell/continuity/client/properties/PropertiesParsingHelper.parseMatchTiles",
+    "me/pepperbell/continuity/client/properties/PropertiesParsingHelper.parseBlockStates"
+   ],
+   "Pattern.matcher": [
+    "me/pepperbell/continuity/client/properties/BaseCtmProperties.lambda$parseName$0"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "cull-fewer-leaves-1.1.3+26.1-fabric.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "Pattern.matcher": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/serializers/TomlSerializer.write"
+   ],
+   "Pattern.matcher": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/Constraint$1.test"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/metadata/SerialName.<init>",
+    "folk/sisby/kaleido/lib/quiltconfig/impl/AliasesImpl.<init>"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [
+   "folk/sisby/kaleido/lib/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "cwb-5.0.0+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/kirant/cwb/util/MinecraftWindow$Windows.concealCommandLine",
+    "dev/kirant/cwb/util/MinecraftWindow$Windows.concealCommandLine",
+    "dev/kirant/cwb/util/OS.isMacOS"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "debugify-26.2.0.1.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 7,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/isxander/debugify/fixes/OS.getOperatingSystem",
+    "dev/isxander/debugify/fixes/OS.getOperatingSystem",
+    "dev/isxander/debugify/fixes/OS.getOperatingSystem"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "dev/isxander/debugify/mixinplugin/MixinPlugin.shouldApplyMixin"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "entity_model_features-3.3.13-26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 24,
+   "Pattern.matcher": 10
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "traben/entity_model_features/EMF.testForForgeLoadingError",
+    "traben/entity_model_features/mixin/mixins/rendering/MixinChestSpecialRenderer.emf$markCopper",
+    "traben/entity_model_features/models/EMFModelHandler.injectIntoModelRootGetter"
+   ],
+   "Pattern.matcher": [
+    "traben/entity_model_features/models/EMFModelHandler.injectIntoModelRootGetter",
+    "traben/entity_model_features/models/EMFModelHandler.injectIntoModelRootGetter",
+    "traben/entity_model_features/models/EMFModelHandler.remapVanillaModelId"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "entity_texture_features-7.2.8-26.2-fabric.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 26,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 5
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "traben/entity_texture_features/ETFApi$ETFVariantSuffixProvider.getVariantProviderOrNull",
+    "traben/entity_texture_features/features/property_reading/PropertiesRandomProvider.of",
+    "traben/entity_texture_features/features/property_reading/properties/generic_properties/SimpleIntegerArrayProperty.getGenericIntegerSplitWithRanges"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "traben/entity_texture_features/features/ETFManager.doTheBigBoyPrintoutKronk"
+   ],
+   "Pattern.matcher": [
+    "traben/entity_texture_features/features/property_reading/properties/generic_properties/SimpleIntegerArrayProperty.getIntRange",
+    "traben/entity_texture_features/features/property_reading/properties/generic_properties/StringArrayOrRegexProperty.lambda$getStringMatcher_Regex_Pattern_List_Single$2",
+    "traben/entity_texture_features/features/property_reading/properties/generic_properties/StringArrayOrRegexProperty.lambda$getStringMatcher_Regex_Pattern_List_Single$1"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "entityculling-fabric-1.12.2-mc26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 10,
+   "Pattern.matcher": 4,
+   "Pattern.split": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/entityculling/config/ConfigScreenProvider$ConfigScreen.lambda$new$33",
+    "dev/tr7zw/entityculling/config/ConfigScreenProvider$ConfigScreen.lambda$new$27",
+    "dev/tr7zw/entityculling/config/ConfigScreenProvider$ConfigScreen.lambda$new$21"
+   ],
+   "Pattern.matcher": [
+    "dev/tr7zw/lib/sentry/FilterString.matches",
+    "dev/tr7zw/lib/sentry/SentryTraceHeader.<init>",
+    "dev/tr7zw/lib/sentry/internal/modules/ManifestModulesLoader.convertOriginalNameToModule"
+   ],
+   "Pattern.split": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.camelCase"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "fabric-api-0.161.0+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "StringJoiner.<init>": 2,
+   "StringJoiner.add": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/mixin/client/rendering/DebugOptionsScreenOptionListMixin.searchPath"
+   ],
+   "Pattern.matcher": [
+    "net/fabricmc/fabric/impl/resource/conditions/OverlayConditionsMetadata$Entry.validateDirectory",
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.readNamespaces"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ],
+   "StringJoiner.<init>": [
+    "net/fabricmc/fabric/api/transfer/v1/storage/base/CombinedSlottedStorage.toString",
+    "net/fabricmc/fabric/api/transfer/v1/storage/base/CombinedStorage.toString"
+   ],
+   "StringJoiner.add": [
+    "net/fabricmc/fabric/api/transfer/v1/storage/base/CombinedSlottedStorage.toString",
+    "net/fabricmc/fabric/api/transfer/v1/storage/base/CombinedStorage.toString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 15,
+   "Appendable.append(CS..)": 89,
+   "Pattern.matcher": 11,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 11,
+   "StringBuilder.insert(ILjava/lang/CharSequence;II)": 1,
+   "CharBuffer.wrap(CS..)": 2,
+   "Pattern.split": 1,
+   "String.contentEquals(Ljava/lang/CharSequence;)": 2,
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "kotlin/reflect/jvm/internal/impl/util/capitalizeDecapitalize/CapitalizeDecapitalizeKt.capitalizeAsciiOnly",
+    "kotlin/text/Regex.replace",
+    "kotlin/text/Regex.replace"
+   ],
+   "Appendable.append(CS..)": [
+    "kotlin/collections/ArraysKt___ArraysKt.joinTo",
+    "kotlin/collections/ArraysKt___ArraysKt.joinTo",
+    "kotlin/collections/ArraysKt___ArraysKt.joinTo"
+   ],
+   "Pattern.matcher": [
+    "kotlin/text/MatcherMatchResult.next",
+    "kotlin/text/Regex$splitToSequence$1.invokeSuspend",
+    "kotlin/text/Regex.matches"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "kotlin/text/Regex.replace",
+    "kotlin/text/StringsKt__StringBuilderJVMKt.appendLine",
+    "kotlin/text/StringsKt__StringBuilderJVMKt.appendln"
+   ],
+   "StringBuilder.insert(ILjava/lang/CharSequence;II)": [
+    "kotlin/text/StringsKt__StringBuilderJVMKt.insertRange"
+   ],
+   "CharBuffer.wrap(CS..)": [
+    "kotlin/text/StringsKt__StringsJVMKt.encodeToByteArray",
+    "kotlin/io/path/PathsKt__PathReadWriteKt.writeText"
+   ],
+   "Pattern.split": [
+    "kotlin/text/StringsKt__StringsJVMKt.split"
+   ],
+   "String.contentEquals(Ljava/lang/CharSequence;)": [
+    "kotlin/text/StringsKt__StringsJVMKt.contentEquals",
+    "kotlin/text/StringsKt__StringsJVMKt.contentEquals"
+   ],
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": [
+    "kotlin/text/StringsKt___StringsKt.reversed"
+   ]
+  },
+  "cs_classes": [
+   "kotlinx/serialization/json/internal/ArrayAsSequence"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "fzzy_config-0.7.7+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "blue/endless/jankson/impl/serializer/CommentSerializer.print",
+    "blue/endless/jankson/impl/serializer/CommentSerializer.print"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "hypixelautotip-1.5.1+26.2.jar": {
+  "sites": {
+   "Pattern.matcher": 2,
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "com/lilyy2565/hypixelautotip/HypixelAutoTipClient.handleTipMessage",
+    "com/lilyy2565/hypixelautotip/HypixelAutoTipClient.handleTipMessage"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/lilyy2565/hypixelautotip/HypixelAutoTipClient.lambda$onInitializeClient$2"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "iris-fabric-1.11.4+mc26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 42,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 2,
+   "Pattern.matcher": 8,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/irisshaders/iris/platform/IrisFabricHelpers.<clinit>",
+    "net/irisshaders/iris/Iris.getFormattedVersion",
+    "net/irisshaders/iris/Iris.getFormattedVersion"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "kroppeb/stareval/resolver/ExpressionResolver.resolveExpression",
+    "net/irisshaders/iris/shaderpack/option/ProfileSet.parse"
+   ],
+   "Pattern.matcher": [
+    "net/irisshaders/iris/gl/shader/StandardMacros.getFormattedIrisVersion",
+    "net/irisshaders/iris/gl/shader/StandardMacros.getGlVersion",
+    "net/irisshaders/iris/pipeline/transform/TransformPatcher$2.parseTranslationUnit"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "net/irisshaders/iris/pipeline/fallback/ShaderSynthesizer.vsh",
+    "net/irisshaders/iris/pipeline/fallback/ShaderSynthesizer.fsh"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/irisshaders/iris/shaderpack/ShaderPack.<init>"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "lambdabettergrass-2.8.1+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2,
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/lambdaurora/lambdabettergrass/resource/LBGDataGen$LayerDataProvider.lambda$run$1",
+    "dev/lambdaurora/lambdabettergrass/resource/LBGLayerTypeManager.lambda$get$0"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "dev/lambdaurora/lambdabettergrass/shadow/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString",
+    "dev/lambdaurora/spruceui/tooltip/TooltipData$Builder.text"
+   ],
+   "Pattern.matcher": [
+    "dev/yumi/mc/core/impl/neoforge/NeoForgeFileSystem.lambda$getPathMatcher$0"
+   ]
+  },
+  "cs_classes": [
+   "dev/lambdaurora/lambdabettergrass/shadow/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "lambdynamiclights-4.12.4+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2,
+   "Pattern.matcher": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/lambdaurora/lambdynlights/gui/LightSourceListWidget.checkFilter"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "dev/lambdaurora/lambdynlights/shadow/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString",
+    "dev/lambdaurora/spruceui/tooltip/TooltipData$Builder.text"
+   ],
+   "Pattern.matcher": [
+    "io/github/queerbric/pride/data/PrideData.lambda$static$0",
+    "dev/yumi/mc/core/impl/neoforge/NeoForgeFileSystem.lambda$getPathMatcher$0"
+   ]
+  },
+  "cs_classes": [
+   "dev/lambdaurora/lambdynlights/shadow/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "language-reload-1.7.8+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "jerozgen/languagereload/mixin/LanguageSelectScreenMixin.lambda$refresh$0",
+    "jerozgen/languagereload/mixin/LanguageSelectScreenMixin.lambda$refresh$0"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "libjf-26.2.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 8,
+   "Pattern.splitAsStream": 1,
+   "Appendable.append(CS..)": 5,
+   "CharSequence.isEmpty": 3,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 10,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/jfronny/commons/ArgumentsTokenizer.lambda$join$0",
+    "dev/jfronny/commons/ArgumentsTokenizer.lambda$join$0",
+    "dev/jfronny/commons/OSUtils.<clinit>"
+   ],
+   "Pattern.splitAsStream": [
+    "dev/jfronny/commons/ComparableVersion.<init>"
+   ],
+   "Appendable.append(CS..)": [
+    "dev/jfronny/commons/Serializer.serialize",
+    "dev/jfronny/commons/data/impl/node/Node.prettyPrint",
+    "dev/jfronny/commons/data/impl/node/Node.prettyPrint"
+   ],
+   "CharSequence.isEmpty": [
+    "dev/jfronny/commons/data/String2ObjectMap.putInternal",
+    "dev/jfronny/commons/data/impl/node/Node.prettyPrint",
+    "dev/jfronny/commons/data/impl/util/NodeUtil.precheckCreation"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/jfronny/commons/data/impl/node/Node.prettyPrint",
+    "dev/jfronny/commons/data/impl/util/CharSequences.concatenate",
+    "dev/jfronny/commons/data/impl/util/CharSequences.concatenate"
+   ],
+   "Pattern.matcher": [
+    "dev/jfronny/serialize/SerializeWriter.value",
+    "dev/jfronny/libjf/config/impl/ui/tiny/entry/TextFieldMode$Numeric$Decimal.matchesPattern",
+    "dev/jfronny/libjf/config/impl/ui/tiny/entry/TextFieldMode$Numeric$Integer.matchesPattern"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "dev/jfronny/serialize/json/JsonWriter.writeDeferredComment"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "dev/jfronny/libjf/unsafe/asm/patch/PatchUtil.mapDescriptor",
+    "dev/jfronny/libjf/unsafe/asm/patch/PatchUtil.mapDescriptor"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource",
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "lithium-fabric-0.25.3+mc26.2.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "net/caffeinemc/mods/lithium/mixin/LithiumMixinPlugin.shouldApplyMixin"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "logcleaner-1.0.0.jar": {
+  "sites": {
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "altrisi/mods/logcleaner/LogCleaner.run"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "midnightlib-fabric-1.10.0+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "eu/midnightdust/lib/config/ButtonEntry.<init>",
+    "eu/midnightdust/lib/config/EntryInfo.updateConditions",
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1"
+   ],
+   "Pattern.matcher": [
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1",
+    "eu/midnightdust/lib/config/MidnightConfig.lambda$textField$1"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "modernfix-5.27.19-build.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 5,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 2,
+   "Pattern.matcher": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/embeddedt/modernfix/common/mixin/bugfix/extra_experimental_screen/CreateWorldScreenMixin.mfix$findWarningMember",
+    "org/embeddedt/modernfix/common/mixin/bugfix/extra_experimental_screen/CreateWorldScreenMixin.mfix$findWarningMember",
+    "org/embeddedt/modernfix/common/mixin/bugfix/extra_experimental_screen/CreateWorldScreenMixin.mfix$findWarningMember"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "org/embeddedt/modernfix/core/ModernFixMixinPlugin.lambda$new$0",
+    "org/embeddedt/modernfix/screen/OptionList$OptionEntry.<init>"
+   ],
+   "Pattern.matcher": [
+    "org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.sanitize"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "org/embeddedt/modernfix/resources/PackResourcesCacheEngine$Node.collectResources",
+    "com/llamalad7/mixinextras/lib/semver/Version.joinIdentifiers"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/embeddedt/modernfix/util/FileUtil.normalize"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "modmenu-20.0.3.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 15,
+   "Pattern.matcher": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/terraformersmc/modmenu/util/mod/ModSearch.passesFilters",
+    "com/terraformersmc/modmenu/util/mod/ModSearch.passesFilters",
+    "com/terraformersmc/modmenu/util/mod/ModSearch.passesFilters"
+   ],
+   "Pattern.matcher": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.readNamespaces"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "notenoughcrashes-fabric-4.4.9+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "Pattern.matcher": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "fudge/notenoughcrashes/config/ButtonEntry.<init>",
+    "fudge/notenoughcrashes/config/EntryInfo.updateConditions",
+    "fudge/notenoughcrashes/config/MidnightConfig.lambda$textField$1"
+   ],
+   "Pattern.matcher": [
+    "fudge/notenoughcrashes/config/MidnightConfig.lambda$textField$1",
+    "fudge/notenoughcrashes/config/MidnightConfig.lambda$textField$1"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "noxesium-fabric-3.2.5.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 9,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 9,
+   "String.contains(Ljava/lang/CharSequence;)": 8
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "com/noxcrew/noxesium/core/fabric/mixin/feature/config/DebugScoreboardTeamEdits.handleSetPlayerTeamPacket"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/kyori/adventure/internal/properties/AdventurePropertiesImpl.systemPropertyName"
+   ],
+   "Pattern.matcher": [
+    "net/kyori/adventure/text/BlockNBTComponent$Pos.fromString",
+    "net/kyori/adventure/text/BlockNBTComponent$Pos.fromString",
+    "net/kyori/adventure/text/TextReplacementRenderer.render"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "net/kyori/adventure/text/minimessage/MiniMessageParser.processTokens",
+    "net/kyori/adventure/text/minimessage/MiniMessageParser.processTokens",
+    "net/kyori/adventure/text/minimessage/MiniMessageParser.processTokens"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/kyori/adventure/text/minimessage/tag/resolver/Formatter.lambda$number$0",
+    "net/kyori/adventure/text/minimessage/tag/standard/SequentialHeadTag.create",
+    "net/kyori/adventure/text/serializer/gson/ShowEntitySerializer.read"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "numericalenchantments-1.0.2+26.1.1-fabric.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "obe+26.2-1.2.16.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "fr/madu59/obe/client/compat/ModCompatPlugin.shouldApplyMixin",
+    "fr/madu59/obe/client/config/configscreen/entries/builders/SliderBuilder$1.updateMessage"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "optigui-2.3.0-beta.10+26.2.jar": {
+  "sites": {
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": 2,
+   "Appendable.append(CS..)": 2,
+   "Character.codePointCount(CS..)": 3,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 7,
+   "Pattern.matcher": 8,
+   "Character.codePointAt(CS..)": 2,
+   "Matcher.reset(CS)": 3,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "StringBuilder.<init>(Ljava/lang/CharSequence;)": [
+    "org/apache/commons/text/FormattableUtils.append",
+    "org/apache/commons/text/similarity/LongestCommonSubsequence.reverse"
+   ],
+   "Appendable.append(CS..)": [
+    "org/apache/commons/text/StrBuilder.appendTo",
+    "org/apache/commons/text/TextStringBuilder.appendTo"
+   ],
+   "Character.codePointCount(CS..)": [
+    "org/apache/commons/text/StringEscapeUtils$XsiUnescaper.translate",
+    "org/apache/commons/text/translate/LookupTranslator.translate",
+    "org/apache/commons/text/translate/SinglePassTranslator.translate"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/apache/commons/text/WordUtils.abbreviate",
+    "org/apache/commons/text/WordUtils.abbreviate",
+    "org/apache/commons/text/WordUtils.wrap"
+   ],
+   "Pattern.matcher": [
+    "org/apache/commons/text/WordUtils.containsAllWords",
+    "org/apache/commons/text/WordUtils.wrap",
+    "org/apache/commons/text/WordUtils.wrap"
+   ],
+   "Character.codePointAt(CS..)": [
+    "org/apache/commons/text/translate/CharSequenceTranslator.translate",
+    "org/apache/commons/text/translate/CodePointTranslator.translate"
+   ],
+   "Matcher.reset(CS)": [
+    "org/ini4j/BasicProfile.resolve",
+    "org/ini4j/BasicOptionMap.resolve",
+    "org/ini4j/ConfigParser$PyIni.resolve"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "org/ini4j/spi/IniSource.readLineSkipComments"
+   ]
+  },
+  "cs_classes": [
+   "org/apache/commons/text/StrBuilder",
+   "org/apache/commons/text/TextStringBuilder"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "packed_packs-fabric-2.4.0+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 2,
+   "Pattern.matcher": 4,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "Matcher.reset(CS)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "io/github/fishstiz/packed_packs/compat/vtdownloader/VTDEditButtonWidget.create",
+    "io/github/fishstiz/packed_packs/gui/states/Query.lambda$test$0"
+   ],
+   "Pattern.matcher": [
+    "io/github/fishstiz/packed_packs/config/DevConfig$Packs.resolveCanonicalId",
+    "io/github/fishstiz/packed_packs/gui/layouts/PackRenameLayout.testIllegalChars",
+    "io/github/fishstiz/packed_packs/pack/PackAliasMap.resolvePackId"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "io/github/fishstiz/packed_packs/util/PackUtil.joinPackNames"
+   ],
+   "Matcher.reset(CS)": [
+    "io/github/fishstiz/fidgetz/v0/gui/text/TextStyleRegexMatcher.reset"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "particle_core-0.3.3+fix1+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/fzzyhmstrs/particle_core/mixins/ParticleEngineAsyncMixin.tickParticleSafe",
+    "me/fzzyhmstrs/particle_core/mixins/ParticleEngineAsyncMixin.checkStackTrace",
+    "me/fzzyhmstrs/particle_core/mixins/ParticleEngineAsyncMixin.checkStackTrace"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "polycompose-26.2-fabric-3.0.10.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 16,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 9,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 883,
+   "Pattern.matches": 1,
+   "Pattern.matcher": 4,
+   "Pattern.split": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "Appendable.append(CS..)": 15,
+   "Character.codePointAt(CS..)": 6,
+   "Character.codePointBefore(CS..)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/twelvemonkeys/io/FileSystem.get",
+    "com/twelvemonkeys/io/FileSystem.get",
+    "com/twelvemonkeys/io/FileSystem.get"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "com/twelvemonkeys/xml/XMLSerializer.appendAndEscape",
+    "androidx/compose/foundation/text/input/internal/PartialGapBuffer.toString",
+    "androidx/compose/foundation/text/input/internal/PartialGapBuffer.toString"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/twelvemonkeys/lang/StringUtil.pad",
+    "androidx/collection/DoubleList.joinToString",
+    "androidx/collection/DoubleList.joinToString"
+   ],
+   "Pattern.matches": [
+    "com/twelvemonkeys/lang/StringUtil.matches"
+   ],
+   "Pattern.matcher": [
+    "com/twelvemonkeys/lang/StringUtil.replaceFirst",
+    "com/twelvemonkeys/lang/StringUtil.replaceAll",
+    "com/twelvemonkeys/util/regex/RegExTokenIterator.<init>"
+   ],
+   "Pattern.split": [
+    "com/twelvemonkeys/lang/StringUtil.split"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ],
+   "Appendable.append(CS..)": [
+    "org/polyfrost/compose/profile/ProfileExport$Sink.drain",
+    "androidx/compose/runtime/snapshots/ListUtilsKt.fastJoinTo",
+    "androidx/compose/runtime/snapshots/ListUtilsKt.fastJoinTo"
+   ],
+   "Character.codePointAt(CS..)": [
+    "org/polyfrost/compose/render/EmojiFace$Sequences.match",
+    "org/polyfrost/compose/render/PolyGlyphPage$Face.sequence",
+    "org/polyfrost/compose/render/PolyGlyphPage$Face.sequence"
+   ],
+   "Character.codePointBefore(CS..)": [
+    "androidx/compose/foundation/text/input/internal/CodepointHelpers_jvmAndAndroidKt.codePointBefore"
+   ]
+  },
+  "cs_classes": [
+   "androidx/compose/foundation/text/input/TextFieldCharSequence",
+   "androidx/compose/foundation/text/input/internal/LegacyPlatformTextInputServiceAdapter_skikoKt$createLegacyPlatformTextInputServiceAdapter$1$makeRequest$textEditorState$1",
+   "androidx/compose/foundation/text/input/internal/PartialGapBuffer",
+   "androidx/compose/foundation/text/input/internal/TextInputSession_skikoKt$asTextEditorState$1",
+   "androidx/compose/ui/text/AnnotatedString",
+   "androidx/compose/ui/text/input/TextEditorState (interface)"
+  ],
+  "likely_wrong": true,
+  "strong": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1
+  },
+  "strong_examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "androidx/compose/ui/text/AnnotatedString$Builder.append <- AnnotatedString"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "androidx/compose/ui/text/AnnotatedString$Builder.append <- AnnotatedString"
+   ]
+  }
+ },
+ "polycrosshair-2.0.12+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/crosshair/CompatPlugin.postApply"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "polydium-1.4.25+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 66,
+   "Pattern.matcher": 8,
+   "StringJoiner.<init>": 1,
+   "StringJoiner.add": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/polydium/client/LegacyCoreShaders.isLegacy",
+    "org/polyfrost/polydium/client/LegacyCoreShaders.isLegacy",
+    "org/polyfrost/polydium/client/perf/DhLodDepth.patchFade"
+   ],
+   "Pattern.matcher": [
+    "org/polyfrost/polydium/client/LegacyCoreShaders.isLegacy",
+    "org/polyfrost/polydium/client/perf/DirectVertexBuffers.addsOnly",
+    "org/polyfrost/polydium/client/perf/TranslationTemplate.parse"
+   ],
+   "StringJoiner.<init>": [
+    "org/polyfrost/polydium/client/perf/gpuprofile/GpuProfileReport.lambda$groupedPasses$1"
+   ],
+   "StringJoiner.add": [
+    "org/polyfrost/polydium/client/perf/gpuprofile/GpuProfileReport.lambda$groupedPasses$1"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "polyplus-2.4.1+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 8,
+   "Pattern.matcher": 10,
+   "Pattern.split": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 6,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 14,
+   "Appendable.append(CS..)": 34,
+   "CharBuffer.wrap(CS..)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/polyplus/libs/sentry/DsnUtil.urlContainsDsnHost",
+    "org/polyfrost/polyplus/libs/sentry/cache/PersistingScopeObserver.serializeToDisk",
+    "org/polyfrost/polyplus/libs/sentry/util/PropagationTargetsUtils.contain"
+   ],
+   "Pattern.matcher": [
+    "org/polyfrost/polyplus/libs/sentry/internal/modules/ManifestModulesLoader.convertOriginalNameToModule",
+    "org/polyfrost/polyplus/libs/sentry/internal/modules/ManifestModulesLoader.extractDependencyNameFromUrl",
+    "org/polyfrost/polyplus/libs/sentry/metrics/MetricsHelper.sanitizeUnit"
+   ],
+   "Pattern.split": [
+    "org/polyfrost/polyplus/libs/sentry/util/StringUtils.camelCase"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "org/polyfrost/polyplus/libs/sentry/util/StringUtils.join",
+    "org/polyfrost/polyplus/libs/sentry/util/StringUtils.join",
+    "org/polyfrost/polyplus/libs/sentry/util/StringUtils.join"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/polyfrost/polyplus/client/emoji/EmojiRegistry.toShortcodes",
+    "org/polyfrost/polyplus/client/emoji/EmojiRegistry.toShortcodes",
+    "org/polyfrost/polyplus/client/lobby/LobbySodiumWave.splice"
+   ],
+   "Appendable.append(CS..)": [
+    "org/polyfrost/polyplus/libs/ktor/http/URLBuilderKt.appendTo",
+    "org/polyfrost/polyplus/libs/ktor/http/URLBuilderKt.appendTo",
+    "org/polyfrost/polyplus/libs/ktor/http/URLBuilderKt.appendTo"
+   ],
+   "CharBuffer.wrap(CS..)": [
+    "org/polyfrost/polyplus/libs/ktor/utils/io/charsets/CharsetJVMKt.encodeToByteArraySlow"
+   ]
+  },
+  "cs_classes": [
+   "org/polyfrost/polyplus/libs/ktor/http/cio/internals/CharArrayBuilder",
+   "org/polyfrost/polyplus/libs/ktor/http/cio/internals/CharArrayBuilder$SubSequenceImpl",
+   "org/polyfrost/polyplus/libs/ktor/utils/io/core/internal/CharArraySequence",
+   "org/polyfrost/polyplus/libs/serialization/json/internal/ArrayAsSequence"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "polytone-fabric-26.2-5.10.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 41,
+   "Pattern.matcher": 18,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 4,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2,
+   "Pattern.matches": 2
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.convertBlockProperties",
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.convertBlockProperties",
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.decodeOFPropertyJson"
+   ],
+   "Pattern.matcher": [
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.convertOfBlockToDimensionProperties",
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.convertOfBlockToDimensionProperties",
+    "net/mehvahdjukaar/polytone/common/LegacyHelper.convertOfBlockToDimensionProperties"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "net/mehvahdjukaar/polytone/common/codec/AlternativeCodec.decode",
+    "net/mehvahdjukaar/polytone/content/entity/EntityParticleEmitter.lambda$static$1"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "net/mehvahdjukaar/polytone/common/expressions/ExpUtils.coerceLogicalOperands",
+    "org/mvel2/asm/Type.appendDescriptor",
+    "org/mvel2/asm/Type.appendDescriptor"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "org/mvel2/util/Make$String._append",
+    "org/mvel2/templates/util/io/StringBuilderStream.append"
+   ],
+   "Pattern.matches": [
+    "org/mvel2/asm/Constants.isWhitelisted",
+    "org/mvel2/asm/Constants.isWhitelisted"
+   ]
+  },
+  "cs_classes": [
+   "org/mvel2/util/StringAppender"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "respackopts-26.2.2.jar": {
+  "sites": {
+   "Pattern.matcher": 8,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2,
+   "Pattern.splitAsStream": 1,
+   "Pattern.split": 1,
+   "CharSequence.chars": 1,
+   "Appendable.append(CS..)": 8,
+   "String.contains(Ljava/lang/CharSequence;)": 8,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 8
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "dev/jfronny/respackopts/Respackopts.sanitizeString",
+    "dev/jfronny/respackopts/Respackopts.isLegal",
+    "dev/jfronny/respackopts/filters/ValidationLayer$Pre.isPermittedDuringScan"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "dev/jfronny/respackopts/filters/IEventsCompat.openRoot",
+    "dev/jfronny/respackopts/filters/IOLogEvents.openRoot"
+   ],
+   "Pattern.splitAsStream": [
+    "dev/jfronny/respackopts/gui/NameGuesser.guess"
+   ],
+   "Pattern.split": [
+    "dev/jfronny/respackopts/platform/neoforge/VersionPredicateParser.parseVersionWithWildcards"
+   ],
+   "CharSequence.chars": [
+    "dev/jfronny/respackopts/util/IndentingStringBuilder.append"
+   ],
+   "Appendable.append(CS..)": [
+    "dev/jfronny/muscript/core/ExprWriter.append",
+    "dev/jfronny/muscript/core/ExprWriter.append",
+    "dev/jfronny/muscript/core/ExprWriter.append"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/jfronny/muscript/core/ExprWriter.appendLiteral",
+    "dev/jfronny/muscript/core/MuUtil.enquote",
+    "dev/jfronny/muscript/core/MuUtil.enquote"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/jfronny/muscript/parser/StarScriptIngester.starScriptToMu",
+    "dev/jfronny/muscript/parser/StarScriptIngester.starScriptToMu",
+    "dev/jfronny/muscript/parser/StarScriptIngester.starScriptToMu"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "sciophobia-2.0.2+26.3-fabric.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "Pattern.matcher": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/serializers/TomlSerializer.write"
+   ],
+   "Pattern.matcher": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/Constraint$1.test"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "folk/sisby/kaleido/lib/quiltconfig/api/metadata/SerialName.<init>",
+    "folk/sisby/kaleido/lib/quiltconfig/impl/AliasesImpl.<init>"
+   ]
+  },
+  "cs_classes": [
+   "folk/sisby/kaleido/lib/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "scrolltweaks-1.0.7+26.1.2-fabric.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "secureskins-1.0.1+26.1.1-fabric.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "servercore-fabric-1.5.19+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 3,
+   "Pattern.split": 2,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 2,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 13,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1,
+   "Appendable.append(CS..)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/wesley1808/servercore/common/commands/StatisticsCommand.parseCommand",
+    "org/yaml/snakeyaml/external/com/google/gdata/util/common/base/PercentEscaper.<init>",
+    "org/yaml/snakeyaml/external/com/google/gdata/util/common/base/PercentEscaper.<init>"
+   ],
+   "Pattern.split": [
+    "space/arim/dazzleconf/internal/NestedMapHelper.put0",
+    "space/arim/dazzleconf/internal/NestedMapHelper.get"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "space/arim/dazzleconf/internal/deprocessor/AddCommentStringBeforeDeprocessor.wrapValue",
+    "eu/pb4/placeholders/impl/placeholder/builtin/WorldPlaceholders.lambda$register$4"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "eu/pb4/placeholders/impl/placeholder/builtin/WorldPlaceholders.lambda$register$4"
+   ],
+   "Pattern.matcher": [
+    "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlTimestamp.construct",
+    "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlTimestamp.construct",
+    "org/yaml/snakeyaml/emitter/Emitter.prepareTagHandle"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/yaml/snakeyaml/emitter/Emitter.prepareTagPrefix"
+   ],
+   "Appendable.append(CS..)": [
+    "org/yaml/snakeyaml/external/com/google/gdata/util/common/base/UnicodeEscaper$1.append"
+   ]
+  },
+  "cs_classes": [
+   "space/arim/dazzleconf/internal/error/DeveloperError",
+   "space/arim/dazzleconf/internal/error/Errors$StandardError (interface)",
+   "space/arim/dazzleconf/internal/error/UserError"
+  ],
+  "likely_wrong": true,
+  "strong": {
+   "Pattern.split": 2
+  },
+  "strong_examples": {
+   "Pattern.split": [
+    "space/arim/dazzleconf/internal/NestedMapHelper.put0 <- DeveloperError",
+    "space/arim/dazzleconf/internal/NestedMapHelper.get <- DeveloperError,UserError"
+   ]
+  }
+ },
+ "simplenickhider-0.2.1+26.1.1-fabric.jar": {
+  "sites": {
+   "Pattern.matcher": 2,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 2
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "dev/microcontrollers/simplenickhider/mixin/NametagFeatureRendererStorageMixin.modifyComponent",
+    "dev/microcontrollers/simplenickhider/mixin/StringDecomposerMixin.hideName"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString",
+    "com/bawnorton/mixinsquared/adjuster/tools/AdjustableAnnotationNode.iterableToString"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "skinlayers3d-fabric-1.11.4-mc26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 7,
+   "Pattern.matcher": 4,
+   "Pattern.split": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/lib/sentry/DsnUtil.urlContainsDsnHost",
+    "dev/tr7zw/lib/sentry/DsnUtil.urlContainsDsnHost",
+    "dev/tr7zw/lib/sentry/cache/PersistingScopeObserver.serializeToDisk"
+   ],
+   "Pattern.matcher": [
+    "dev/tr7zw/lib/sentry/FilterString.matches",
+    "dev/tr7zw/lib/sentry/SentryTraceHeader.<init>",
+    "dev/tr7zw/lib/sentry/internal/modules/ManifestModulesLoader.convertOriginalNameToModule"
+   ],
+   "Pattern.split": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.camelCase"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "skyboxify-3.4+26.2-fabric.jar": {
+  "sites": {
+   "Pattern.matcher": 3,
+   "String.contains(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "btw/lowercase/skyboxify/skybox/SkyboxResourceHelper.lambda$parseSkyboxesInPack$0",
+    "btw/lowercase/skyboxify/skybox/SkyboxResourceHelper.lambda$compareLocations$0",
+    "btw/lowercase/skyboxify/skybox/SkyboxResourceHelper.lambda$compareLocations$0"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "btw/lowercase/skyboxify/utils/ParserCodecs.lambda$getRangeEntryCodec$0"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "smartsearch-1.2.2.jar": {
+  "sites": {
+   "Pattern.matcher": 37,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 9,
+   "String.contains(Ljava/lang/CharSequence;)": 32,
+   "Pattern.matches": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 5,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 7,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 4,
+   "StringBuilder.insert(ILjava/lang/CharSequence;)": 1,
+   "Integer.parseInt(CS,III)": 1,
+   "CharSequence.compare": 2,
+   "Matcher.reset(CS)": 6,
+   "Character.codePointAt(CS..)": 4,
+   "Character.codePointCount(CS..)": 3
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "org/polyfrost/smartsearch/index/SearchIndex.wipe",
+    "ai/djl/Device.fromName",
+    "ai/djl/engine/Engine.print"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "ai/djl/Device$MultiDevice.<init>",
+    "ai/djl/modality/cv/translator/YoloWorldTranslator$SimpleBpeTokenizer.bpe",
+    "ai/djl/modality/nlp/bert/BertFullTokenizer.buildSentence"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "ai/djl/Device.fromName",
+    "ai/djl/ndarray/types/Shape.parseShapes",
+    "ai/djl/nn/recurrent/RecurrentBlock.prepare"
+   ],
+   "Pattern.matches": [
+    "ai/djl/modality/nlp/NlpUtils.isPunctuation"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "ai/djl/modality/nlp/bert/WordpieceTokenizer.tokenize",
+    "dev/langchain4j/internal/UriUtils.percentEncodeIllegal",
+    "org/apache/lucene/analysis/compound/hyphenation/PatternParser.readToken"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "ai/djl/ndarray/internal/NDFormat.dump",
+    "ai/djl/ndarray/internal/NDFormat.append",
+    "ai/djl/ndarray/internal/NDFormat.append"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "ai/djl/repository/RepositoryFactoryImpl.exec",
+    "dev/langchain4j/agent/tool/ToolSpecifications.getDescription",
+    "dev/langchain4j/internal/JsonSchemaElementUtils.descriptionFrom"
+   ],
+   "StringBuilder.insert(ILjava/lang/CharSequence;)": [
+    "org/apache/lucene/analysis/hunspell/ConvTable.applyMappings"
+   ],
+   "Integer.parseInt(CS,III)": [
+    "org/apache/lucene/analysis/hunspell/Dictionary$NumFlagParsingStrategy.parseFlags"
+   ],
+   "CharSequence.compare": [
+    "org/apache/lucene/analysis/hunspell/GeneratingSuggester.isWorseThan",
+    "org/apache/lucene/analysis/hunspell/Root.compareTo"
+   ],
+   "Matcher.reset(CS)": [
+    "org/apache/lucene/analysis/miscellaneous/PatternKeywordMarkerFilter.isKeyword",
+    "org/apache/lucene/analysis/pattern/PatternCaptureGroupTokenFilter.incrementToken",
+    "org/apache/lucene/analysis/pattern/PatternTokenizer.reset"
+   ],
+   "Character.codePointAt(CS..)": [
+    "org/apache/lucene/analysis/miscellaneous/StemmerOverrideFilter$Builder.add",
+    "org/apache/lucene/analysis/CharArrayMap.equals",
+    "org/apache/lucene/analysis/CharArrayMap.getHashCode"
+   ],
+   "Character.codePointCount(CS..)": [
+    "org/apache/lucene/analysis/ngram/EdgeNGramTokenFilter.incrementToken",
+    "org/apache/lucene/analysis/ngram/NGramTokenFilter.incrementToken",
+    "org/apache/lucene/util/automaton/LevenshteinAutomata.codePoints"
+   ]
+  },
+  "cs_classes": [
+   "org/apache/lucene/analysis/charfilter/HTMLStripCharFilter$TextSegment",
+   "org/apache/lucene/analysis/hunspell/WordStorage$MyFlyweightEntry$1",
+   "org/apache/lucene/analysis/tokenattributes/CharTermAttribute (interface)",
+   "org/apache/lucene/analysis/tokenattributes/CharTermAttributeImpl",
+   "org/apache/lucene/analysis/tokenattributes/PackedTokenAttributeImpl",
+   "org/apache/lucene/analysis/util/OpenStringBuilder",
+   "org/apache/lucene/collation/tokenattributes/CollatedTermAttributeImpl",
+   "org/apache/lucene/util/CharsRef"
+  ],
+  "likely_wrong": true,
+  "strong": {
+   "StringBuilder.insert(ILjava/lang/CharSequence;)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "Pattern.matcher": 5,
+   "Matcher.reset(CS)": 2,
+   "Character.codePointCount(CS..)": 2
+  },
+  "strong_examples": {
+   "StringBuilder.insert(ILjava/lang/CharSequence;)": [
+    "org/apache/lucene/analysis/hunspell/ConvTable.applyMappings <- CharsRef"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "org/apache/lucene/analysis/hunspell/SuggestibleEntryCache$SectionBuilder.add <- CharsRef"
+   ],
+   "Pattern.matcher": [
+    "org/apache/lucene/analysis/miscellaneous/PatternKeywordMarkerFilter.<init> <- CharTermAttribute",
+    "org/apache/lucene/analysis/pattern/PatternCaptureGroupTokenFilter.<init> <- CharTermAttribute",
+    "org/apache/lucene/analysis/pattern/PatternReplaceFilter.<init> <- CharTermAttribute"
+   ],
+   "Matcher.reset(CS)": [
+    "org/apache/lucene/analysis/miscellaneous/PatternKeywordMarkerFilter.isKeyword <- CharTermAttribute",
+    "org/apache/lucene/analysis/pattern/PatternCaptureGroupTokenFilter.incrementToken <- CharTermAttribute,CharsRef"
+   ],
+   "Character.codePointCount(CS..)": [
+    "org/apache/lucene/analysis/ngram/EdgeNGramTokenFilter.incrementToken <- CharTermAttribute",
+    "org/apache/lucene/analysis/ngram/NGramTokenFilter.incrementToken <- CharTermAttribute"
+   ]
+  }
+ },
+ "sodium-extra-fabric-0.9.5+mc26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 10,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/flashyreese/mods/sodiumextra/client/config/SodiumExtraConfig.createExtraPage",
+    "me/flashyreese/mods/sodiumextra/client/fog/FogShaderTransformer.injectRenderDistanceShape",
+    "me/flashyreese/mods/sodiumextra/client/fog/FogShaderTransformer.injectRenderDistanceShape"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "net/caffeinemc/caffeineconfig/AbstractCaffeineConfigMixinPlugin.shouldApplyMixin"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "sodium-fabric-0.9.2+mc26.2.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 3,
+   "String.contains(Ljava/lang/CharSequence;)": 18,
+   "Pattern.matcher": 3,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "net/caffeinemc/mods/sodium/client/checks/ResourcePackScanner.scanResources",
+    "net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.getDebugStrings",
+    "net/caffeinemc/mods/sodium/mixin/SodiumMixinPlugin.shouldApplyMixin"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "net/caffeinemc/mods/sodium/client/config/search/BigramSearchIndex$BigramSearchQuerySession.getSearchResults",
+    "net/caffeinemc/mods/sodium/client/gui/SodiumConfigBuilder.lambda$buildNoErrorContextOption$2",
+    "net/caffeinemc/mods/sodium/client/gui/SodiumDebugEntry.getVersionColor"
+   ],
+   "Pattern.matcher": [
+    "net/caffeinemc/mods/sodium/client/config/search/BigramSearchIndex.conditionText",
+    "net/caffeinemc/mods/sodium/client/compatibility/environment/probe/GraphicsAdapterVendor.matchesPattern",
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.readNamespaces"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "spark-1.10.187-fabric.jar": {
+  "sites": {
+   "Pattern.matcher": 20,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 5,
+   "Pattern.split": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 14,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "Character.codePointAt(CS..)": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "me/lucko/spark/fabric/smap/SourceMap.<init>",
+    "me/lucko/spark/common/command/Arguments.<init>",
+    "me/lucko/spark/common/heapdump/HeapDumpSummary.lambda$createNew$0"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "me/lucko/spark/common/command/Arguments.<init>",
+    "me/lucko/spark/common/command/Arguments.<init>",
+    "me/lucko/spark/common/platform/PlatformStatisticsProvider.getSystemStatistics"
+   ],
+   "Pattern.split": [
+    "me/lucko/spark/common/monitor/cpu/CpuInfo.queryCpuModel"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "me/lucko/spark/common/sampler/async/AsyncProfilerAccess.checkSupported",
+    "me/lucko/spark/lib/adventure/text/serializer/gson/ShowEntitySerializer.read",
+    "me/lucko/spark/lib/asyncprofiler/AsyncProfiler.getPlatformTag"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "me/lucko/spark/lib/bytesocks/BytesocksClientJdk$1.onText"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "me/lucko/spark/lib/adventure/internal/properties/AdventurePropertiesImpl.systemPropertyName"
+   ],
+   "Character.codePointAt(CS..)": [
+    "me/lucko/spark/lib/protobuf/Utf8.encodedLengthGeneral"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "tcdcommons-5.5.6+fn-26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 8,
+   "Pattern.matcher": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/thecsdev/common/resource/http/HttpProfileCache$CacheBucket.lambda$storeAsync$1",
+    "com/thecsdev/common/resource/http/HttpProfileCache$CacheBucket.lambda$storeAsync$1",
+    "com/thecsdev/common/resource/http/HttpProfileCache$CacheBucket.lambda$storeAsync$1"
+   ],
+   "Pattern.matcher": [
+    "com/thecsdev/common/resource/http/HttpProfileCache$CacheBucket.lambda$storeAsync$1"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "ukulib-fabric-2.1.1+26.2.jar": {
+  "sites": {
+   "Pattern.matcher": 4,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "Pattern.matcher": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.readNamespaces",
+    "com/moandjiezana/toml/DateValueReaderWriter.read",
+    "com/moandjiezana/toml/MapValueWriter.quoteKey"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/moandjiezana/toml/DateValueReaderWriter.read"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/moandjiezana/toml/Results$Errors.add"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "vanillahud-3.5.21+26.2.jar": {
+  "sites": {
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 2
+  },
+  "examples": {
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "org/polyfrost/vanillahud/render/HudCapture.stripFormat",
+    "org/polyfrost/vanillahud/render/HudCapture.stripFormat"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "voicechat-fabric-2.6.27+26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 19,
+   "Pattern.matcher": 10,
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 2,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 3,
+   "Pattern.splitAsStream": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "de/maxhenkel/voicechat/command/GroupNameSuggestionProvider.lambda$getSuggestions$0",
+    "de/maxhenkel/voicechat/gui/volume/AdjustVolumeList.lambda$updateFilter$0",
+    "de/maxhenkel/voicechat/gui/volume/AdjustVolumeList.lambda$updateFilter$0"
+   ],
+   "Pattern.matcher": [
+    "de/maxhenkel/voicechat/gui/widgets/GroupEditBox.insertText",
+    "de/maxhenkel/voicechat/plugins/impl/GroupImpl$BuilderImpl.build",
+    "de/maxhenkel/voicechat/plugins/impl/VolumeCategoryImpl.<init>"
+   ],
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "de/maxhenkel/voicechat/resourcepacks/VoiceChatResourcePack.getRootResource",
+    "net/fabricmc/fabric/impl/resource/pack/ModNioPackResources.getRootResource"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "de/maxhenkel/voicechat/configbuilder/custom/serializer/IntegerListValueSerializer.serialize",
+    "de/maxhenkel/voicechat/configbuilder/custom/serializer/StringListValueSerializer.serialize",
+    "de/maxhenkel/voicechat/configbuilder/custom/serializer/StringMapValueSerializer.serialize"
+   ],
+   "Pattern.splitAsStream": [
+    "de/maxhenkel/voicechat/configbuilder/custom/serializer/StringMapValueSerializer.deserialize"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "wWaypoints 0.9.1 Fabric 26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 35,
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 6,
+   "Pattern.matcher": 42,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "com/wwaypoints/client/BackupKeybindings.merge",
+    "com/wwaypoints/client/ChatWaypointIntegration.handleIncomingMessage",
+    "com/wwaypoints/client/ConfigStorage.applySpecialStylistDefaultsIfMissing"
+   ],
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "com/wwaypoints/client/BackupKeybindings.merge",
+    "com/wwaypoints/client/WUtilityRestrictions.notificationText",
+    "com/wwaypoints/client/sharing/PartyLocalPresence.tick"
+   ],
+   "Pattern.matcher": [
+    "com/wwaypoints/client/ChatCoordinateService.find",
+    "com/wwaypoints/client/ChatCoordinateService.find",
+    "com/wwaypoints/client/ChatCoordinateService.find"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/wwaypoints/client/sharing/SharingLiveConnection$Listener.onText"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "waveycapes-fabric-1.11.3-mc26.2.jar": {
+  "sites": {
+   "String.contains(Ljava/lang/CharSequence;)": 7,
+   "Pattern.matcher": 4,
+   "Pattern.split": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/lib/sentry/DsnUtil.urlContainsDsnHost",
+    "dev/tr7zw/lib/sentry/DsnUtil.urlContainsDsnHost",
+    "dev/tr7zw/lib/sentry/cache/PersistingScopeObserver.serializeToDisk"
+   ],
+   "Pattern.matcher": [
+    "dev/tr7zw/lib/sentry/FilterString.matches",
+    "dev/tr7zw/lib/sentry/SentryTraceHeader.<init>",
+    "dev/tr7zw/lib/sentry/internal/modules/ManifestModulesLoader.convertOriginalNameToModule"
+   ],
+   "Pattern.split": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.camelCase"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join",
+    "dev/tr7zw/lib/sentry/util/StringUtils.join"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "yet_another_config_lib_v3-3.9.7+26.2-fabric.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": 1,
+   "String.contains(Ljava/lang/CharSequence;)": 26,
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": 1,
+   "StringBuilder.append(Ljava/lang/CharSequence;)": 1,
+   "Pattern.matches": 1,
+   "Pattern.matcher": 3,
+   "Pattern.split": 1
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)": [
+    "dev/isxander/yacl3/config/v2/impl/autogen/OptionAccessImpl.checkBadOperations"
+   ],
+   "String.contains(Ljava/lang/CharSequence;)": [
+    "dev/isxander/yacl3/gui/OptionListWidget$EmptyListLabel.updateSearchQuery",
+    "dev/isxander/yacl3/gui/OptionListWidget$OptionEntry.updateSearchQuery",
+    "dev/isxander/yacl3/gui/controllers/ActionController$ActionControllerElement.matchesSearch"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;II)": [
+    "com/twelvemonkeys/xml/XMLSerializer.appendAndEscape"
+   ],
+   "StringBuilder.append(Ljava/lang/CharSequence;)": [
+    "com/twelvemonkeys/lang/StringUtil.pad"
+   ],
+   "Pattern.matches": [
+    "com/twelvemonkeys/lang/StringUtil.matches"
+   ],
+   "Pattern.matcher": [
+    "com/twelvemonkeys/lang/StringUtil.replaceFirst",
+    "com/twelvemonkeys/lang/StringUtil.replaceAll",
+    "com/twelvemonkeys/util/regex/RegExTokenIterator.<init>"
+   ],
+   "Pattern.split": [
+    "com/twelvemonkeys/lang/StringUtil.split"
+   ]
+  },
+  "cs_classes": [],
+  "likely_wrong": false,
+  "strong": {},
+  "strong_examples": {}
+ },
+ "zconfig-1.0.0+26.x.jar": {
+  "sites": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": 3
+  },
+  "examples": {
+   "String.join(Ljava/lang/CharSequence;[Ljava/lang/CharSequence;)": [
+    "org/codeberg/zenxarch/zconfig/entry/BooleanConfigEntry$Builder.addIncompat",
+    "org/codeberg/zenxarch/zconfig/entry/IntConfigEntry$Builder.addIncompat",
+    "com/electronwill/nightconfig/core/serde/TypeConstraint$ManuallyParameterized.toString"
+   ]
+  },
+  "cs_classes": [
+   "com/electronwill/nightconfig/core/io/CharsWrapper"
+  ],
+  "likely_wrong": true,
+  "strong": {},
+  "strong_examples": {}
+ }
+}

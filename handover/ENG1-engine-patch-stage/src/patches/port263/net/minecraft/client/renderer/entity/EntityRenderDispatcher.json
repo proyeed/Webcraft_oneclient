@@ -1,0 +1,140 @@
+[
+  {
+    "start": 4225,
+    "delete": 0,
+    "insert": [
+      "private static final boolean WEB263_LAZY = \"true\".equals(System.getProperty(\"web263.lazyModels\"));\n   public static boolean web263SkipBlobShadows;\n   private @Nullable ResourceManager web263DeferredManager;\n\n   public void web263EnsureLoaded() {\n      ResourceManager manager = this.web263DeferredManager;\n      if (manager != null) {\n         this.web263DeferredManager = null;\n         this.web263LoadRenderers(manager);\n      }\n   }\n\n   public void web263Cancel() {\n      this.web263DeferredManager = null;\n   }\n   public static java.util.function.@Nullable BiConsumer<Context, Map<net.minecraft.world.entity.EntityType<?>, EntityRenderer<?, ?>>> webDynamicEntityRenderersHook;\n   private @Nullable Context web263LastContext;\n\n   private @Nullable EntityRenderer<?, ?> web263GetOrRefreshRenderer(final",
+      {
+        "copy": 1857,
+        "length": 38
+      },
+      "<?> type) {\n      EntityRenderer<?, ?> r = this.renderers.get(type);\n      if (r == null && webDynamicEntityRenderersHook != null && this.web263LastContext != null) {\n         Map<net.minecraft.world.entity.",
+      {
+        "copy": 2159,
+        "length": 37
+      },
+      "mutable = this.renderers;\n         if (mutable instanceof ImmutableMap) {\n            mutable = new java.util.HashMap<>(mutable);\n         }\n         webDynamicEntityRenderersHook.accept(this.web263LastContext, mutable);\n         this.renderers = mutable;\n         r = this.renderers.get(type);\n      }\n      return r;\n   }\n\n   "
+    ]
+  },
+  {
+    "start": 4309,
+    "delete": 0,
+    "insert": "\n      if (this.web263DeferredManager != null) {\n         this.web263EnsureLoaded();\n      }"
+  },
+  {
+    "start": 4417,
+    "delete": 0,
+    "insert": "(EntityRenderer)"
+  },
+  {
+    "start": 4440,
+    "delete": 41,
+    "insert": ""
+  },
+  {
+    "start": 4503,
+    "delete": 3,
+    "insert": ""
+  },
+  {
+    "start": 4558,
+    "delete": 0,
+    "insert": "(EntityRenderer)"
+  },
+  {
+    "start": 4581,
+    "delete": 41,
+    "insert": ""
+  },
+  {
+    "start": 4647,
+    "delete": 3,
+    "insert": ""
+  },
+  {
+    "start": 4661,
+    "delete": 10,
+    "insert": "\n        "
+  },
+  {
+    "start": 4703,
+    "delete": 13,
+    "insert": "web263GetOrRefreshRenderer"
+  },
+  {
+    "start": 5204,
+    "delete": 0,
+    "insert": "      if (this.web263DeferredManager != null) {\n         this.web263EnsureLoaded();\n      }\n"
+  },
+  {
+    "start": 5529,
+    "delete": 0,
+    "insert": "      if (this.web263DeferredManager != null) {\n         this.web263EnsureLoaded();\n      }\n"
+  },
+  {
+    "start": 5685,
+    "delete": 9,
+    "insert": "        "
+  },
+  {
+    "start": 5717,
+    "delete": 13,
+    "insert": "web263GetOrRefreshRenderer"
+  },
+  {
+    "start": 6277,
+    "delete": 0,
+    "insert": [
+      "   ",
+      {
+        "copy": 5934,
+        "length": 32
+      },
+      "net.minecraft.world.phys.AABB getBoundingBoxForCulling",
+      {
+        "copy": 6343,
+        "length": 51
+      },
+      "return this.getRenderer(entity).getBoundingBoxForCulling(entity, partialTicks);\n"
+    ]
+  },
+  {
+    "start": 8106,
+    "delete": 0,
+    "insert": "!web263SkipBlobShadows && "
+  },
+  {
+    "start": 9190,
+    "delete": 0,
+    "insert": "      this.crosshairPickEntity = null;\n"
+  },
+  {
+    "start": 9419,
+    "delete": 0,
+    "insert": [
+      "      if (WEB263_LAZY && this.renderers.isEmpty() && this.web263DeferredManager == null) {\n         this.web263DeferredManager = resourceManager;\n         return;\n      }\n      this.web263DeferredManager = null;\n      this.web263LoadRenderers(resourceManager);\n   }\n\n   private void web263LoadRenderers",
+      {
+        "copy": 9377,
+        "length": 41
+      },
+      "\n"
+    ]
+  },
+  {
+    "start": 9792,
+    "delete": 9,
+    "insert": [
+      "web263LastContext = context;\n      // FB3: keep the map createEntityRenderers returns (e.g. ModernFix's lazy EntityRendererMap, which its setRendererField\n      // redirect stores); only Mojang's ImmutableMap is copied so webDynamicEntityRenderersHook can add to it.\n      Map<net.minecraft.world.entity.",
+      {
+        "copy": 2159,
+        "length": 37
+      },
+      "loaded"
+    ]
+  },
+  {
+    "start": 9851,
+    "delete": 0,
+    "insert": "\n      if (loaded instanceof ImmutableMap) {\n         loaded = new java.util.HashMap<>(loaded);\n      }\n      if (webDynamicEntityRenderersHook != null) {\n         webDynamicEntityRenderersHook.accept(context, loaded);\n      }\n      this.renderers = loaded;"
+  }
+]

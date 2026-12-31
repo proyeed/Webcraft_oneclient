@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S1-010-mixin-config-lenient",
+  "target": "jvm:js_translator.js",
+  "anchor": "e.json=t?JSON.parse(Hc(t)):null)}",
+  "replacement": "e.json=t?(__s=>{try{return JSON.parse(__s)}catch(__x){let __o=\"\",__i=0,__q=0;const __n=__s.length;for(;__i<__n;__i++){const __c=__s[__i];if(__q){__o+=__c;if(__c===\"\\\\\"){__o+=__s[++__i]||\"\";}else if(__c===__q)__q=0;continue}if(__c===\"\\\"\"||__c===\"'\"){__q=__c;__o+=__c;continue}if(__c===\"/\"&&__s[__i+1]===\"/\"){while(__i<__n&&__s[__i]!==\"\\n\")__i++;__o+=\"\\n\";continue}if(__c===\"/\"&&__s[__i+1]===\"*\"){__i+=2;while(__i<__n&&!(__s[__i]===\"*\"&&__s[__i+1]===\"/\"))__i++;__i++;continue}__o+=__c}__o=__o.replace(/,(\\s*[}\\]])/g,\"$1\");try{return JSON.parse(__o)}catch(__y){throw __x}}})(Hc(t)):null)}"
+ }
+]

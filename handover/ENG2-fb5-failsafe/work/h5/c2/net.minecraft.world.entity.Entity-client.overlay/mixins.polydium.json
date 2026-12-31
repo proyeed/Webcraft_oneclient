@@ -1,0 +1,23 @@
+{
+ "package": "org.polyfrost.polydium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true,
+  "requireAnnotations": true
+ },
+ "minVersion": "0.8",
+ "client": [
+  "client.perf.EntityCollideShapesInvoker",
+  "client.perf.MixinTransitionRefHolder",
+  "client.perf.MixinEntityStateHolder",
+  "client.perf.MixinEntityCullBoxMemo",
+  "client.perf.MixinEntitySyncedDataCopy",
+  "client.perf.MixinEntityNameTagMemo",
+  "client.perf.MixinEntityNameStripMemo",
+  "client.perf.MixinPlayerPassengerCount"
+ ]
+}

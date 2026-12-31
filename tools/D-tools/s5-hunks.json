@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "tag": "replace",
+  "pos": 17793,
+  "old": "case p.ALC_MONO_SOURCES:return[96];",
+  "new": "case p.ALC_MONO_SOURCES:return[x.WebcraftOpenAL.sourceCapacity?x.WebcraftOpenAL.sourceCapacity-12:96];",
+  "pre": "ion O(_){return E=E||_,[]}let S=()=>I(W.AL_INVALID_VALUE),U=()=>I(W.AL_INVALID_ENUM),n=()=>I(W.AL_INVALID_NAME);function r(_){switch(_){case h.ALC_MAX_AUXILIARY_SENDS:return[4];case g.ALC_MAJOR_VERSION:case g.ALC_MINOR_VERSION:case h.ALC_EFX_MAJOR_VERSION:return[1];case g.ALC_SYNC:case h.ALC_EFX_MINOR_VERSION:return[0];case g.ALC_FREQUENCY:return[F?F.sampleRate:48e3];case g.ALC_REFRESH:return[60];",
+  "post": "case p.ALC_STEREO_SOURCES:return[12];case g.ALC_ATTRIBUTES_SIZE:return[5];case g.ALC_ALL_ATTRIBUTES:return[g.ALC_FREQUENCY,F?F.sampleRate:48e3,h.ALC_MAX_AUXILIARY_SENDS,4,0];default:return O(g.ALC_INVALID_ENUM)}}function H(_){_.bus&&(_.bus.disconnect(),_.wet.disconnect(),_.bus=_.wet=null)}function a(A){if(F&&F.createConvolver){var E=e.get(A.effect);if(!A.bus){if(!E&&!A.referenced)return;A.bus=F.cr"
+ },
+ {
+  "n": 2,
+  "tag": "replace",
+  "pos": 17865,
+  "old": "case g.ALC_ATTRIBUTES_SIZE:return[5];",
+  "new": "case g.ALC_ATTRIBUTES_SIZE:return[9];",
+  "pre": "NVALID_ENUM),n=()=>I(W.AL_INVALID_NAME);function r(_){switch(_){case h.ALC_MAX_AUXILIARY_SENDS:return[4];case g.ALC_MAJOR_VERSION:case g.ALC_MINOR_VERSION:case h.ALC_EFX_MAJOR_VERSION:return[1];case g.ALC_SYNC:case h.ALC_EFX_MINOR_VERSION:return[0];case g.ALC_FREQUENCY:return[F?F.sampleRate:48e3];case g.ALC_REFRESH:return[60];case p.ALC_MONO_SOURCES:return[96];case p.ALC_STEREO_SOURCES:return[12];",
+  "post": "case g.ALC_ALL_ATTRIBUTES:return[g.ALC_FREQUENCY,F?F.sampleRate:48e3,h.ALC_MAX_AUXILIARY_SENDS,4,0];default:return O(g.ALC_INVALID_ENUM)}}function H(_){_.bus&&(_.bus.disconnect(),_.wet.disconnect(),_.bus=_.wet=null)}function a(A){if(F&&F.createConvolver){var E=e.get(A.effect);if(!A.bus){if(!E&&!A.referenced)return;A.bus=F.createConvolver(),A.bus.normalize=!1,A.wet=F.createGain(),A.bus.connect(A.we"
+ },
+ {
+  "n": 3,
+  "tag": "insert",
+  "pos": 17999,
+  "old": "",
+  "new": "p.ALC_MONO_SOURCES,x.WebcraftOpenAL.sourceCapacity?x.WebcraftOpenAL.sourceCapacity-12:96,p.ALC_STEREO_SOURCES,12,",
+  "pre": " g.ALC_MINOR_VERSION:case h.ALC_EFX_MAJOR_VERSION:return[1];case g.ALC_SYNC:case h.ALC_EFX_MINOR_VERSION:return[0];case g.ALC_FREQUENCY:return[F?F.sampleRate:48e3];case g.ALC_REFRESH:return[60];case p.ALC_MONO_SOURCES:return[96];case p.ALC_STEREO_SOURCES:return[12];case g.ALC_ATTRIBUTES_SIZE:return[5];case g.ALC_ALL_ATTRIBUTES:return[g.ALC_FREQUENCY,F?F.sampleRate:48e3,h.ALC_MAX_AUXILIARY_SENDS,4,",
+  "post": "0];default:return O(g.ALC_INVALID_ENUM)}}function H(_){_.bus&&(_.bus.disconnect(),_.wet.disconnect(),_.bus=_.wet=null)}function a(A){if(F&&F.createConvolver){var E=e.get(A.effect);if(!A.bus){if(!E&&!A.referenced)return;A.bus=F.createConvolver(),A.bus.normalize=!1,A.wet=F.createGain(),A.bus.connect(A.wet),A.wet.connect(F.destination),Z(F,A.wet.gain,A.gain,!0)}let _=null;E&&E.type&&(E.ir||(E.ir=((_,"
+ },
+ {
+  "n": 4,
+  "tag": "insert",
+  "pos": 23609,
+  "old": "",
+  "new": "if(_===\"Source\"&&x.WebcraftOpenAL.sourceCapacity&&C.size>=x.WebcraftOpenAL.sourceCapacity){I(W.AL_OUT_OF_MEMORY);return 0}",
+  "pre": "POSITION?\"position\":\"orientation\")+\"X\"]?(_[L+\"X\"].value=E[0],_[L+\"Y\"].value=E[1],_[L+\"Z\"].value=E[2]):A===W.AL_POSITION&&_.setPosition?_.setPosition(...E):A===W.AL_DIRECTION&&_.setOrientation&&_.setOrientation(...E)))}function d(_,A,E){var L;(_=C.get(_))?(L=_.state,(_.state=A)===W.AL_STOPPED?B(_):A===W.AL_PLAYING&&L===W.AL_STOPPED&&s(_),!E&&_.control&&_.control(A,0)):E||n()}return{gen:function(_){",
+  "post": "var A=L++;switch(_){case\"Effect\":e.set(A,{id:A,type:0,params:null,ir:null});break;case\"Filter\":N.set(A,{id:A,type:0,values:[0,1,1,1]});break;case Q:M.set(A,{id:A,effect:0,gain:1,auto:1,bus:null});break;case\"Source\":o(u(A,null,null,null))}return A},set:function(_,A,E,L,R,I){if(!(A=D[_].get(A)))return n();if(!R||!R.length||!Number.isFinite(R[0]))return S();var O=R[0];if(!L&&!Number.isInteger(O))retu"
+ },
+ {
+  "n": 5,
+  "tag": "insert",
+  "pos": 29543,
+  "old": "",
+  "new": "sourceCapacity:0,configureSources(value){if(!Number.isInteger(value)||value<32||value>65536)throw new RangeError(\"Invalid source capacity \"+value);this.sourceCapacity=value},",
+  "pre": ",L,R){var I=C.get(_);if(I){if(A===W.AL_SOURCE_RELATIVE)I.relative!==E&&(I.relative=E,s(I));else if(A===W.AL_POSITION)I.values[A]=[E,L,R],P(I);else if(A===W.AL_MAX_DISTANCE)I.values[A]=E;else{if(A===W.AL_LOOPING||A===W.AL_PITCH)return void(I.values[A]=E);d(_,A,!0)}x.EaglerJvmBridge&&x.EaglerJvmBridge.dispatchAudioChannel&&x.EaglerJvmBridge.dispatchAudioChannel(I,A,E,L,R)}}}}}})()}x.WebcraftOpenAL={",
+  "post": "get constants(){return A().constants},active:null,context:null,get(){return this.active||(this.active=A().createDevice(this.context))},setContext(_){this.context=_,this.active&&this.active.setContext(_)},close(){this.active&&this.active.dispose(),this.active=null}}})(globalThis);"
+ }
+]

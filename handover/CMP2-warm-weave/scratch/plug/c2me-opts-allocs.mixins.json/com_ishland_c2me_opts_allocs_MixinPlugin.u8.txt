@@ -1,0 +1,62 @@
+Compiled from "MixinPlugin.java"
+public class com.ishland.c2me.opts.allocs.MixinPlugin extends com.ishland.c2me.base.common.ModuleMixinPlugin {
+  public com.ishland.c2me.opts.allocs.MixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #9                  // Method com/ishland/c2me/base/common/ModuleMixinPlugin."<init>":()V
+         4: return
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #17                 // Method com/ishland/c2me/base/common/ModuleMixinPlugin.shouldApplyMixin:(Ljava/lang/String;Ljava/lang/String;)Z
+         6: ifne          11
+         9: iconst_0
+        10: ireturn
+        11: aload_2
+        12: ldc           #19                 // String com.ishland.c2me.opts.allocs.mixin.MixinNbtCompound
+        14: invokevirtual #25                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        17: ifne          29
+        20: aload_2
+        21: ldc           #27                 // String com.ishland.c2me.opts.allocs.mixin.MixinNbtCompound1
+        23: invokevirtual #25                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        26: ifeq          48
+        29: invokestatic  #33                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+        32: ldc           #35                 // String lithium
+        34: invokeinterface #39,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+        39: ifne          46
+        42: iconst_1
+        43: goto          47
+        46: iconst_0
+        47: ireturn
+        48: aload_2
+        49: ldc           #41                 // String com.ishland.c2me.opts.allocs.mixin.surfacebuilder.
+        51: invokevirtual #44                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        54: ifeq          89
+        57: invokestatic  #33                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+        60: ldc           #46                 // String quilted_fabric_api
+        62: invokeinterface #39,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+        67: ifne          87
+        70: invokestatic  #33                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+        73: ldc           #48                 // String frozenlib
+        75: invokeinterface #39,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+        80: ifne          87
+        83: iconst_1
+        84: goto          88
+        87: iconst_0
+        88: ireturn
+        89: iconst_1
+        90: ireturn
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokespecial #55                 // Method com/ishland/c2me/base/common/ModuleMixinPlugin.preApply:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V
+         9: return
+}

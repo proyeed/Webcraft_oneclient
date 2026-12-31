@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "tag": "replace",
+  "pos": 58,
+  "old": "\"undefined\"!=typeof WebGL2RenderingContext&&(",
+  "new": "/* Stagger modded client and server initialization to reduce peak browser memory. */\nif(typeof Worker!==\"undefined\"){\n const workerPost=Worker.prototype.postMessage;\n Worker.prototype.postMessage=function(message,transfer){\n  if(!message||!message.engineData||(!message.__minecraftWebSharedBoot&&!message.__minecraftWorkerAssets))return workerPost.apply(this,arguments);\n  Worker.prototype.postMessage=workerPost;\n  const worker=this,started=performance.now();\n  console.info(\"[mods] staging integrated server until client initialization finishes\");\n  const sendBoot=()=>{\n   if(!globalThis.MinecraftWeb?.titleSeen&&performance.now()-started<20000){setTimeout(sendBoot,250);return;}\n   try{workerPost.call(worker,message,transfer);console.info(\"[mods] integrated server startup released\");}\n   catch(error){console.error(\"[mods] staged server boot failed\",error);worker.dispatchEvent(new ErrorEvent(\"error\",{message:String(error),error}));}\n  };\n  setTimeout(sendBoot,250);\n };\n}\n\"undefined\"!=typeof WebGL2RenderingContext&&(",
+  "pre": "\"use strict\";window.__minecraftBootMain=async function(e){",
+  "post": "t=(n=WebGL2RenderingContext.prototype).shaderSource,r=[\"_frag_output_00[0][0] = coefficients[0];\",\"_frag_output_00[0][1] = coefficients[1];\",\"_frag_output_00[0][2] = coefficients[2];\",\"_frag_output_00[0][3] = coefficients[3];\",\"_frag_output_00[1][0] = coefficients[4];\",\"_frag_output_00[1][1] = coefficients[5];\",\"_frag_output_00[1][2] = coefficients[6];\",\"_frag_output_00[1][3] = coefficients[7];\"]."
+ },
+ {
+  "n": 2,
+  "tag": "insert",
+  "pos": 53359,
+  "old": "",
+  "new": "function repairAssetRecovery(store,key){try{const text=store.getItem(key);if(!text)return;const session=JSON.parse(text);if(!session||typeof session!==\"object\")return;const failed=session.failedMods||{},matches=text=>{const reason=String(text||\"\");return /assets_index\\.json unavailable/i.test(reason)||(/Bootstrap\\.bootStrap/.test(reason)&&/NullPointerException/.test(reason))};let changed=false;for(const file of Object.keys(failed)){if(matches(failed[file]?.detail)){delete failed[file];if(session.set?.[file]===false)delete session.set[file];changed=true;}}if(matches(session.held)){delete session.held;session.set=session.set||{};for(const file of Object.keys(failed))session.set[file]=false;changed=true;}if(changed){session.recoverTries=0;store.setItem(key,JSON.stringify(session));localStorage.removeItem(\"minecraft.webmods.engineTries\");}}catch(e){console.warn(\"[26.3-offline] could not clear obsolete asset recovery\",e);}}try{if(sessionStorage.getItem(\"webcraft.offlineAssetsRepair.beta54\")!==\"1\"){repairAssetRecovery(sessionStorage,\"minecraft.webmods.session\");repairAssetRecovery(localStorage,\"minecraft.webmods.session.fb\");sessionStorage.setItem(\"webcraft.offlineAssetsRepair.beta54\",\"1\");}}catch(e){}",
+  "pre": "e\")):(v=wn(_n={promise:null}),A=await Promise.all([dn(\"table\"),dn(\"classes\"),dn(\"mixins\"),x.fabric?dn(\"fabric\"):Promise.resolve(null),x.intermediary?dn(\"intermediary\"):Promise.resolve(null)]),gn={translator:i.translator,bridge:i.bridge,table:A[0],classes:A[1],mixins:A[2],fabric:A[3],intermediary:A[4]},vt&&kt&&(mn={wasmCapture:_n,table:A[0],classes:A[1],mixins:A[2],fabric:A[3],intermediary:A[4]}))}",
+  "post": "try{y=await window.EaglerJvmTranslator.engineBegin({parts:k,raw:gn,off:dt})}catch(e){console.error(\"[26.3-offline] mods failed to prepare; continuing without broken mods\",e);var An=null;try{window.EaglerJvmTranslator&&\"function\"==typeof window.EaglerJvmTranslator.engineRecoverFromFailure&&(An=window.EaglerJvmTranslator.engineRecoverFromFailure(e,\"Preparing mods\"))}catch(e){}if(An&&\"reload\"===An.ac"
+ },
+ {
+  "n": 3,
+  "tag": "replace",
+  "pos": 56409,
+  "old": "On=(",
+  "new": "On=y?null:(",
+  "pre": "t)for(var e=0;e<M.length;e++)window.__minecraftAddCacheHint(Wn,M[e]);return Sn&&(Pe=null),!0},function(){return!1})),E=null}wt=null,window.__minecraftServerModuleUrl=\"embedded:\";var jn=WebAssembly.compile,Mn=(WebAssembly.compile=function(e,n){return e instanceof WebAssembly.Module?Promise.resolve(e):jn.call(WebAssembly,e,n)},Promise.resolve(ct.beforeMain?ct.beforeMain():null).catch(function(){})),",
+  "post": "await Promise.all([TeaVM.wasmGC.load(Pn),Mn]))[0],fn=!1,Bn=null;if(K){var Ln=await K,K=null,f=Ln.assets,Bn=Ln.index;Ln.extra&&(d=Ln.extra)}else if(X){var Tn=await X,X=null;if(Tn)for(var d=d||{},Rn=Object.keys(Tn),Cn=0;Cn<Rn.length;Cn++)d[Rn[Cn]]=Tn[Rn[Cn]]}if(St)try{var In=await St;if(St=null,In){d=d||{};for(var Dn=Object.keys(In),Gn=0;Gn<Dn.length;Gn++)d[Dn[Gn]]=In[Dn[Gn]]}}catch(e){St=null}var L"
+ },
+ {
+  "n": 4,
+  "tag": "insert",
+  "pos": 57789,
+  "old": "",
+  "new": "y&&(window.__minecraftModAssetSnapshot={index:window.__minecraftAssetsIndex,parsed:window.__minecraftParsedAssetsIndex,raw:window.__minecraftAssetsBinRaw,extraIndex:window.__minecraftExtraAssetsIndex,extraRaw:window.__minecraftExtraAssetsRaw}),",
+  "pre": "kedAssets=f,bt.unpackedIndex=window.__minecraftAssetsIndex,L)&&T&&(bt.extraAssets=L,bt.extraIndex=T),window.__minecraftAssetsBinRaw=f,window.__minecraftWorkerAssetsRaw=f,window.__minecraftWorkerAssetsIndex=window.__minecraftAssetsIndex,L&&T&&(window.__minecraftExtraAssetsRaw=L,window.__minecraftExtraAssetsIndex=T,window.__minecraftWorkerExtraAssetsRaw=L,window.__minecraftWorkerExtraAssetsIndex=T),",
+  "post": "T=L=f=null,\"function\"!=typeof On.exports.main)throw new Error(\"TeaVM WASM-GC module did not export main\");var Xn,Zn=window.__mcWebSimd||window.__twitSimd;if(Zn&&(Xn=window.__teavmMemory||On.exports[\"teavm.memory\"])&&Zn.bind(Xn),(()=>{var e;return ln&&!a&&(e=document.getElementById(\"p-lang\"))?(e=String(e.getAttribute(\"data-enc\")||\"b64\").toLowerCase(),\"xz\"===c.langFormat||\"uutf4\"===e||\"xutf3\"===e):v"
+ },
+ {
+  "n": 5,
+  "tag": "insert",
+  "pos": 57800,
+  "old": "",
+  "new": "On||(fn=!!y,On=(await Promise.all([TeaVM.wasmGC.load(Pn),Mn]))[0],fn=!1),",
+  "pre": ",bt.unpackedIndex=window.__minecraftAssetsIndex,L)&&T&&(bt.extraAssets=L,bt.extraIndex=T),window.__minecraftAssetsBinRaw=f,window.__minecraftWorkerAssetsRaw=f,window.__minecraftWorkerAssetsIndex=window.__minecraftAssetsIndex,L&&T&&(window.__minecraftExtraAssetsRaw=L,window.__minecraftExtraAssetsIndex=T,window.__minecraftWorkerExtraAssetsRaw=L,window.__minecraftWorkerExtraAssetsIndex=T),T=L=f=null,",
+  "post": "\"function\"!=typeof On.exports.main)throw new Error(\"TeaVM WASM-GC module did not export main\");var Xn,Zn=window.__mcWebSimd||window.__twitSimd;if(Zn&&(Xn=window.__teavmMemory||On.exports[\"teavm.memory\"])&&Zn.bind(Xn),(()=>{var e;return ln&&!a&&(e=document.getElementById(\"p-lang\"))?(e=String(e.getAttribute(\"data-enc\")||\"b64\").toLowerCase(),\"xz\"===c.langFormat||\"uutf4\"===e||\"xutf3\"===e):void 0})()){"
+ }
+]

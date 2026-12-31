@@ -1,0 +1,72 @@
+[
+{
+"id": "architectury",
+"filename": "architectury-fabric-21.2.14.jar",
+"status": "partial",
+"errors": 4,
+"first": "Mixin architectury.mixins.json:dev.architectury.mixin.fabric.client.MixinGuiGraphicsExtractor into net.minecraft.client.gui.GuiGraphicsExtractor left out: InvalidInjectionException: Invalid descriptor on architectury.mixins.json:client.MixinGuiGraphicsExtractor from mod architectury->@Inject::postRenderTooltipItem(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V! Expected (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V but found (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V"
+},
+{
+"id": "collective",
+"filename": "collective-26.2.0-8.67.jar",
+"status": "partial",
+"errors": 3,
+"first": "Mixin collective_fabric.mixins.json:com.natamus.collective.fabric.mixin.MinecraftMixin into net.minecraft.client.Minecraft left out: InvalidInjectionException: Invalid descriptor on collective_fabric.mixins.json:MinecraftMixin from mod collective->@Inject::Minecraft_createUserApiService(Lcom/mojang/authlib/yggdrasil/YggdrasilAuthenticationService;Lnet/minecraft/client/main/GameConfig;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V! Expected (Lcom/mojang/authlib/services/MinecraftServicesDiscoveryService;Lnet/minecraft/client/main/GameConfig;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V but found (Lcom/mojang/authlib/yggdrasil/YggdrasilAuthenticationService;Lnet/minecraft/client/main/GameConfig;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V"
+},
+{
+"id": "entityculling",
+"filename": "entityculling-fabric-1.12.2-mc26.2.jar",
+"status": "partial",
+"errors": 1,
+"first": "Mixin entityculling.mixins.json:dev.tr7zw.entityculling.mixin.EntityRendererMixin into net.minecraft.client.renderer.entity.EntityRenderer left out: InvalidMixinException: @Shadow method getBoundingBoxForCulling(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/AABB; in entityculling.mixins.json:EntityRendererMixin from mod entityculling was not located in the target class net.minecraft.client.renderer.entity.EntityRenderer. No refMap loaded."
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "libjf",
+"filename": "libjf-26.2.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "lithium",
+"filename": "lithium-fabric-0.25.3+mc26.2.jar",
+"status": "partial",
+"errors": 5,
+"first": "Mixin lithium.mixins.json:net.caffeinemc.mods.lithium.mixin.entity.fast_hand_swing.LivingEntityMixin into net.minecraft.world.entity.LivingEntity left out: InvalidMixinException: @Shadow field swinging was not located in the target class net.minecraft.world.entity.LivingEntity. No refMap loaded."
+},
+{
+"id": "respackopts",
+"filename": "respackopts-26.2.2.jar",
+"status": "partial",
+"errors": 4,
+"first": "Mixin respackopts.client.mixins.json:dev.jfronny.respackopts.mixin.LanguageManagerMixin into net.minecraft.client.resources.language.LanguageManager left out: InjectionError: Critical injection failure: Callback method rpo$appendTranslations(Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/resources/language/ClientLanguage;)V in respackopts.client.mixins.json:LanguageManagerMixin from mod respackopts failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded."
+},
+{
+"id": "servercore",
+"filename": "servercore-fabric-1.5.19+26.2.jar",
+"status": "partial",
+"errors": 4,
+"first": "Mixin servercore.common.mixins.json:me.wesley1808.servercore.mixin.optimizations.ticking.chunk.cache.ServerChunkCacheMixin into net.minecraft.server.level.ServerChunkCache left out: InvalidInjectionException: Critical injection failure: @Inject annotation on servercore$beforeChunkTicks could not find any targets matching 'tickChunks(Lnet/minecraft/util/profiling/ProfilerFiller;J)V' in net/minecraft/server/level/ServerChunkCache. No refMap loaded."
+},
+{
+"id": "vmp",
+"filename": "vmp-fabric-mc26.2-0.2.0+beta.7.236-all.jar",
+"status": "partial",
+"errors": 2,
+"first": "Mixin vmp.mixins.json:com.ishland.vmp.mixins.playerwatching.optimize_nearby_entity_tracking_lookups.MixinEntityTrackerEntry into net.minecraft.server.level.ServerEntity left out: InvalidMixinException: @Shadow field updateInterval was not located in the target class net.minecraft.server.level.ServerEntity. No refMap loaded."
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "B93-20-320-writebuffer-guard",
+  "target": "jvm:js_translator.js",
+  "anchor": "wrap(Q,\"writeBuffer\",function(o,t,a){S.backend=\"WebGPU\";",
+  "replacement": "wrap(Q,\"writeBuffer\",function(o,t,a){try{S.backend=\"WebGPU\";",
+  "count": 1
+ },
+ {
+  "id": "B93-20-320-writebuffer-guard-end",
+  "target": "jvm:js_translator.js",
+  "anchor": "v&&proj(v,0)}return o.apply(t,a)});wrap(Q,\"submit\"",
+  "replacement": "v&&proj(v,0)}}catch(e){}return o.apply(t,a)});wrap(Q,\"submit\"",
+  "count": 1
+ },
+ {
+  "id": "B93-20-320-buffersubdata-guard",
+  "target": "jvm:js_translator.js",
+  "anchor": "wrap(GP,\"bufferSubData\",function(o,t,a){if(S.backend===\"?\")",
+  "replacement": "wrap(GP,\"bufferSubData\",function(o,t,a){try{if(S.backend===\"?\")",
+  "count": 1
+ },
+ {
+  "id": "B93-20-320-buffersubdata-guard-end",
+  "target": "jvm:js_translator.js",
+  "anchor": "v&&proj(v,0)}}return o.apply(t,a)});(function loop(){S.frames++;g.requestAnimationFrame(loop)})();",
+  "replacement": "v&&proj(v,0)}}}catch(e){}return o.apply(t,a)});",
+  "count": 1
+ },
+ {
+  "id": "B93-20-320-frames-from-submits",
+  "target": "jvm:js_translator.js",
+  "anchor": "| browser frames \"+S.frames+",
+  "replacement": "| frames (submits) \"+S.sub+",
+  "count": 1
+ }
+]

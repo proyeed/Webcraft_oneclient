@@ -1,0 +1,579 @@
+diff --git a/gradle/web263/wasm-runtime-patch.gradle.kts b/gradle/web263/wasm-runtime-patch.gradle.kts
+index 432aa22..0fe9204 100644
+--- a/gradle/web263/wasm-runtime-patch.gradle.kts
++++ b/gradle/web263/wasm-runtime-patch.gradle.kts
+@@ -105,6 +105,37 @@ function callInFiber(fn, args) {
+ 				}
+ 				source = source.substring(0, hookAt) + hook + source.substring(hookAt)
+ 			}
++			// U1: repair offline asset @JSBody bodies so a modded boot can read the asset snapshot
++			// window.__minecraftModAssetSnapshot (saved by make_offline.py BOOT_MAIN) after the globals are cleared.
++			if (!source.contains("function repairOfflineAssetBody0(")) {
++				val runtimeStart = "TeaVM.wasmGC = TeaVM.wasmGC || (() => {\n"
++				val createOld = """        imports.teavmJso["createFunction" + i] = new Function("wrapCallFromJavaToJs", ...argumentList, "body",
++            `return new Function('wrapCallFromJavaToJs', ${'$'}{argsAndBody}).bind(this, wrapCallFromJavaToJs);`
++        ).bind(null, wrapCallFromJavaToJs);"""
++				val createNew = """        imports.teavmJso["createFunction" + i] = new Function("wrapCallFromJavaToJs", "repairOfflineAssetBody", ...argumentList, "body",
++            `body=repairOfflineAssetBody(body);return new Function('wrapCallFromJavaToJs', ${'$'}{argsAndBody}).bind(this, wrapCallFromJavaToJs);`
++        ).bind(null, wrapCallFromJavaToJs, repairOfflineAssetBody);"""
++				if (source.indexOf(runtimeStart) < 0 || source.indexOf(runtimeStart) != source.lastIndexOf(runtimeStart) || !source.contains(createOld)) {
++					throw GradleException("TeaVM runtime createFunction changed; update the offline asset body repair patch")
++				}
++				val repair = """
++function repairOfflineAssetBody0(body){
++if(typeof body!=="string")return body;
++const snapshot="globalThis.__minecraftModAssetSnapshot";
++const save='if(!globalThis.__minecraftModAssetSnapshot&&globalThis.__minecraftEngineSite?.mode==="engine"&&globalThis.__minecraftAssetsIndex&&globalThis.__minecraftAssetsBinRaw?.byteLength){globalThis.__minecraftModAssetSnapshot={index:globalThis.__minecraftAssetsIndex,parsed:globalThis.__minecraftParsedAssetsIndex,raw:globalThis.__minecraftAssetsBinRaw,extraIndex:globalThis.__minecraftExtraAssetsIndex,extraRaw:globalThis.__minecraftExtraAssetsRaw};}';
++if(body.startsWith("return typeof __minecraftAssetsIndex!=="))return save+"if("+snapshot+"?.index&&"+snapshot+"?.raw?.byteLength)return true;"+body;
++if(body.startsWith("{var pre=globalThis.__minecraftParsedAssetsIndex;"))return body.replace("var pre=globalThis.__minecraftParsedAssetsIndex;","var pre=globalThis.__minecraftParsedAssetsIndex||(!globalThis.__minecraftAssetsIndex?"+snapshot+"?.parsed:null);").replace("var o=__minecraftAssetsIndex;","var o=globalThis.__minecraftAssetsIndex??"+snapshot+"?.index;");
++if(body.startsWith("{if(typeof __minecraftAssetsBinRaw!=="))return "var saved="+snapshot+"?.raw;if(!globalThis.__minecraftAssetsBinRaw&&saved?.byteLength)return new Int8Array(saved.buffer,saved.byteOffset,saved.byteLength);"+body;
++if(body.startsWith("return typeof globalThis.__minecraftExtraAssetsIndex!=="))return "if("+snapshot+"?.extraIndex&&"+snapshot+"?.extraRaw?.byteLength)return true;"+body;
++if(body.startsWith("{var o=globalThis.__minecraftExtraAssetsIndex;"))return body.replace("var o=globalThis.__minecraftExtraAssetsIndex;","var o=globalThis.__minecraftExtraAssetsIndex??"+snapshot+"?.extraIndex;");
++if(body.startsWith("{var r=globalThis.__minecraftExtraAssetsRaw;"))return body.replace("var r=globalThis.__minecraftExtraAssetsRaw;","var r=globalThis.__minecraftExtraAssetsRaw??"+snapshot+"?.extraRaw;");
++return body;
++}
++function repairOfflineAssetBody(body){const r=repairOfflineAssetBody0(body);if(r!==body)globalThis.__webcraftAssetBodyRepairs=(globalThis.__webcraftAssetBodyRepairs||0)+1;return r}
++"""
++				source = source.replace(runtimeStart, runtimeStart + repair.trimStart())
++				source = source.replace(createOld, createNew)
++			}
+ 			if (source != unpatched) runtime.writeText(source)
+ 		}
+ }
+diff --git a/scripts/make_offline.py b/scripts/make_offline.py
+index adadf8f..453b231 100644
+--- a/scripts/make_offline.py
++++ b/scripts/make_offline.py
+@@ -938,7 +938,8 @@ P_BOOT_BOOTSTRAP = r""""use strict";
+ 		if (!el) throw new Error("missing p-boot payload");
+ 		let parts;
+ 		try {
+-			if (location.protocol === "file:" && !/[?&]noota=1(?:[&]|$)/.test(location.search || "") &&
++			// U1: OTA boot override is off; always start the embedded bundle.
++			if (false && location.protocol === "file:" && !/[?&]noota=1(?:[&]|$)/.test(location.search || "") &&
+ 				typeof indexedDB !== "undefined") parts = await loadActive();
+ 		} catch (err) {
+ 			console.warn("[26.3-offline] OTA unavailable, starting embedded bundle", err);
+@@ -2112,6 +2113,24 @@ BOOT_SHELL = r""""use strict";
+ 
+ BOOT_MAIN = r""""use strict";
+ window.__minecraftBootMain = async function (__ctx) {
++	/* Stagger modded client and server initialization to reduce peak browser memory. */
++	if(typeof Worker!=="undefined"){
++	 const workerPost=Worker.prototype.postMessage;
++	 Worker.prototype.postMessage=function(message,transfer){
++	  if(!message||!message.engineData||(!message.__minecraftWebSharedBoot&&!message.__minecraftWorkerAssets))return workerPost.apply(this,arguments);
++	  Worker.prototype.postMessage=workerPost;
++	  const worker=this,started=performance.now();
++	  console.info("[mods] staging integrated server until client initialization finishes");
++	  const sendBoot=()=>{
++	   if(!globalThis.MinecraftWeb?.titleSeen&&performance.now()-started<20000){setTimeout(sendBoot,250);return;}
++	   try{workerPost.call(worker,message,transfer);console.info("[mods] integrated server startup released");}
++	   catch(error){console.error("[mods] staged server boot failed",error);worker.dispatchEvent(new ErrorEvent("error",{message:String(error),error}));}
++	  };
++	  setTimeout(sendBoot,250);
++	 };
++	}
++	function repairAssetRecovery(store,key){try{const text=store.getItem(key);if(!text)return;const session=JSON.parse(text);if(!session||typeof session!=="object")return;const failed=session.failedMods||{},matches=text=>{const reason=String(text||"");return /assets_index\.json unavailable/i.test(reason)||(/Bootstrap\.bootStrap/.test(reason)&&/NullPointerException/.test(reason))};let changed=false;for(const file of Object.keys(failed)){if(matches(failed[file]?.detail)){delete failed[file];if(session.set?.[file]===false)delete session.set[file];changed=true;}}if(matches(session.held)){delete session.held;session.set=session.set||{};for(const file of Object.keys(failed))session.set[file]=false;changed=true;}if(changed){session.recoverTries=0;store.setItem(key,JSON.stringify(session));localStorage.removeItem("minecraft.webmods.engineTries");}}catch(e){console.warn("[26.3-offline] could not clear obsolete asset recovery",e);}}
++	try{if(sessionStorage.getItem("webcraft.offlineAssetsRepair.beta54")!=="1"){repairAssetRecovery(sessionStorage,"minecraft.webmods.session");repairAssetRecovery(localStorage,"minecraft.webmods.session.fb");sessionStorage.setItem("webcraft.offlineAssetsRepair.beta54","1");}}catch(e){}
+ 	if (typeof WebGL2RenderingContext !== "undefined") {
+ 		// 26.3's compiler emits two forms WebGL2 rejects (same fix as the served index.html).
+ 		var proto = WebGL2RenderingContext.prototype;
+@@ -4421,6 +4440,15 @@ window.__minecraftBootMain = async function (__ctx) {
+ 				window.__minecraftWorkerExtraAssetsRaw = extraAssetsBin;
+ 				window.__minecraftWorkerExtraAssetsIndex = extraAssetsIdx;
+ 			}
++			if (engineMods) {
++				window.__minecraftModAssetSnapshot = {
++					index: window.__minecraftAssetsIndex,
++					parsed: window.__minecraftParsedAssetsIndex,
++					raw: window.__minecraftAssetsBinRaw,
++					extraIndex: window.__minecraftExtraAssetsIndex,
++					extraRaw: window.__minecraftExtraAssetsRaw
++				};
++			}
+ 			assets = null;
+ 			extraAssetsBin = null;
+ 			extraAssetsIdx = null;
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index a43815e..f16034e 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -1404,7 +1404,7 @@ if(c<0x80)out.push(c);
+ else if(c<0x800){out.push(0xC0|(c>>6),0x80|(c&0x3F));}
+ else{out.push(0xE0|(c>>12),0x80|((c>>6)&0x3F),0x80|(c&0x3F));}}
+ return new Uint8Array(out);}
+-const REMAP_262_TO_263_RE=/com([/.])mojang\1blaze3d\1(?:pipeline\1(RenderPipeline(?:\$(?:Builder|Snippet))?|CompiledRenderPipeline(?:\$Pending)?|ShaderSource(?:\$CachedIncludeSource)?|BlendEquation|BlendFactor|BlendFunction|BlendOp|ColorTargetState(?:\$WriteMask)?|CompareOp|DepthStencilState|IndexType|PolygonMode|PrimitiveTopology|ShaderType|UniformType|BindGroupLayout(?:\$(?:Builder|UniformDescription))?)|textures\1(AddressMode|FilterMode|GpuSampler|GpuTexture(?:\$Usage)?|GpuTextureView|TextureFormat|GpuFormat)|buffers\1(GpuBuffer(?:\$Usage)?|GpuBufferSlice(?:\$MappedView)?|TransientMemory)|vertex\1(VertexFormat(?:\$Builder)?|VertexFormatElement)|systems\1(RenderPass(?:\$(?:Draw|RenderArea|UniformUploader))?|CommandEncoder|GpuFence|GpuQuery|GpuQueryPool|GpuDevice))(?![A-Za-z0-9_$])/g;
++const REMAP_262_TO_263_RE=/com([/.])mojang\1blaze3d\1(?:pipeline\1(RenderPipeline(?:\$(?:Builder|Snippet))?|CompiledRenderPipeline(?:\$Pending)?|ShaderSource(?:\$CachedIncludeSource)?|BlendEquation|BlendFactor|BlendFunction|BlendOp|ColorTargetState(?:\$WriteMask)?|CompareOp|DepthStencilState|IndexType|PolygonMode|PrimitiveTopology|ShaderType|UniformType|BindGroupLayout(?:\$(?:Builder|UniformDescription))?)|textures\1(AddressMode|FilterMode|GpuSampler|GpuTexture(?:\$Usage)?|GpuTextureView|TextureFormat|GpuFormat)|buffers\1(GpuBuffer(?:\$Usage)?|GpuBufferSlice(?:\$MappedView)?|TransientMemory)|vertex\1(VertexFormat(?:\$Builder)?|VertexFormatElement)|systems\1(RenderPass(?:\$(?:Draw|RenderArea|UniformUploader))?|CommandEncoder|GpuFence|GpuQuery|GpuQueryPool|GpuDevice|DeviceInfo|DeviceLimits|DeviceFeatures|DeviceType|HintsAndWorkarounds))(?![A-Za-z0-9_$])/g;
+ const REMAP_121_CLASS_RE=/net([/.])minecraft\1(class_\d+(?:\$class_\d+)*)(?![A-Za-z0-9_$])/g;
+ const REMAP_121_METHOD_RE=/\bmethod_(\d+)\b/g;
+ const REMAP_121_FIELD_RE=/\bfield_(\d+)\b/g;
+@@ -1458,8 +1458,12 @@ else if(sec===6){INTERMEDIARY_COMPS.set(k,v);}}}
+ pos=nl+1;}
+ INTERMEDIARY_LOADED=INTERMEDIARY_CLASSES.size>0||SRG_METHODS.size>0;
+ return INTERMEDIARY_LOADED;}
++const webcraftLegacyInputMap={"32":[44],"39":[52],"44":[54],"45":[45],"46":[55],"47":[56],"48":[39],"49":[30],"50":[31],"51":[32],"52":[33],"53":[34],"54":[35],"55":[36],"56":[37],"57":[38],"59":[51],"61":[46],"65":[4],"66":[5],"67":[6],"68":[7],"69":[8],"70":[9],"71":[10],"72":[11],"73":[12],"74":[13],"75":[14],"76":[15],"77":[16],"78":[17],"79":[18],"80":[19],"81":[20],"82":[21],"83":[22],"84":[23],"85":[24],"86":[25],"87":[26],"88":[27],"89":[28],"90":[29],"91":[47],"92":[49],"93":[48],"96":[53],"161":[100],"162":[135,137],"256":[41],"257":[40],"258":[43],"259":[42],"260":[73],"261":[76],"262":[79],"263":[80],"264":[81],"265":[82],"266":[75],"267":[78],"268":[74],"269":[77],"280":[57],"281":[71],"282":[83],"283":[70],"284":[72],"290":[58],"291":[59],"292":[60],"293":[61],"294":[62],"295":[63],"296":[64],"297":[65],"298":[66],"299":[67],"300":[68],"301":[69],"302":[104],"303":[105],"304":[106],"305":[107],"306":[108],"307":[109],"308":[110],"309":[111],"310":[112],"311":[113],"312":[114],"313":[115],"320":[98],"321":[89],"322":[90],"323":[91],"324":[92],"325":[93],"326":[94],"327":[95],"328":[96],"329":[97],"330":[99],"331":[84],"332":[85],"333":[86],"334":[87],"335":[88],"336":[103],"340":[225],"341":[224],"342":[226],"343":[227],"344":[229],"345":[228],"346":[230],"347":[231],"348":[101]};
++function webcraftLegacyScancode(key){const codes=webcraftLegacyInputMap[key|0];return codes?codes[0]:0;}
++function webcraftLegacyKeyDown(runtime,owner,key){const codes=webcraftLegacyInputMap[key|0];if(!codes)return 0;for(const code of codes)if(runtime.invokeStatic(owner,"isKeyDown","(I)Z",[code]))return 1;return 0;}
++function webcraftRenameRedstone(text){return text.replace(/net([/.])minecraft\1world\1level\1block\1RedStoneWireBlock(?=[$;.(\s]|$)/g,(_,sep)=>["net","minecraft","world","level","block","RedstoneWireBlock"].join(sep));}
+ function remapCompatUtf8(str,is121,isSrg){
+-let out=str;
++let out=webcraftRenameRedstone(str).replace(/net([/.])minecraft\1client\1renderer\1DynamicUniforms(?=[$;.(\s]|$)/g,(_,sep)=>["net","minecraft","client","renderer","DynamicGpuData"].join(sep)).replace(/com([/.])mojang\1authlib\1yggdrasil\1ProfileResult(?![A-Za-z0-9_$])/g,(_,sep)=>["com","mojang","authlib","services","ProfileResult"].join(sep));
+ if(out.indexOf("class_")>=0&&INTERMEDIARY_CLASSES.size>0){
+ out=out.replace(REMAP_121_CLASS_RE,function(m,sep,key){
+ const mapped=INTERMEDIARY_CLASSES.get(key);
+@@ -1493,7 +1497,7 @@ out=out.replace(REMAP_SRG_FIELD_RE,function(m,id){const v=SRG_FIELDS.get(id);ret
+ if(out.indexOf("ResourceLocation")>=0||out.indexOf("GuiGraphics")>=0||out.indexOf("AbstractPackResources")>=0||out.indexOf("CompositePackResources")>=0||out.indexOf("MetadataSectionSerializer")>=0||out.indexOf("ItemTransform")>=0||out.indexOf("FastColor")>=0||out.indexOf("LightTexture")>=0||out.indexOf("BlockAndTintGetter")>=0||out.indexOf("criterion")>=0||out.indexOf("HolderSetCodec")>=0||out.indexOf("InteractionMap")>=0||out.indexOf("RenderType")>=0||out.indexOf("SimpleCraftingRecipeSerializer")>=0){
+ out=out.replace(REMAP_121_MOJ_RE,function(m,sep,res,gui,pack,itm,rtCls,ltCls,fc,btg,crit,caul,scrs){
+ if(res)return res.startsWith("ResourceLocation")?"net"+sep+"minecraft"+sep+"resources"+sep+"Identifier"+res.slice(16):"net"+sep+"minecraft"+sep+"core"+sep+"registries"+sep+"codec"+sep+"HolderSetCodec";
+-if(gui)return"net"+sep+"minecraft"+sep+"client"+sep+"gui"+sep+"GuiGraphicsExtractor";
++if(gui)return globalThis.__webcraftKeepGuiGraphics?m:"net"+sep+"minecraft"+sep+"client"+sep+"gui"+sep+"GuiGraphicsExtractor";
+ if(pack){
+ if(pack==="AbstractPackResources")return"net"+sep+"minecraft"+sep+"server"+sep+"packs"+sep+"AbstractPackMetadataResources";
+ if(pack==="CompositePackResources")return"net"+sep+"minecraft"+sep+"server"+sep+"packs"+sep+"OverlayedPackResources";
+@@ -1536,20 +1540,86 @@ if(ig==="ItemGroupEvents$ModifyEntries")return"net"+sep+"fabricmc"+sep+"fabric"+
+ if(ig==="ItemGroupEvents$ModifyEntriesAll")return"net"+sep+"fabricmc"+sep+"fabric"+sep+"api"+sep+"creativetab"+sep+"v1"+sep+"CreativeModeTabEvents$ModifyOutputAll";
+ return m;});}
+ if(out.indexOf("blaze3d")>=0){
++out=out.replace(/com([/.])mojang\1blaze3d\1(?:[A-Za-z0-9_$]+\1)*[A-Z][A-Za-z0-9_$]*/g,function(name,sep){const mapped=webcraftGpuRelocations[name.replace(/\./g,"/")];return mapped?(sep==="."?mapped.replace(/\//g,"."):mapped):name;});
+ out=out.replace(REMAP_262_TO_263_RE,function(_m,sep,p,t,b,v,s){
+ const base="com"+sep+"mojang"+sep+"renderpearl"+sep+"api"+sep;
+ if(p)return base+"pipeline"+sep+p;
+ if(t)return(t==="TextureFormat"||t==="GpuFormat")?base+"GpuFormat":base+"textures"+sep+t;
+ if(b)return base+"buffers"+sep+b;
+ if(v)return base+"vertex"+sep+v;
+-if(s)return s==="GpuDevice"?base+"device"+sep+"GpuDevice":base+"commands"+sep+s;
++if(s)return["GpuDevice","DeviceInfo","DeviceLimits","DeviceFeatures","DeviceType","HintsAndWorkarounds"].includes(s)?base+"device"+sep+s:base+"commands"+sep+s;
+ return _m;});}
+ return out;}
++const webcraftGpuRelocations={
++"com/mojang/blaze3d/GpuFormat":"com/mojang/renderpearl/api/GpuFormat",
++"com/mojang/blaze3d/GpuFormat$ComponentType":"com/mojang/renderpearl/api/GpuFormat$ComponentType",
++"com/mojang/blaze3d/GpuOutOfMemoryException":"com/mojang/renderpearl/api/device/GpuOutOfMemoryException",
++"com/mojang/blaze3d/IndexType":"com/mojang/renderpearl/api/pipeline/IndexType",
++"com/mojang/blaze3d/PrimitiveTopology":"com/mojang/renderpearl/api/pipeline/PrimitiveTopology",
++"com/mojang/blaze3d/buffers/GpuBuffer":"com/mojang/renderpearl/api/buffers/GpuBuffer",
++"com/mojang/blaze3d/buffers/GpuBufferSlice":"com/mojang/renderpearl/api/buffers/GpuBufferSlice",
++"com/mojang/blaze3d/buffers/GpuBufferSlice$MappedView":"com/mojang/renderpearl/api/buffers/GpuBufferSlice$MappedView",
++"com/mojang/blaze3d/buffers/GpuFence":"com/mojang/renderpearl/api/commands/GpuFence",
++"com/mojang/blaze3d/pipeline/BindGroupLayout":"com/mojang/renderpearl/api/pipeline/BindGroupLayout",
++"com/mojang/blaze3d/pipeline/BindGroupLayout$Builder":"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder",
++"com/mojang/blaze3d/pipeline/BindGroupLayout$UniformDescription":"com/mojang/renderpearl/api/pipeline/BindGroupLayout$UniformDescription",
++"com/mojang/blaze3d/pipeline/BlendEquation":"com/mojang/renderpearl/api/pipeline/BlendEquation",
++"com/mojang/blaze3d/pipeline/BlendFunction":"com/mojang/renderpearl/api/pipeline/BlendFunction",
++"com/mojang/blaze3d/pipeline/ColorTargetState":"com/mojang/renderpearl/api/pipeline/ColorTargetState",
++"com/mojang/blaze3d/pipeline/ColorTargetState$WriteMask":"com/mojang/renderpearl/api/pipeline/ColorTargetState$WriteMask",
++"com/mojang/blaze3d/pipeline/CompiledRenderPipeline":"com/mojang/renderpearl/api/pipeline/CompiledRenderPipeline",
++"com/mojang/blaze3d/pipeline/DepthStencilState":"com/mojang/renderpearl/api/pipeline/DepthStencilState",
++"com/mojang/blaze3d/pipeline/RenderPipeline":"com/mojang/renderpearl/api/pipeline/RenderPipeline",
++"com/mojang/blaze3d/pipeline/RenderPipeline$Builder":"com/mojang/renderpearl/api/pipeline/RenderPipeline$Builder",
++"com/mojang/blaze3d/pipeline/RenderPipeline$Snippet":"com/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet",
++"com/mojang/blaze3d/platform/BlendFactor":"com/mojang/renderpearl/api/pipeline/BlendFactor",
++"com/mojang/blaze3d/platform/BlendOp":"com/mojang/renderpearl/api/pipeline/BlendOp",
++"com/mojang/blaze3d/platform/CompareOp":"com/mojang/renderpearl/api/pipeline/CompareOp",
++"com/mojang/blaze3d/platform/PolygonMode":"com/mojang/renderpearl/api/pipeline/PolygonMode",
++"com/mojang/blaze3d/shaders/GpuDebugOptions":"com/mojang/renderpearl/api/device/GpuDebugOptions",
++"com/mojang/blaze3d/shaders/ShaderSource":"com/mojang/renderpearl/api/pipeline/ShaderSource",
++"com/mojang/blaze3d/shaders/ShaderType":"com/mojang/renderpearl/api/pipeline/ShaderType",
++"com/mojang/blaze3d/shaders/UniformType":"com/mojang/renderpearl/api/pipeline/UniformType",
++"com/mojang/blaze3d/systems/BackendCreationException":"com/mojang/renderpearl/api/device/BackendCreationException",
++"com/mojang/blaze3d/systems/CommandEncoder":"com/mojang/renderpearl/api/commands/CommandEncoder",
++"com/mojang/blaze3d/systems/DeviceFeatures":"com/mojang/renderpearl/api/device/DeviceFeatures",
++"com/mojang/blaze3d/systems/DeviceInfo":"com/mojang/renderpearl/api/device/DeviceInfo",
++"com/mojang/blaze3d/systems/DeviceLimits":"com/mojang/renderpearl/api/device/DeviceLimits",
++"com/mojang/blaze3d/systems/GpuBackend":"com/mojang/renderpearl/api/device/GpuBackend",
++"com/mojang/blaze3d/systems/GpuDevice":"com/mojang/renderpearl/api/device/GpuDevice",
++"com/mojang/blaze3d/systems/GpuQueryPool":"com/mojang/renderpearl/api/commands/GpuQueryPool",
++"com/mojang/blaze3d/systems/GpuSurface":"com/mojang/renderpearl/api/device/GpuSurface",
++"com/mojang/blaze3d/systems/GpuSurface$Configuration":"com/mojang/renderpearl/api/device/GpuSurface$Configuration",
++"com/mojang/blaze3d/systems/GpuSurface$PresentMode":"com/mojang/renderpearl/api/device/GpuSurface$PresentMode",
++"com/mojang/blaze3d/systems/RenderPass":"com/mojang/renderpearl/api/commands/RenderPass",
++"com/mojang/blaze3d/systems/RenderPass$Draw":"com/mojang/renderpearl/api/commands/RenderPass$Draw",
++"com/mojang/blaze3d/systems/RenderPass$RenderArea":"com/mojang/renderpearl/api/commands/RenderPass$RenderArea",
++"com/mojang/blaze3d/systems/RenderPassDescriptor":"com/mojang/renderpearl/api/commands/RenderPassDescriptor",
++"com/mojang/blaze3d/systems/RenderPassDescriptor$Attachment":"com/mojang/renderpearl/api/commands/RenderPassDescriptor$Attachment",
++"com/mojang/blaze3d/systems/SurfaceException":"com/mojang/renderpearl/api/device/SurfaceException",
++"com/mojang/blaze3d/systems/TransientMemory":"com/mojang/renderpearl/api/buffers/TransientMemory",
++"com/mojang/blaze3d/textures/AddressMode":"com/mojang/renderpearl/api/textures/AddressMode",
++"com/mojang/blaze3d/textures/FilterMode":"com/mojang/renderpearl/api/textures/FilterMode",
++"com/mojang/blaze3d/textures/GpuSampler":"com/mojang/renderpearl/api/textures/GpuSampler",
++"com/mojang/blaze3d/textures/GpuTexture":"com/mojang/renderpearl/api/textures/GpuTexture",
++"com/mojang/blaze3d/textures/GpuTexture$Usage":"com/mojang/renderpearl/api/textures/GpuTexture$Usage",
++"com/mojang/blaze3d/textures/GpuTextureView":"com/mojang/renderpearl/api/textures/GpuTextureView",
++"com/mojang/blaze3d/vertex/VertexFormat":"com/mojang/renderpearl/api/vertex/VertexFormat",
++"com/mojang/blaze3d/vertex/VertexFormat$Builder":"com/mojang/renderpearl/api/vertex/VertexFormat$Builder",
++"com/mojang/blaze3d/vertex/VertexFormatElement":"com/mojang/renderpearl/api/vertex/VertexFormatElement"};
++// Source compatibility ports: {original, ported, length, name} entries (base64 class bytes), matched by exact bytes.
++// shortcut: the port table is build data (U1 --ports folders, ~12 MB base64), not source; it is empty here, fill it at build time to enable ports.
++const webcraftSourcePorts=[];
++const webcraftSourcePortsByLength=new Map;for(const entry of webcraftSourcePorts){let bucket=webcraftSourcePortsByLength.get(entry.length);
++if(!bucket){bucket=[];webcraftSourcePortsByLength.set(entry.length,bucket)}bucket.push(entry)}
++function webcraftSourcePort(bytes){if(!bytes)return bytes;const entries=webcraftSourcePortsByLength.get(bytes.length);if(!entries)return bytes;for(const entry of entries){if(!entry.originalBytes)entry.originalBytes=Uint8Array.from(atob(entry.original),c=>c.charCodeAt(0));let same=true;for(let index=0;index<bytes.length;index++){if(bytes[index]!==entry.originalBytes[index]){same=false;break}}if(!same)continue;if(!entry.portedBytes){entry.portedBytes=Uint8Array.from(atob(entry.ported),c=>c.charCodeAt(0));console.info("[mods] Applied source compatibility port: "+entry.name)}return entry.portedBytes}return bytes}
+ function remap262ClassBytes(b,is121,isSrg){
++b=webcraftSourcePort(b);
++globalThis.__webcraftKeepGuiGraphics=!!b&&(bytesContainAscii(b,"com/wwaypoints/")||bytesContainAscii(b,"guiRenderStateField"));
+ if(!b||b.length<12||b[0]!==0xCA||b[1]!==0xFE||b[2]!==0xBA||b[3]!==0xBE)return b;
+ const has262=bytesContainAscii(b,"com/mojang/blaze3d/")||bytesContainAscii(b,"com.mojang.blaze3d.");
+ const hasSrg=!!isSrg&&SRG_METHODS.size>0&&(bytesContainAscii(b,"m_")||bytesContainAscii(b,"f_"));
+-const has121=bytesContainAscii(b,"class_")||bytesContainAscii(b,"BlockPathTypes")||bytesContainAscii(b,"ResourceLocation")||bytesContainAscii(b,"GuiGraphics")||bytesContainAscii(b,"itemgroup")||bytesContainAscii(b,"keybinding")||bytesContainAscii(b,"EntityModelLayerRegistry")||bytesContainAscii(b,"TooltipComponentCallback")||bytesContainAscii(b,"ParticleFactoryRegistry")||bytesContainAscii(b,"LootTableEvents")||bytesContainAscii(b,"screenhandler")||bytesContainAscii(b,"ServerEntityWorldChangeEvents")||bytesContainAscii(b,"ClientCommandManager")||bytesContainAscii(b,"FabricServerConfigurationNetworkHandler")||bytesContainAscii(b,"AbstractPackResources")||bytesContainAscii(b,"CompositePackResources")||bytesContainAscii(b,"MetadataSectionSerializer")||bytesContainAscii(b,"ItemTransform")||bytesContainAscii(b,"FastColor")||bytesContainAscii(b,"LightTexture")||bytesContainAscii(b,"BlockAndTintGetter")||bytesContainAscii(b,"criterion")||bytesContainAscii(b,"HolderSetCodec")||bytesContainAscii(b,"InteractionMap")||bytesContainAscii(b,"RenderType")||bytesContainAscii(b,"SimpleCraftingRecipeSerializer")||bytesContainAscii(b,"ModConfigEvents")||(is121&&(bytesContainAscii(b,"method_")||bytesContainAscii(b,"field_")||bytesContainAscii(b,"comp_")||bytesContainAscii(b,"registerKeyBinding")||bytesContainAscii(b,"modifyEntries")||bytesContainAscii(b,"playS2C")||bytesContainAscii(b,"playC2S")||bytesContainAscii(b,"configurationS2C")||bytesContainAscii(b,"configurationC2S")||bytesContainAscii(b,"createModelData")||bytesContainAscii(b,"AFTER_ENTITY_CHANGE_WORLD")||bytesContainAscii(b,"AFTER_PLAYER_CHANGE_WORLD")||bytesContainAscii(b,"afterChangeWorld")));
++const has121=bytesContainAscii(b,"RedStoneWireBlock")||bytesContainAscii(b,"DynamicUniforms")||bytesContainAscii(b,"class_")||bytesContainAscii(b,"BlockPathTypes")||bytesContainAscii(b,"ResourceLocation")||bytesContainAscii(b,"GuiGraphics")||bytesContainAscii(b,"itemgroup")||bytesContainAscii(b,"keybinding")||bytesContainAscii(b,"EntityModelLayerRegistry")||bytesContainAscii(b,"TooltipComponentCallback")||bytesContainAscii(b,"ParticleFactoryRegistry")||bytesContainAscii(b,"LootTableEvents")||bytesContainAscii(b,"screenhandler")||bytesContainAscii(b,"ServerEntityWorldChangeEvents")||bytesContainAscii(b,"ClientCommandManager")||bytesContainAscii(b,"FabricServerConfigurationNetworkHandler")||bytesContainAscii(b,"AbstractPackResources")||bytesContainAscii(b,"CompositePackResources")||bytesContainAscii(b,"MetadataSectionSerializer")||bytesContainAscii(b,"ItemTransform")||bytesContainAscii(b,"FastColor")||bytesContainAscii(b,"LightTexture")||bytesContainAscii(b,"BlockAndTintGetter")||bytesContainAscii(b,"criterion")||bytesContainAscii(b,"HolderSetCodec")||bytesContainAscii(b,"InteractionMap")||bytesContainAscii(b,"RenderType")||bytesContainAscii(b,"SimpleCraftingRecipeSerializer")||bytesContainAscii(b,"ModConfigEvents")||(is121&&(bytesContainAscii(b,"method_")||bytesContainAscii(b,"field_")||bytesContainAscii(b,"comp_")||bytesContainAscii(b,"registerKeyBinding")||bytesContainAscii(b,"modifyEntries")||bytesContainAscii(b,"playS2C")||bytesContainAscii(b,"playC2S")||bytesContainAscii(b,"configurationS2C")||bytesContainAscii(b,"configurationC2S")||bytesContainAscii(b,"createModelData")||bytesContainAscii(b,"AFTER_ENTITY_CHANGE_WORLD")||bytesContainAscii(b,"AFTER_PLAYER_CHANGE_WORLD")||bytesContainAscii(b,"afterChangeWorld")));
+ if(!has262&&!has121&&!hasSrg)return b;
+ const count=(b[8]<<8)|b[9];
+ let pos=10,changed=false;
+@@ -1564,7 +1634,7 @@ const len=(b[pos+1]<<8)|b[pos+2];
+ const end=pos+3+len;
+ if(end>b.length)return b;
+ const raw=decodeUtf8Bytes(b.subarray(pos+3,end));
+-if(raw.indexOf("blaze3d")>=0||raw.indexOf("class_")>=0||raw.indexOf("BlockPathTypes")>=0||raw.indexOf("ResourceLocation")>=0||raw.indexOf("GuiGraphics")>=0||raw.indexOf("itemgroup")>=0||raw.indexOf("keybinding")>=0||raw.indexOf("EntityModelLayerRegistry")>=0||raw.indexOf("TooltipComponentCallback")>=0||raw.indexOf("ParticleFactoryRegistry")>=0||raw.indexOf("LootTableEvents")>=0||raw.indexOf("screenhandler")>=0||raw.indexOf("ServerEntityWorldChangeEvents")>=0||raw.indexOf("ClientCommandManager")>=0||raw.indexOf("FabricServerConfigurationNetworkHandler")>=0||raw.indexOf("AbstractPackResources")>=0||raw.indexOf("CompositePackResources")>=0||raw.indexOf("MetadataSectionSerializer")>=0||raw.indexOf("ItemTransform")>=0||raw.indexOf("FastColor")>=0||raw.indexOf("LightTexture")>=0||raw.indexOf("BlockAndTintGetter")>=0||raw.indexOf("criterion")>=0||raw.indexOf("HolderSetCodec")>=0||raw.indexOf("InteractionMap")>=0||raw.indexOf("RenderType")>=0||raw.indexOf("SimpleCraftingRecipeSerializer")>=0||raw.indexOf("ModConfigEvents")>=0||(is121&&(raw.indexOf("method_")>=0||raw.indexOf("field_")>=0||raw.indexOf("comp_")>=0||REMAP_121_FAPI_MEM_RE.test(raw)))||(hasSrg&&(raw.indexOf("m_")>=0||raw.indexOf("f_")>=0))){
++if(raw.indexOf("RedStoneWireBlock")>=0||raw.indexOf("DynamicUniforms")>=0||raw.indexOf("blaze3d")>=0||raw.indexOf("class_")>=0||raw.indexOf("BlockPathTypes")>=0||raw.indexOf("ResourceLocation")>=0||raw.indexOf("GuiGraphics")>=0||raw.indexOf("itemgroup")>=0||raw.indexOf("keybinding")>=0||raw.indexOf("EntityModelLayerRegistry")>=0||raw.indexOf("TooltipComponentCallback")>=0||raw.indexOf("ParticleFactoryRegistry")>=0||raw.indexOf("LootTableEvents")>=0||raw.indexOf("screenhandler")>=0||raw.indexOf("ServerEntityWorldChangeEvents")>=0||raw.indexOf("ClientCommandManager")>=0||raw.indexOf("FabricServerConfigurationNetworkHandler")>=0||raw.indexOf("AbstractPackResources")>=0||raw.indexOf("CompositePackResources")>=0||raw.indexOf("MetadataSectionSerializer")>=0||raw.indexOf("ItemTransform")>=0||raw.indexOf("FastColor")>=0||raw.indexOf("LightTexture")>=0||raw.indexOf("BlockAndTintGetter")>=0||raw.indexOf("criterion")>=0||raw.indexOf("HolderSetCodec")>=0||raw.indexOf("InteractionMap")>=0||raw.indexOf("RenderType")>=0||raw.indexOf("SimpleCraftingRecipeSerializer")>=0||raw.indexOf("ModConfigEvents")>=0||(is121&&(raw.indexOf("method_")>=0||raw.indexOf("field_")>=0||raw.indexOf("comp_")>=0||REMAP_121_FAPI_MEM_RE.test(raw)))||(hasSrg&&(raw.indexOf("m_")>=0||raw.indexOf("f_")>=0))){
+ const rep=remapCompatUtf8(raw,!!is121,hasSrg);
+ if(rep!==raw){
+ const enc=encodeUtf8Bytes(rep);
+@@ -1592,12 +1662,14 @@ for(let i=0;i<chunks.length;i++){out.set(chunks[i],off);off+=chunks[i].length;}
+ return out;}
+ function materializeLazyBuffer(entry){
+ if(!entry)return null;
+-if(entry instanceof Uint8Array)return entry;
++if(entry instanceof Uint8Array)return webcraftSourcePort(entry);
+ if(entry._remapped)return entry._remapped;
+ let out;
+ if(entry.classPack)out=extractZipEntry(entry.classPack,entry.meta,false);
+ else if(entry.method===0)out=entry.comp;
+ else out=inflateRaw(entry.comp,entry.uncompSize);
++const ported=webcraftSourcePort(out);
++if(ported!==out){out=ported;entry._remapped=ported;}
+ if((entry.remap263===true||entry.remap121===true||entry.remapSrg===true)&&out){
+ const r=remap262ClassBytes(out,entry.remap121===true,entry.remapSrg===true);
+ if(r!==out){entry._remapped=r;return r;}}
+@@ -5378,9 +5450,9 @@ if(scalarStackMode){
+ const aVar=popExpr1();
+ sVal[curSp]=null;
+ const dst="s"+curSp;curSp++;bumpPeak();
+-_bp("if ("+aVar+" == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); "+dst+" = "+aVar+".length | 0;");
++_bp("if ("+aVar+" == null) throw rt.makeException('java/lang/NullPointerException', "+JSON.stringify("arraylength on null at "+cls.name+"."+method.name+" pc "+pc)+"); "+dst+" = "+aVar+".length | 0;");
+ }else{
+-_bp("t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); S[sp++] = t0.length | 0;");}
++_bp("t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', "+JSON.stringify("arraylength on null at "+cls.name+"."+method.name+" pc "+pc)+"); S[sp++] = t0.length | 0;");}
+ break;
+ case 0xBF:
+ if(trackEx)_bp("epc = "+pc+";");
+@@ -10875,6 +10947,7 @@ return v!=null?v:def;},
+ if(k==null)throw _mEx(_NPE,"key");
+ const key=strOf(k),prev=_HOP.call(_sysProps,key)?_sysProps[key]:null;
+ _sysProps[key]=v==null?"null":strOf(v);
++if(key==="webcraft.rsls.sources"&&globalThis.WebcraftOpenAL)globalThis.WebcraftOpenAL.configureSources(Number(_sysProps[key]));
+ return prev;},
+ "clearProperty(Ljava/lang/String;)Ljava/lang/String;"(k){
+ if(k==null)throw _mEx(_NPE,"key");
+@@ -77643,19 +77716,31 @@ here.set(c.name+".apply"+apOld,compiledFn(function(r,self,leftHand,ps){
+ if(self==null||ps==null)return;
+ const pose=r.invokeVirtual(ps,"last","()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;",_EA);
+ if(pose!=null)r.invokeVirtual(self,"apply",apNew,[leftHand?1:0,pose]);}));}}
++if(c.name==="com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder"){
++const oldSampler="(Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;",newSampler="(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/UniformType;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;";
++if(!c.methodDefs["withSampler"+oldSampler]&&keysOf(ci).has("withUniform"+newSampler)){
++c.methodDefs["withSampler"+oldSampler]={name:"withSampler",descriptor:oldSampler,accessFlags:ACC_PUBLIC,code:null};
++here.set(c.name+".withSampler"+oldSampler,compiledFn(function(rt,self,name){const sampler=rt.getStatic("com/mojang/renderpearl/api/pipeline/UniformType","COMBINED_IMAGE_SAMPLER","Lcom/mojang/renderpearl/api/pipeline/UniformType;");return rt.invokeVirtual(self,"withUniform",newSampler,[name,sampler]);}));}}
++if(c.name==="com/mojang/blaze3d/platform/Window"&&!c.methodDefs["isFullscreen()Z"]&&keysOf(ci).has("isWindowFullscreen()Z")){
++c.methodDefs["isFullscreen()Z"]={name:"isFullscreen",descriptor:"()Z",accessFlags:ACC_PUBLIC,code:null};
++here.set(c.name+".isFullscreen()Z",compiledFn(function(rt,self){return rt.invokeVirtual(self,"isWindowFullscreen","()Z",[]);}));}
+ if(c.name==="com/mojang/blaze3d/platform/InputConstants"){
+ const gkOld="(II)Lcom/mojang/blaze3d/platform/InputConstants$Key;";
+ const gkNew="(Lnet/minecraft/client/input/KeyEvent;)Lcom/mojang/blaze3d/platform/InputConstants$Key;";
+ if(c.methodDefs["getKey"+gkOld]===undefined&&keysOf(ci).has("getKey"+gkNew)){
+ c.methodDefs["getKey"+gkOld]={name:"getKey",descriptor:gkOld,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
+ here.set(c.name+".getKey"+gkOld,compiledFn(function(r,keyCode,scanCode){
+-const ev=r.newInstance("net/minecraft/client/input/KeyEvent","(III)V",[keyCode|0,scanCode|0,0]);
++const ev=r.newInstance("net/minecraft/client/input/KeyEvent","(III)V",[webcraftLegacyScancode(keyCode),0,0]);
+ return r.invokeStatic(c.name,"getKey",gkNew,[ev]);}));}
+ const ikdOld="(JI)Z",ikdNew="(I)Z";
+ if(c.methodDefs["isKeyDown"+ikdOld]===undefined&&keysOf(ci).has("isKeyDown"+ikdNew)){
+ c.methodDefs["isKeyDown"+ikdOld]={name:"isKeyDown",descriptor:ikdOld,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
+ here.set(c.name+".isKeyDown"+ikdOld,compiledFn(function(r,_win,keyCode){
+-return r.invokeStatic(c.name,"isKeyDown",ikdNew,[keyCode|0])?1:0;}));}}
++return webcraftLegacyKeyDown(r,c.name,keyCode);}));}
++const windowKey="(Lcom/mojang/blaze3d/platform/Window;I)Z";
++if(c.methodDefs["isKeyDown"+windowKey]===undefined&&keysOf(ci).has("isKeyDown(I)Z")){
++c.methodDefs["isKeyDown"+windowKey]={name:"isKeyDown",descriptor:windowKey,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
++here.set(c.name+".isKeyDown"+windowKey,compiledFn(function(r,window,key){return webcraftLegacyKeyDown(r,c.name,key);}));}}
+ if(c.name==="net/minecraft/client/gui/Font"){
+ const dibTail="FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)I";
+ const mkDib=function(argD,guiD,wD){
+@@ -78469,19 +78554,31 @@ here.set(c.name+".apply"+apOld,compiledFn(function(r,self,leftHand,ps){
+ if(self==null||ps==null)return;
+ const pose=r.invokeVirtual(ps,"last","()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;",_EA);
+ if(pose!=null)r.invokeVirtual(self,"apply",apNew,[leftHand?1:0,pose]);}));}}
++if(c.name==="com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder"){
++const oldSampler="(Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;",newSampler="(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/UniformType;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;";
++if(!c.methodDefs["withSampler"+oldSampler]&&keysOf(ci).has("withUniform"+newSampler)){
++c.methodDefs["withSampler"+oldSampler]={name:"withSampler",descriptor:oldSampler,accessFlags:ACC_PUBLIC,code:null};
++here.set(c.name+".withSampler"+oldSampler,compiledFn(function(rt,self,name){const sampler=rt.getStatic("com/mojang/renderpearl/api/pipeline/UniformType","COMBINED_IMAGE_SAMPLER","Lcom/mojang/renderpearl/api/pipeline/UniformType;");return rt.invokeVirtual(self,"withUniform",newSampler,[name,sampler]);}));}}
++if(c.name==="com/mojang/blaze3d/platform/Window"&&!c.methodDefs["isFullscreen()Z"]&&keysOf(ci).has("isWindowFullscreen()Z")){
++c.methodDefs["isFullscreen()Z"]={name:"isFullscreen",descriptor:"()Z",accessFlags:ACC_PUBLIC,code:null};
++here.set(c.name+".isFullscreen()Z",compiledFn(function(rt,self){return rt.invokeVirtual(self,"isWindowFullscreen","()Z",[]);}));}
+ if(c.name==="com/mojang/blaze3d/platform/InputConstants"){
+ const gkOld="(II)Lcom/mojang/blaze3d/platform/InputConstants$Key;";
+ const gkNew="(Lnet/minecraft/client/input/KeyEvent;)Lcom/mojang/blaze3d/platform/InputConstants$Key;";
+ if(c.methodDefs["getKey"+gkOld]===undefined&&keysOf(ci).has("getKey"+gkNew)){
+ c.methodDefs["getKey"+gkOld]={name:"getKey",descriptor:gkOld,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
+ here.set(c.name+".getKey"+gkOld,compiledFn(function(r,keyCode,scanCode){
+-const ev=r.newInstance("net/minecraft/client/input/KeyEvent","(III)V",[keyCode|0,scanCode|0,0]);
++const ev=r.newInstance("net/minecraft/client/input/KeyEvent","(III)V",[webcraftLegacyScancode(keyCode),0,0]);
+ return r.invokeStatic(c.name,"getKey",gkNew,[ev]);}));}
+ const ikdOld="(JI)Z",ikdNew="(I)Z";
+ if(c.methodDefs["isKeyDown"+ikdOld]===undefined&&keysOf(ci).has("isKeyDown"+ikdNew)){
+ c.methodDefs["isKeyDown"+ikdOld]={name:"isKeyDown",descriptor:ikdOld,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
+ here.set(c.name+".isKeyDown"+ikdOld,compiledFn(function(r,_win,keyCode){
+-return r.invokeStatic(c.name,"isKeyDown",ikdNew,[keyCode|0])?1:0;}));}}
++return webcraftLegacyKeyDown(r,c.name,keyCode);}));}
++const windowKey="(Lcom/mojang/blaze3d/platform/Window;I)Z";
++if(c.methodDefs["isKeyDown"+windowKey]===undefined&&keysOf(ci).has("isKeyDown(I)Z")){
++c.methodDefs["isKeyDown"+windowKey]={name:"isKeyDown",descriptor:windowKey,accessFlags:ACC_PUBLIC|ACC_STATIC,code:null};
++here.set(c.name+".isKeyDown"+windowKey,compiledFn(function(r,window,key){return webcraftLegacyKeyDown(r,c.name,key);}));}}
+ if(c.name==="net/minecraft/client/gui/Font"){
+ const dibTail="FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)I";
+ const mkDib=function(argD,guiD,wD){
+@@ -78662,7 +78759,7 @@ if(c.methodDefs["<init>"+d4]===undefined&&keysOf(ci).has("<init>"+d4New)){
+ c.methodDefs["<init>"+d4]={name:"<init>",descriptor:d4,accessFlags:ACC_PUBLIC,code:null};
+ here.set(c.name+".<init>"+d4,compiledFn(function(r,self,name,type,code,cat){
+ const t=type!=null?type:r.getStatic("com/mojang/blaze3d/platform/InputConstants$Type","KEYBOARD","Lcom/mojang/blaze3d/platform/InputConstants$Type;");
+-return r.invokeSpecial(self,c.name,"<init>",d4New,[name,t,code,resolveKmCat(r,cat)]);}));}}
++return r.invokeSpecial(self,c.name,"<init>",d4New,[name,t,t===r.getStatic("com/mojang/blaze3d/platform/InputConstants$Type","KEYBOARD","Lcom/mojang/blaze3d/platform/InputConstants$Type;")?webcraftLegacyScancode(code):code,resolveKmCat(r,cat)]);}));}}
+ if(c.name==="net/minecraft/client/gui/GuiGraphicsExtractor"){
+ const ggS1="(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)I";
+ const ggS1V="(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)V";
+@@ -79363,7 +79460,7 @@ if(v.__proxyHandler!==undefined)return proxyClass(v);
+ const c=rt._resolveClassNoInit(rt._getClassName(v));
+ let p=peers.get(c.name);
+ if(p!==undefined)return p;
+-if(!c.isNative)return peerClass(c);
++if(!c.isNative&&!c.isInterface)return peerClass(c);
+ // A class of the JDK this runtime brings itself: its own versions of default methods save the engine many calls.
+ p={ref:E.x_peerClass(16),calls:new Map(),cls:c,late:function(m){
+ const f=rt._lookupMethodHierarchy(c,m.name,m.desc,true);
+@@ -79404,7 +79501,7 @@ return function(r,self,...a){return r._invokeReflectProxy(self,m.cls,m.name,m.de
+ function peerRef(v){
+ if(rt.isInstanceOf(v,_JL+"Enum"))return constantRef(v);
+ const c=v.__samMethodMap===undefined&&v.__proxyHandler===undefined?rt._resolveClassNoInit(rt._getClassName(v)):null;
+-if(c!==null&&!c.isNative&&baseOf(c)!==undefined)return v.__only===true?onlyRef(v,c):copyOut(v,c);
++if(c!==null&&!c.isNative&&!c.isInterface&&baseOf(c)!==undefined)return v.__only===true?onlyRef(v,c):copyOut(v,c);
+ const p=peerClassOf(v),e=E.x_peer(v,p.ref);
+ v.__e=e;
+ v.__ev=p.calls;
+@@ -80065,6 +80162,7 @@ restore();
+ return w.fn(rt,[self,...a,receiver,...params]);});};}
+ /** Hands the methods of a class whose bytecode changed over to JavaScript. */
+ function redirect(name,keys){
++if(name.startsWith("net/minecraft/world/level/block/Blocks")||name==="net/minecraft/server/Bootstrap"||name.startsWith("net/minecraft/world/level/block/state/BlockBehaviour")||name==="net/minecraft/world/level/block/FireBlock")console.info("[mods] bootstrap redirect "+name+" "+Array.from(keys).join(","));
+ const ci=classNo.get(name);
+ if(ci===undefined)return 0;
+ const c=classDef(ci);
+@@ -81930,14 +82028,23 @@ if(a.values.cancellable&&ats.some(function(at){const v=at&&at.values&&at.values.
+ return false;}
+ function filterMixinConfigJson(cfgName,rawBytes,modObj){
+ try{
+-const cfg=JSON.parse(decodeUtf8Bytes(rawBytes));
++const cfg=parseLenientJson(decodeUtf8Bytes(rawBytes));
+ const pkg=String(cfg.package||"").replace(/\./g,"/");
+ let changed=false;
++if(cfgName==="ixeris.core.mixins.json"&&pkg==="me/decce/ixeris/core/mixins"){
++delete cfg.plugin;cfg.client=[];cfg.mixins=[];
++console.info("[mods] Ixeris browser port uses SDL cursor-queue cleanup; desktop raw-input and OS polling threads are unavailable");
++return encodeUtf8Bytes(JSON.stringify(cfg));}
+ const filterArr=function(arr){
+ if(!_IA(arr))return arr;
+ const out=[];
+ for(let i=0;i<arr.length;i++){
+ const mxName=arr[i];
++if(cfgName==="ixeris.mixins.json"&&pkg==="me/decce/ixeris/mixins"&&mxName!=="MouseHandlerMixin"){changed=true;continue;}
++if(cfgName==="mixins.polydium.json"&&pkg==="org/polyfrost/polydium/mixin"&&(mxName==="client.perf.MixinBufferBuilderElements"||mxName==="client.perf.MixinBufferBuilderElementsFormat")){changed=true;console.info("[mods] Polydium uses Webcraft’s existing full vertex-format identity cache in place of "+mxName);continue;}
++if(cfgName==="mixins.polydium.json"&&pkg==="org/polyfrost/polydium/mixin"&&(mxName==="client.perf.MixinBlocksParallelCache"||mxName==="client.perf.MixinBootstrapParallelCache")){changed=true;console.info("[mods] Polydium preserves Webcraft’s native split block cache bootstrap in place of "+mxName);continue;}
++if(cfgName==="rsls.mixins.json"&&pkg==="com/ishland/fabric/rsls/mixin"&&(mxName==="access.ISoundExecutor"||mxName==="MixinSoundExecutor")){changed=true;console.info("[mods] RSLS uses Webcraft's cooperative sound executor in place of "+mxName);continue;}
++if(cfgName==="immediatelyfast-common.mixins.json"&&pkg==="net/raphimc/immediatelyfast/injection/mixins"&&mxName==="font_atlas_resizing.MixinFontTexture"){changed=true;console.info("[mods] ImmediatelyFast font atlas resizing is disabled: Webcraft uses its own compatible font texture dimensions");continue;}
+ const rel=(pkg?(pkg.endsWith("/")?pkg:pkg+"/"):"")+String(mxName).replace(/\./g,"/")+".class";
+ const mbRaw=rt.getResourceBytes(rel)||(modObj&&modObj.dir&&modObj.dir.entries.has(rel)?extractZipEntry(modObj.dir,modObj.dir.entries.get(rel),false):null);
+ if(mbRaw){
+@@ -82137,7 +82244,7 @@ const awPath=m&&m.json&&typeof m.json.accessWidener==="string"?m.json.accessWide
+ if(!awPath)continue;
+ const awMeta=m.dir&&m.dir.entries?m.dir.entries.get(awPath):null;
+ if(!awMeta)continue;
+-const awTxt=decodeUtf8Bytes(extractZipEntry(m.dir,awMeta,false));
++const awTxt=webcraftRenameRedstone(decodeUtf8Bytes(extractZipEntry(m.dir,awMeta,false)));
+ for(const rawL of awTxt.split(/\r?\n/)){
+ const ln=rawL.split("#")[0].trim();
+ if(!ln||ln.startsWith("accessWidener"))continue;
+@@ -83016,7 +83123,6 @@ const ENGINE_IMPOSSIBLE_MODS=new Map([
+ ["embeddium","Embeddium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer"],
+ ["rubidium","Rubidium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer"],
+ ["optifabric","OptiFabric requires native desktop OptiFine and cannot run in Webcraft's browser renderer"],
+-["ixeris","Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser"],
+ ["mcef","MCEF embeds native desktop Chromium C++ binaries via JNI and cannot run in a browser"],
+ ["webdisplays","WebDisplays depends on native Chromium C++ binaries (MCEF) and cannot run in a browser"],
+ ["physicsmod","Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser"],
+@@ -83112,6 +83218,27 @@ const custom=m.json&&m.json.custom;
+ if(custom&&typeof custom==="object"&&custom["fabric-api:module-lifecycle"]!=null)return true;
+ const low=String(m.id||"").trim().toLowerCase(),dash=low.replace(/_/g,"-");
+ return ENGINE_FABRIC_API_MODULE_IDS.has(low)||ENGINE_FABRIC_API_MODULE_IDS.has(dash);}
++/** Root JAR files of the user mods the server plan keeps, per jar list, so the worker only gets the JARs it uses. */
++const webcraftServerRoots=new WeakMap();
++function webcraftRememberServerRoots(jars,loader){
++const roots=new Set();
++for(const mod of loader.mods){
++if(!mod||mod.bundled)continue;
++let root=mod;
++while(root.parent)root=root.parent;
++roots.add(root.file);}
++webcraftServerRoots.set(jars,roots);
++return roots;}
++function webcraftServerJars(all,base){
++let roots=webcraftServerRoots.get(all);
++if(!roots){
++const loader=createEngineLoader(null);
++loader.plan(all,{side:"server"});
++roots=webcraftRememberServerRoots(all,loader);}
++const selected=base.filter(jar=>roots.has(jar.filename));
++if(!selected.length)return base;
++console.info("[mods] server plan transfers "+selected.length+" of "+base.length+" original JARs");
++return selected;}
+ /** True when at least one active resolved server mod (including nested JiJ) needs the server mod engine. */
+ function engineJarsNeedServer(jars){
+ if(!jars||jars.length===0)return false;
+@@ -83120,6 +83247,7 @@ for(let i=0;i<jars.length;i++){if(jars[i]&&jars[i].bundled!==true){hasUserJar=tr
+ if(!hasUserJar)return false;
+ const ldr=createEngineLoader(null);
+ ldr.plan(jars,{side:"server"});
++webcraftRememberServerRoots(jars,ldr);
+ for(let i=0;i<ldr.mods.length;i++){
+ const m=ldr.mods[i];
+ if(!m||m.bundled===true)continue;
+@@ -83472,7 +83600,7 @@ for(let i=0;i<wide.length;i++){
+ if(typeof wide[i]!=="string"||!wide[i].trim())continue;
+ const path=wide[i].trim().replace(/^\/+/,""),meta=m.dir.entries.get(path);
+ if(!meta){problem(m,"Reading access widener","Missing "+path);continue;}
+-let text=decodeUtf8Bytes(extractZipEntry(m.dir,meta,false));
++let text=webcraftRenameRedstone(decodeUtf8Bytes(extractZipEntry(m.dir,meta,false)));
+ if(!isFapi&&(is121Mod||isSrgMod))text=remapCompatUtf8(text,is121Mod,isSrgMod);
+ rt.loadAccessWidener(text);
+ tweak(text);}
+@@ -83808,6 +83936,9 @@ let a=e.stored&&e.stored._adapter;
+ if(adapter!=="default"){
+ a=adapters.get(adapter);
+ if(a===undefined)throw badEntry("Could not find adapter '"+adapter+"' (mod "+e.modId+"!)");}
++if((adapter==="kotlin"||adapter==="kotlin_adapter")&&String(e.spec).includes("::")){
++const spec=String(e.spec).split("::"),owner=spec.length===2?rt._resolveClassNoInit(spec[0].trim().replace(/\./g,"/")):null,method=owner?.methodDefs?.[spec[1].trim()+"()V"];
++if(method&&(method.accessFlags&ACC_STATIC)!==0)a=null;}
+ if(a&&a.__cls!=="net/fabricmc/loader/impl/util/DefaultLanguageAdapter"){
+ return rt.invokeInterface(a,FLA+"LanguageAdapter","create","(Lnet/fabricmc/loader/api/ModContainer;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;",
+ [e.stored?e.stored._mod:container(e.modId),e.spec,rt.getClassObject(type)]);}
+@@ -86983,8 +87114,10 @@ if(jarHashes.some(function(h){return!h;}))return{cache:null,digests:pd};
+ const spec="mcweb-mxcache-v1|"+side+"|"+pd[0]+"|"+pd[1]+"|"+pd[2]+"|"+sorted.map(function(j,i){return j.filename+":"+j.bytes.length+":"+jarHashes[i];}).join(",");
+ const keyHex=await sha256Hex(new TextEncoder().encode(spec));
+ if(!keyHex)return{cache:null,digests:pd};
+-const key="v15:"+side+":"+keyHex;
+-const incKey="v16:"+side+":"+pd[0]+":"+pd[1]+":"+pd[2];
++// U1 tag: keeps mixin caches written by a build without the U1 translator hooks from being reused.
++// shortcut: fixed tag; the recipe build hashed the port table and recipes into it, bump it by hand when those change.
++const key="u1-v15:"+side+":"+keyHex;
++const incKey="u1-v16:"+side+":"+pd[0]+":"+pd[1]+":"+pd[2];
+ const both=await Promise.all([readMixinCache(key),readMixinCache(incKey)]);
+ const jarMap=Object.create(null);
+ for(let i=0;i<sorted.length;i++)jarMap[sorted[i].filename]=jarHashes[i];
+@@ -87374,7 +87507,7 @@ const needServerMods=worker?true:(forceServerMods||engineJarsNeedServer(jars));
+ if(!worker)site.serverMods=needServerMods;
+ const mx=await prepareMixinCache(g,side,v[0],v[1],v[2],jars,v[5]||null);
+ if(!worker&&raw&&needServerMods){
+-g.__minecraftWorkerEngineData={translator:raw.translator,bridge:raw.bridge,table:raw.table,classes:raw.classes,mixins:raw.mixins,fabric:site.fabric?raw.fabric:null,intermediary:wantsInterm?raw.intermediary:null,jars:baseJars,configs:v[3],digests:mx.digests};}
++g.__minecraftWorkerEngineData={translator:raw.translator,bridge:raw.bridge,table:raw.table,classes:raw.classes,mixins:raw.mixins,fabric:site.fabric?raw.fabric:null,intermediary:wantsInterm?raw.intermediary:null,jars:webcraftServerJars(jars,baseJars),configs:v[3],digests:mx.digests};}
+ else if(worker&&g.__minecraftWorkerEngineData){g.__minecraftWorkerEngineData=null;}
+ modBootProgress(g,worker,1);
+ say("parts are here, "+jars.length+" mod file(s)"+(v[4]!==null?", Fabric API added":""));
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-modrinth.js b/target_teavm_263/wasm-gc/minecraft-web-modrinth.js
+index 9bc2734..38a5c1a 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-modrinth.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-modrinth.js
+@@ -8,10 +8,10 @@
+ 
+ 	var G = typeof globalThis !== "undefined" ? globalThis : self;
+ 	var USER_AGENT = "chiikabu/minecraft-web/26.3 (modrinth-relay-client)";
+-	var MAX_API_BYTES = 12 * 1024 * 1024;
++	var MAX_API_BYTES = 1024 * 1024 * 1024;
+ 	var MAX_THUMB_BYTES = 4 * 1024 * 1024;
+-	var MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024;
+-	var MAX_MRPACK_DOWNLOAD_BYTES = 512 * 1024 * 1024;
++	var MAX_DOWNLOAD_BYTES = 1024 * 1024 * 1024;
++	var MAX_MRPACK_DOWNLOAD_BYTES = 1024 * 1024 * 1024;
+ 	var IDLE_CONN_MS = 28000;
+ 	var IDLE_CARRIER_MS = 35000;
+ 	var HANDSHAKE_TIMEOUT_MS = 16000;
+@@ -3543,7 +3543,6 @@
+ 		"embeddium": "Embeddium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer",
+ 		"rubidium": "Rubidium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer",
+ 		"optifabric": "OptiFabric requires native desktop OptiFine and cannot run in Webcraft's browser renderer",
+-		"ixeris": "Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser",
+ 		"mcef": "MCEF embeds native desktop Chromium C++ binaries via JNI and cannot run in a browser",
+ 		"webdisplays": "WebDisplays depends on native Chromium C++ binaries (MCEF) and cannot run in a browser",
+ 		"physicsmod": "Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser",
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-openal.js b/target_teavm_263/wasm-gc/minecraft-web-openal.js
+index 3348ede..2144b4c 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-openal.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-openal.js
+@@ -375,7 +375,7 @@ function createDevice(ctx, implicit) {
+ 	}
+ 
+ 	function attributes() {
+-		return [C.ALC_FREQUENCY, ctx ? ctx.sampleRate : 48000, ALC11.ALC_MONO_SOURCES, MONO,
++		return [C.ALC_FREQUENCY, ctx ? ctx.sampleRate : 48000, ALC11.ALC_MONO_SOURCES, root.WebcraftOpenAL.sourceCapacity ? root.WebcraftOpenAL.sourceCapacity - STEREO : MONO,
+ 			ALC11.ALC_STEREO_SOURCES, STEREO, E.ALC_MAX_AUXILIARY_SENDS, sends, 0];
+ 	}
+ 
+@@ -387,7 +387,7 @@ function createDevice(ctx, implicit) {
+ 			case C.ALC_SYNC: case E.ALC_EFX_MINOR_VERSION: return [0];
+ 			case C.ALC_FREQUENCY: return [ctx ? ctx.sampleRate : 48000];
+ 			case C.ALC_REFRESH: return [60];
+-			case ALC11.ALC_MONO_SOURCES: return [MONO];
++			case ALC11.ALC_MONO_SOURCES: return [root.WebcraftOpenAL.sourceCapacity ? root.WebcraftOpenAL.sourceCapacity - STEREO : MONO];
+ 			case ALC11.ALC_STEREO_SOURCES: return [STEREO];
+ 			case C.ALC_ATTRIBUTES_SIZE: return [attributes().length];
+ 			case C.ALC_ALL_ATTRIBUTES: return attributes();
+@@ -566,6 +566,7 @@ function createDevice(ctx, implicit) {
+ 	}
+ 
+ 	function gen(kind) {
++		if (kind === "Source" && root.WebcraftOpenAL.sourceCapacity && sources.size >= root.WebcraftOpenAL.sourceCapacity) { fail(A.AL_OUT_OF_MEMORY); return 0; }
+ 		const id = next++;
+ 		switch (kind) {
+ 			case "Effect": effects.set(id, {id, type: 0, params: null, ir: null}); break;
+@@ -929,6 +930,12 @@ function load() { return backend || (backend = loadBackend()); }
+ 
+ // No audio nodes, source records or impulse buffers until an AL consumer is present.
+ root.WebcraftOpenAL = {
++	// Source limit set from the webcraft.rsls.sources system property (0 = default 96 mono + 12 stereo).
++	sourceCapacity: 0,
++	configureSources(value) {
++		if (!Number.isInteger(value) || value < 32 || value > 65536) throw new RangeError("Invalid source capacity " + value);
++		this.sourceCapacity = value;
++	},
+ 	get constants() { return load().constants; },
+ 	get totalErrors() { return totalErrors; },
+ 	get lastError() { return lastError; },
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-updater.js b/target_teavm_263/wasm-gc/minecraft-web-updater.js
+index a793582..22c2544 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-updater.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-updater.js
+@@ -148,6 +148,7 @@
+ 	}
+ 
+ 	function canUpdateInPlace() {
++		return false; // U1: in-place OTA updates are off
+ 		try {
+ 			return !!(isFileProtocol() && readMeta("webcraft-ota-pubkey") && root.__webcraftOtaCrypto &&
+ 				typeof indexedDB !== "undefined" && indexedDB && state.otaManifestUrl);
+@@ -342,6 +343,8 @@
+ 
+ 	var checkingPromise = null, forcePrompt = false;
+ 	function checkNow(forceShow) {
++		// U1: update checks are off; report "checked, nothing available"
++		state.checked = true; state.available = false; return Promise.resolve(false);
+ 		if (state.checking) {
+ 			if (forceShow) { forcePrompt = true; }
+ 			return checkingPromise;

@@ -1,0 +1,279 @@
+[
+ {
+  "id": "tr-blaze3d-device-classes",
+  "target": "jvm:js_translator.js",
+  "anchor": "|GpuFence|GpuQuery|GpuQueryPool|GpuDevice))",
+  "replacement": "|GpuFence|GpuQuery|GpuQueryPool|GpuDevice|DeviceInfo|DeviceLimits|DeviceFeatures|DeviceType|HintsAndWorkarounds))"
+ },
+ {
+  "id": "tr-legacy-input-and-renames",
+  "target": "jvm:js_translator.js",
+  "anchor": "r=l+1}O=0<Mt.size||0<Tt.size}return O}function Et(e,t,a){let n=e;return 0<=n.indexOf(\"class_\")",
+  "replacement": "r=l+1}O=0<Mt.size||0<Tt.size}return O}const webcraftLegacyInputMap={\"32\":[44],\"39\":[52],\"44\":[54],\"45\":[45],\"46\":[55],\"47\":[56],\"48\":[39],\"49\":[30],\"50\":[31],\"51\":[32],\"52\":[33],\"53\":[34],\"54\":[35],\"55\":[36],\"56\":[37],\"57\":[38],\"59\":[51],\"61\":[46],\"65\":[4],\"66\":[5],\"67\":[6],\"68\":[7],\"69\":[8],\"70\":[9],\"71\":[10],\"72\":[11],\"73\":[12],\"74\":[13],\"75\":[14],\"76\":[15],\"77\":[16],\"78\":[17],\"79\":[18],\"80\":[19],\"81\":[20],\"82\":[21],\"83\":[22],\"84\":[23],\"85\":[24],\"86\":[25],\"87\":[26],\"88\":[27],\"89\":[28],\"90\":[29],\"91\":[47],\"92\":[49],\"93\":[48],\"96\":[53],\"161\":[100],\"162\":[135,137],\"256\":[41],\"257\":[40],\"258\":[43],\"259\":[42],\"260\":[73],\"261\":[76],\"262\":[79],\"263\":[80],\"264\":[81],\"265\":[82],\"266\":[75],\"267\":[78],\"268\":[74],\"269\":[77],\"280\":[57],\"281\":[71],\"282\":[83],\"283\":[70],\"284\":[72],\"290\":[58],\"291\":[59],\"292\":[60],\"293\":[61],\"294\":[62],\"295\":[63],\"296\":[64],\"297\":[65],\"298\":[66],\"299\":[67],\"300\":[68],\"301\":[69],\"302\":[104],\"303\":[105],\"304\":[106],\"305\":[107],\"306\":[108],\"307\":[109],\"308\":[110],\"309\":[111],\"310\":[112],\"311\":[113],\"312\":[114],\"313\":[115],\"320\":[98],\"321\":[89],\"322\":[90],\"323\":[91],\"324\":[92],\"325\":[93],\"326\":[94],\"327\":[95],\"328\":[96],\"329\":[97],\"330\":[99],\"331\":[84],\"332\":[85],\"333\":[86],\"334\":[87],\"335\":[88],\"336\":[103],\"340\":[225],\"341\":[224],\"342\":[226],\"343\":[227],\"344\":[229],\"345\":[228],\"346\":[230],\"347\":[231],\"348\":[101]};function webcraftLegacyScancode(key){const codes=webcraftLegacyInputMap[key|0];return codes?codes[0]:0}function webcraftLegacyKeyDown(runtime,owner,key){const codes=webcraftLegacyInputMap[key|0];if(!codes)return 0;for(const code of codes)if(runtime.invokeStatic(owner,\"isKeyDown\",\"(I)Z\",[code]))return 1;return 0}function webcraftRenameRedstone(text){return text.replace(/net([/.])minecraft\\1world\\1level\\1block\\1RedStoneWireBlock(?=[$;.(\\s]|$)/g,(_,sep)=>[\"net\",\"minecraft\",\"world\",\"level\",\"block\",\"RedstoneWireBlock\"].join(sep))}function Et(e,t,a){let n=webcraftRenameRedstone(e).replace(/net([/.])minecraft\\1client\\1renderer\\1DynamicUniforms(?=[$;.(\\s]|$)/g,(_,sep)=>[\"net\",\"minecraft\",\"client\",\"renderer\",\"DynamicGpuData\"].join(sep)).replace(/com([/.])mojang\\1authlib\\1yggdrasil\\1ProfileResult(?![A-Za-z0-9_$])/g,(_,sep)=>[\"com\",\"mojang\",\"authlib\",\"services\",\"ProfileResult\"].join(sep));return 0<=n.indexOf(\"class_\")"
+ },
+ {
+  "id": "tr-guigraphics-guard",
+  "target": "jvm:js_translator.js",
+  "anchor": ":n?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"gui\"+t+\"GuiGraphicsExtractor\":r?",
+  "replacement": ":n?(globalThis.__webcraftKeepGuiGraphics?e:\"net\"+t+\"minecraft\"+t+\"client\"+t+\"gui\"+t+\"GuiGraphicsExtractor\"):r?"
+ },
+ {
+  "id": "tr-gpu-ports-classload",
+  "target": "jvm:js_translator.js",
+  "anchor": ".indexOf(\"blaze3d\")?n.replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?\"GpuDevice\"===l?s+\"device\"+t+\"GpuDevice\":s+\"commands\"+t+l:e}):n}function Ie(t,a,e){",
+  "replacement": ".indexOf(\"blaze3d\")?n.replace(/com([/.])mojang\\1blaze3d\\1(?:[A-Za-z0-9_$]+\\1)*[A-Z][A-Za-z0-9_$]*/g,function(name,sep){const mapped=webcraftGpuRelocations[name.replace(/\\./g,\"/\")];return mapped?(sep===\".\"?mapped.replace(/\\//g,\".\"):mapped):name}).replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?[\"GpuDevice\",\"DeviceInfo\",\"DeviceLimits\",\"DeviceFeatures\",\"DeviceType\",\"HintsAndWorkarounds\"].includes(l)?s+\"device\"+t+l:s+\"commands\"+t+l:e}):n}@@PORT_BLOCK@@function Ie(t,a,e){t=webcraftSourcePort(t);globalThis.__webcraftKeepGuiGraphics=!!t&&(cr(t,\"com/wwaypoints/\")||cr(t,\"guiRenderStateField\"));",
+  "binds": {
+   "cr": "return t;var n=cr(t,\"com/mojang/blaze3d/\")||cr(t,\"com.mojang.blaze3d.\")"
+  }
+ },
+ {
+  "id": "tr-remap-trigger-1",
+  "target": "jvm:js_translator.js",
+  "anchor": "e=cr(t,\"class_\")||",
+  "replacement": "e=cr(t,\"RedStoneWireBlock\")||cr(t,\"DynamicUniforms\")||cr(t,\"class_\")||"
+ },
+ {
+  "id": "tr-remap-trigger-2",
+  "target": "jvm:js_translator.js",
+  "anchor": "(0<=g.indexOf(\"blaze3d\")||0<=g.indexOf(\"class_\")||",
+  "replacement": "(0<=g.indexOf(\"RedStoneWireBlock\")||0<=g.indexOf(\"DynamicUniforms\")||0<=g.indexOf(\"blaze3d\")||0<=g.indexOf(\"class_\")||"
+ },
+ {
+  "id": "tr-sourceport-jar-entry",
+  "target": "jvm:js_translator.js",
+  "anchor": "function xt(e){if(!e)return null;if(e instanceof Uint8Array)return e;if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);",
+  "replacement": "function xt(e){if(!e)return null;if(e instanceof Uint8Array)return webcraftSourcePort(e);if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);var ported=webcraftSourcePort(t);if(ported!==t){t=ported;e._remapped=ported}"
+ },
+ {
+  "id": "tr-arraylength-message",
+  "target": "jvm:js_translator.js",
+  "count": 2,
+  "raw_rename": true,
+  "anchor": "'arraylength on null')",
+  "replacement": "\"+JSON.stringify(\"arraylength on null at \"+Ft.name+\".\"+Vt.name+\" pc \"+s)+\")",
+  "binds": {
+   "Ft": "function nn(Dt,Ft,Vt){if(Vt._unsplit)return Dt._engine.compileSplit(Ft,Vt)",
+   "Vt": "function nn(Dt,Ft,Vt){if(Vt._unsplit)return Dt._engine.compileSplit(Ft,Vt)",
+   "s": "case 190:i&&ct(\"epc = \"+s+\";\")"
+  }
+ },
+ {
+  "id": "tr-rsls-sources-property",
+  "target": "jvm:js_translator.js",
+  "anchor": "var e=b(e),a=mc.call(c,e)?c[e]:null;return c[e]=null==t?\"null\":b(t),a}",
+  "replacement": "var e=b(e),a=mc.call(c,e)?c[e]:null;c[e]=null==t?\"null\":b(t);if(e===\"webcraft.rsls.sources\"&&globalThis.WebcraftOpenAL)globalThis.WebcraftOpenAL.configureSources(Number(c[e]));return a}"
+ },
+ {
+  "id": "tr-peer-not-interface-1",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(void 0===e){if(!t.isNative)return na(t);",
+  "replacement": "if(void 0===e){if(!t.isNative&&!t.isInterface)return na(t);"
+ },
+ {
+  "id": "tr-peer-not-interface-2",
+  "target": "jvm:js_translator.js",
+  "anchor": "._getClassName(e)):null)||t.isNative||void 0===Qt(t)?",
+  "replacement": "._getClassName(e)):null)||t.isNative||t.isInterface||void 0===Qt(t)?"
+ },
+ {
+  "id": "tr-bootstrap-redirect-log",
+  "target": "jvm:js_translator.js",
+  "anchor": "._invalidateCaches(!1),a}function Za(m,e){",
+  "replacement": "._invalidateCaches(!1),a}function Za(m,e){if(m.startsWith(\"net/minecraft/world/level/block/Blocks\")||m===\"net/minecraft/server/Bootstrap\"||m.startsWith(\"net/minecraft/world/level/block/state/BlockBehaviour\")||m===\"net/minecraft/world/level/block/FireBlock\")console.info(\"[mods] bootstrap redirect \"+m+\" \"+Array.from(e).join(\",\"));"
+ },
+ {
+  "id": "tr-bindgroup-window-shims",
+  "target": "jvm:js_translator.js",
+  "count": 2,
+  "anchor": "if(\"com/mojang/blaze3d/platform/InputConstants\"===A.name){let e=\"(II)Lcom/mojang/blaze3d/platform/InputConstants$Key;\"",
+  "replacement": "if(A.name===\"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder\"){\n const oldSampler=\"(Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;\", newSampler=\"(Ljava/lang/String;Lcom/mojang/renderpearl/api/pipeline/UniformType;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;\";\n if(!A.methodDefs[\"withSampler\"+oldSampler]&&q(M).has(\"withUniform\"+newSampler)){A.methodDefs[\"withSampler\"+oldSampler]={name:\"withSampler\",descriptor:oldSampler,accessFlags:Ka,code:null};ne.set(A.name+\".withSampler\"+oldSampler,ae(function(rt,self,name){const sampler=rt.getStatic(\"com/mojang/renderpearl/api/pipeline/UniformType\",\"COMBINED_IMAGE_SAMPLER\",\"Lcom/mojang/renderpearl/api/pipeline/UniformType;\");return rt.invokeVirtual(self,\"withUniform\",newSampler,[name,sampler]);}));}\n}\nif(A.name===\"com/mojang/blaze3d/platform/Window\"&&!A.methodDefs[\"isFullscreen()Z\"]&&q(M).has(\"isWindowFullscreen()Z\")){A.methodDefs[\"isFullscreen()Z\"]={name:\"isFullscreen\",descriptor:\"()Z\",accessFlags:Ka,code:null};ne.set(A.name+\".isFullscreen()Z\",ae(function(rt,self){return rt.invokeVirtual(self,\"isWindowFullscreen\",\"()Z\",[])}))}\nif(\"com/mojang/blaze3d/platform/InputConstants\"===A.name){let e=\"(II)Lcom/mojang/blaze3d/platform/InputConstants$Key;\"",
+  "binds": {
+   "q": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "Ka": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "yo": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "ne": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "ae": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){"
+  }
+ },
+ {
+  "id": "tr-legacy-getkey",
+  "target": "jvm:js_translator.js",
+  "count": 2,
+  "anchor": "t=e.newInstance(\"net/minecraft/client/input/KeyEvent\",\"(III)V\",[0|t,0|a,0]);return e.invokeStatic(A.name,\"getKey\",n,[t])",
+  "replacement": "t=e.newInstance(\"net/minecraft/client/input/KeyEvent\",\"(III)V\",[webcraftLegacyScancode(t),0,0]);return e.invokeStatic(A.name,\"getKey\",n,[t])"
+ },
+ {
+  "id": "tr-legacy-iskeydown",
+  "target": "jvm:js_translator.js",
+  "count": 2,
+  "anchor": "return e.invokeStatic(A.name,\"isKeyDown\",\"(I)Z\",[0|a])?1:0})))}",
+  "replacement": "return webcraftLegacyKeyDown(e,A.name,a)})));const windowKey=\"(Lcom/mojang/blaze3d/platform/Window;I)Z\";if(void 0===A.methodDefs[\"isKeyDown\"+windowKey]&&q(M).has(\"isKeyDown(I)Z\")){A.methodDefs[\"isKeyDown\"+windowKey]={name:\"isKeyDown\",descriptor:windowKey,accessFlags:Ka|yo,code:null};ne.set(A.name+\".isKeyDown\"+windowKey,ae(function(e,window,key){return webcraftLegacyKeyDown(e,A.name,key)}))}}",
+  "binds": {
+   "q": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "Ka": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "yo": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "ne": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){",
+   "ae": "A.methodDefs[\"getKey\"+e]&&q(M).has(\"getKey\"+n)&&(A.methodDefs[\"getKey\"+e]={name:\"getKey\",descriptor:e,accessFlags:Ka|yo,code:null},ne.set(A.name+\".getKey\"+e,ae(function(e,t,a){"
+  }
+ },
+ {
+  "id": "tr-legacy-keyevent-ctor",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\");return e.invokeSpecial(t,A.name,\"<init>\",s,[a,n,r,",
+  "replacement": "\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\");return e.invokeSpecial(t,A.name,\"<init>\",s,[a,n,n===e.getStatic(\"com/mojang/blaze3d/platform/InputConstants$Type\",\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\")?webcraftLegacyScancode(r):r,"
+ },
+ {
+  "id": "tr-mixin-config-filter",
+  "target": "jvm:js_translator.js",
+  "anchor": "((s,a,o)=>{try{let e=JSON.parse(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e],r=(",
+  "replacement": "((s,a,o)=>{try{let e=At(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1;if(s===\"ixeris.core.mixins.json\"&&i===\"me/decce/ixeris/core/mixins\"){delete e.plugin;e.client=[];e.mixins=[];console.info(\"[mods] Ixeris browser port uses SDL cursor-queue cleanup; desktop raw-input and OS polling threads are unavailable\");return Bo(JSON.stringify(e))}let t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e];if(s===\"ixeris.mixins.json\"&&i===\"me/decce/ixeris/mixins\"&&n!==\"MouseHandlerMixin\"){l=!0;continue}if(s===\"rsls.mixins.json\"&&i===\"com/ishland/fabric/rsls/mixin\"&&(n===\"access.ISoundExecutor\"||n===\"MixinSoundExecutor\")){l=!0;console.info(\"[mods] RSLS uses Webcraft's cooperative sound executor in place of \"+n);continue}if(s===\"immediatelyfast-common.mixins.json\"&&i===\"net/raphimc/immediatelyfast/injection/mixins\"&&n===\"font_atlas_resizing.MixinFontTexture\"){l=!0;console.info(\"[mods] ImmediatelyFast font atlas resizing is disabled: Webcraft uses its own compatible font texture dimensions\");continue}var r=(",
+  "binds": {
+   "At": "function At(e){if(!e)return null;let i=String(e);65279===i.charCodeAt(0)",
+   "Bo": "function Bo(t){if(i)return i.encode(t);"
+  }
+ },
+ {
+  "id": "tr-aw-rename-1",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(l)for(i of Hc(Vo(n.dir,l,!1)).split(",
+  "replacement": "if(l)for(i of webcraftRenameRedstone(Hc(Vo(n.dir,l,!1))).split("
+ },
+ {
+  "id": "tr-aw-rename-2",
+  "target": "jvm:js_translator.js",
+  "anchor": "K=t.dir.entries.get($);if(K){let e=Hc(Vo(t.dir,K,!1));",
+  "replacement": "K=t.dir.entries.get($);if(K){let e=webcraftRenameRedstone(Hc(Vo(t.dir,K,!1)));"
+ },
+ {
+  "id": "tr-ixeris-allowed",
+  "target": "jvm:js_translator.js",
+  "anchor": "[\"ixeris\",\"Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser\"],",
+  "replacement": ""
+ },
+ {
+  "id": "tr-server-roots-def",
+  "target": "jvm:js_translator.js",
+  "anchor": "||zl.has(e))}function Gl(a){",
+  "replacement": "||zl.has(e))}const webcraftServerRoots=new WeakMap;function webcraftRememberServerRoots(jars,loader){const roots=new Set;for(const mod of loader.mods){if(!mod||mod.bundled)continue;let root=mod;while(root.parent)root=root.parent;roots.add(root.file)}webcraftServerRoots.set(jars,roots);return roots}function webcraftServerJars(all,base){let roots=webcraftServerRoots.get(all);if(!roots){const loader=Xl(null);loader.plan(all,{side:\"server\"});roots=webcraftRememberServerRoots(all,loader)}const selected=base.filter(jar=>roots.has(jar.filename));if(!selected.length)return base;console.info(\"[mods] server plan transfers \"+selected.length+\" of \"+base.length+\" original JARs\");return selected}function Gl(a){",
+  "binds": {
+   "Xl": "var n=Xl(null);n.plan(a,{side:\"server\"})"
+  }
+ },
+ {
+  "id": "tr-server-roots-remember",
+  "target": "jvm:js_translator.js",
+  "anchor": "var n=Xl(null);n.plan(a,{side:\"server\"});for(let e=0;e<n.mods.length;e++)",
+  "replacement": "var n=Xl(null);n.plan(a,{side:\"server\"});webcraftRememberServerRoots(a,n);for(let e=0;e<n.mods.length;e++)"
+ },
+ {
+  "id": "tr-server-jars",
+  "target": "jvm:js_translator.js",
+  "anchor": "intermediary:v?T.intermediary:null,jars:o,configs:e[3],",
+  "replacement": "intermediary:v?T.intermediary:null,jars:webcraftServerJars(u,o),configs:e[3],",
+  "binds": {
+   "u": "})(L,S,e[0],e[1],e[2],u,e[5]||null));"
+  }
+ },
+ {
+  "id": "tr-kotlin-static-entry",
+  "target": "jvm:js_translator.js",
+  "anchor": "+e.modId+\"!)\");if(n&&\"net/fabricmc/loader/impl/util/DefaultLanguageAdapter\"!==n.__cls)",
+  "replacement": "+e.modId+\"!)\");if((a===\"kotlin\"||a===\"kotlin_adapter\")&&String(e.spec).includes(\"::\")){const spec=String(e.spec).split(\"::\"),owner=spec.length===2?ee._resolveClassNoInit(spec[0].trim().replace(/\\./g,\"/\")):null,method=owner?.methodDefs?.[spec[1].trim()+\"()V\"];if(method&&(method.accessFlags&yo)!==0)n=null}if(n&&\"net/fabricmc/loader/impl/util/DefaultLanguageAdapter\"!==n.__cls)",
+  "binds": {
+   "yo": "let Ka=1,yo=8,he=256,"
+  }
+ },
+ {
+  "id": "tr-mixin-cache-keys",
+  "target": "jvm:js_translator.js",
+  "regex": "var (\\w+)=\"v(\\d+):\"\\+(\\w+)\\+\":\"\\+(\\w+),(\\w+)=\"v(\\d+):\"\\+",
+  "replacement": "var \\1=\"@@CACHE_TAG@@-v\\2:\"+\\3+\":\"+\\4,\\5=\"@@CACHE_TAG@@-v\\6:\"+"
+ },
+ {
+  "id": "boot-stage-server-and-repair",
+  "target": "js_all:js_boot_main.js",
+  "anchor": "\"use strict\";window.__minecraftBootMain=async function(e){",
+  "replacement": "\"use strict\";window.__minecraftBootMain=async function(e){/* Stagger modded client and server initialization to reduce peak browser memory. */\nif(typeof Worker!==\"undefined\"){\n const workerPost=Worker.prototype.postMessage;\n Worker.prototype.postMessage=function(message,transfer){\n  if(!message||!message.engineData||(!message.__minecraftWebSharedBoot&&!message.__minecraftWorkerAssets))return workerPost.apply(this,arguments);\n  Worker.prototype.postMessage=workerPost;\n  const worker=this,started=performance.now();\n  console.info(\"[mods] staging integrated server until client initialization finishes\");\n  const sendBoot=()=>{\n   if(!globalThis.MinecraftWeb?.titleSeen&&performance.now()-started<20000){setTimeout(sendBoot,250);return;}\n   try{workerPost.call(worker,message,transfer);console.info(\"[mods] integrated server startup released\");}\n   catch(error){console.error(\"[mods] staged server boot failed\",error);worker.dispatchEvent(new ErrorEvent(\"error\",{message:String(error),error}));}\n  };\n  setTimeout(sendBoot,250);\n };\n}\nfunction repairAssetRecovery(store,key){try{const text=store.getItem(key);if(!text)return;const session=JSON.parse(text);if(!session||typeof session!==\"object\")return;const failed=session.failedMods||{},matches=text=>{const reason=String(text||\"\");return /assets_index\\.json unavailable/i.test(reason)||(/Bootstrap\\.bootStrap/.test(reason)&&/NullPointerException/.test(reason))};let changed=false;for(const file of Object.keys(failed)){if(matches(failed[file]?.detail)){delete failed[file];if(session.set?.[file]===false)delete session.set[file];changed=true;}}if(matches(session.held)){delete session.held;session.set=session.set||{};for(const file of Object.keys(failed))session.set[file]=false;changed=true;}if(changed){session.recoverTries=0;store.setItem(key,JSON.stringify(session));localStorage.removeItem(\"minecraft.webmods.engineTries\");}}catch(e){console.warn(\"[26.3-offline] could not clear obsolete asset recovery\",e);}}try{if(sessionStorage.getItem(\"webcraft.offlineAssetsRepair.beta54\")!==\"1\"){repairAssetRecovery(sessionStorage,\"minecraft.webmods.session\");repairAssetRecovery(localStorage,\"minecraft.webmods.session.fb\");sessionStorage.setItem(\"webcraft.offlineAssetsRepair.beta54\",\"1\");}}catch(e){}"
+ },
+ {
+  "id": "boot-defer-teavm-load",
+  "target": "js_all:js_boot_main.js",
+  "anchor": "Ln=(await Promise.all([TeaVM.wasmGC.load(Sn),Tn]))[0],fn=!1,",
+  "replacement": "Ln=x?null:(await Promise.all([TeaVM.wasmGC.load(Sn),Tn]))[0],fn=!1,",
+  "binds": {
+   "x": "fn=!!x,x?(window.__minecraftEngineChosen=!0"
+  }
+ },
+ {
+  "id": "boot-asset-snapshot",
+  "target": "js_all:js_boot_main.js",
+  "anchor": "window.__minecraftWorkerExtraAssetsIndex=R),R=L=f=null,\"function\"!=typeof Ln.exports.main)",
+  "replacement": "window.__minecraftWorkerExtraAssetsIndex=R),x&&(window.__minecraftModAssetSnapshot={index:window.__minecraftAssetsIndex,parsed:window.__minecraftParsedAssetsIndex,raw:window.__minecraftAssetsBinRaw,extraIndex:window.__minecraftExtraAssetsIndex,extraRaw:window.__minecraftExtraAssetsRaw}),R=L=f=null,Ln||(fn=!!x,Ln=(await Promise.all([TeaVM.wasmGC.load(Sn),Tn]))[0],fn=!1),\"function\"!=typeof Ln.exports.main)",
+  "binds": {
+   "x": "fn=!!x,x?(window.__minecraftEngineChosen=!0",
+   "Sn": "(await Promise.all([TeaVM.wasmGC.load(Sn),Tn]))[0],fn=!1,",
+   "Tn": "(await Promise.all([TeaVM.wasmGC.load(Sn),Tn]))[0],fn=!1,"
+  }
+ },
+ {
+  "id": "runtime-asset-body-repair-fn",
+  "target": "js_all:runtime.js",
+  "anchor": "var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{",
+  "replacement": "var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{function repairOfflineAssetBody0(body){\nif(typeof body!==\"string\")return body;\nconst snapshot=\"globalThis.__minecraftModAssetSnapshot\";\nconst save='if(!globalThis.__minecraftModAssetSnapshot&&globalThis.__minecraftEngineSite?.mode===\"engine\"&&globalThis.__minecraftAssetsIndex&&globalThis.__minecraftAssetsBinRaw?.byteLength){globalThis.__minecraftModAssetSnapshot={index:globalThis.__minecraftAssetsIndex,parsed:globalThis.__minecraftParsedAssetsIndex,raw:globalThis.__minecraftAssetsBinRaw,extraIndex:globalThis.__minecraftExtraAssetsIndex,extraRaw:globalThis.__minecraftExtraAssetsRaw};}';\nif(body.startsWith(\"return typeof __minecraftAssetsIndex!==\"))return save+\"if(\"+snapshot+\"?.index&&\"+snapshot+\"?.raw?.byteLength)return true;\"+body;\nif(body.startsWith(\"{var pre=globalThis.__minecraftParsedAssetsIndex;\"))return body.replace(\"var pre=globalThis.__minecraftParsedAssetsIndex;\",\"var pre=globalThis.__minecraftParsedAssetsIndex||(!globalThis.__minecraftAssetsIndex?\"+snapshot+\"?.parsed:null);\").replace(\"var o=__minecraftAssetsIndex;\",\"var o=globalThis.__minecraftAssetsIndex??\"+snapshot+\"?.index;\");\nif(body.startsWith(\"{if(typeof __minecraftAssetsBinRaw!==\"))return \"var saved=\"+snapshot+\"?.raw;if(!globalThis.__minecraftAssetsBinRaw&&saved?.byteLength)return new Int8Array(saved.buffer,saved.byteOffset,saved.byteLength);\"+body;\nif(body.startsWith(\"return typeof globalThis.__minecraftExtraAssetsIndex!==\"))return \"if(\"+snapshot+\"?.extraIndex&&\"+snapshot+\"?.extraRaw?.byteLength)return true;\"+body;\nif(body.startsWith(\"{var o=globalThis.__minecraftExtraAssetsIndex;\"))return body.replace(\"var o=globalThis.__minecraftExtraAssetsIndex;\",\"var o=globalThis.__minecraftExtraAssetsIndex??\"+snapshot+\"?.extraIndex;\");\nif(body.startsWith(\"{var r=globalThis.__minecraftExtraAssetsRaw;\"))return body.replace(\"var r=globalThis.__minecraftExtraAssetsRaw;\",\"var r=globalThis.__minecraftExtraAssetsRaw??\"+snapshot+\"?.extraRaw;\");\nreturn body;\n}function repairOfflineAssetBody(body){const r=repairOfflineAssetBody0(body);if(r!==body)globalThis.__webcraftAssetBodyRepairs=(globalThis.__webcraftAssetBodyRepairs||0)+1;return r}"
+ },
+ {
+  "id": "runtime-asset-body-repair-call",
+  "target": "js_all:runtime.js",
+  "anchor": "new Function(\"wrapCallFromJavaToJs\",...x,\"body\",`return new Function('wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);`).bind(null,g)",
+  "replacement": "new Function(\"wrapCallFromJavaToJs\",\"repairOfflineAssetBody\",...x,\"body\",`body=repairOfflineAssetBody(body);return new Function('wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);`).bind(null,g,repairOfflineAssetBody)"
+ },
+ {
+  "id": "modrinth-size-limits",
+  "target": "js_all:js_modrinth.js",
+  "regex": "(\\w)=12582912,(\\w)=536870912,(\\w)=536870912,",
+  "replacement": "\\1=1073741824,\\2=1073741824,\\3=1073741824,",
+  "count": 1
+ },
+ {
+  "id": "modrinth-ixeris-allowed",
+  "target": "js_all:js_modrinth.js",
+  "anchor": "ixeris:\"Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser\",",
+  "replacement": ""
+ },
+ {
+  "id": "openal-mono-sources-attr",
+  "target": "boot:5",
+  "anchor": "q.ALC_MONO_SOURCES,96,q.ALC_STEREO_SOURCES,12,",
+  "replacement": "q.ALC_MONO_SOURCES,O_.WebcraftOpenAL.sourceCapacity?O_.WebcraftOpenAL.sourceCapacity-12:96,q.ALC_STEREO_SOURCES,12,",
+  "binds": {
+   "O_": "O_.WebcraftOpenAL={"
+  }
+ },
+ {
+  "id": "openal-mono-sources-query",
+  "target": "boot:5",
+  "anchor": "case q.ALC_MONO_SOURCES:return[96];",
+  "replacement": "case q.ALC_MONO_SOURCES:return[O_.WebcraftOpenAL.sourceCapacity?O_.WebcraftOpenAL.sourceCapacity-12:96];",
+  "binds": {
+   "O_": "O_.WebcraftOpenAL={"
+  }
+ },
+ {
+  "id": "openal-source-cap",
+  "target": "boot:5",
+  "anchor": "return{gen:function(_){var A=L++;",
+  "replacement": "return{gen:function(_){if(_===\"Source\"&&O_.WebcraftOpenAL.sourceCapacity&&M.size>=O_.WebcraftOpenAL.sourceCapacity){U(k.AL_OUT_OF_MEMORY);return 0}var A=L++;",
+  "binds": {
+   "O_": "O_.WebcraftOpenAL={",
+   "M": "Filter:T,AuxiliaryEffectSlot:C,Source:M}",
+   "U": "function U(_){return N_(_),R=R||_,[]}",
+   "k": "k.AL_INVALID_VALUE),V=()=>"
+  }
+ },
+ {
+  "id": "openal-configure-sources",
+  "target": "boot:5",
+  "anchor": "O_.WebcraftOpenAL={",
+  "replacement": "O_.WebcraftOpenAL={sourceCapacity:0,configureSources(value){if(!Number.isInteger(value)||value<32||value>65536)throw new RangeError(\"Invalid source capacity \"+value);this.sourceCapacity=value},"
+ }
+]

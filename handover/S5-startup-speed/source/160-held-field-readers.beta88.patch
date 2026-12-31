@@ -1,0 +1,84 @@
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index fe6cc79..c23b06f 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -79261,11 +79261,53 @@ return readers[key];}
+ /** Drops what was compiled for a method before it changed hands. */
+ function forget(c,k){
+ if(c.methods&&_HOP.call(c.methods,k)&&c.methodDefs&&_HOP.call(c.methodDefs,k))delete c.methods[k];}
++/** Where an instruction starts, for each instruction of a method's code (JVMS 6.5 lengths). */
++function heldInsnStarts(b){
++const at=[];
++let p=0;
++while(p<b.length){
++at.push(p);
++const op=b[p];
++if(op===0xAA||op===0xAB){
++let q=p+1;
++q+=(4-q%4)%4;
++const s4=function(i){return(b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3];};
++if(op===0xAA)p=q+12+4*(s4(q+8)-s4(q+4)+1);
++else p=q+8+8*s4(q+4);
++continue;}
++if(op===0xC4){p+=b[p+1]===0x84?6:4;continue;}
++p+=op===0x10||op===0x12||op>=0x15&&op<=0x19||op>=0x36&&op<=0x3A||op===0xA9||op===0xBC?2
++:op===0x11||op===0x13||op===0x14||op===0x84||op>=0x99&&op<=0xA8||op>=0xB2&&op<=0xB8||op===0xBB||op===0xBD||op===0xC0||op===0xC1||op===0xC6||op===0xC7?3
++:op===0xC5?4:op===0xB9||op===0xBA||op===0xC8||op===0xC9?5:1;}
++return at;}
++/** The readers of a field the class pack does not list: the methods of its own nest (the top-level class and the
++    classes inside it) that read it. A synthetic field of an inner class, such as Options$3.val$writer, is only read
++    there. shortcut: a non-private field read from an unrelated class is not found; list such a field in
++    port/readers.json. */
++function nestReaders(key){
++const dot=key.lastIndexOf("."),cn=key.slice(0,dot),fn=key.slice(dot+1),d=cn.indexOf("$");
++const top=d<0?cn:cn.slice(0,d),out=[];
++for(const[n,ci]of classNo){
++if(n!==top&&!n.startsWith(top+"$")||isJdk(ci))continue;
++let c=null;
++try{c=classDef(ci);}catch(x){continue;}
++if(!c||!c.cp||!c.methodDefs)continue;
++for(const k of _OK(c.methodDefs)){
++const md=c.methodDefs[k];
++if(!md||!md.code||!md.code.bytes)continue;
++const b=md.code.bytes,at=heldInsnStarts(b);
++for(let i=0;i<at.length;i++){
++const op=b[at[i]];
++if(op!==0xB4&&op!==0xB2)continue;
++const ref=c.cp[u2At(b,at[i]+1)];
++if(ref&&ref.owner===cn&&ref.name===fn){out.push(n+"."+k);break;}}}}
++if(out.length>0)log("readers of "+key+" found in its nest: "+out.join(", "));
++return out.length>0?out:undefined;}
+ function hold(cn,name){
+ const key=cn+"."+name;
+ if(heldFields.has(key))return;
+ heldFields.add(key);
+-const list=readersOf(key),by=new Map();
++const list=readersOf(key)||nestReaders(key),by=new Map();
+ let n=0;
+ if(list!==undefined)for(let i=0;i<list.length;i++){
+ const at=list[i].indexOf("."),c=list[i].slice(0,at);
+@@ -79515,8 +79557,10 @@ u=u.superName?rt._resolveClassNoInit(u.superName):null;}
+ return s;}
+ function accessor(id,desc,cn,name){
+ const kind=engineKind(desc),g=getterOf(id,kind),s=setterOf(id,kind),out=outKind(kind,desc),copy=ownCopy(desc);
+-if(kind==="L"&&copy===null&&s!==null&&!crosses(desc)){
+-// The same as for static fields: a value the engine cannot take stays with the object here.
++if(kind==="L"&&copy===null&&!crosses(desc)){
++// The same as for static fields: a value the engine cannot take stays with the object here. So does a value for a
++// field the engine has no setter for (a final field a constructor running here sets); dropping it left the engine's
++// field null, and Options.save() failed in Options$3.writePrefix, so options.txt was never written.
+ const slot="\x02"+id;
+ return{configurable:true,enumerable:false,
+ get(){
+@@ -79524,9 +79568,9 @@ const h=this[slot];
+ if(h!==undefined)return h;
+ try{return g.f(g.lo,this.__e);}catch(x){throw fromThrow(x);}},
+ set(v){
+-if(isOurs(v)){
++if(s===null||isOurs(v)){
+ let taken=false;
+-try{s.f(s.lo,this.__e,out===null?v:out(v));taken=true;}catch(x){}
++if(s!==null)try{s.f(s.lo,this.__e,out===null?v:out(v));taken=true;}catch(x){}
+ if(!taken){
+ Object.defineProperty(this,slot,{value:v,writable:true,configurable:true,enumerable:false});
+ hold(cn,name);

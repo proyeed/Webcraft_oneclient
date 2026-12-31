@@ -1,0 +1,43 @@
+=== woven-ChunkMap.txt
+1: ### lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V
+47: RETURN
+55: RETURN
+66: INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.setLoaded (Z)V
+76: INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.handler$zza000$fabric-lifecycle-events-v1$onChunkUnload (Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurr
+77: INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.save (Lnet/minecraft/world/level/chunk/ChunkAccess;)Z
+88: GETFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
+91: PUTFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
+138: RETURN
+153: ### saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z
+165: ### saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;JLjava/util/function/BooleanSupplier;)Z
+169: INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.wasAccessibleSinceLastSave ()Z
+172: INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.modifyExpressionValue$zzj000$debugify$alwaysAccessibleChunkSave (Z)Z
+=== woven-LivingEntity-hurtServer.txt
+1: ### hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+32: INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzk000$collective$LivingEntity_hurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damag
+72: INVOKEINTERFACE net/minecraft/world/entity/LivingEntity$WebServerDamageHook.onDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntit
+409: GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.ENTITY_HURT_PLAYER : Lnet/minecraft/advancements/triggers/EntityHurtPlayerTrigger;
+442: GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.PLAYER_HURT_ENTITY : Lnet/minecraft/advancements/triggers/PlayerHurtEntityTrigger;
+459: INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzc000$fabric-entity-events-v1$afterDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/worl
+468: LOCALVARIABLE originalDamage F L11 L49 4
+=== woven-NoiseBasedChunkGenerator.txt
+1: ### lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blend
+67: INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.redirect$zzc000$zfastnoise$zenxarch$cancelLocking (Lnet/minecraft/world/level/chunk/LevelCh
+121: INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+138: INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+299: ### web263BuildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/Beardifier;Lnet/minecraft/world/level/levelgen/RandomState;Ln
+309: RETURN
+317: ### web263BuildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/Beardifier;Lnet/minecraft/world/level/levelgen/RandomState;Ln
+394: INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.redirect$zzc000$zfastnoise$zenxarch$cancelLocking (Lnet/minecraft/world/level/chunk/LevelCh
+402: INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.redirect$zzc000$zfastnoise$zenxarch$cancelSetAdd (Ljava/util/Set;Ljava/lang/Object;)Z
+426: INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+447: INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+501: RETURN
+=== woven-ServerLevel-explode.txt
+1: ### explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraf
+74: INVOKEINTERFACE net/minecraft/server/level/ServerLevel$WebExplosionHook.onExplosion (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;DDDFZ
+76: RETURN
+126: RETURN
+221: INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.handler$zzm000$lithium$runDelayedExplosionWithoutCountingBlocks (Lorg/spongepowered/asm/mixin/injection/callback
+222: RETURN
+244: LOCALVARIABLE explosion Lnet/minecraft/world/level/ServerExplosion; L12 L25 19

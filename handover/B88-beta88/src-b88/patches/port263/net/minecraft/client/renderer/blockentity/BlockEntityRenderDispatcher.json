@@ -1,0 +1,114 @@
+[
+  {
+    "start": 52,
+    "delete": 0,
+    "insert": [
+      {
+        "copy": 824,
+        "length": 65
+      },
+      ";\n"
+    ]
+  },
+  {
+    "start": 1525,
+    "delete": 0,
+    "insert": "   private static final boolean LOW_MEM = Boolean.getBoolean(\"minecraft.lowmem\") || Boolean.getBoolean(\"web263.lowmemCull\");\n   private static final double LOW_MEM_RENDER_DISTANCE_SQR = 64.0 * 64.0;\n"
+  },
+  {
+    "start": 2673,
+    "delete": 0,
+    "insert": [
+      "private static final boolean WEB263_LAZY = \"true\".equals(System.getProperty(\"web263.lazyModels\"));\n   private @Nullable ResourceManager web263DeferredManager;\n   public static java.util.function.@Nullable BiConsumer<Context,",
+      {
+        "copy": 1535,
+        "length": 51
+      },
+      "> webDynamicBlockEntityRenderersHook;\n   private @Nullable Context web263LastContext;\n\n   private @Nullable BlockEntityRenderer<?, ?> web263GetOrRefreshRenderer(final BlockEntityType<?> type",
+      {
+        "copy": 4335,
+        "length": 33
+      },
+      "?> r = this.renderers.get(type);\n      if (r == null && webDynamicBlockEntityRenderersHook != null && this.web263LastContext != null) {\n        ",
+      {
+        "copy": 1535,
+        "length": 52
+      },
+      "mutable = new java.util.HashMap<>(this.renderers);\n         webDynamicBlockEntityRenderersHook.accept(this.web263LastContext, mutable);\n         this.renderers = mutable;\n         r = this.renderers.get(type);\n      }\n      return r;\n   }\n\n   public void web263EnsureLoaded() {\n      ResourceManager manager = this.web263DeferredManager;\n      if (manager != null) {\n         this.web263DeferredManager = null;\n         this.web263LoadRenderers(manager);\n      }\n   }\n\n   public void web263Cancel() {\n      this.web263DeferredManager = null;\n   }\n\n   "
+    ]
+  },
+  {
+    "start": 2808,
+    "delete": 0,
+    "insert": "\n      if (this.web263DeferredManager != null) {\n         this.web263EnsureLoaded();\n      }"
+  },
+  {
+    "start": 2854,
+    "delete": 13,
+    "insert": "web263GetOrRefreshRenderer"
+  },
+  {
+    "start": 3031,
+    "delete": 0,
+    "insert": "      if (this.web263DeferredManager != null) {\n         this.web263EnsureLoaded();\n      }\n"
+  },
+  {
+    "start": 3076,
+    "delete": 13,
+    "insert": "web263GetOrRefreshRenderer"
+  },
+  {
+    "start": 3369,
+    "delete": 0,
+    "insert": "ModelFeatureRenderer."
+  },
+  {
+    "start": 3621,
+    "delete": 0,
+    "insert": "("
+  },
+  {
+    "start": 3680,
+    "delete": 0,
+    "insert": " && !blockEntity.isValidBlockState(blockEntity.getBlockState()))"
+  },
+  {
+    "start": 3875,
+    "delete": 0,
+    "insert": "         return null;\n      } else if (LOW_MEM\n         && !(renderer instanceof BeaconRenderer)\n         && !(renderer instanceof TheEndGatewayRenderer)\n         && blockEntity.getBlockPos().distToCenterSqr(this.cameraPos) > LOW_MEM_RENDER_DISTANCE_SQR) {\n"
+  },
+  {
+    "start": 4962,
+    "delete": 0,
+    "insert": [
+      "      if (WEB263_LAZY && this.renderers.isEmpty() && this.web263DeferredManager == null) {\n         this.web263DeferredManager = resourceManager;\n         return;\n      }\n      this.web263DeferredManager = null;\n      this.web263LoadRenderers(resourceManager);\n   }\n\n   private void web263LoadRenderers",
+      {
+        "copy": 4920,
+        "length": 41
+      },
+      "\n"
+    ]
+  },
+  {
+    "start": 5241,
+    "delete": 0,
+    "insert": [
+      "this.web263LastContext = context;\n      ",
+      {
+        "copy": 1536,
+        "length": 51
+      },
+      "loaded = new java.util.HashMap<>(",
+      {
+        "copy": 5258,
+        "length": 51
+      },
+      ");\n      if (webDynamicBlockEntityRenderersHook != null) {\n         webDynamicBlockEntityRenderersHook.accept(context, loaded);\n      }\n      "
+    ]
+  },
+  {
+    "start": 5258,
+    "delete": 51,
+    "insert": "loaded"
+  }
+]

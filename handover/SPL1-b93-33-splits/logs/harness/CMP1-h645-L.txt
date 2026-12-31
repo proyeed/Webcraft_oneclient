@@ -1,0 +1,6 @@
+# command: CMP1_KERNEL=C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\js_all_js_simd_kernels.js KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\CMP1-startup-compile\tools\h645.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp1\b33L-export.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp1\h645-b33L-perentry.txt 3
+# b33L-export.js = combined b33L translator + test-only line 'globalThis.__cmpU=u,globalThis.__cmpPo=Po;' after u() (same as CMP1 scratch\builtbL.js)
+# note: stdout of this run was not captured (KiroCrew.exe detached when not piped); the summary below is the last line h645.js writes to its out file C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp1\h645-b33L-perentry.txt
+# per-entry BAD lines: 0
+{"variant":"b33L-export.js","kernel":"js_all_js_simd_kernels.js","entries":339,"bad":0,"uMs":776,"poMs":1946,"over4MB":{"n":14,"uMs":588,"poMs":1452},"wasmCalls":1017,"wasmNull":0,"cmp1Lines":2,"reps":3}
+# exit: process finished (exit code not captured, see note)

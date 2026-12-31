@@ -1,0 +1,14 @@
+[
+ {
+  "id": "B90-154-keptmeshes-capture-runs",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"org/polyfrost/compose/minecraft/render/blaze/KeptMeshes\"===a&&(m=\"capture(Lorg/polyfrost/compose/minecraft/render/blaze/BlazeRenderer$Mesh;JI)V\",Mc.call(f,m))&&(delete f[m],i[m]=function(){});",
+  "replacement": ""
+ },
+ {
+  "id": "B90-154-standin-classes-yield",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"stbtt_FreeSDF(Ljava/nio/ByteBuffer;)V\"(){}})})}",
+  "replacement": "\"stbtt_FreeSDF(Ljava/nio/ByteBuffer;)V\"(){}})});[\"java/awt/Component\",\"java/awt/Cursor\",\"java/awt/event/KeyEvent\",\"java/awt/Toolkit\",\"org/lwjgl/stb/STBTruetype\",\"org/lwjgl/stb/STBTTFontinfo\"].forEach(function(n){var c=Z.nativeClasses.get(n);c&&(c.fallbackOnly=!0)})}"
+ }
+]

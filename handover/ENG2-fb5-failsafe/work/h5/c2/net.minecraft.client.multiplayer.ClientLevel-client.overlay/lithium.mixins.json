@@ -1,0 +1,19 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [],
+ "client": [
+  "chunk.entity_class_groups.ClientLevelMixin",
+  "client_tick.particle.biome_particles.ClientLevelMixin"
+ ]
+}

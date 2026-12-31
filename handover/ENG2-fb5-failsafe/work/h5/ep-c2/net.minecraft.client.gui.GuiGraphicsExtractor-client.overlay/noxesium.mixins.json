@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "com.noxcrew.noxesium.core.fabric.mixin",
+ "compatibilityLevel": "JAVA_17",
+ "client": [
+  "feature.debugoptions.GuiGraphicsTooltipMixin",
+  "feature.scale.GuiGraphicsExt"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": []
+}

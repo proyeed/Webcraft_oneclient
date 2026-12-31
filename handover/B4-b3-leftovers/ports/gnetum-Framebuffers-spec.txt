@@ -1,0 +1,1 @@
+booltodepth com/mojang/blaze3d/pipeline/TextureTarget (Ljava/lang/String;IIZLcom/mojang/blaze3d/GpuFormat;)V (Ljava/lang/String;IILcom/mojang/blaze3d/GpuFormat;Lcom/mojang/blaze3d/GpuFormat;)V com/mojang/blaze3d/GpuFormat D32_FLOAT

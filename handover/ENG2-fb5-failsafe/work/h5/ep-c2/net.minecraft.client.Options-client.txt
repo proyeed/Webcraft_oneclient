@@ -1,0 +1,68 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 3] Mixing keybind.OptionsAccessor from mixins.oneconfigv1.json into net.minecraft.client.Options
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$removeCreatedOptions(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$removeCreatedOptions(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$removeCreatedOptions(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$shareBackend(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$shareBackend(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.vulkan.MixinKeepVulkanOptions from mod polydium->@Inject::polydium$shareBackend(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] fabric-key-mapping-api-v1.mixins.json:OptionsMixin from mod fabric-key-mapping-api-v1->@Inject::loadHook(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-key-mapping-api-v1.mixins.json:OptionsMixin from mod fabric-key-mapping-api-v1->@Inject::loadHook(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-key-mapping-api-v1.mixins.json:OptionsMixin from mod fabric-key-mapping-api-v1->@Inject::loadHook(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-resource-loader-v1.client.mixins.json:OptionsMixin from mod fabric-resource-loader-v1->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] debugify.client.mixins.json:basic.mc237493.OptionsMixin from mod debugify->@Inject::shouldAcceptVanillaTelemetry(Lnet/minecraft/client/Options$FieldAccess;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] debugify.client.mixins.json:basic.mc237493.OptionsMixin from mod debugify->@Inject::shouldAcceptVanillaTelemetry(Lnet/minecraft/client/Options$FieldAccess;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] debugify.client.mixins.json:basic.mc237493.OptionsMixin from mod debugify->@Inject::shouldAcceptVanillaTelemetry(Lnet/minecraft/client/Options$FieldAccess;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] lambdynlights.mixins.json:OptionsMixin from mod lambdynlights->@Inject::lambdynlights$onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lambdynlights.mixins.json:OptionsMixin from mod lambdynlights->@Inject::lambdynlights$onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lambdynlights.mixins.json:OptionsMixin from mod lambdynlights->@Inject::lambdynlights$onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onConstructed(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onConstructed(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onConstructed(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onLoad(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] languagereload.mixins.json:OptionsMixin from mod languagereload->@Inject::onDataFix(Lnet/minecraft/nbt/CompoundTag;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] packed_packs.mixins.json:overrides.OptionsMixin from mod packed_packs->@Inject::applyDefaultProfile(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] packed_packs.mixins.json:overrides.OptionsMixin from mod packed_packs->@Inject::applyDefaultProfile(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] packed_packs.mixins.json:overrides.OptionsMixin from mod packed_packs->@Inject::applyDefaultProfile(Lnet/minecraft/client/Minecraft;Ljava/io/File;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$saveFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$saveFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$saveFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.MixinFpsLimitOptions from mod polydium->@Inject::polydium$loadFramerateLimit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polysprint.json:Mixin_Options from mod polysprint->@Inject::polySprint$syncToggleOptions(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polysprint.json:Mixin_Options from mod polysprint->@Inject::polySprint$syncToggleOptions(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polysprint.json:Mixin_Options from mod polysprint->@Inject::polySprint$syncToggleOptions(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::storeLoadedData(Lnet/minecraft/nbt/CompoundTag;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::endLoadMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::endLoadMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::endLoadMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::writeUnacceptedMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::writeUnacceptedMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] remember-my-txt.mixins.json:OptionsMixin from mod remember-my-txt->@Inject::writeUnacceptedMixin(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::beforeSendSettings(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::beforeSendSettings(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me-client-uncapvd->@Inject::beforeSendSettings(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

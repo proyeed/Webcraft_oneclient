@@ -1,0 +1,21 @@
+﻿A4 note for the Polydium task: how all21 drew the OneClient card at 140 jars with full Polydium (written 2026-12-26 00:14 PST).
+This is read-only evidence. The card fix is the Polydium task's.
+
+Build OUT\A2-all21.html (133145234 bytes, sha256 C51928D4CBE598CE5AAFF6A13B13F5DC7BF1E0745E76A70010BCE4DBB5CFBB5D).
+The exact reapply.py command is the first line of C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\all21.build. In order:
+  recipes: D 010-v29-hooks, D 020-updater-off,
+           E 030 pinned E4 (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\pinned\030-accessor-ifaces.E4-1838.json, sha256 DFDD929132749491ECCE3E413F8A76F26559BCE22E75DCE134BF3826A9CB583C),
+           A2 040, 050, 060, 071 (sha256 4E1B95B9D3D73E60F8F7D0D8A2D4E5EEE67846DF1F7E833993FDAF381F9F0739), 080, A3 092.
+           NOT in all21: E 031/032/033/034, C2 040-042, C3 047, b3 zip recipes, 070/070b, 099.
+  ports, in this order (reapply.py keeps the FIRST entry for each original class):
+           C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\ports-b5pre (B5 scancode entries)
+           handover\C4-polydium-card\ports (C4-entries.json, 38 entries) <- BEFORE D's ports, so C4's 29 overlapping entries win
+           handover\D-beta70\ports (000-v29-ports.json)
+           C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\ports (A2 + A3 ports, 74 files)
+  gpu:     handover\D-beta70\gpu-relocations.json (D's, not webcraft-C\gpu-relocations-C.json)
+  stand-in jar (EXTRA_JARS): C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A\standins\webcraft-awt-standins.jar, 73592 bytes, sha256 2DEB14B3029B80999A48E4AFF92242579CECD7426FE9DAF98408D686C4B760BF. This is the whole A jar (AWT, java.text, GlfwKeys, OutputTargets, STB, compat); E5 found that a jar with only the STB part stalls the overlay.
+  jars: all 141 in C:\Users\JJ\Desktop\OneClient_Decompile\input_mods (a-test.py --all), fresh Chrome profile.
+Run: python a2-cycle.py all21 --all <build args> -- WAIT=400 SETTLE=60 RELOADS=1 STEPS0=C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-all21a.json (fair_chain2, slot 3, 23:54-00:04).
+Evidence: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\all21-card.png (Agree/Decline card drawn over the lobby scene), log C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\all21.log
+  ("Lobby reveal: Wave" at line 6430, then the 140-jar lobby fallback at 6794; that fallback is my A4 item, not the card).
+Differences to check first: C4 entries placed before D's ports (dedupe order); D's gpu relocations instead of C's; A's full jar; no C2/C3 recipes; recipe 071.

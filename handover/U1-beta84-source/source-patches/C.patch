@@ -1,0 +1,199 @@
+diff --git a/gradle/web263/wasm-runtime-patch.gradle.kts b/gradle/web263/wasm-runtime-patch.gradle.kts
+index 432aa22..4ea87bd 100644
+--- a/gradle/web263/wasm-runtime-patch.gradle.kts
++++ b/gradle/web263/wasm-runtime-patch.gradle.kts
+@@ -34,6 +34,26 @@ fun patchRuntimeFiles() {
+ 				firstMatch >= 0 -> source = source.replace(original, fixed)
+ 				else -> throw GradleException("TeaVM runtime createWeakRef factory changed; update its null patch")
+ 			}
++			// E-jso-null-functor: a null @JSFunctor/JSObject reaches asFunction(null, ...) and traps.
++			val asFunctionOriginal = """
++        asFunction(instance, propertyName) {
++            let functions = instance[functionsSymbol];
++""".trimStart()
++			val asFunctionFixed = """
++        asFunction(instance, propertyName) {
++            if (instance == null) {
++                return null;
++            }
++            let functions = instance[functionsSymbol];
++""".trimStart()
++			val asFunctionAt = source.indexOf(asFunctionOriginal)
++			when {
++				source.contains(asFunctionFixed) -> Unit
++				asFunctionAt != source.lastIndexOf(asFunctionOriginal) ->
++					throw GradleException("TeaVM runtime contains more than one asFunction")
++				asFunctionAt >= 0 -> source = source.replace(asFunctionOriginal, asFunctionFixed)
++				else -> throw GradleException("TeaVM runtime asFunction changed; update its null patch")
++			}
+ 			val exportsLine = "            context.exports = exports;\n"
+ 			val exportsPublished = exportsLine + "            globalThis.__teavmMemory = exports[\"teavm.memory\"];\n"
+ 			if (!source.contains(exportsPublished)) {
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
+index 2a8c899..a09cbb0 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
+@@ -67029,6 +67029,8 @@ var nTgtInit=(rt&&rt.nativeClasses&&typeof rt.nativeClasses.get==="function")?rt
+ if(nTgtInit){
+ if(!nTgtInit._mixinFieldInits){nTgtInit._mixinFieldInits=[];}
+ nTgtInit._mixinFieldInits.push(addedFieldInitFn);
++// E-engine-view-mixin-field-inits-version: engine view constructors built earlier re-collect their init chain.
++globalThis.__wcMxInitVer=(globalThis.__wcMxInitVer|0)+1;
+ ctx._hasMixinFieldInits=true;
+ ctx._mixinInitChainCache=Object.create(null);
+ if(rt&&typeof rt._invalidateCaches==="function"){rt._invalidateCaches();}}
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index a43815e..d782585 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -17982,7 +17982,14 @@ return ch?1:0;},
+ "size()I"(){return ensure(this).length|0;},
+ "isEmpty()Z"(){return ensure(this).length===0?1:0;},
+ "clear()V"(){ensure(this).length=0;},
+-"iterator()Ljava/util/Iterator;"(){return makeArrIterator(ensure(this).slice());},
++// A2-queue-iterator-remove: iterate the live backing array so Iterator.remove() removes from the queue.
++"iterator()Ljava/util/Iterator;"(){
++const q=ensure(this);
++const it={__cls:_ITR,_items:q,_backing:q,_idx:0};
++it.hasNext=function(){return it._idx<q.length;};
++it.next=function(){if(it._idx>=q.length)throw _mEx(_NSEE,"End of iterator");return q[it._idx++];};
++it.remove=function(){if(it._idx<=0)throw _mEx("java/lang/IllegalStateException",null);q.splice(--it._idx,1);};
++return it;},
+ "toArray()[Ljava/lang/Object;":_qToArray,
+ "toArray([Ljava/lang/Object;)[Ljava/lang/Object;":_qToArray,
+ "stream()Ljava/util/stream/Stream;"(){return makeStreamFromArr(ensure(this));},
+@@ -18031,6 +18038,24 @@ m.descendingIterator=m["descendingIterator()Ljava/util/Iterator;"]=function(){re
+ return m;};
+ regNew(_JUC+"BlockingQueue",{isInterface:true,interfaces:[_JU+"Queue",_COL,_ITB]});
+ regNew(_JUC+"ConcurrentLinkedQueue",{interfaces:[_JU+"Queue",_COL,_ITB],methods:makeQueueMethods({})});
++// A2-narrator-speech-synthesis: the narrator speaks through the browser's Web Speech API.
++regNew("webcraft/text2speech/WebSpeechNarrator",{
++staticMethods:{
++"get()Lwebcraft/text2speech/WebSpeechNarrator;"(){return rt.__wcNarrator||(rt.__wcNarrator=_ni("webcraft/text2speech/WebSpeechNarrator",_EA));}},
++methods:{
++"<init>()V"(){},
++"say(Ljava/lang/String;ZF)V"(msg,interrupt,volume){
++const synth=globalThis.speechSynthesis;
++if(!synth||typeof globalThis.SpeechSynthesisUtterance!=="function"||msg==null)return;
++try{
++if(interrupt)synth.cancel();
++const u=new SpeechSynthesisUtterance(_js(msg));
++u.volume=Math.max(0,Math.min(1,+volume));
++synth.speak(u);
++}catch(_eSay){}},
++"clear()V"(){try{if(globalThis.speechSynthesis)globalThis.speechSynthesis.cancel();}catch(_eClr){}},
++"active()Z"(){return globalThis.speechSynthesis&&typeof globalThis.SpeechSynthesisUtterance==="function"?1:0;},
++"destroy()V"(){try{if(globalThis.speechSynthesis)globalThis.speechSynthesis.cancel();}catch(_eDst){}}}});
+ regNew(_JUC+"ConcurrentLinkedDeque",{interfaces:[_JU+"Deque",_JU+"Queue",_COL,_ITB],methods:makeQueueMethods({deque:true})});
+ regNew(_JUC+"ArrayBlockingQueue",{interfaces:[_JUC+"BlockingQueue",_JU+"Queue",_COL,_ITB],methods:makeQueueMethods({bounded:true})});
+ regNew(_JUC+"PriorityBlockingQueue",{interfaces:[_JUC+"BlockingQueue",_JU+"Queue",_COL,_ITB],methods:makeQueueMethods({sorted:true})});
+@@ -47347,6 +47372,10 @@ const writeBack=(l,items)=>{for(let i=0;i<items.length;i++)setAt(l,i,items[i]);}
+ regStatics(COLS,{
+ "unmodifiableCollection(Ljava/util/Collection;)Ljava/util/Collection;"(c){return mkUV(UC,c);},
+ "unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;"(s){return mkUV(US,s);},
++// A2-collections-unmodifiable-sequenced: Java 21 sequenced views, returned as is.
++"unmodifiableSequencedSet(Ljava/util/SequencedSet;)Ljava/util/SequencedSet;"(s){return s;},
++"unmodifiableSequencedCollection(Ljava/util/SequencedCollection;)Ljava/util/SequencedCollection;"(c){return c;},
++"unmodifiableSequencedMap(Ljava/util/SequencedMap;)Ljava/util/SequencedMap;"(m){return m;},
+ "unmodifiableList(Ljava/util/List;)Ljava/util/List;"(l){return mkUV(UL,l);},
+ "unmodifiableMap(Ljava/util/Map;)Ljava/util/Map;"(m){return mkUV(UM,m);},
+ "emptyList()Ljava/util/List;"(){return imList([]);},
+@@ -79107,8 +79136,52 @@ if(isReservedFieldKey(k))held.push([k,v]);
+ else sets.push("this["+JSON.stringify(k)+"]="+lit+";");}
+ f=new Function("name","held","return function(e){this.__cls=name;this.__e=e;"+sets.join("")+(held.length?"const h=this.__fields||(this.__fields=Object.create(null));for(let i=0;i<held.length;i++)h[held[i][0]]=held[i][1];":"")+"};")(c.name,held);
+ f.prototype=protoOf(c);
++f=withMixinFieldInits(f,c);
+ ctors.set(c,f);
+ return f;}
++/**
++ * E-engine-view-mixin-field-inits: Mixin merges a class mixin's field initializers into every
++ * target constructor. Webcraft runs them (the _mixinFieldInits that js_bridge builds from the
++ * mixin's <init>) only for plain translated objects and bridge objects. Objects of engine
++ * classes get their JS view from this view constructor (allocFor, wrap and newInstance), which
++ * set only the field defaults, so C2ME/zmatcomp @Unique fields stayed null. This wraps the view
++ * constructor once per class: after the defaults it runs every mixin field initializer of the
++ * class chain, root class first, as the native path does (same skip of no-op inits, same error
++ * log). The chain is re-collected when js_bridge registers a new init (globalThis.__wcMxInitVer).
++ */
++function withMixinFieldInits(base,c){
++function View(e){
++base.call(this,e);
++const inits=View._v===(globalThis.__wcMxInitVer|0)?View._l:View._c();
++if(inits.length>0)for(let k=0;k<inits.length;k++){
++try{inits[k](rt,this);}
++catch(x){
++try{
++const msg=x&&x.__cls?x.__cls.replace(/\//g,".")+(x.detailMessage?": "+x.detailMessage:""):String(x&&x.message||x);
++rt._logHookOnce(rt.currentModId||"mixin","mixinInit:"+c.name,x);
++rt._recordHookSkip(rt.currentModId||"mixin","mixinInit:"+c.name,msg);
++}catch(_eLog){}}}}
++View.prototype=base.prototype;
++View._v=-1;
++View._l=null;
++View._c=function(){
++View._v=globalThis.__wcMxInitVer|0;
++const chain=[],seen=new Set();
++for(let u=c,d=0;u&&!seen.has(u.name)&&d<64;d++){
++seen.add(u.name);
++chain.push(u);
++u=u.superName?rt._resolveClassNoInit(u.superName):null;}
++const out=[];
++for(let k=chain.length-1;k>=0;k--){
++const fi=chain[k]._mixinFieldInits;
++if(fi&&fi.length)for(let m=0;m<fi.length;m++){
++const g=fi[m];
++if(g&&!g.__isNoopMixinInit)out.push(g);}}
++if(out.length!==View._n){
++View._n=out.length;
++if(out.length&&typeof console!=="undefined"&&console.info)console.info("[E-032] engine view of "+c.name+" runs "+out.length+" mixin field init(s)");}
++return View._l=out;};
++return View;}
+ /** Forgets how objects are laid out: a mixin gave a class new fields. Objects made before keep their layout. */
+ function relayout(){
+ protos.clear();
+@@ -81938,6 +82011,10 @@ if(!_IA(arr))return arr;
+ const out=[];
+ for(let i=0;i<arr.length;i++){
+ const mxName=arr[i];
++// A2-native-nbt-alloc-mixins: these mixins replace the HashMap/ArrayList inside
++// CompoundTag/ListTag, which the browser's native NBT tags do not have.
++if(cfgName==="lithium.mixins.json"&&pkg==="net/caffeinemc/mods/lithium/mixin"&&(mxName==="alloc.nbt.CompoundTagMixin"||mxName==="alloc.nbt.CompoundTagMixin$Type")){changed=true;console.info("[mods] Lithium keeps Webcraft's native NBT tag storage in place of "+mxName+" (the browser's CompoundTag has no HashMap to replace)");continue;}
++if(cfgName==="c2me-opts-allocs.mixins.json"&&pkg==="com/ishland/c2me/opts/allocs/mixin"&&(mxName==="MixinNbtCompound"||mxName==="MixinNbtCompound1"||mxName==="MixinNbtList")){changed=true;console.info("[mods] C2ME keeps Webcraft's native NBT tag storage in place of "+mxName+" (the browser's CompoundTag/ListTag have no HashMap/ArrayList to replace)");continue;}
+ const rel=(pkg?(pkg.endsWith("/")?pkg:pkg+"/"):"")+String(mxName).replace(/\./g,"/")+".class";
+ const mbRaw=rt.getResourceBytes(rel)||(modObj&&modObj.dir&&modObj.dir.entries.has(rel)?extractZipEntry(modObj.dir,modObj.dir.entries.get(rel),false):null);
+ if(mbRaw){
+@@ -82585,6 +82662,21 @@ const mixList=[];
+ if(_IA(cfgJson.mixins))for(const x of cfgJson.mixins)mixList.push(x);
+ if(o.side==="client"&&_IA(cfgJson.client))for(const x of cfgJson.client)mixList.push(x);
+ if(o.side==="server"&&_IA(cfgJson.server))for(const x of cfgJson.server)mixList.push(x);
++// A2-plugin-mixins-targeting: a config plugin's getMixins() can add mixins that the
++// config does not list. Take every string constant of the plugin class that names an
++// interface class in the config's package as one more mixin of this config.
++if(typeof cfgJson.plugin==="string"&&cfgJson.plugin.trim()){
++try{
++const pluginRel=cfgJson.plugin.trim().replace(/\./g,"/")+".class";
++const pluginRaw=rt.getResourceBytes(pluginRel)||(m&&m.dir&&m.dir.entries.has(pluginRel)?extractZipEntry(m.dir,m.dir.entries.get(pluginRel),false):null);
++const pluginCls=pluginRaw?parseClass(remap262ClassBytes(pluginRaw,INTERMEDIARY_CLASSES.size>0,SRG_METHODS.size>0)):null;
++if(pluginCls&&_IA(pluginCls.cp))for(const ce of pluginCls.cp){
++if(!ce||ce.tag!==8||typeof ce.value!=="string"||!/^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$/.test(ce.value)||mixList.indexOf(ce.value)>=0)continue;
++const candRel=(pkg?(pkg.endsWith("/")?pkg:pkg+"/"):"")+ce.value.replace(/\./g,"/")+".class";
++const candRaw=rt.getResourceBytes(candRel)||(m&&m.dir&&m.dir.entries.has(candRel)?extractZipEntry(m.dir,m.dir.entries.get(candRel),false):null);
++const candCls=candRaw?parseClass(remap262ClassBytes(candRaw,INTERMEDIARY_CLASSES.size>0,SRG_METHODS.size>0)):null;
++if(candCls&&(candCls.accessFlags&512)!==0)mixList.push(ce.value);}
++}catch(_ePl){}}
+ for(const mxName of mixList){
+ const rel=(pkg?(pkg.endsWith("/")?pkg:pkg+"/"):"")+String(mxName).replace(/\./g,"/")+".class";
+ const mxBytesRaw=rt.getResourceBytes(rel)||(m&&m.dir&&m.dir.entries.has(rel)?extractZipEntry(m.dir,m.dir.entries.get(rel),false):null);
+@@ -83996,6 +84088,12 @@ if(getMixinPack()===null)say("The Mixin library is missing: mods cannot change t
+ else{
+ mixins=createEngineMixins(rt,{configs,side,say,mixinCache:opts.mixinCache});
+ mixins.arm();
++// E-bg-threads-progress: step background threads from a timer while the main thread does not step them.
++((V,q)=>{try{if(!q||typeof q.stepBackgroundThreads!=="function"||q.__e033)return;q.__e033=1;const os=q.stepBackgroundThreads;let last=Date.now(),n=0,logged=0;q.stepBackgroundThreads=function(...a){last=Date.now();return os.apply(this,a)};const side=(()=>{try{return typeof document==="undefined"?"server/worker":"client/page"}catch(x){return"?"}})();const tick=()=>{try{if(Date.now()-last>=50&&!q._bgSteppingFromMain&&!q._bgActiveFiber&&!(q._bgNativeDepth>0)&&!(q._execDepth>0)&&q.hasBackgroundWork()){q._bgSteppingFromMain=!0;try{os.call(q,4)}finally{q._bgSteppingFromMain=!1}last=Date.now();n++;if(n===1||n===100||n===1000||n%10000===0){logged++;console.info("[E-033] "+side+": background threads stepped from the timer "+n+" time(s) while the main thread did not step them")}}}catch(x){console.warn("[E-033] background step failed: "+x)}setTimeout(tick,25)};setTimeout(tick,25);}catch(__x){console.warn("[E-033] install failed: "+__x)}})(mixins,rt);
++// E-accessor-ifaces-early-classes: add mixin accessor/invoker interfaces, duck interfaces and class mixins to
++// game classes defined before Mixin armed, JS-bridge classes and specs; plus the 26.2 key code, TextureTarget
++// and member ports.
++((V,q)=>{try{let __n=0,__m=0,__ls=[],__dr=[],__ow=Object.prototype.hasOwnProperty;for(const d of V.dropped||[])d&&d.mixin&&__dr.push(String(d.mixin).replace(/\./g,"/"));const __mk=a=>{function e(e,t){return a(e,...t)}return e.__isCompiled=!0,e.__direct=a,e},__an=(md,re)=>{for(const a of md.annotations||[]){const ty=String(a&&(a.type||a.internalName)||"");if(re.test(ty))return a}return null},__val=a=>{let v=a&&a.values&&a.values.value;return Array.isArray(v)?v[0]:v},__low=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;const __ts=new Set(V.targets);if(q.nativeClasses)for(const k of q.nativeClasses.keys())__ts.add(k);const __one=t=>{if(q.isAuthProtectedClass(t))return;let d=q.getDefinedClass(t)||(q.nativeClasses&&q.nativeClasses.has(t)||q._engine&&q._engine.isTable&&q._engine.isTable(t)?q._resolveClassNoInit(t):null);if(!d)return!1;for(const mx of V.mixinsTargeting(t)){if(d.interfaces&&d.interfaces.indexOf(mx)>=0)continue;if(__dr.some(x=>x===mx||mx.endsWith("/"+x)||x.endsWith("/"+mx)))continue;const b=V.classBytes(mx);if(!b)continue;const c=parseClass(b);if(!c||0==(512&c.accessFlags))continue;const gen=[];for(const md of c.methods||[]){const aa=__an(md,/mixin\/gen\/Accessor;?$/),ii=aa?null:__an(md,/mixin\/gen\/Invoker;?$/);(aa||ii)&&gen.push([md,aa,ii])}if(!gen.length)continue;q.addInterface(t,mx,void 0)||(d.interfaces||(d.interfaces=[]),d.interfaces.indexOf(mx)<0&&d.interfaces.push(mx));__n++,__ls.length<40&&__ls.push(t.slice(t.lastIndexOf("/")+1)+"<-"+mx.slice(mx.lastIndexOf("/")+1));for(const[md,aa,ii]of gen){const key=md.name+md.descriptor;if(d.methods&&__ow.call(d.methods,key)||d.methodDefs&&d.methodDefs[key])continue;const st=0!=(8&md.accessFlags),ds=md.descriptor,ret=ds.slice(ds.indexOf(")")+1),par=ds.slice(1,ds.indexOf(")"));let fn=null;if(aa){let nm=__val(aa),mm=/^(?:[\w]+\$)?(get|is|set)([A-Z].*)$/.exec(md.name);nm=nm||(mm?__low(mm[2]):null);if(!nm)continue;const nf=d.isNative&&!(d.fields&&__ow.call(d.fields,nm)),slot="_"+nm;if("V"===ret){const fd=par;fn=st?__mk((rt,v)=>{rt.putStatic(t,nm,fd,v)}):__mk((rt,self,v)=>{nf&&self&&slot in self?self[slot]=v:rt.putField(self,t,nm,fd,v)})}else fn=st?__mk(rt=>rt.getStatic(t,nm,ret)):__mk((rt,self)=>nf&&self&&slot in self?self[slot]:rt.getField(self,t,nm,ret))}else{let nm=__val(ii),mm=/^(?:[\w]+\$)?(?:call|invoke|new|create)([A-Z].*)$/.exec(md.name);nm=nm||(mm?__low(mm[1]):null);if(!nm)continue;if("<init>"===nm){const cd="("+par+")V";fn=__mk((rt,...a)=>rt.newInstance(t,cd,a))}else fn=st?__mk((rt,...a)=>rt.invokeStatic(t,nm,ds,a)):__mk((rt,self,...a)=>rt.invokeVirtual(self,nm,ds,a,t))}q.addMethod(t,md.name,ds,fn,void 0)||(d.methods&&(d.methods[key]=fn));__m++}}};for(const t of __ts)__one(t);try{const __late=new Set;for(const t of V.targets)if(!q.isAuthProtectedClass(t)&&!q.getDefinedClass(t)&&!(q.nativeClasses&&q.nativeClasses.has(t))&&!(q._engine&&q._engine.isTable&&q._engine.isTable(t)))__late.add(t);if(__late.size&&"function"==typeof setInterval){let k=0;const iv=setInterval(()=>{try{for(const t of[...__late]){if(!q.getDefinedClass(t)&&!(q.nativeClasses&&q.nativeClasses.has(t)))continue;__late.delete(t);const n0=__n;__one(t);__n>n0&&"undefined"!=typeof console&&console.info&&console.info("[mods] Mixin accessor interface added late to "+t);q._invalidateCaches&&q._invalidateCaches()}}catch(x){}(++k>90||!__late.size)&&clearInterval(iv)},2e3)}"undefined"!=typeof console&&console.info&&console.info("[mods] accessor targets not defined at arm time: "+__late.size+(__late.has("net/minecraft/core/particles/DustParticleOptions")?" (incl. DustParticleOptions)":""))}catch(x){}let __dk=0,__dm=0,__dc=0;const __du=[];for(const t of __ts){try{if(q.isAuthProtectedClass(t))continue;const d=q.getDefinedClass(t)||(q.nativeClasses&&q.nativeClasses.has(t)||q._engine&&q._engine.isTable&&q._engine.isTable(t)?q._resolveClassNoInit(t):null);if(!d||d.isNative)continue;let want=!1;for(const mx of V.mixinsTargeting(t)){const b=V.classBytes(mx),c=b?parseClass(b):null;if(c&&0==(512&c.accessFlags)){want=!0;break}}if(!want)continue;const E=q._engine,raw=E&&(E.classBytes(t)||E.officialBytes(t));if(!raw)continue;const out=V.transform(t,raw);if(!out||out===raw)continue;const P=parseClass(out);if(!P)continue;__dc++;for(const i of P.interfaces||[])(d.interfaces||[]).includes(i)||(q.addInterface(t,i,void 0)||(d.interfaces||(d.interfaces=[])).push(i),__dk++);for(const f of P.fields||[])0==(8&f.accessFlags)&&q.addField(t,f,void 0);const src=Object.assign(Object.create(d),{parsed:P,cp:P.cp,bootstrapMethods:P.bootstrapMethods});for(const m of P.methods||[]){const key=m.name+m.descriptor;if(!m.code||"<init>"===m.name||"<clinit>"===m.name||d.methods&&__ow.call(d.methods,key)||d.methodDefs&&d.methodDefs[key])continue;const md=Object.assign({},m,{_source:src}),fn=q.compileMethod(src,md);fn&&q.addMethod(t,m.name,m.descriptor,fn,void 0)&&(__dm++,__du.length<30&&__du.push(t.slice(t.lastIndexOf("/")+1)+"."+m.name))}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] duck-interface pass for "+t+" failed: "+x)}}let __nk=0,__nm=0;const __nu=[];const __inj=/mixin\/(injection\/(Inject|Redirect|ModifyArg|ModifyArgs|ModifyVariable|ModifyConstant)|Shadow|Overwrite)|mixinextras\/injector\//;const __nob=t=>{const E=q._engine;return!!(E&&E.isTable&&E.isTable(t))&&!E.classBytes(t)&&!E.officialBytes(t)};const __nat=t=>{try{if(q.isAuthProtectedClass(t))return;const nat=q.nativeClasses&&q.nativeClasses.get(t),d=nat||q.getDefinedClass(t)||(__nob(t)?q._resolveClassNoInit(t):null);if(!d)return;for(const mx of V.mixinsTargeting(t)){if(__dr.some(x=>x===mx||mx.endsWith("/"+x)||x.endsWith("/"+mx)))continue;const b=V.classBytes(mx),c=b?parseClass(b):null;if(!c||0!=(512&c.accessFlags))continue;const add=(c.interfaces||[]).filter(i=>!(d.interfaces||[]).includes(i));if(!add.length)continue;const src=Object.assign(Object.create(d),{name:mx,parsed:c,cp:c.cp,bootstrapMethods:c.bootstrapMethods,methodDefs:{}});for(const m of c.methods||[]){if(!m.code||"<init>"===m.name||"<clinit>"===m.name||0!=(8&m.accessFlags))continue;if((m.annotations||[]).some(a=>__inj.test(String(a&&(a.type||a.internalName)||""))))continue;const key=m.name+m.descriptor;if(d.methods&&__ow.call(d.methods,key))continue;const md=Object.assign({},m,{_source:src}),fn=q.compileMethod(src,md);fn&&(q.addMethod(t,m.name,m.descriptor,fn,void 0)||(d.methods[key]=fn))&&(__nm++,__nu.length<30&&__nu.push(t.slice(t.lastIndexOf("/")+1)+"."+m.name))}if(!nat)for(const f of c.fields||[])0==(8&f.accessFlags)&&q.addField(t,f,void 0);for(const i of add)q.addInterface(t,i,void 0)||(d.interfaces||(d.interfaces=[])).push(i),__nk++}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] bridge class-mixin pass for "+t+" failed: "+x)}};if(q.nativeClasses)for(const t of q.nativeClasses.keys())__nat(t);for(const t of __ts)q.nativeClasses&&q.nativeClasses.has(t)||__nat(t);"undefined"!=typeof console&&console.info&&console.info("[mods] Class mixins on JS-bridge classes: "+__nk+" interface(s), "+__nm+" method(s): "+__nu.join(", "));try{for(const t of["net/minecraft/world/item/Item","net/minecraft/world/item/BlockItem"]){const d=q.getDefinedClass(t)||q._resolveClassNoInit(t);console.info("[mods] E-diag "+t+": eng="+(d&&d._eng)+" native="+!!(d&&d.isNative)+" table="+!!(q._engine&&q._engine.isTable&&q._engine.isTable(t))+" inTs="+__ts.has(t)+" super="+(d&&d.superName)+" ifaces="+JSON.stringify(d&&d.interfaces)+" mixins="+JSON.stringify(V.mixinsTargeting(t)))}}catch(x){console.warn("[mods] E-diag failed "+x)}try{for(const t of["net/minecraft/client/renderer/entity/EntityRenderer","net/minecraft/world/entity/Entity"]){const d=q.getDefinedClass(t)||q._resolveClassNoInit(t),ks=Object.keys(d&&d.methodDefs||{}).filter(k=>k.indexOf("$")>0||k.startsWith("entityCulling"));console.info("[mods] E-diag "+t+": eng="+(d&&d._eng)+" ifaces="+JSON.stringify(d&&d.interfaces)+" modMethods="+ks.length+" "+ks.slice(0,8).join(","))}}catch(x){console.warn("[mods] E-diag failed "+x)}"undefined"!=typeof console&&console.info&&console.info("[mods] Mixin duck interfaces on early-defined classes: "+__dk+" interface(s), "+__dm+" method(s) in "+__dc+" class(es): "+__du.join(", "));let __bn=0;try{const ND=q.__bridgeCtx&&q.__bridgeCtx.nativeDefs;if(ND)for(const k of Object.keys(ND)){if(q.getDefinedClass(k))continue;const sp=ND[k];if(!sp||"object"!=typeof sp)continue;for(const mx of V.mixinsTargeting(k)){if(__dr.some(x=>x===mx||mx.endsWith("/"+x)||x.endsWith("/"+mx)))continue;const b=V.classBytes(mx),c=b?parseClass(b):null;if(!c||0==(512&c.accessFlags))continue;const ms=sp.methods||(sp.methods={});let any=!1;for(const md of c.methods||[]){const aa=__an(md,/mixin\/gen\/Accessor;?$/);if(!aa||0!=(8&md.accessFlags))continue;const ds=md.descriptor,ret=ds.slice(ds.indexOf(")")+1);let nm=__val(aa),mm=/^(?:[\w]+\$)?(get|is|set)([A-Z].*)$/.exec(md.name);nm=nm||(mm?__low(mm[2]):null);if(!nm)continue;const sl="_"+nm,key=md.name+ds;if(__ow.call(ms,key))continue;ms[key]="V"===ret?function(v){this[sl]=v}:function(){return this[sl]};any=!0}any&&((sp.interfaces||(sp.interfaces=[])).indexOf(mx)<0&&sp.interfaces.push(mx),__bn++,__ls.length<40&&__ls.push(k.slice(k.lastIndexOf("/")+1)+"<-"+mx.slice(mx.lastIndexOf("/")+1)+"(bridge)"))}}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] bridge accessor pass failed: "+x)}try{const KM="net/minecraft/client/KeyMapping",TY="com/mojang/blaze3d/platform/InputConstants$Type",C4="(Ljava/lang/String;L"+TY+";ILnet/minecraft/client/KeyMapping$Category;)V",C5="(Ljava/lang/String;L"+TY+";ILnet/minecraft/client/KeyMapping$Category;I)V",__old=id=>{try{const L=q._modLoader,r=L&&L.byId&&L.byId.get(id);let j=r&&r.json,dep=j&&j.depends&&j.depends.minecraft;for(let x=r;!dep&&x&&x.parent;x=x.parent)dep=x.parent.json&&x.parent.json.depends&&x.parent.json.depends.minecraft;dep=Array.isArray(dep)?dep.join(" "):String(dep||"");return!!dep&&dep.indexOf("26.3")<0&&/26\.[0-2]/.test(dep)}catch(x){return!1}};const KH="net/fabricmc/fabric/api/client/keymapping/v1/KeyMappingHelper",KD="(L"+KM+";)L"+KM+";",KK="Lcom/mojang/blaze3d/platform/InputConstants$Key;";const __isOld=(rt,n)=>{const cm=rt.currentModId;if(cm)return __old(cm);const p=String(n||"").split(".");for(const id of[p[1],p[0]])if(id&&"key"!==id&&__old(id))return!0;return!1};const C3="(Ljava/lang/String;ILnet/minecraft/client/KeyMapping$Category;)V",__js=(rt,nm)=>null==nm?"":"string"==typeof nm?nm:rt.asJsString?String(rt.asJsString(nm)):String(nm);if("function"==typeof webcraftLegacyScancode&&q._classExists(KM))q.patchMethod(KM,"<init>",C3,o=>o?__mk((rt,self,nm,code,cat)=>{let c2=code;try{const n=__js(rt,nm),ol=__isOld(rt,n);ol&&(c2=webcraftLegacyScancode(code));(c2!==code||code<0)&&"undefined"!=typeof console&&console.info&&console.info("[mods] 26.2 key code "+code+" -> "+c2+" for "+n+" (ctor3, legacy="+ol+")")}catch(x){}try{self&&(self.__e2KeyConv=!0)}catch(x){}return o(rt,[self,nm,c2,cat])}):null,void 0)&&__m++;if("function"==typeof webcraftLegacyScancode&&q._classExists(KM))for(const ds of[C4,C5])q.patchMethod(KM,"<init>",ds,o=>o?__mk((rt,self,nm,ty,code,...rest)=>{let c2=code;if(self&&self.__e2KeyConv)return o(rt,[self,nm,ty,code,...rest]);try{code<0&&"undefined"!=typeof console&&console.info&&console.info("[mods] KeyMapping "+__js(rt,nm)+" built with key code "+code);const n=null==nm?"":"string"==typeof nm?nm:rt.asJsString?String(rt.asJsString(nm)):String(nm);__isOld(rt,n)&&ty===rt.getStatic(TY,"KEYBOARD","L"+TY+";")&&(c2=webcraftLegacyScancode(code),"undefined"!=typeof console&&console.info&&c2!==code&&console.info("[mods] 26.2 key code "+code+" -> scancode "+c2+" for "+n+" (ctor)"))}catch(x){}const r=o(rt,[self,nm,ty,c2,...rest]);try{self&&(self.__e2KeyConv=!0)}catch(x){}return r}):null,void 0)&&__m++;if("function"==typeof webcraftLegacyScancode&&q._classExists(KH)&&q._resolveClassNoInit(KH))q.patchMethod(KH,"registerKeyMapping",KD,o=>o?__mk((rt,km)=>{try{const nm=__js(rt,rt.invokeVirtual(km,"getName","()Ljava/lang/String;",[])||"");if(__isOld(rt,nm)&&!(km&&km.__e2KeyConv)){km&&(km.__e2KeyConv=!0);const kb=rt.getStatic(TY,"KEYBOARD","L"+TY+";");for(const f of["key","defaultKey"]){const k=rt.getField(km,KM,f,KK);if(k&&rt.invokeVirtual(k,"getType","()L"+TY+";",[])===kb){const v=rt.invokeVirtual(k,"getValue","()I",[]),sc=webcraftLegacyScancode(v);sc!==v&&(rt.putField(km,KM,f,KK,rt.invokeVirtual(kb,"getOrCreate","(I)"+KK,[sc])),"undefined"!=typeof console&&console.info&&console.info("[mods] 26.2 key code "+v+" -> scancode "+sc+" for "+nm+" ("+f+")"))}}}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] legacy key code for a KeyMapping failed: "+x)}return o(rt,[km])}):null,void 0)&&__m++}catch(__k){"undefined"!=typeof console&&console.warn&&console.warn("[mods] KeyMapping legacy key port failed: "+__k)}if("function"==typeof q.registerNativeClass&&!q.__kiroAccessorWrap){const __rn=q.registerNativeClass;q.__kiroAccessorWrap=!0;q.registerNativeClass=function(nm,sp){try{const k=String(nm||"").replace(/\./g,"/");if(sp&&"object"==typeof sp)for(const mx of V.mixinsTargeting(k)){if(__dr.some(x=>x===mx||mx.endsWith("/"+x)||x.endsWith("/"+mx)))continue;const b=V.classBytes(mx),c=b?parseClass(b):null;if(!c||0==(512&c.accessFlags))continue;const ms=sp.methods||(sp.methods={});let any=!1;for(const md of c.methods||[]){const aa=__an(md,/mixin\/gen\/Accessor;?$/);if(!aa||0!=(8&md.accessFlags))continue;const ds=md.descriptor,ret=ds.slice(ds.indexOf(")")+1);let fnm=__val(aa),mm=/^(?:[\w]+\$)?(get|is|set)([A-Z].*)$/.exec(md.name);fnm=fnm||(mm?__low(mm[2]):null);if(!fnm)continue;const sl=sp.fields&&__ow.call(sp.fields,fnm)?fnm:"_"+fnm,key=md.name+ds;if(__ow.call(ms,key))continue;ms[key]="V"===ret?function(v){this[sl]=v}:function(){return this[sl]};any=!0}any&&(sp.interfaces=(sp.interfaces||[]).concat(sp.interfaces&&sp.interfaces.indexOf(mx)>=0?[]:[mx]),"undefined"!=typeof console&&console.info&&console.info("[mods] Mixin accessor "+mx+" added to JS-bridge class "+k))}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] bridge accessor for "+nm+" failed: "+x)}const __r=__rn.apply(this,arguments);try{__nat(String(nm||"").replace(/\./g,"/"))}catch(x){}return __r}}try{const ND=q.__bridgeCtx&&q.__bridgeCtx.nativeDefs,L=q._modLoader,seen=new Set;let nd=0;const inj=(k,sp)=>{try{if(!sp||"object"!=typeof sp)return;for(const mx of V.mixinsTargeting(k)){if(__dr.some(x=>x===mx||mx.endsWith("/"+x)||x.endsWith("/"+mx)))continue;const b=V.classBytes(mx),c=b?parseClass(b):null;if(!c||0==(512&c.accessFlags))continue;const ms=sp.methods||(sp.methods={});let any=!1;for(const md of c.methods||[]){const aa=__an(md,/mixin\/gen\/Accessor;?$/);if(!aa||0!=(8&md.accessFlags))continue;const ds=md.descriptor,ret=ds.slice(ds.indexOf(")")+1);let fnm=__val(aa),mm=/^(?:[\w]+\$)?(get|is|set)([A-Z].*)$/.exec(md.name);fnm=fnm||(mm?__low(mm[2]):null);if(!fnm)continue;const sl=sp.fields&&__ow.call(sp.fields,fnm)?fnm:"_"+fnm,key=md.name+ds;if(__ow.call(ms,key))continue;ms[key]="V"===ret?function(v){this[sl]=v}:function(){return this[sl]};any=!0}any&&((sp.interfaces||(sp.interfaces=[])).indexOf(mx)<0&&sp.interfaces.push(mx),"undefined"!=typeof console&&console.info&&console.info("[mods] Mixin accessor "+mx+" put into JS-bridge spec "+k))}}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] bridge spec accessor for "+k+" failed: "+x)}};if(ND&&L&&L.mods)for(const mod of L.mods){const js=mod&&mod.json;let cs=js&&js.mixins;if(!cs)continue;Array.isArray(cs)||(cs=[cs]);for(let cf of cs){cf=cf&&"object"==typeof cf?cf.config:cf;if(!cf||seen.has(cf))continue;seen.add(cf);let j=null;try{const by=q.getResourceBytes(cf);j=by?JSON.parse(new TextDecoder().decode(by).replace(/,\s*([\]}])/g,"$1")):null}catch(x){}if(!j)continue;const pk=String(j.package||"").replace(/\./g,"/");for(const nmx of[].concat(j.mixins||[],j.client||[])){const mx=(pk?pk+"/":"")+String(nmx).replace(/\./g,"/"),b=V.classBytes(mx),c=b?parseClass(b):null;if(!c||0==(512&c.accessFlags))continue;for(const an of c.annotations||[]){if(!an||"Lorg/spongepowered/asm/mixin/Mixin;"!==an.type&&"org/spongepowered/asm/mixin/Mixin"!==an.internalName||!an.values)continue;for(let tg of[].concat(an.values.value||[],an.values.targets||[])){tg=String(tg&&tg.className||tg||"").replace(/\./g,"/").replace(/^L|;$/g,"");if(!tg||q.getDefinedClass(tg)||__ow.call(ND,tg)||__ts.has(tg))continue;let cur;Object.defineProperty(ND,tg,{configurable:!0,enumerable:!0,get(){return cur},set(v){inj(tg,v);cur=v}});nd++}}}}}"undefined"!=typeof console&&console.info&&console.info("[mods] JS-bridge accessor slots watched: "+nd)}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] bridge slot pass failed: "+x)}try{const TT="com/mojang/blaze3d/pipeline/TextureTarget",GF="Lcom/mojang/renderpearl/api/GpuFormat;",OLD="(Ljava/lang/String;IIZ"+GF+")V",NEW="(Ljava/lang/String;II"+GF+GF+")V";if(q._classExists(TT)){const td=q._resolveClassNoInit(TT);if(td&&!(td.methods&&__ow.call(td.methods,"<init>"+OLD))&&!(td.methodDefs&&td.methodDefs["<init>"+OLD])){q.addMethod(TT,"<init>",OLD,__mk((rt,self,nm,w,h,dep,fmt)=>{rt.invokeSpecial(self,TT,"<init>",NEW,[nm,w,h,fmt,dep?rt.getStatic("com/mojang/renderpearl/api/GpuFormat","D32_FLOAT",GF):null])}),void 0)&&__m++}}}catch(__y){"undefined"!=typeof console&&console.warn&&console.warn("[mods] TextureTarget 26.2 constructor port failed: "+__y)}try{const __leg=[["com/mojang/blaze3d/platform/Window","getRefreshRate","()I",(rt,self)=>{const m=rt.invokeVirtual(self,"findBestMonitor","()Lcom/mojang/blaze3d/platform/Monitor;",[]),vm=m?rt.invokeVirtual(m,"currentMode","()Lcom/mojang/blaze3d/platform/VideoMode;",[]):null;return vm?0|Math.trunc(rt.invokeVirtual(vm,"getRefreshRate","()F",[])):0}],["net/minecraft/commands/CommandSourceStack","<init>","(Lnet/minecraft/commands/CommandSource;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/permissions/PermissionSet;Ljava/lang/String;Lnet/minecraft/network/chat/Component;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/entity/Entity;)V",(rt,self,src,pos,rot,lvl,perm,txt,disp,srv,ent)=>{const NP="net/minecraft/commands/CommandSourceStack$NamesProvider",np=rt.invokeStatic(NP,"constant","(Lnet/minecraft/network/chat/Component;)L"+NP+";",[disp]);rt.invokeSpecial(self,"net/minecraft/commands/CommandSourceStack","<init>","(Lnet/minecraft/commands/CommandSource;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec2;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/permissions/PermissionSet;L"+NP+";Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/world/entity/Entity;)V",[src,pos,rot,lvl,perm,np,srv,ent])}]];for(const[o,nn,ds]of[["shouldShowAdvancements","showAdvancements","()Z"],["getRemoved","removed","()Ljava/util/Set;"],["getProgress","progress","()Ljava/util/Map;"]])__leg.push(["net/minecraft/network/protocol/game/ClientboundUpdateAdvancementsPacket",o,ds,(rt,self)=>rt.invokeVirtual(self,nn,ds,[])]);for(const[c,o,nn,ds]of[["ClientboundLevelChunkWithLightPacket","getX","x","()I"],["ClientboundLevelChunkWithLightPacket","getZ","z","()I"],["ClientboundLevelChunkWithLightPacket","getLightData","lightData","()Lnet/minecraft/network/protocol/game/ClientboundLightUpdatePacketData;"],["ClientboundLevelChunkWithLightPacket","getChunkData","chunkData","()Lnet/minecraft/network/protocol/game/ClientboundLevelChunkPacketData;"],["ClientboundLevelParticlesPacket","getParticle","particle","()Lnet/minecraft/core/particles/ParticleOptions;"]])__leg.push(["net/minecraft/network/protocol/game/"+c,o,ds,(rt,self)=>rt.invokeVirtual(self,nn,ds,[])]);__leg.push(["com/mojang/blaze3d/platform/VideoMode","getRefreshRate","()I",(rt,self)=>0|Math.trunc(rt.invokeVirtual(self,"getRefreshRate","()F",[]))]);__leg.push(["com/mojang/renderpearl/frontend/FrontendGpuDevice","precompilePipeline","(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;",(rt,self,p)=>rt.invokeStatic("com/mojang/blaze3d/systems/RenderSystem","getCompiledPipelineNullable","(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;",[p])]);for(const[c,n,ds,f]of __leg){if(!q._classExists(c))continue;const cd=q._resolveClassNoInit(c);if(!cd||cd.methods&&__ow.call(cd.methods,n+ds)||cd.methodDefs&&cd.methodDefs[n+ds])continue;q.addMethod(c,n,ds,__mk(f),void 0)&&__m++}}catch(__z){"undefined"!=typeof console&&console.warn&&console.warn("[mods] 26.2 member ports failed: "+__z)}q._invalidateCaches&&q._invalidateCaches();"undefined"!=typeof console&&console.info&&console.info("[mods] Mixin accessor interfaces added to "+__n+" early-defined game class(es), "+__m+" accessor/invoker method(s): "+__ls.join(", ")+" | dust: targeted="+V.mixinsTargeting("net/minecraft/core/particles/DustParticleOptions").length+" native="+!!(q.nativeClasses&&q.nativeClasses.has("net/minecraft/core/particles/DustParticleOptions"))+" defined="+!!q.getDefinedClass("net/minecraft/core/particles/DustParticleOptions")+" bridgeCtx="+!!q.__bridgeCtx+" inDefs="+!!(q.__bridgeCtx&&q.__bridgeCtx.nativeDefs&&q.__bridgeCtx.nativeDefs["net/minecraft/core/particles/DustParticleOptions"])+" bridged="+__bn)}catch(__x){"undefined"!=typeof console&&console.warn&&console.warn("[mods] Mixin accessor interface pass failed: "+(__x&&__x.stack||__x))}})(mixins,rt);
+ engineFabricDormant(rt,rt._engine);
+ for(const d of mixins.dropped){
+ const m=byId.get(d.modId);

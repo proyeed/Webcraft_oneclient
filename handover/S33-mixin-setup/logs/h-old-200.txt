@@ -1,0 +1,201 @@
+tomeko/chatblock/plugins/MixinPlugin 6ca42029be55c2f0 a12d86aa6d2dbb35 936
+tomeko/chatblock/ChatBlock d5a087e182975091 cddbe60e7f1ad9bd 288
+tomeko/chatblock/chat/BlockReceivingMessages ffe487ae85026f5b 577fa7fff0f18681 432
+ERR tomeko/chatblock/chat/BlockSendingWords java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+tomeko/chatblock/commands/ChatBlockCommand fa3a579e10959068 499aa620bca734b5 504
+ERR tomeko/chatblock/config/ChatBlockConfig java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+tomeko/chatblock/config/ComposableSingletons$StringListKt be6a7cbfa07f96a8 1721b0deaa74b521 1368
+tomeko/chatblock/config/ModMenuIntegration 1df8ff92cf7f8ca3 3c7d76bd2aa20e31 324
+tomeko/chatblock/config/StringList 133728ee95456c63 d702e873e6c95c3d 252
+tomeko/chatblock/config/StringListVisualizer$visualize$1$1 fb8f4e0848ffce52 2d704a1b97c2f731 504
+tomeko/chatblock/config/StringListVisualizer$visualize$sortAlphabetically$$inlined$sortedBy$1 763a48e150c736ea 8c90bfc469bec301 180
+ERR tomeko/chatblock/config/StringListVisualizer java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+tomeko/chatblock/utils/Constants 8e4d70062eac4637 6655e0a625f47f5d 504
+ERR tomeko/chatblock/utils/Debug java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+com/blamejared/controlling/ControllingCommon 4f7149e73f4cb3b1 a438b2cac4c543f5 216
+com/blamejared/controlling/ControllingConstants c8965601b61f42c1 601451d886b72e61 972
+com/blamejared/controlling/api/DisplayMode a0f2fdd37278a382 12616bef78eec691 792
+com/blamejared/controlling/api/SortOrder 91a9a530bbad557 1ce703c50d97974d 1296
+com/blamejared/controlling/api/entries/ICategoryEntry c25f7e00ff5c011d ad7550970697f759 108
+com/blamejared/controlling/api/entries/IInputEntry b31115beb99b3302 de3503e3953ee2c5 108
+com/blamejared/controlling/api/entries/IKeyEntry 59065dd5169b3099 5b48fc2feb335159 396
+com/blamejared/controlling/api/event/ControllingEvents 65d987ced908b4b9 3805650ce5c2c6c1 1584
+com/blamejared/controlling/api/event/HasConflictingModifierEvent 9f496419992d5698 90c5252c6aaafe5d 468
+com/blamejared/controlling/api/event/IEventHandler 8e632918b8c40b06 de8a9c6cf6775161 108
+com/blamejared/controlling/api/event/IsKeyCodeModifierEvent e52e7ed78033bc51 16803a50f053dc89 360
+com/blamejared/controlling/api/event/KeyEntryListenersEvent b13b514e1dfde4c1 5810eb330ef8ecdd 504
+com/blamejared/controlling/api/event/KeyEntryMouseClickedEvent f83819e28c7fe6a6 cdb2e1450dd88551 612
+com/blamejared/controlling/api/event/KeyEntryMouseReleasedEvent 322a8ab4959614b5 efd56e34b152e661 504
+com/blamejared/controlling/api/event/KeyEntryRenderEvent 708f256bf1ebfea7 904d288bfd2a0321 1116
+com/blamejared/controlling/api/event/SetKeyEvent 86b3d58e15410a07 e7ff7f5469a7a901 576
+com/blamejared/controlling/api/event/SetToDefaultEvent a898368e5051811f ac17ae0f232f3729 468
+com/blamejared/controlling/api/events/IHasConflictingModifierEvent 11f7bc0ed06c8b54 2fe188a41e757639 144
+com/blamejared/controlling/api/events/IIsKeyCodeModifierEvent 163c4938615a63d 8c0c285149b85471 108
+com/blamejared/controlling/api/events/IKeyEntryListenersEvent bd497a922d0a6852 36b4d60e94eaad41 144
+com/blamejared/controlling/api/events/IKeyEntryMouseClickedEvent bac944fbb61a5590 90d253046cdf0bed 252
+com/blamejared/controlling/api/events/IKeyEntryMouseReleasedEvent 973a2f8d7868d3f9 b0b7f34a30e7d38d 216
+com/blamejared/controlling/api/events/IKeyEntryRenderEvent 7f4ac540126e5f42 1ab645607432239 360
+com/blamejared/controlling/api/events/ISetKeyEvent 42912a2472fd9810 f40756afa9177331 180
+com/blamejared/controlling/api/events/ISetToDefaultEvent 7fb6280db06dc051 1a9fdc05691e1ee9 144
+com/blamejared/controlling/client/CustomList be1b5e7da00eba55 4c294f9ad161c29d 396
+com/blamejared/controlling/client/DisplayableBoolean 875765dad066096 3dd8eb698eefde19 540
+com/blamejared/controlling/client/FreeKeysList$HeaderEntry 1dca52c993242c52 63f0d4783947895d 396
+com/blamejared/controlling/client/FreeKeysList$InputEntry 66e5608183b02542 d6abae31fe6c7a49 468
+com/blamejared/controlling/client/FreeKeysList d48745ca762ea7dd 7f25824ab3f54659 684
+com/blamejared/controlling/client/NewKeyBindsList$CategoryEntry f645ef8b40817c02 dd7212109daf73d9 576
+com/blamejared/controlling/client/NewKeyBindsList$KeyEntry e5c1e4abe5dc7fe4 807c7d81ca1024e1 1188
+com/blamejared/controlling/client/NewKeyBindsList 3f5f8181923a2813 df2169d76ca40851 576
+com/blamejared/controlling/client/NewKeyBindsScreen 21415adcab4b6865 734fc914578cf3e5 2448
+com/blamejared/controlling/mixin/AccessAbstractSelectionList 402bf2326b5c53c3 59573b8b5a915f21 108
+com/blamejared/controlling/mixin/AccessInputConstantsKey 74051a6dd2dfcccf 6e50f8e6ad9a0549 108
+com/blamejared/controlling/mixin/AccessKeyBindsScreen 6e2205563d465b95 a8f1a748bf1d1459 216
+com/blamejared/controlling/mixin/AccessKeyMapping ef05670d849c696b 7f7fee51e69d414d 108
+com/blamejared/controlling/mixin/AccessOptionsSubScreen ecfd7f3bbc9d7436 6b5047db2e5bb261 108
+com/blamejared/controlling/mixin/OpenGuiMixin 442a35a79e087f12 92dd73635c2217d 216
+com/blamejared/controlling/platform/FabricEventHandler b077bf30c7d465e1 3268adc4b7813315 288
+com/blamejared/controlling/platform/FabricHelper eeead82da3ab3531 7f34fbd07d1d4339 144
+com/blamejared/controlling/platform/FabricPlatformHelper b65c2a45938a70c2 11c24ab48444b021 288
+com/blamejared/controlling/platform/IEventHelper 69e750ae0f0e4632 b14da7f730f6b365 216
+com/blamejared/controlling/platform/IPlatformHelper 47ace4cfbfba52d 91cc52611c80f401 324
+com/blamejared/controlling/platform/Services 65fd09d85df0d56e 6c2d24c489f23a91 360
+org/polyfrost/crashpatch/hooks/CrashReportHook cfcb91bb45ae04bc a794cf1c0b8fbaed 144
+org/polyfrost/crashpatch/mixin/Mixin_AccessDisconnectReason f198a046310e6f52 ba9b4bb4978a3bed 108
+org/polyfrost/crashpatch/mixin/Mixin_CrashInitGui 9170ea39b3fd9760 ed56c7981eb1c155 144
+org/polyfrost/crashpatch/mixin/Mixin_CrashPatchInitUI 7bf928e9c950e252 5dc52ab3a4be5c59 144
+org/polyfrost/crashpatch/mixin/Mixin_DebugRequestedCrash b8d541d38bcd0079 202b583a6c5f2c51 144
+org/polyfrost/crashpatch/mixin/Mixin_EntryPointErrorForceCrashPatchUI 4f2a7f251f04f899 c4f44acafcd0ac49 216
+org/polyfrost/crashpatch/mixin/Mixin_IdentifySuspiciousMod f987929b995bb873 2ee03086f5cb405d 396
+org/polyfrost/crashpatch/mixin/Mixin_InGameCatcherForceCrashPatchUI b70e512cb23de349 b9e29a1cbabd8b09 252
+org/polyfrost/crashpatch/mixin/Mixin_InGameCatcherKeepWorld c1b30755382af0ff e97314ac158713e1 468
+org/polyfrost/crashpatch/mixin/Mixin_LogCrashWhenScreenSkipped 2582fa0bbdd5e40a 18e65bc487bd5f5 144
+org/polyfrost/crashpatch/mixin/Mixin_ModLoaders_Debug 63f10c5c2addfac0 4614b65ffcffdda5 180
+org/polyfrost/crashpatch/mixin/Mixin_OverrideDisconnectedScreen 851d42518d74acc8 70fea7c8bd851139 144
+org/polyfrost/crashpatch/mixin/Mixin_PreInitializeCrashPatch 8b113be88dae0a69 c03fa2f4673dc2a5 144
+org/polyfrost/crashpatch/mixin/Mixin_RelayWorkerThreadCrash 97e508d9474dc26 7271638f4a2dd521 144
+org/polyfrost/crashpatch/mixin/Mixin_WarnIfConnectionStuck 1bb0100c4c3dd191 8b4289cd07a2e7a9 252
+org/polyfrost/crashpatch/CrashPatchConstants e512b00776f90e4b 85e70bed0632d51 720
+org/polyfrost/crashpatch/CrashPatchEntrypoint 953c26c65b058eb0 4c25ca7cfd017225 288
+org/polyfrost/crashpatch/client/CrashPatchClient 55980bda1dd2b70a 5c58e9c35c834119 684
+org/polyfrost/crashpatch/client/CrashPatchConfig$UploadMethod 8f7514f02cf9f0f6 9c506bb6caf163f5 684
+ERR org/polyfrost/crashpatch/client/CrashPatchConfig java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/LogUploader$WhenMappings 155577dfdec9a352 c25e8acfcef3a2bd 180
+ERR org/polyfrost/crashpatch/client/LogUploader java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/CrashScan$Solution java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/CrashScan java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/CrashScanner java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/LogScanner$Listener java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/LogScanner$SuppressedError java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/LogScanner java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/ScanPlaceholder java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/cache/CacheResult$Failure java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/crashes/cache/CacheResult$Success java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/cache/CacheResult 707d66a53d35a9ea 4aaa0c9a776c7899 72
+org/polyfrost/crashpatch/client/crashes/cache/CrashDataCache f5a6734e51a58365 53d7473726cb8acd 648
+org/polyfrost/crashpatch/client/crashes/data/CrashCause$Companion$CODEC$1$1 b969135ced63a58c 9dc4cf72946d4cfd 252
+org/polyfrost/crashpatch/client/crashes/data/CrashCause$Companion$CODEC$1$2 9b69dcc752b0f5ff 4e5a6af5564f4cdd 252
+org/polyfrost/crashpatch/client/crashes/data/CrashCause$Companion 3e82fea322b24136 20aea219516ddefd 144
+org/polyfrost/crashpatch/client/crashes/data/CrashCause$WhenMappings 46cc0f0950bf577f 2d310ddbb18565d5 180
+ERR org/polyfrost/crashpatch/client/crashes/data/CrashCause java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/data/CrashData$Companion$CODEC$1$1 2f89c33ca22913d2 3808cc39cc6f1f1d 252
+org/polyfrost/crashpatch/client/crashes/data/CrashData$Companion$CODEC$1$2 fb93a3190953e01 b209ce0e9046c99d 252
+org/polyfrost/crashpatch/client/crashes/data/CrashData$Companion 649aa44a35e8552c 84130b0809d8eee1 144
+ERR org/polyfrost/crashpatch/client/crashes/data/CrashData java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/data/CrashFix$Companion$CODEC$1$3 5b0e8d700829f844 db80d157afde6fd 252
+org/polyfrost/crashpatch/client/crashes/data/CrashFix$Companion$CODEC$1$4 9db672870770cd33 48d461ba8b323a5 252
+org/polyfrost/crashpatch/client/crashes/data/CrashFix$Companion$CODEC$1$5 d52080a566fc8b5a 7b8b391a8361b145 252
+org/polyfrost/crashpatch/client/crashes/data/CrashFix$Companion 6bde25386ccd113c db9a20fb3f526785 144
+ERR org/polyfrost/crashpatch/client/crashes/data/CrashFix java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/data/FixType$Companion$CODEC$1$1 79d836dc01ca7050 e74ab645734c2a25 252
+org/polyfrost/crashpatch/client/crashes/data/FixType$Companion$CODEC$1$2 6b44c998607cf903 13863192338fb84d 252
+org/polyfrost/crashpatch/client/crashes/data/FixType$Companion$CODEC$1$3 548c6568de99036a 34e59bb1083f0265 252
+org/polyfrost/crashpatch/client/crashes/data/FixType$Companion f18e61bfecc7e26 59029bd6f1c2a9e1 144
+ERR org/polyfrost/crashpatch/client/crashes/data/FixType java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/data/MatchMethod$Companion$CODEC$1 ebf958db07967de2 7d1f63f3de3f9c9 216
+org/polyfrost/crashpatch/client/crashes/data/MatchMethod$Companion$CODEC$2 8d28119b205d1e7d 3bfa0fd58cfbbd9d 252
+ERR org/polyfrost/crashpatch/client/crashes/data/MatchMethod$Companion java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+org/polyfrost/crashpatch/client/crashes/data/MatchMethod 4f71c5d5e4c962c6 139d9ac27fbf96c1 864
+org/polyfrost/crashpatch/client/gui/ComposableSingletons$CrashUIKt 406103bb749c204e 1b7958be5c611d41 360
+org/polyfrost/crashpatch/client/gui/CrashUI$Companion 1a1818dd9a98a36e da9feaa629ec1ec9 360
+org/polyfrost/crashpatch/client/gui/CrashUI$GuiType 12f9c0b3e5bf5c7 b395ce9ad77e85ed 756
+ERR org/polyfrost/crashpatch/client/gui/CrashUI java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/client/utils/DisconnectedScreenHook java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/identifier/ModIdentifier java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/identifier/ModMetadata java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+ERR org/polyfrost/crashpatch/plugin/MixinPlugin java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+gs/mclo/api/package-info b14cca0dd6f297f4 1652d09361cbd319 72
+gs/mclo/api/reader/package-info f89171565abde211 bcc673bc3a23e31 72
+gs/mclo/api/reader/FileLogReader c32d1ab537f8a705 7a9acd23b0482c9 324
+gs/mclo/api/reader/LogReader 2f0d4c5ca1844ad bb9eafc01054f545 252
+gs/mclo/api/reader/StringLogReader bf5e72528a14097f 247dd8378f15db1 216
+gs/mclo/api/APIException d5a114729bb1d8b b478b7f63d2ebda5 216
+ERR gs/mclo/api/Log java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+gs/mclo/api/Instance 6d3d2bf57d3f7d18 276066479ade3589 576
+gs/mclo/api/internal/JsonBodyHandler aaa172b14538e8cc b259c03b1ced11a1 432
+gs/mclo/api/internal/package-info 402c4c6572c5b15 4e7ed738de761c61 72
+ERR gs/mclo/api/internal/RequestBuilder java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+gs/mclo/api/internal/CustomBodyPublishers c2ff0ab5d1716634 442da96f4476f9a5 144
+gs/mclo/api/internal/request/package-info c002527742836fd7 4899f5388fdc5211 72
+ERR gs/mclo/api/internal/request/UploadLogRequestBody java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 0
+ERR gs/mclo/api/internal/LimitedReader java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 0
+gs/mclo/api/internal/gson/FilterTypeAdapter d30274dfff510339 bbcae082f802f939 396
+gs/mclo/api/internal/gson/package-info 5935573bed5ccb00 818976121b68d039 72
+gs/mclo/api/internal/gson/FilterTypeAdapterFactory e1122a7ff22ebfbe b8aabcda9dc0a95d 180
+gs/mclo/api/internal/gson/InstantTypeAdapter 2530b4089b46d0e1 627b8d40e0f57445 252
+gs/mclo/api/internal/Initializable ab5f00dc839fa42c 69a327e934f13609 108
+gs/mclo/api/internal/filter/RegexPattern 31c169847dfba5aa c7c649f38b3dd899 288
+gs/mclo/api/internal/filter/LimitLinesFilter 3743f063aae28438 ad40347f23fa4621 324
+gs/mclo/api/internal/filter/ReplacingRegexPattern 87a611acf82bab43 2609ba09eb80735 216
+gs/mclo/api/internal/filter/FilterList 8a92242aeddfe593 358cd3e802867239 360
+gs/mclo/api/internal/filter/LimitBytesFilter bd4b64981971d230 66c03abd23eb8f35 324
+gs/mclo/api/internal/filter/RegexFilter 942bf0c23611c4f 75935a094bce07b1 360
+gs/mclo/api/internal/filter/Filter 8da36f73edb6a36a 51047edb70ce16d9 144
+gs/mclo/api/internal/filter/TrimFilter e45fe1a11d8f3a04 b3a271fd05be8cd1 216
+gs/mclo/api/data/package-info 953497d7ffbf48ba 3d85ba04bc0d9801 72
+ERR gs/mclo/api/data/Metadata java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 0
+gs/mclo/api/data/LogField c5e07acb26dbae0f 5975d2ca872f1ee1 612
+gs/mclo/api/response/package-info be3b9d9ccbe880b 7c65aeec353c6ae1 72
+ERR gs/mclo/api/response/CommonLogResponse java.lang.UnsupportedOperationException: This feature requires ASM5
+ERR gs/mclo/api/response/GetLogResponse java.lang.UnsupportedOperationException: This feature requires ASM5
+gs/mclo/api/response/entry/package-info dd08cb62a0b3d590 7c90e3b618bad169 72
+gs/mclo/api/response/entry/Line e611aa6b3576a819 5ecc4c0450ab2e1 324
+gs/mclo/api/response/entry/Level e21261c21826ee82 129e0b00d6f6f79 1116
+ERR gs/mclo/api/response/entry/Entry java.lang.UnsupportedOperationException: This feature requires ASM5
+gs/mclo/api/response/Limits cec2f16a4f3ba302 37da09c9a3a44c69 576
+gs/mclo/api/response/insights/package-info 4e72f0db7abac940 63bea2f3d0d35829 72
+gs/mclo/api/response/insights/Information a56ae9b9a0b97603 5dd7b37bb0dba619 324
+gs/mclo/api/response/insights/Solution 73611c4643e14649 82544d397b16cf29 216
+gs/mclo/api/response/insights/Problem cd5a77a14932e65d 92292e1432e6b0c1 216
+gs/mclo/api/response/insights/Analysis e7526d099e855b60 5ad04141ab57c0c1 324
+gs/mclo/api/response/insights/Insight 52d1718d6552ce2b d494e16d61e1ebb9 432
+gs/mclo/api/response/UploadLogResponse 3db8085794857767 aa13b566e9eae745 252
+gs/mclo/api/response/InsightsResponse 1ea1d32074780d01 8cefd9a91cd17065 648
+gs/mclo/api/response/log/package-info 12d888bd33d84e14 224a5cab71a7e1c9 72
+ERR gs/mclo/api/response/log/LogContent java.lang.UnsupportedOperationException: This feature requires ASM5
+ERR gs/mclo/api/MclogsClient java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 0
+com/redlimerl/detailab/DetailArmorBar aced0b31d4c75796 dfeb088d7a3cdda9 1188
+com/redlimerl/detailab/api/ArmorBarBuilder 2bbbf9da86dd0cae 814e244a540ea099 360
+com/redlimerl/detailab/api/DetailArmorBarAPI 8f16008b026c045c 946c58112e341fa1 576
+com/redlimerl/detailab/api/ItemBarBuilder 4c85ee1e3d3a676c 2da1c319bc2ccc7d 360
+com/redlimerl/detailab/api/render/ArmorBarRenderManager 2b5ac0a12359f6c1 352636a5e09dda71 1224
+com/redlimerl/detailab/api/render/BarRenderManager$Texture 9d509a0fec89b798 b8ae2bc8a415fe11 792
+com/redlimerl/detailab/api/render/BarRenderManager 426380627759ac5f 14ed666f7765f4d9 288
+com/redlimerl/detailab/api/render/CustomArmorBar 62e9b8423004abda cf99f3f27457d1e5 504
+com/redlimerl/detailab/api/render/ItemBarRenderManager 5f627e60a68ed738 81a98f28ad9ead3d 1044
+com/redlimerl/detailab/api/render/TextureOffset 847db3c51a493c3c abeb56bc7b7b4501 432
+com/redlimerl/detailab/compat/ModCompatibility 6e9515df01ccb925 3db1160980bbe181 468
+com/redlimerl/detailab/config/ConfigEnumType$Animation e65c9512b878a252 504c127af5c11e45 468
+com/redlimerl/detailab/config/ConfigEnumType$DurabilityThreshold b5d8a4be6465aba0 be305a594cf470cd 864
+com/redlimerl/detailab/config/ConfigEnumType$EffectSpeed 10464945cafd8f22 3dc959a35d7dcbfd 684
+com/redlimerl/detailab/config/ConfigEnumType$HudPosition 5021e089caedf344 b814148437478c25 612
+com/redlimerl/detailab/config/ConfigEnumType$ProtectionEffect 91a36b1bfe1ba5b9 8617db0ff657e355 612
+com/redlimerl/detailab/config/ConfigEnumType$UniformColor 7a64be8809b7d84f 2d6d36b76f86b079 1008
+com/redlimerl/detailab/config/ConfigEnumType 7fddde02e2f750f c06cceffdd52cb3d 108
+com/redlimerl/detailab/config/DetailArmorBarConfig$Options 4269fafacbb32fd e872442a1ac9e261 3888
+com/redlimerl/detailab/config/DetailArmorBarConfig ed79ac58ab37f672 199cd8cf38964921 468
+com/redlimerl/detailab/config/ModMenuConfigImpl e00c35804fd2674f fbf05467646af545 180
+com/redlimerl/detailab/data/ArmorBarCodecs 8efef844cc8d1cdb 27272a440ac7c795 612
+com/redlimerl/detailab/data/ArmorBarLoader 83e8c670cecc161e e0bf097d46cbb3cd 1512
+com/redlimerl/detailab/events/DamageEventHandler 207675777fa23672 30d973c838ebe1d 324
+com/redlimerl/detailab/events/DurabilityNotificationHandler$1 7388255ba621ff51 aea4c998df8908c9 180
+com/redlimerl/detailab/events/DurabilityNotificationHandler$VisualWarning 7258301bdd93088d f66bfc67bd39c369 432
+total replace calls 69444

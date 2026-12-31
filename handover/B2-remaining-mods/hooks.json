@@ -1,0 +1,8 @@
+[
+ {
+  "name": "H1-mixin-interfaces-on-defined-classes",
+  "file": "js_translator.js (p-jvm js_all member)",
+  "anchor": "for(let e=0;e<M.length;e++){var o=M[e];if(o&&o.fabricAccessorOnly){",
+  "replacement": "try{for(const[__mn,__p]of T){if(!__p||!cu(__p.annotations))continue;let __t=[];for(const __a of __p.annotations){if(__a&&\"org/spongepowered/asm/mixin/Mixin\"===__a.internalName&&__a.values){let __v=__a.values.value,__vs=cu(__v)?__v:__v?[__v]:[];for(let __x of __vs){__x=__x&&\"object\"==typeof __x&&__x.className?String(__x.className):\"string\"==typeof __x?__x.replace(/\\./g,\"/\"):\"\";__x&&__t.push(76===__x.charCodeAt(0)&&__x.endsWith(\";\")?__x.slice(1,-1):__x)}let __g=__a.values.targets,__gs=cu(__g)?__g:\"string\"==typeof __g?[__g]:[];for(let __x of __gs){__x=String(__x||\"\").replace(/\\./g,\"/\");__x&&__t.push(__x)}}}if(!__t.length)continue;let __own=String(__p.name||__mn||\"\").replace(/\\./g,\"/\"),__if=0!=(512&(__p.accessFlags|0))?[__own]:cu(__p.interfaces)?__p.interfaces.slice():[];for(const __tt of __t){let __r=y.resolveClassName(__tt);if((y.nativeClasses.has(__r)||y.definedClasses.has(__r))&&!Uc(__r,y))for(const __i of __if)__i&&y.addInterface(__r,String(__i),A)}}}catch(__x){\"undefined\"!=typeof console&&console.warn&&console.warn(\"[mods] mixin interface pass failed: \"+__x)}for(let e=0;e<M.length;e++){var o=M[e];if(o&&o.fabricAccessorOnly){"
+ }
+]

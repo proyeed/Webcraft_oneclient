@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S19-520-fskind-modjar-zero",
+  "target": "jvm:js_translator.js",
+  "anchor": "let ya={kind(e){return j.x_fsKind(e)},read(e){",
+  "replacement": "let __s19={n:0,off:0,said:0},ya={kind(e){if(!__s19.off&&\"string\"==typeof e&&e.startsWith(\"/_modjar\")&&(8===e.length||47===e.charCodeAt(8))){if(__s19.n<64){__s19.n++;var z=j.x_fsKind(e);if(0!==z){__s19.off=1;console.warn(\"[S19] engine answered \"+z+\" for \"+e+\"; the JS answer for /_modjar paths is off\")}return z}__s19.said||(__s19.said=1,console.info(\"[S19] x_fsKind: /_modjar paths answered 0 in JS, the engine's own rule (FileExports.clean refuses ModJarFs paths); first 64 checked against the engine\"));return 0}return j.x_fsKind(e)},read(e){"
+ }
+]

@@ -1,0 +1,16 @@
+OK       base/mixin/access/IChunkNoiseSamplerDensityInterpolator net/minecraft/world/level/levelgen/densityfunction/op/InterpolatedFunction$Sampler [port] | 
+OK       base/mixin/access/IDensityFunctionTypesEndIslands net/minecraft/world/level/levelgen/densityfunction/generator/EndIslandFunction$Sampler | 
+OK       base/mixin/access/IPerlinNoiseSampler net/minecraft/world/level/levelgen/synth/GradientNoise | 
+OK       opts/dfc/mixin/MixinChunkNoiseSampler net/minecraft/world/level/levelgen/NoiseChunk [port] | 
+OK       opts/dfc/mixin/MixinChunkNoiseSampler1 net/minecraft/world/level/levelgen/densityfunction/DensityVolume | 
+OK       opts/dfc/mixin/MixinChunkNoiseSamplerCache2D net/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler$PreparedCache | 
+OK       opts/dfc/mixin/MixinChunkNoiseSamplerCacheOnce net/minecraft/world/level/levelgen/densityfunction/SamplerContext [port] | 
+OK       opts/dfc/mixin/MixinChunkNoiseSamplerCellCache net/minecraft/world/level/levelgen/densityfunction/CachingDensitySampler | 
+OK       opts/dfc/mixin/MixinChunkNoiseSamplerDensityInterpolator net/minecraft/world/level/levelgen/densityfunction/op/InterpolatedFunction$Sampler [port] | 
+OK       opts/dfc/mixin/MixinChunkNoiseSamplerFlatCache net/minecraft/world/level/levelgen/densityfunction/SamplerContext$CacheCell [port] | 
+OK       opts/dfc/mixin/MixinDFTBinaryOperation net/minecraft/world/level/levelgen/densityfunction/op/BinaryFunction$AddSampler [port] | 
+OK       opts/dfc/mixin/MixinDFTWrapping net/minecraft/world/level/levelgen/densityfunction/op/CacheFunction | 
+OK       opts/dfc/mixin/MixinDensityFunctionVisitorWrapper net/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler$1 | 
+OK       opts/dfc/mixin/equality/MixinDFTEndIslands net/minecraft/world/level/levelgen/densityfunction/generator/EndIslandFunction$Sampler | 
+OK       opts/dfc/mixin/equality/MixinDensityFunctionNoise net/minecraft/world/level/levelgen/densityfunction/generator/NoiseFunction$Sampler [port] | 
+OK       opts/dfc/mixin/equality/MixinPerlinNoiseSampler net/minecraft/world/level/levelgen/synth/PerlinNoise [port] | 

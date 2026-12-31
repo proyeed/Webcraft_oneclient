@@ -1,0 +1,423 @@
+﻿Compiled from "ComposeSupport.kt"
+public final class org.polyfrost.compose.minecraft.screen.ComposeSupport {
+  public static final org.polyfrost.compose.minecraft.screen.ComposeSupport INSTANCE;
+
+  private static final org.apache.logging.log4j.Logger LOG;
+
+  private static final java.util.List<java.lang.String> disableProperties;
+
+  private static volatile org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure recordedFailure;
+
+  private static final kotlin.Lazy probed$delegate;
+
+  public static final int $stable;
+
+  private org.polyfrost.compose.minecraft.screen.ComposeSupport();
+    Code:
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  private final org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure getProbed();
+    Code:
+         0: getstatic     #16                 // Field probed$delegate:Lkotlin/Lazy;
+         3: astore_1
+         4: aload_1
+         5: invokeinterface #22,  1           // InterfaceMethod kotlin/Lazy.getValue:()Ljava/lang/Object;
+        10: checkcast     #24                 // class org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure
+        13: areturn
+
+  public final java.lang.String unavailableReason(org.polyfrost.compose.host.HostMessages);
+    Code:
+         0: aload_1
+         1: ldc           #31                 // String messages
+         3: invokestatic  #37                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: getstatic     #41                 // Field recordedFailure:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+         9: dup
+        10: ifnonnull     18
+        13: pop
+        14: aload_0
+        15: invokespecial #43                 // Method getProbed:()Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        18: dup
+        19: ifnull        38
+        22: astore_2
+        23: iconst_0
+        24: istore_3
+        25: getstatic     #46                 // Field INSTANCE:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;
+        28: aload_2
+        29: aload_1
+        30: invokespecial #50                 // Method describe:(Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;Lorg/polyfrost/compose/host/HostMessages;)Ljava/lang/String;
+        33: nop
+        34: dup
+        35: ifnonnull     46
+        38: pop
+        39: getstatic     #55                 // Field org/polyfrost/compose/minecraft/render/gl/GlHost.INSTANCE:Lorg/polyfrost/compose/minecraft/render/gl/GlHost;
+        42: aload_1
+        43: invokevirtual #57                 // Method org/polyfrost/compose/minecraft/render/gl/GlHost.unavailableReason:(Lorg/polyfrost/compose/host/HostMessages;)Ljava/lang/String;
+        46: areturn
+
+  public static java.lang.String unavailableReason$default(org.polyfrost.compose.minecraft.screen.ComposeSupport, org.polyfrost.compose.host.HostMessages, int, java.lang.Object);
+    Code:
+         0: iload_2
+         1: iconst_1
+         2: iand
+         3: ifeq          13
+         6: getstatic     #70                 // Field org/polyfrost/compose/host/HostMessages$Default.INSTANCE:Lorg/polyfrost/compose/host/HostMessages$Default;
+         9: checkcast     #72                 // class org/polyfrost/compose/host/HostMessages
+        12: astore_1
+        13: aload_0
+        14: aload_1
+        15: invokevirtual #73                 // Method unavailableReason:(Lorg/polyfrost/compose/host/HostMessages;)Ljava/lang/String;
+        18: areturn
+
+  public final boolean isAvailable();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: iconst_1
+         3: aconst_null
+         4: invokestatic  #77                 // Method unavailableReason$default:(Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;Lorg/polyfrost/compose/host/HostMessages;ILjava/lang/Object;)Ljava/lang/String;
+         7: ifnonnull     14
+        10: iconst_1
+        11: goto          15
+        14: iconst_0
+        15: ireturn
+
+  public final void recordSceneFailure(java.lang.Throwable);
+    Code:
+         0: aload_1
+         1: ldc           #81                 // String error
+         3: invokestatic  #37                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: getstatic     #41                 // Field recordedFailure:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+         9: ifnull        13
+        12: return
+        13: aload_0
+        14: aload_1
+        15: invokespecial #85                 // Method classify:(Ljava/lang/Throwable;)Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        18: astore_2
+        19: aload_2
+        20: ifnonnull     35
+        23: getstatic     #89                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        26: ldc           #91                 // String Compose scene creation failed; will retry on the next open.
+        28: aload_1
+        29: invokeinterface #96,  3           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        34: return
+        35: aload_2
+        36: putstatic     #41                 // Field recordedFailure:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        39: getstatic     #89                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        42: ldc           #98                 // String Compose is unavailable on this system; the UI has been disabled.
+        44: aload_1
+        45: invokeinterface #96,  3           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        50: return
+
+  private final java.lang.String describe(org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure, org.polyfrost.compose.host.HostMessages);
+    Code:
+         0: aload_1
+         1: getstatic     #106                // Field org/polyfrost/compose/minecraft/screen/ComposeSupport$WhenMappings.$EnumSwitchMapping$0:[I
+         4: swap
+         5: invokevirtual #110                // Method org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure.ordinal:()I
+         8: iaload
+         9: tableswitch   { // 1 to 2
+
+                       1: 32
+
+                       2: 65
+                 default: 74
+            }
+        32: aload_2
+        33: aload_2
+        34: aload_0
+        35: invokespecial #114                // Method setDisableProperty:()Ljava/lang/String;
+        38: dup
+        39: ifnonnull     52
+        42: pop
+        43: getstatic     #118                // Field disableProperties:Ljava/util/List;
+        46: invokestatic  #124                // Method kotlin/collections/CollectionsKt.first:(Ljava/util/List;)Ljava/lang/Object;
+        49: checkcast     #63                 // class java/lang/String
+        52: invokeinterface #128,  2          // InterfaceMethod org/polyfrost/compose/host/HostMessages.disabledByFlag:(Ljava/lang/String;)Ljava/lang/String;
+        57: invokeinterface #131,  2          // InterfaceMethod org/polyfrost/compose/host/HostMessages.unavailable:(Ljava/lang/String;)Ljava/lang/String;
+        62: goto          82
+        65: aload_2
+        66: invokeinterface #134,  1          // InterfaceMethod org/polyfrost/compose/host/HostMessages.getAwtMissing:()Ljava/lang/String;
+        71: goto          82
+        74: new           #136                // class kotlin/NoWhenBranchMatchedException
+        77: dup
+        78: invokespecial #137                // Method kotlin/NoWhenBranchMatchedException."<init>":()V
+        81: athrow
+        82: areturn
+
+  private final org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure classify(java.lang.Throwable);
+    Code:
+         0: aload_1
+         1: astore_2
+         2: new           #140                // class java/util/IdentityHashMap
+         5: dup
+         6: invokespecial #141                // Method java/util/IdentityHashMap."<init>":()V
+         9: checkcast     #143                // class java/util/Map
+        12: invokestatic  #149                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+        15: astore_3
+        16: aload_2
+        17: ifnull        50
+        20: aload_3
+        21: aload_2
+        22: invokeinterface #155,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        27: ifeq          50
+        30: aload_0
+        31: aload_2
+        32: invokespecial #159                // Method isAwtFailure:(Ljava/lang/Throwable;)Z
+        35: ifeq          42
+        38: getstatic     #162                // Field org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure.AwtMissing:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        41: areturn
+        42: aload_2
+        43: invokevirtual #168                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        46: astore_2
+        47: goto          16
+        50: aconst_null
+        51: areturn
+
+  private final boolean isAwtFailure(java.lang.Throwable);
+    Code:
+         0: aload_1
+         1: invokevirtual #175                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+         4: invokevirtual #180                // Method java/lang/Class.getName:()Ljava/lang/String;
+         7: astore_2
+         8: aload_2
+         9: ldc           #182                // String java.awt.AWTError
+        11: invokestatic  #186                // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        14: ifne          26
+        17: aload_2
+        18: ldc           #188                // String java.awt.HeadlessException
+        20: invokestatic  #186                // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        23: ifeq          28
+        26: iconst_1
+        27: ireturn
+        28: aload_1
+        29: instanceof    #190                // class java/lang/LinkageError
+        32: ifne          37
+        35: iconst_0
+        36: ireturn
+        37: aload_1
+        38: invokevirtual #193                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+        41: dup
+        42: ifnonnull     48
+        45: pop
+        46: ldc           #195                // String
+        48: astore_3
+        49: aload_3
+        50: checkcast     #197                // class java/lang/CharSequence
+        53: ldc           #199                // String java.awt
+        55: checkcast     #197                // class java/lang/CharSequence
+        58: iconst_0
+        59: iconst_2
+        60: aconst_null
+        61: invokestatic  #205                // Method kotlin/text/StringsKt.contains$default:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+        64: ifne          121
+        67: aload_3
+        68: checkcast     #197                // class java/lang/CharSequence
+        71: ldc           #207                // String java/awt
+        73: checkcast     #197                // class java/lang/CharSequence
+        76: iconst_0
+        77: iconst_2
+        78: aconst_null
+        79: invokestatic  #205                // Method kotlin/text/StringsKt.contains$default:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+        82: ifne          121
+        85: aload_3
+        86: checkcast     #197                // class java/lang/CharSequence
+        89: ldc           #209                // String Toolkit
+        91: checkcast     #197                // class java/lang/CharSequence
+        94: iconst_0
+        95: iconst_2
+        96: aconst_null
+        97: invokestatic  #205                // Method kotlin/text/StringsKt.contains$default:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+       100: ifne          121
+       103: aload_3
+       104: checkcast     #197                // class java/lang/CharSequence
+       107: ldc           #211                // String libawt
+       109: checkcast     #197                // class java/lang/CharSequence
+       112: iconst_0
+       113: iconst_2
+       114: aconst_null
+       115: invokestatic  #205                // Method kotlin/text/StringsKt.contains$default:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+       118: ifeq          125
+       121: iconst_1
+       122: goto          126
+       125: iconst_0
+       126: ireturn
+
+  private final java.lang.String getOsLabel();
+    Code:
+         0: ldc           #217                // String os.name
+         2: ldc           #219                // String ?
+         4: invokestatic  #225                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+         7: ldc           #227                // String os.arch
+         9: ldc           #219                // String ?
+        11: invokestatic  #225                // Method java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        14: invokedynamic #238,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        19: areturn
+
+  private final java.lang.String setDisableProperty();
+    Code:
+         0: getstatic     #118                // Field disableProperties:Ljava/util/List;
+         3: checkcast     #240                // class java/lang/Iterable
+         6: astore_1
+         7: iconst_0
+         8: istore_2
+         9: aload_1
+        10: invokeinterface #244,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        15: astore_3
+        16: aload_3
+        17: invokeinterface #249,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        22: ifeq          64
+        25: aload_3
+        26: invokeinterface #252,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        31: astore        4
+        33: aload         4
+        35: checkcast     #63                 // class java/lang/String
+        38: astore        5
+        40: iconst_0
+        41: istore        6
+        43: aload         5
+        45: invokestatic  #254                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        48: ifnull        55
+        51: iconst_1
+        52: goto          56
+        55: iconst_0
+        56: ifeq          16
+        59: aload         4
+        61: goto          65
+        64: aconst_null
+        65: checkcast     #63                 // class java/lang/String
+        68: areturn
+
+  private final org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure probe();
+    Code:
+         0: aload_0
+         1: invokespecial #114                // Method setDisableProperty:()Ljava/lang/String;
+         4: ifnull        11
+         7: getstatic     #264                // Field org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure.Disabled:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        10: areturn
+        11: aload_0
+        12: ldc_w         #266                // String java.awt.Toolkit
+        15: invokespecial #270                // Method classExists:(Ljava/lang/String;)Z
+        18: ifne          40
+        21: getstatic     #89                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        24: ldc_w         #272                // String AWT is missing from this Java runtime on {}; the UI has been disabled.
+        27: aload_0
+        28: invokespecial #274                // Method getOsLabel:()Ljava/lang/String;
+        31: invokeinterface #277,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+        36: getstatic     #162                // Field org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure.AwtMissing:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        39: areturn
+        40: aload_0
+        41: invokespecial #280                // Method awtInitFailure:()Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        44: areturn
+
+  private final org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure awtInitFailure();
+    Code:
+         0: nop
+         1: ldc_w         #282                // String java.awt.event.KeyEvent
+         4: iconst_1
+         5: ldc           #2                  // class org/polyfrost/compose/minecraft/screen/ComposeSupport
+         7: invokevirtual #286                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        10: invokestatic  #290                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        13: pop
+        14: ldc_w         #292                // String androidx.compose.ui.input.pointer.PointerIcon
+        17: iconst_1
+        18: ldc           #2                  // class org/polyfrost/compose/minecraft/screen/ComposeSupport
+        20: invokevirtual #286                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        23: invokestatic  #290                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        26: pop
+        27: aconst_null
+        28: astore_1
+        29: goto          53
+        32: astore_2
+        33: getstatic     #89                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        36: ldc_w         #294                // String AWT failed to initialize on {}; the UI has been disabled.
+        39: aload_0
+        40: invokespecial #274                // Method getOsLabel:()Ljava/lang/String;
+        43: aload_2
+        44: invokeinterface #297,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        49: getstatic     #162                // Field org/polyfrost/compose/minecraft/screen/ComposeSupport$Failure.AwtMissing:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+        52: astore_1
+        53: aload_1
+        54: areturn
+      Exception table:
+         from    to  target type
+             0    29    32   Class java/lang/Throwable
+
+  private final boolean classExists(java.lang.String);
+    Code:
+         0: aload_0
+         1: astore_2
+         2: nop
+         3: getstatic     #304                // Field kotlin/Result.Companion:Lkotlin/Result$Companion;
+         6: pop
+         7: aload_2
+         8: checkcast     #2                  // class org/polyfrost/compose/minecraft/screen/ComposeSupport
+        11: astore_3
+        12: iconst_0
+        13: istore        4
+        15: aload_1
+        16: iconst_0
+        17: ldc           #2                  // class org/polyfrost/compose/minecraft/screen/ComposeSupport
+        19: invokevirtual #286                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        22: invokestatic  #290                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        25: invokestatic  #308                // Method kotlin/Result."constructor-impl":(Ljava/lang/Object;)Ljava/lang/Object;
+        28: astore_3
+        29: goto          47
+        32: astore        4
+        34: getstatic     #304                // Field kotlin/Result.Companion:Lkotlin/Result$Companion;
+        37: pop
+        38: aload         4
+        40: invokestatic  #314                // Method kotlin/ResultKt.createFailure:(Ljava/lang/Throwable;)Ljava/lang/Object;
+        43: invokestatic  #308                // Method kotlin/Result."constructor-impl":(Ljava/lang/Object;)Ljava/lang/Object;
+        46: astore_3
+        47: aload_3
+        48: invokestatic  #317                // Method kotlin/Result."isSuccess-impl":(Ljava/lang/Object;)Z
+        51: ireturn
+      Exception table:
+         from    to  target type
+             2    29    32   Class java/lang/Throwable
+
+  public final java.lang.String unavailableReason();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: iconst_1
+         3: aconst_null
+         4: invokestatic  #77                 // Method unavailableReason$default:(Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;Lorg/polyfrost/compose/host/HostMessages;ILjava/lang/Object;)Ljava/lang/String;
+         7: areturn
+
+  private static final org.polyfrost.compose.minecraft.screen.ComposeSupport$Failure probed_delegate$lambda$0();
+    Code:
+         0: getstatic     #46                 // Field INSTANCE:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;
+         3: invokespecial #323                // Method probe:()Lorg/polyfrost/compose/minecraft/screen/ComposeSupport$Failure;
+         6: areturn
+
+  static {};
+    Code:
+         0: new           #2                  // class org/polyfrost/compose/minecraft/screen/ComposeSupport
+         3: dup
+         4: invokespecial #325                // Method "<init>":()V
+         7: putstatic     #46                 // Field INSTANCE:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;
+        10: ldc_w         #327                // String PolyCompose/Support
+        13: invokestatic  #333                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        16: putstatic     #89                 // Field LOG:Lorg/apache/logging/log4j/Logger;
+        19: iconst_2
+        20: anewarray     #63                 // class java/lang/String
+        23: astore_0
+        24: aload_0
+        25: iconst_0
+        26: ldc_w         #335                // String polycompose.ui.disable
+        29: aastore
+        30: aload_0
+        31: iconst_1
+        32: ldc_w         #337                // String oneconfig.ui.disable
+        35: aastore
+        36: aload_0
+        37: invokestatic  #341                // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+        40: putstatic     #118                // Field disableProperties:Ljava/util/List;
+        43: invokedynamic #357,  0            // InvokeDynamic #1:invoke:()Lkotlin/jvm/functions/Function0;
+        48: invokestatic  #363                // Method kotlin/LazyKt.lazy:(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+        51: putstatic     #16                 // Field probed$delegate:Lkotlin/Lazy;
+        54: return
+}

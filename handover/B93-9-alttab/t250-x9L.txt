@@ -1,0 +1,16 @@
+﻿ok   B93-9-watch-tab-and-gl-context: present x1 in the built translator
+ok   B93-9-no-blame-after-gl-loss: present x1 in the built translator
+ok   B93-9-log-missing-mixin-class-bytes: present x1 in the built translator
+ok   1 visible tab, no loss: no glitch (none)
+ok   1 normal failure goes to beta.93 recovery (blame as before)
+ok   2 tab hidden: glitch
+ok   2 failure right after the loss: reload, no jar named, nothing persisted
+ok   2 log: [B93-9] Starting game with mods failed while WebGL context was lost 61 s ago, tab came back 1 s ago; no mod is blamed or switched off, the page reloads with every mod: Cannot invoke ... on null
+ok   2 js_boot_main reloads the page on this result
+ok   3 95 s after the loss, visible: normal blame again (none)
+ok   3 normal recovery
+ok   4 loss log line
+ok   5 classBytes returns the same values
+ok   5 one miss line, JDK skipped
+ok   2 persistPromise resolves false (no state.txt write)
+ALL PASS

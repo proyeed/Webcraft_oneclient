@@ -1,0 +1,270 @@
+Webcraft v31 PREVIEW b90-3 on beta.90 - what is new and your test checklist
+===========================================================================
+
+File: webcraft-v31-preview-b90-3.html (in this folder). Built on Webcraft
+beta.90, the newest Webcraft. Auto-update is turned off. Your b88, b90-1 and b90-2 files are
+not changed.
+
+IMPORTANT: none of the changes below has run in a browser yet. You are the
+first tester.
+
+
+FIRST, before you open it the first time
+----------------------------------------
+Your b90-1 run failed several starts, and Webcraft counted them. Clear the
+counts first, or b90-3 may give up and start without mods:
+1. Close every tab that has a Webcraft file open. Don't press F5 in them.
+2. Open a new tab. Press F12, then go to Application > Local storage >
+   file://. Delete ONLY these keys, where they exist:
+   - minecraft.webmods.engineTries
+   - any key that starts with minecraft.webmods.engineTries:
+   - minecraft.webmods.session.fb
+   Delete nothing else. Your worlds, settings, mod list and mod configs are
+   stored elsewhere and are not touched.
+   (Or paste this line in the Console tab and press Enter. It deletes
+   exactly those keys:
+     Object.keys(localStorage).filter(k=>k==="minecraft.webmods.session.fb"||k.startsWith("minecraft.webmods.engineTries")).forEach(k=>localStorage.removeItem(k))
+   )
+3. In F12, Console > gear icon, tick "Preserve log".
+4. In that same tab, open webcraft-v31-preview-b90-3.html.
+
+
+What b90-3 fixes (recipe 197): the start failure in your b90-1 Console
+----------------------------------------------------------------------
+In b90-1 the game failed to build itself ("[26.3-web] construction failed"
+with "Cannot invoke java/util/zip/ZipEntry.isDirectory()Z on null"), then
+restarted without one mod and failed the same way again. The cause: Quick
+Pack and Polydium read the game's resource-pack zip files and ask Java's
+ZipFile.getEntry for files in them. Webcraft answered that on only one of
+its call paths. On the others it printed "The engine has no
+java.util.zip.ZipFile.getEntry" and gave back nothing, and the resource
+reload crashed on that empty answer. Now every call path answers getEntry
+(and the other zip methods mods use) from the zip file itself, the way
+normal Java does. Quick Pack, Polydium and the other mods run their own
+code unchanged.
+In the Console you should now see:
+- NO "The engine has no java.util.zip.ZipFile.getEntry" line.
+- NO "ZipEntry.isDirectory()Z on null" line.
+- One new line, which is expected: "[P90-197] engine ZipFile.<method> for
+  mods answered by the zip view (call path without an inline cache)".
+If "construction failed" still shows, send Kiro the lines around it.
+
+
+The reload loop
+---------------
+Preview 3 (and b90-1) could keep reloading: when a mod failed while the
+game started, Webcraft restarted the page "without" that mod, but the note
+saying which mod to skip could get lost, so it restarted again and again.
+This build has the fix (recipe 196): the note is kept, and after 2 automatic
+restarts in a row without reaching a menu, Webcraft stops restarting and
+starts once without mods instead. This fix has not run in a browser yet.
+
+If a page keeps reloading, stop it like this:
+1. Close the tab that keeps reloading. Don't press F5 in it.
+2. Open a new tab. Press F12, then go to Application > Local storage >
+   file://. Delete ONLY these keys, where they exist:
+   - minecraft.webmods.session.fb
+   - minecraft.webmods.engineTries
+   - any key that starts with minecraft.webmods.engineTries:
+   Delete nothing else. Your worlds, settings, mod list and mod configs are
+   stored elsewhere and are not touched.
+3. In F12, open Console > the gear icon (Console settings) and tick
+   "Preserve log". Without it, every reload wipes the lines.
+4. In that same tab, open webcraft-v31-preview-b90-3.html.
+5. If the screen shows "... failed to load - restarting without it" a third
+   time, close the tab and send Kiro the Console lines below.
+
+Console lines to send (with "Preserve log" on):
+- Before each reload, one of these:
+  "[26.3-web] construction failed: ..." and the "[26.3-web] cause0 ..." line,
+  "[26.3-offline] modded game failed; recovering ...",
+  "[26.3-offline] mods failed to prepare ...",
+  "[26.3-offline] modded startup failed; recovering", or
+  "[26.3-web] graphics: WebGPU failed after start ...".
+- The new lines from this fix:
+  "[mods] A15: restart note read, N automatic restart(s) so far (S s old)"
+    = the note arrived (S says how slow the reload was).
+  "[mods] A15: restart note dropped, written S s ago"
+    = the note was lost.
+  "[mods] A15: restart N of 2 without <mod>; modded starts in a row
+    without a menu: K".
+- "[26.3-web] Reload paused. Keep this tab open. ..." means the page is
+  waiting for a click instead of reloading by itself.
+
+
+What beta.90 itself changes for you
+-----------------------------------
+- Webcraft's own team added support for OneClient, OneConfig, PolyCompose,
+  Overflow Animations and Freelook (their #154). OneConfig's settings code,
+  copy/paste (clipboard) and PolyCompose's font drawing now have real support
+  inside Webcraft itself.
+- FancyMenu starts on 26.3 now (their #151).
+- Old cached files are cleared better after an update (their #150).
+- Where Webcraft's new support and Kiro's fixes do the same job, Kiro now uses
+  Webcraft's. Where Webcraft's version switches part of a mod off, Kiro's real
+  fix is kept (the OneClient card uses PolyCompose's real kept-mesh drawing).
+
+
+What is new since preview 3
+---------------------------
+- The zip fix (recipe 197, new in b90-3): see above.
+- The reload-loop fix (recipe 196): see "The reload loop" above.
+- Start-failure counter is now per page (recipe 192), so one bad start in
+  another tab no longer counts against this one.
+- Better Screens fix (recipes 193 and 194): the welcome-card fix no longer
+  rebuilds the GUI renderer's constructor, and late mixin parts are added back
+  within half a second instead of 10 seconds.
+- Still in: the blank-page fix from preview 3 (recipe 191), the card fix,
+  the Polytone particle fix and the start-up speed fixes.
+
+
+0. Before you start
+-------------------
+- Load your 140 mods from Desktop\OneClient_Decompile\input_mods, as before.
+- Also add this ONE extra file as a mod (same file as before):
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\P1-preview\webcraft-awt-standins.jar
+  With beta.90 it still matters: its Java classes are fuller than Webcraft's
+  new built-in ones, and Kiro set them to win when the file is loaded.
+- Sodium, Sodium Extra, Iris and Sodium Shadowy Path Blocks show as "not
+  supported". That is expected. No other mod should say "not supported".
+
+
+What you should see
+-------------------
+After start-up (several minutes): the OneClient lobby with its 3D background
+and the welcome card with text and buttons.
+
+
+1. Start-up  (report to: the start-up speed part)
+--------------------------------------------------
+Steps:
+ 1. Note the time on your clock, then open the file with the mods loaded.
+ 2. Wait until the OneClient menu (lobby with 3D background) shows. Note the time.
+ 3. Reload the page (F5) and time the second start the same way.
+Works if: both starts reach the OneClient menu. The second start should be
+faster than the first. Tell Kiro both times in minutes.
+Known: start-up is slow, several minutes with all mods.
+
+
+2. OneClient welcome card and lobby  (report to: the OneClient menus part)
+---------------------------------------------------------------------------
+Steps:
+ 1. On the lobby, look at the welcome card: is it drawn (text and buttons),
+    or blank?
+ 2. Click each button on the card and in the lobby menu once.
+ 3. Press keys the card asks for (if it asks you to press a key, press one).
+    Press Escape on a sub-screen.
+Works if: the card shows text and buttons, every button opens its screen,
+the key you press is shown with its real name, and Escape goes back.
+
+
+3. OneConfig  (report to: the OneClient menus part)
+----------------------------------------------------
+Steps:
+ 1. In the lobby press Right Shift. OneConfig opens.
+ 2. Change one setting (for example Screens > Settings). Close OneConfig.
+ 3. WAIT 30 SECONDS. Then reload the page (F5).
+ 4. After start-up, press Right Shift again and look at that setting.
+Works if: the setting is still the way you changed it.
+
+
+4. Server list  (report to: the OneClient menus part)
+------------------------------------------------------
+Open Multiplayer from the OneClient lobby.
+ 1. Look at the top bar: there should be NO Realms icon or Realms buttons.
+    Refresh and Sort should sit where the Realms button used to be.
+ 2. Press Refresh. The list reloads.
+ 3. Edit a server: change its name, save. The new name shows.
+ 4. Add a server named "Delete Me" (any address), then delete it. It is gone.
+ 5. Direct connect: type  localhost:25599  and connect (see part 5 first).
+Works if: every step does what it says and nothing crashes.
+
+
+5. Joining a server  (report to: the multiplayer part)
+-------------------------------------------------------
+Kiro's test server runs on this PC (address localhost:25599, offline mode).
+It needs Kiro's relay, because a browser can't talk to a server directly.
+Ask Kiro to start the test server and relay if they are not running.
+ 1. In Webcraft open Relays (on the title/lobby screen), add this relay and
+    select it:
+        ws://127.0.0.1:8765/socket/
+ 2. Multiplayer > Direct Connect (or Add Server):
+        localhost:25599
+ 3. Join. You should get into the world.
+ 4. Stay in the world for 45 minutes. Walk around, and walk near villagers
+    (find a village, or ask Kiro to spawn some).
+Works if: you stay connected for 45 minutes. If you get kicked, write down the
+exact kick message and how many minutes you were in.
+If you still get "The server sent an invalid packet", tell Kiro: the
+Polytone fix in this build should have stopped it.
+
+
+6. In the world  (report to: the in-world part)
+------------------------------------------------
+ 1. Terrain: look around. Do you see the ground and blocks, or is it black /
+    only sky? Press F3 and read the line that starts with "C:" (send Kiro
+    those numbers).
+ 2. Respawn screen: type  /kill  in chat (you need to be op on the test
+    server; ask Kiro). The death screen should show; press Respawn. You
+    should come back alive.
+ 3. F3+T (hold F3, press T): textures reload. The game should not freeze.
+ 4. Packed Packs: Options > Resource Packs. The Packed Packs screen should
+    open (last time it froze). Close it again.
+ 5. Hand animations: swing (left click), eat or drink something, switch items.
+    The hand and item should move smoothly (Overflow Animations).
+Works if: each one does what it says.
+Known: terrain may draw black in a world.
+
+
+7. Pause screen and Disconnect  (report to: the OneClient menus part)
+----------------------------------------------------------------------
+ 1. In the world press Escape. The OneClient pause screen opens.
+ 2. Press Back to Game: you are back in the world.
+ 3. Press Escape again, then Disconnect.
+Works if: you land back in the OneClient lobby with no error.
+
+
+8. Resource Packs screen and Quick Pack  (report to: the OneClient menus part)
+--------------------------------------------------------------------------------
+ 1. From the lobby open Options > Resource Packs. The screen opens.
+ 2. Move one pack to the right side (on) and press Done.
+ 3. Open the Quick Pack button (if the lobby shows it) and switch a pack there.
+Works if: the screens open, the packs change, and nothing crashes.
+
+
+9. Key bindings  (report to: the OneClient menus part)
+-------------------------------------------------------
+ 1. Options > Controls > Key Binds.
+ 2. Click one key (for example Jump), press a new key (for example G).
+ 3. Look at the name shown, then set it back.
+Works if: the key shows its real name (for example "G"), not a number or
+something wrong, and it works in the world.
+
+
+Known broken (no need to report these)
+--------------------------------------
+- Terrain may draw black in a world (only sky, hand and hotbar).
+- Start-up is slow, several minutes with all mods.
+- Sometimes joining stops on "Loading terrain". Reload and try once more.
+
+
+When something fails, tell Kiro
+-------------------------------
+- Which part number above, and the screen you were on.
+- What you pressed or clicked right before.
+- What happened (blank, frozen, error text, kicked, page closed).
+- A screenshot if you can (Windows key + Shift + S) and the exact error text.
+- Roughly how many minutes after opening the page.
+
+
+Second file: webcraft-v31-preview-b90-3-lithium.html
+----------------------------------------------------
+The same build plus Lithium's pathfinding fix (about 15-25 seconds faster per
+start). It has never run in a browser. Try it only AFTER b90-3 works; if it
+goes black or breaks something b90-3 did not, go back to b90-3 and tell Kiro.
+
+
+NOT in this build, and why
+--------------------------
+- The resource-pack folder fix (A11): it needs the big source build
+  (about 30 minutes), which waits until you are not using the PC.

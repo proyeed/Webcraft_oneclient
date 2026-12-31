@@ -1,0 +1,11 @@
+wait:WebModErrorsScreen:400
+sleep:3
+shot:a-errors
+records
+click:858,641
+wait:TitleScreen:60
+sleep:5
+click:500,285
+sleep:12
+shot:a-1
+quit

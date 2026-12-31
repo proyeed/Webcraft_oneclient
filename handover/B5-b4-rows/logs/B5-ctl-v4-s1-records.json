@@ -1,0 +1,65 @@
+[
+{
+"id": "b5polyprobe",
+"filename": "b5-polyprobe.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "cwb",
+"filename": "cwb-5.0.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "debugify",
+"filename": "debugify-26.2.0.1.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-language-kotlin",
+"filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "midnightlib",
+"filename": "midnightlib-fabric-1.10.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "polytone",
+"filename": "polytone-fabric-26.2-5.10.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "yet_another_config_lib_v3",
+"filename": "yet_another_config_lib_v3-3.9.7+26.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

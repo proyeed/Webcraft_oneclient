@@ -1,0 +1,493 @@
+[
+ {
+  "url": "blob:file:///2a17d8c3-af42-4fdf-b796-0525e474facf",
+  "type": "worker",
+  "paused": false,
+  "dump": {
+   "timeout": "Runtime.evaluate"
+  }
+ },
+ {
+  "url": "blob:file:///45bc4a74-18fa-4a08-ab1a-31990c14bfc4",
+  "type": "worker",
+  "paused": true,
+  "js": [
+   "$func75680 :0:16347678",
+   "$func75702 :0:16369448",
+   "$func2135 :0:7134112",
+   "$func134898 :0:32378037",
+   "$func233664 :0:39739107",
+   "$t__V_27 :0:27475971",
+   "<anon> :2:36",
+   "jvm__5514 :23:43",
+   "Za.r :0:8645717",
+   "<anon> :2:55",
+   "$func229740 :0:39145933",
+   "$func247215 :0:41751838",
+   "$func186648 :0:35685488",
+   "$func290860 :0:49469213",
+   "$func197663 :0:36435097",
+   "$t_L_V_125 :0:23267238",
+   "<anon> :2:39",
+   "icVirt1 :0:5734644",
+   "jvm__5686 :17:62",
+   "lambdaBound :2:131",
+   "icVirt1 :0:5734558",
+   "jvm__5675 :74:208",
+   "Da :0:5746727",
+   "jvm__5506 :89:76",
+   "icSpecial4 :0:5733815",
+   "jvm__5505 :30:65",
+   "lambdaBound :2:150",
+   "icVirt1 :0:5734558",
+   "jvm__5504 :96:208",
+   "Na :0:5746382",
+   "jvm__5503 :12:53",
+   "Za.r :0:8645717",
+   "<anon> :2:68",
+   "$func256120 :0:43086696",
+   "$func207633 :0:37174688",
+   "$func309195 :0:52998008",
+   "$func190619 :0:35958166",
+   "$func322352 :0:55426436",
+   "$func289625 :0:49191612",
+   "$func306036 :0:52327126",
+   "$func260437 :0:43862656",
+   "$func284618 :0:48227346",
+   "$func296571 :0:50514770",
+   "$t_LLIIL_V_0 :0:59344122",
+   "<anon> :2:46",
+   "ka :0:5746243",
+   "jvm__5358 :99:47",
+   "Za.r :0:8645717",
+   "<anon> :2:48",
+   "$func168608 :0:34505632",
+   "$func168614 :0:34510082",
+   "$func247915 :0:41833518",
+   "$t__I_36 :0:26473967",
+   "<anon> :2:36",
+   "j :0:8595657",
+   "<anon> :10:35900",
+   "L :179:293402",
+   "icVirt0 :0:5734300",
+   "jvm__5347 :20:49",
+   "Za.r :0:8645717",
+   "<anon> :2:48",
+   "$func168603 :0:34504090",
+   "$func149300 :0:33206069",
+   "$func216293 :0:37925990",
+   "$func273030 :0:46082504",
+   "$func287726 :0:48794601",
+   "$func231763 :0:39438505",
+   "$func94740 :0:28625718",
+   "$func131713 :0:32248023",
+   "$func94456 :0:26812638",
+   "<anon> :2:50",
+   "<anon> :3:11",
+   "$func263334 :0:44370345",
+   "$func177969 :0:35118868",
+   "$func6103 :0:8201945",
+   "<anon> :4:15",
+   "T :39:730",
+   "<anon> :4:15",
+   "<anon> :2:50",
+   "<anon> :3:11"
+  ],
+  "dump": {
+   "hasT": true,
+   "shared": {
+    "active": null,
+    "pendingExecs": 0,
+    "mod": null,
+    "threads": []
+   },
+   "serverSame": false,
+   "server": {
+    "active": null,
+    "pendingExecs": 0,
+    "mod": null,
+    "threads": [
+     {
+      "id": 2,
+      "name": "c2me-worker-0",
+      "state": "RUNNABLE",
+      "done": false,
+      "pool": false,
+      "mod": "c2me-base",
+      "wake": 0,
+      "wait": null,
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/flowsched/executor/BucketTaskPriorityQueue.dequeue()Lcom/ishland/flowsched/executor/Task;@15/pc23",
+       "com/ishland/flowsched/executor/ExecutorManager.doDequeueFIFO()Lcom/ishland/flowsched/executor/Task;@3/pc7",
+       "com/ishland/flowsched/executor/WorkerThread.pollTasks()Z@3/pc7",
+       "com/ishland/flowsched/executor/WorkerThread.run()V@25/pc60"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "c2me-urgent",
+      "state": "RUNNABLE",
+      "done": false,
+      "pool": false,
+      "mod": "c2me-base",
+      "wake": 0,
+      "wait": null,
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/flowsched/executor/UrgentWorkerThread.run()V@16/pc36"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "c2me-sched",
+      "state": "RUNNABLE",
+      "done": false,
+      "pool": false,
+      "mod": "c2me-base",
+      "wake": 0,
+      "wait": null,
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/c2me/base/common/scheduler/SingleThreadExecutor.run()V@28/pc60"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "C2ME Storage #1",
+      "state": "WAITING",
+      "done": false,
+      "pool": false,
+      "mod": null,
+      "wake": 0,
+      "wait": "java/lang/Object",
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/c2me/rewrites/chunkio/common/C2MEStorageThread.run()V@52/pc105"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "C2ME Storage #2",
+      "state": "WAITING",
+      "done": false,
+      "pool": false,
+      "mod": null,
+      "wake": 0,
+      "wait": "java/lang/Object",
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/c2me/rewrites/chunkio/common/C2MEStorageThread.run()V@52/pc105"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "C2ME Storage #3",
+      "state": "WAITING",
+      "done": false,
+      "pool": false,
+      "mod": null,
+      "wake": 0,
+      "wait": "java/lang/Object",
+      "waitQ": null,
+      "cond": null,
+      "exec": null,
+      "frames": [
+       "com/ishland/c2me/rewrites/chunkio/common/C2MEStorageThread.run()V@52/pc105"
+      ]
+     }
+    ]
+   },
+   "culprit": null,
+   "lastErr": null
+  },
+  "jsJava": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "net/minecraft/server/level/ServerChunkCache.runDistanceManagerUpdates",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "net/minecraft/server/level/ServerChunkCache.mixinextras$bridge$managedBlock$85",
+   null,
+   null,
+   "net/minecraft/server/level/ServerChunkCache.wrapOperation$zzb000$c2me-base$instrumentAwaitChunk",
+   null,
+   "net/minecraft/server/level/ServerChunkCache.getChunk$mixinextras$wrapped$90",
+   null,
+   "net/minecraft/server/level/ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$90$91",
+   null,
+   null,
+   "net/minecraft/server/level/ServerChunkCache.wrapMethod$zzb000$c2me-base$instrumentGetChunk",
+   null,
+   "net/minecraft/server/level/ServerChunkCache.getChunk",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "net/minecraft/server/MinecraftServer.createLevels",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "net/minecraft/server/MinecraftServer.runServer",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "probe": [
+   {
+    "frame": 23,
+    "java": "net/minecraft/server/level/ServerChunkCache.getChunk$mixinextras$wrapped$90",
+    "objs": [
+     {
+      "var": "a0",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache",
+       "__e": true,
+       "keys": 6,
+       "f": {
+        "c2me$lastHolderUpdate": "191030700000",
+        "c2me$mainThreadConsolidatorPool": "com/ishland/flowsched/structs/SimpleObjectPool"
+       },
+       "chunkMap": {
+        "__cls": "net/minecraft/server/level/ChunkMap",
+        "f": {
+         "c2me$schedulingManager": "com/ishland/c2me/base/common/scheduler/SchedulingManager",
+         "lightThread": "java/util/concurrent/ThreadPoolExecutor"
+        }
+       },
+       "distanceManager": {
+        "__cls": "net/minecraft/server/level/ChunkMap$DistanceManager",
+        "f": {
+         "c2me$maximumSeenViewDistance": "0"
+        }
+       },
+       "level": {
+        "__cls": "net/minecraft/server/level/ServerLevel",
+        "f": {}
+       }
+      }
+     },
+     {
+      "var": "l0",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache",
+       "__e": true,
+       "keys": 6,
+       "f": {
+        "c2me$lastHolderUpdate": "191030700000",
+        "c2me$mainThreadConsolidatorPool": "com/ishland/flowsched/structs/SimpleObjectPool"
+       },
+       "chunkMap": {
+        "__cls": "net/minecraft/server/level/ChunkMap",
+        "f": {
+         "c2me$schedulingManager": "com/ishland/c2me/base/common/scheduler/SchedulingManager",
+         "lightThread": "java/util/concurrent/ThreadPoolExecutor"
+        }
+       },
+       "distanceManager": {
+        "__cls": "net/minecraft/server/level/ChunkMap$DistanceManager",
+        "f": {
+         "c2me$maximumSeenViewDistance": "0"
+        }
+       },
+       "level": {
+        "__cls": "net/minecraft/server/level/ServerLevel",
+        "f": {}
+       }
+      }
+     },
+     {
+      "var": "l12",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache$MainThreadExecutor",
+       "__e": true,
+       "keys": 2,
+       "f": {}
+      }
+     },
+     {
+      "var": "s0",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache$MainThreadExecutor",
+       "__e": true,
+       "keys": 2,
+       "f": {}
+      }
+     }
+    ]
+   },
+   {
+    "frame": 30,
+    "java": "net/minecraft/server/level/ServerChunkCache.getChunk",
+    "objs": [
+     {
+      "var": "a0",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache",
+       "__e": true,
+       "keys": 6,
+       "f": {
+        "c2me$lastHolderUpdate": "191030700000",
+        "c2me$mainThreadConsolidatorPool": "com/ishland/flowsched/structs/SimpleObjectPool"
+       },
+       "chunkMap": {
+        "__cls": "net/minecraft/server/level/ChunkMap",
+        "f": {
+         "c2me$schedulingManager": "com/ishland/c2me/base/common/scheduler/SchedulingManager",
+         "lightThread": "java/util/concurrent/ThreadPoolExecutor"
+        }
+       },
+       "distanceManager": {
+        "__cls": "net/minecraft/server/level/ChunkMap$DistanceManager",
+        "f": {
+         "c2me$maximumSeenViewDistance": "0"
+        }
+       },
+       "level": {
+        "__cls": "net/minecraft/server/level/ServerLevel",
+        "f": {}
+       }
+      }
+     },
+     {
+      "var": "l0",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerChunkCache",
+       "__e": true,
+       "keys": 6,
+       "f": {
+        "c2me$lastHolderUpdate": "191030700000",
+        "c2me$mainThreadConsolidatorPool": "com/ishland/flowsched/structs/SimpleObjectPool"
+       },
+       "chunkMap": {
+        "__cls": "net/minecraft/server/level/ChunkMap",
+        "f": {
+         "c2me$schedulingManager": "com/ishland/c2me/base/common/scheduler/SchedulingManager",
+         "lightThread": "java/util/concurrent/ThreadPoolExecutor"
+        }
+       },
+       "distanceManager": {
+        "__cls": "net/minecraft/server/level/ChunkMap$DistanceManager",
+        "f": {
+         "c2me$maximumSeenViewDistance": "0"
+        }
+       },
+       "level": {
+        "__cls": "net/minecraft/server/level/ServerLevel",
+        "f": {}
+       }
+      }
+     }
+    ]
+   },
+   {
+    "frame": 46,
+    "java": "net/minecraft/server/MinecraftServer.createLevels",
+    "objs": [
+     {
+      "var": "l11",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerLevel",
+       "__e": true,
+       "keys": 9,
+       "f": {}
+      }
+     },
+     {
+      "var": "l21",
+      "v": {
+       "__cls": "net/minecraft/server/level/ServerLevel",
+       "__e": true,
+       "keys": 9,
+       "f": {}
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "blob:file:///765d6cbc-4844-417f-a87e-4efd9392770c",
+  "type": "worker",
+  "paused": false,
+  "dump": {
+   "timeout": "Runtime.evaluate"
+  }
+ },
+ {
+  "url": "blob:file:///b362b5f1-f1c7-4b78-a670-c19be931823f",
+  "type": "worker",
+  "paused": false,
+  "dump": {
+   "timeout": "Runtime.evaluate"
+  }
+ },
+ {
+  "url": "blob:file:///8dd47064-1b9d-4d17-be2d-985ebdd8c7c9",
+  "type": "worker",
+  "paused": false,
+  "dump": {
+   "timeout": "Runtime.evaluate"
+  }
+ }
+]

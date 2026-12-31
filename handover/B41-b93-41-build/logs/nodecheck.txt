@@ -1,0 +1,9 @@
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41L\boot_4.js  56312
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41L\inline_0.js  136583
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41L\js_all_runtime.js  17376
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41L\jvm_js_translator.js  17096655
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41P\boot_4.js  56312
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41P\inline_0.js  136583
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41P\js_all_runtime.js  17376
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\src\b41P\jvm_js_translator.js  17096655
+exit 1  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B41-b93-41-build\logs\bad.js  13  (syntax-error control)

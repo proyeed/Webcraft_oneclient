@@ -1,0 +1,73 @@
+diff --git a/.gitignore b/.gitignore
+index d48b458..61069fc 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -292,7 +292,6 @@ relays.local.json
+ /target_teavm_263/src/main/java/net/minecraft/server/packs/FilePackResources.java
+ /target_teavm_263/src/main/java/net/minecraft/server/packs/VanillaPackResources.java
+ /target_teavm_263/src/main/java/net/minecraft/server/packs/VanillaPackResourcesBuilder.java
+-/target_teavm_263/src/main/java/net/minecraft/server/packs/repository/FolderRepositorySource.java
+ /target_teavm_263/src/main/java/net/minecraft/util/Crypt.java
+ /target_teavm_263/src/main/java/net/minecraft/util/NativeModuleLister.java
+ /target_teavm_263/src/main/java/net/minecraft/util/Signer.java
+diff --git a/gradle/game263/flipped-jar-excludes.txt b/gradle/game263/flipped-jar-excludes.txt
+index 4797614..75867bd 100644
+--- a/gradle/game263/flipped-jar-excludes.txt
++++ b/gradle/game263/flipped-jar-excludes.txt
+@@ -106,8 +106,6 @@ net/minecraft/server/level/DistanceManager.class
+ net/minecraft/server/level/DistanceManager$*.class
+ net/minecraft/server/level/ThrottlingChunkTaskDispatcher.class
+ net/minecraft/server/level/ThrottlingChunkTaskDispatcher$*.class
+-net/minecraft/server/packs/repository/FolderRepositorySource.class
+-net/minecraft/server/packs/repository/FolderRepositorySource$*.class
+ net/minecraft/world/level/validation/DirectoryValidator.class
+ net/minecraft/world/level/validation/DirectoryValidator$*.class
+ net/minecraft/world/level/validation/PathAllowList.class
+diff --git a/patches/manifest.json b/patches/manifest.json
+index 3368dc8..2da84b4 100644
+--- a/patches/manifest.json
++++ b/patches/manifest.json
+@@ -2334,16 +2334,6 @@
+         }
+       ]
+     },
+-    "net/minecraft/server/packs/repository/FolderRepositorySource": {
+-      "raw": "2524467e4d58a3aac9d9fb9bb7de3e628b41dd71df2cebdda74cc366d7fb6a96",
+-      "outputs": [
+-        {
+-          "path": "target_teavm_263/src/main/java/net/minecraft/server/packs/repository/FolderRepositorySource.java",
+-          "edits": "twins/net/minecraft/server/packs/repository/FolderRepositorySource.json",
+-          "sha256": "ac9626e9b21141bf158ab2b5383622f512fe894c05d89ed779888acd0e51e912"
+-        }
+-      ]
+-    },
+     "net/minecraft/server/packs/resources/ReloadableResourceManager": {
+       "raw": "9324ce36e347042d9132c9b802163d6c84ea5eb046b71f070dd4e7d45dd7e158",
+       "outputs": [
+diff --git a/patches/twins/net/minecraft/server/packs/repository/FolderRepositorySource.json b/patches/twins/net/minecraft/server/packs/repository/FolderRepositorySource.json
+deleted file mode 100644
+index 64ee359..0000000
+--- a/patches/twins/net/minecraft/server/packs/repository/FolderRepositorySource.json
++++ /dev/null
+@@ -1 +0,0 @@
+-[{"start":48,"delete":36,"insert":""},{"start":133,"delete":133,"insert":""},{"start":272,"delete":51,"insert":""},{"start":424,"delete":0,"insert":[{"copy":469,"length":53}]},{"start":469,"delete":53,"insert":""},{"start":673,"delete":369,"insert":""},{"start":1113,"delete":3,"insert":"org"},{"start":1117,"delete":9,"insert":"teavm"},{"start":1127,"delete":5,"insert":"runtime"},{"start":1133,"delete":5,"insert":"fs"},{"start":1139,"delete":31,"insert":"VirtualFile"},{"start":1183,"delete":8,"insert":"teavm"},{"start":1192,"delete":11,"insert":"runtime"},{"start":1204,"delete":8,"insert":"fs.VirtualFileSystemProvider"},{"start":1214,"delete":25,"insert":""},{"start":1306,"delete":65,"insert":"\t"},{"start":1478,"delete":0,"insert":"Pack."},{"start":1499,"delete":4,"insert":"\n\n\t"},{"start":1529,"delete":4,"insert":"\n\t"},{"start":1565,"delete":4,"insert":"\n\t"},{"start":1605,"delete":52,"insert":"\n\n\t"},{"start":1797,"delete":7,"insert":"\n\t\t"},{"start":1825,"delete":7,"insert":"\n\t\t"},{"start":1857,"delete":7,"insert":"\n\t\t"},{"start":1893,"delete":38,"insert":"\n\t"},{"start":1932,"delete":118,"insert":"\n\n\t"},{"start":2059,"delete":4,"insert":"\n\t"},{"start":2115,"delete":7,"insert":"\n\t\t"},{"start":2127,"delete":64,"insert":"\n\t\t\t"},{"start":2218,"delete":14,"insert":"null"},{"start":2259,"delete":511,"insert":"\n\t\t\t\t"},{"start":2784,"delete":12,"insert":"content.getFileName"},{"start":2797,"delete":7,"insert":").toString("},{"start":2806,"delete":13,"insert":"\n\t\t\t\tPackLocationInfo location ="},{"start":2917,"delete":4,"insert":["\n\t\t\t\t",{"copy":2360,"length":35},"location",{"copy":2407,"length":62},"\n\t\t\t\tif (pack != null) {\n\t\t\t\t\tresult.accept(pack);\n\t\t\t\t"]},{"start":2922,"delete":5,"insert":"\n\t\t\t});\n\t\t} catch (IOException e) {\n\t\t\tSystem.out.println(\"[26.3-web] failed to list packs in \" + this.folder + \": \" + e);\n\t\t}\n\t}\n\n\t"},{"start":3038,"delete":0,"insert":"Pack."},{"start":3064,"delete":1,"insert":"\n\t\t"},{"start":3085,"delete":48,"insert":"\n\t\tString"},{"start":3134,"delete":8,"insert":"dirKey"},{"start":3145,"delete":26,"insert":"folder"},{"start":3172,"delete":18,"insert":"toAbsolutePath"},{"start":3191,"delete":9,"insert":").normalize().toString("},{"start":3202,"delete":11,"insert":"\n\t\tVirtualFile"},{"start":3214,"delete":31,"insert":"dir"},{"start":3248,"delete":5,"insert":"VirtualFileSystemProvider"},{"start":3254,"delete":18,"insert":"getInstance"},{"start":3273,"delete":6,"insert":""},{"start":3280,"delete":0,"insert":".getFile(dirKey.isEmpty("},{"start":3282,"delete":14,"insert":"?"},{"start":3297,"delete":13,"insert":"\"/\""},{"start":3313,"delete":107,"insert":"dirKey"},{"start":3422,"delete":118,"insert":"\n\t\t"},{"start":3545,"delete":16,"insert":"dir"},{"start":3562,"delete":7,"insert":"isDirectory"},{"start":3574,"delete":25,"insert":"\n\t\t\treturn;\n\t\t}\n\t\tString[] names = dir"},{"start":3600,"delete":4,"insert":"listFiles"},{"start":3605,"delete":101,"insert":""},{"start":3708,"delete":23,"insert":"\n\t\t"},{"start":3735,"delete":9,"insert":"names"},{"start":3745,"delete":1,"insert":"="},{"start":3755,"delete":19,"insert":"\n\t\t\treturn;\n\t\t}\n\t\tfor (String name : names) {\n\t\t\tif (!name.toLowerCase(java.util.Locale.ROOT).endsWith(\".zip\")) {\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tPath content = folder.resolve(name);\n\t\t\t"},{"start":3796,"delete":886,"insert":""},{"start":4735,"delete":147,"insert":""},{"start":4884,"delete":7,"insert":"\n\t\t"},{"start":4892,"delete":4,"insert":"\n\t"}]
+diff --git a/scripts/test_flip_class_versions.py b/scripts/test_flip_class_versions.py
+index 2448450..4ad7575 100644
+--- a/scripts/test_flip_class_versions.py
++++ b/scripts/test_flip_class_versions.py
+@@ -67,13 +67,13 @@ class InputChecks(unittest.TestCase):
+     def test_exclusions(self):
+         lines = EXCLUDES.read_text(encoding="utf-8").splitlines()
+         patterns = [line for line in lines if line.strip() and not line.lstrip().startswith("#")]
+-        self.assertEqual(len(patterns), 224)
++        self.assertEqual(len(patterns), 222)
+         self.assertEqual(len(set(patterns)), len(patterns))
+         for pattern in patterns:
+             self.assertRegex(pattern, r"^(?:\w+/)+\w+(?:\*|(?:\*|\$\*)?\.class)$")
+         # Original Gradle exclude arguments, in order, joined with LF (no final newline).
+         self.assertEqual(hashlib.sha256("\n".join(patterns).encode()).hexdigest(),
+-                         "3636981b14f1e746a5dd1b3ea63387aca310418a6a8c01cd5b95d6c425fa27b4")
++                         "29b1fbf880aa64ec44b39bb2e41235beebbbf34b3933403f98ebef0052a5b6ee")
+ 
+     def test_class_headers(self):
+         data = simple_class("example/Sample")

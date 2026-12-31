@@ -1,0 +1,13 @@
+net/minecraft/client/multiplayer/ClientLevel
+net/minecraft/client/particle/ParticleGroup
+net/minecraft/world/entity/LivingEntity
+net/minecraft/world/entity/Entity
+net/minecraft/client/renderer/chunk/SectionCompiler
+net/minecraft/client/renderer/entity/EntityRenderDispatcher
+net/minecraft/client/resources/model/ModelManager
+net/minecraft/server/MinecraftServer
+net/minecraft/server/level/ChunkMap
+net/minecraft/server/level/ServerLevel
+net/minecraft/server/packs/repository/FolderRepositorySource
+net/minecraft/world/level/block/state/StateDefinition
+net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator

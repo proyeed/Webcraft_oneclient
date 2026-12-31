@@ -1,0 +1,8 @@
+[
+ {
+  "id": "CMP1-645-inflate-wasm-cap",
+  "target": "jvm:js_translator.js",
+  "anchor": "function u(e,t){if(0<t&&t<=4194304&&e.length<=4194304){var a=sn&&sn.__mcWebSimd;",
+  "replacement": "function u(e,t){if(0<t&&e.length<=33488896&&t<=33554432-(16463+e.length&-16)){var a=sn&&sn.__mcWebSimd;4194304<(t<e.length?e.length:t)&&!sn.__cmp1i&&(sn.__cmp1i=1,console.info(\"[CMP1] zip inflate: entries that fit the 32 MB wasm inflater use it (was: only up to 4 MB); larger entries and any wasm failure use the JS inflater as before\"));"
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "A2-narrator-speech-synthesis",
+  "target": "jvm:js_translator.js",
+  "anchor": "Y($u+\"ConcurrentLinkedQueue\",{interfaces:[Gu+\"Queue\",lc,yc],methods:t({})}),",
+  "replacement": "Y($u+\"ConcurrentLinkedQueue\",{interfaces:[Gu+\"Queue\",lc,yc],methods:t({})}),Y(\"webcraft/text2speech/WebSpeechNarrator\",{staticMethods:{\"get()Lwebcraft/text2speech/WebSpeechNarrator;\"(){return Z.__wcNarrator||(Z.__wcNarrator=z(\"webcraft/text2speech/WebSpeechNarrator\",_c))}},methods:{\"<init>()V\"(){},\"say(Ljava/lang/String;ZF)V\"(__m,__i,__v){var __s=globalThis.speechSynthesis;if(!__s||\"function\"!=typeof globalThis.SpeechSynthesisUtterance||null==__m)return;try{__i&&__s.cancel();var __u=new SpeechSynthesisUtterance(G(__m));__u.volume=Math.max(0,Math.min(1,+__v));__s.speak(__u)}catch(__e){}},\"clear()V\"(){try{globalThis.speechSynthesis&&globalThis.speechSynthesis.cancel()}catch(__e){}},\"active()Z\"(){return globalThis.speechSynthesis&&\"function\"==typeof globalThis.SpeechSynthesisUtterance?1:0},\"destroy()V\"(){try{globalThis.speechSynthesis&&globalThis.speechSynthesis.cancel()}catch(__e){}}}}),",
+  "binds": {
+   "z": "z=(e,t)=>Z.newInstance(e,t)",
+   "Z": "z=(e,t)=>Z.newInstance(e,t)",
+   "G": "G=e=>Z.asJsString(e)",
+   "_c": "z($u+\"ConcurrentLinkedQueue\",_c)"
+  }
+ }
+]

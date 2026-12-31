@@ -1,0 +1,6 @@
+--- a/scripts/mod_engine/mixins.txt
++++ b/scripts/mod_engine/mixins.txt
+@@ -1,1 +1,1 @@
+ mixin net/minecraft/client/gui/render/GuiRenderer endFrame
++mixin net/minecraft/client/gui/render/GuiRenderer executeDraw
+ mixin net/minecraft/client/gui/render/GuiRenderer executeDrawRange

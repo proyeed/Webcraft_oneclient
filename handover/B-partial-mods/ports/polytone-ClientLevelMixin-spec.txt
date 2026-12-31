@@ -1,0 +1,2 @@
+exact addBreakingBlockEffect addBreakingBlockEffects
+args polytone$addExtraBreakingParticles (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V 0,1,3

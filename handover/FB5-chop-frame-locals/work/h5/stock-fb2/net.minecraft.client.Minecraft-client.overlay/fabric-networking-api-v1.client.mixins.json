@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "package": "net.fabricmc.fabric.mixin.networking.client",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "accessor.MinecraftAccessor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

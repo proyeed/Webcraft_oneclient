@@ -1,0 +1,716 @@
+sb.append(CS) | String | <xodd9z>
+sb.append(CS) | StringBuilder | <xodd9z>
+sb.append(CS) | StringBuffer | <xodd9z>
+sb.append(CS) | CharBuffer | <xodd9z>
+sb.append(CS) | CharsRef | <xodd9z>
+sb.append(CS) | CharsRefOff | <xodd9z>
+sb.append(CS) | Odd | <T<xodd9z>>
+sb.append(CS) | Odd2 | <T<xodd9z>>
+sb.append(CS) | NoTs | <NoTs@H>
+sb.append(CS) | Anon | <A<xodd9z>>
+sb.append(CS) | Proxy | <P<xodd9z>>
+sb.append(Object) | String | <xodd9z>
+sb.append(Object) | StringBuilder | <xodd9z>
+sb.append(Object) | StringBuffer | <xodd9z>
+sb.append(Object) | CharBuffer | <xodd9z>
+sb.append(Object) | CharsRef | <xodd9z>
+sb.append(Object) | CharsRefOff | <xodd9z>
+sb.append(Object) | Odd | <T<xodd9z>>
+sb.append(Object) | Odd2 | <T<xodd9z>>
+sb.append(Object) | NoTs | <NoTs@H>
+sb.append(Object) | Anon | <A<xodd9z>>
+sb.append(Object) | Proxy | <P<xodd9z>>
+sb.append(CS,1,4) | String | <odd>
+sb.append(CS,1,4) | StringBuilder | <odd>
+sb.append(CS,1,4) | StringBuffer | <odd>
+sb.append(CS,1,4) | CharBuffer | <odd>
+sb.append(CS,1,4) | CharsRef | <odd>
+sb.append(CS,1,4) | CharsRefOff | <odd>
+sb.append(CS,1,4) | Odd | <<xo>
+sb.append(CS,1,4) | Odd2 | <<xo>
+sb.append(CS,1,4) | NoTs | <27P>
+sb.append(CS,1,4) | Anon | <<xo>
+sb.append(CS,1,4) | Proxy | <<xo>
+sb.append(CS,0,0) | String | <>
+sb.append(CS,0,0) | StringBuilder | <>
+sb.append(CS,0,0) | StringBuffer | <>
+sb.append(CS,0,0) | CharBuffer | <>
+sb.append(CS,0,0) | CharsRef | <>
+sb.append(CS,0,0) | CharsRefOff | <>
+sb.append(CS,0,0) | Odd | <>
+sb.append(CS,0,0) | Odd2 | <>
+sb.append(CS,0,0) | NoTs | <>
+sb.append(CS,0,0) | Anon | <>
+sb.append(CS,0,0) | Proxy | <>
+sb.append(CS,bad) | String | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | StringBuilder | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | StringBuffer | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | CharBuffer | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | CharsRef | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | CharsRefOff | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | Odd | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | Odd2 | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | NoTs | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | Anon | EXC java.lang.IndexOutOfBoundsException
+sb.append(CS,bad) | Proxy | EXC java.lang.IndexOutOfBoundsException
+sb.insert(1,CS) | String | axodd9zb
+sb.insert(1,CS) | StringBuilder | axodd9zb
+sb.insert(1,CS) | StringBuffer | axodd9zb
+sb.insert(1,CS) | CharBuffer | axodd9zb
+sb.insert(1,CS) | CharsRef | axodd9zb
+sb.insert(1,CS) | CharsRefOff | axodd9zb
+sb.insert(1,CS) | Odd | aT<xodd9z>b
+sb.insert(1,CS) | Odd2 | aT<xodd9z>b
+sb.insert(1,CS) | NoTs | aNoTs@Hb
+sb.insert(1,CS) | Anon | aA<xodd9z>b
+sb.insert(1,CS) | Proxy | aP<xodd9z>b
+sb.insert(1,Object) | String | axodd9zb
+sb.insert(1,Object) | StringBuilder | axodd9zb
+sb.insert(1,Object) | StringBuffer | axodd9zb
+sb.insert(1,Object) | CharBuffer | axodd9zb
+sb.insert(1,Object) | CharsRef | axodd9zb
+sb.insert(1,Object) | CharsRefOff | axodd9zb
+sb.insert(1,Object) | Odd | aT<xodd9z>b
+sb.insert(1,Object) | Odd2 | aT<xodd9z>b
+sb.insert(1,Object) | NoTs | aNoTs@Hb
+sb.insert(1,Object) | Anon | aA<xodd9z>b
+sb.insert(1,Object) | Proxy | aP<xodd9z>b
+sb.insert(1,CS,2,5) | String | add9b
+sb.insert(1,CS,2,5) | StringBuilder | add9b
+sb.insert(1,CS,2,5) | StringBuffer | add9b
+sb.insert(1,CS,2,5) | CharBuffer | add9b
+sb.insert(1,CS,2,5) | CharsRef | add9b
+sb.insert(1,CS,2,5) | CharsRefOff | add9b
+sb.insert(1,CS,2,5) | Odd | axodb
+sb.insert(1,CS,2,5) | Odd2 | axodb
+sb.insert(1,CS,2,5) | NoTs | a7Prb
+sb.insert(1,CS,2,5) | Anon | axodb
+sb.insert(1,CS,2,5) | Proxy | axodb
+new SB(CS) | String | xodd9z
+new SB(CS) | StringBuilder | xodd9z
+new SB(CS) | StringBuffer | xodd9z
+new SB(CS) | CharBuffer | xodd9z
+new SB(CS) | CharsRef | xodd9z
+new SB(CS) | CharsRefOff | xodd9z
+new SB(CS) | Odd | T<xodd9z>
+new SB(CS) | Odd2 | T<xodd9z>
+new SB(CS) | NoTs | NoTs@H
+new SB(CS) | Anon | A<xodd9z>
+new SB(CS) | Proxy | P<xodd9z>
+new SB(CS).length | String | 6
+new SB(CS).length | StringBuilder | 6
+new SB(CS).length | StringBuffer | 6
+new SB(CS).length | CharBuffer | 6
+new SB(CS).length | CharsRef | 6
+new SB(CS).length | CharsRefOff | 6
+new SB(CS).length | Odd | 9
+new SB(CS).length | Odd2 | 9
+new SB(CS).length | NoTs | 22
+new SB(CS).length | Anon | 9
+new SB(CS).length | Proxy | 9
+sbuf.append(CS) | String | <xodd9z>
+sbuf.append(CS) | StringBuilder | <xodd9z>
+sbuf.append(CS) | StringBuffer | <xodd9z>
+sbuf.append(CS) | CharBuffer | <xodd9z>
+sbuf.append(CS) | CharsRef | <xodd9z>
+sbuf.append(CS) | CharsRefOff | <xodd9z>
+sbuf.append(CS) | Odd | <T<xodd9z>>
+sbuf.append(CS) | Odd2 | <T<xodd9z>>
+sbuf.append(CS) | NoTs | <NoTs@H>
+sbuf.append(CS) | Anon | <A<xodd9z>>
+sbuf.append(CS) | Proxy | <P<xodd9z>>
+sbuf.append(Object) | String | <xodd9z>
+sbuf.append(Object) | StringBuilder | <xodd9z>
+sbuf.append(Object) | StringBuffer | <xodd9z>
+sbuf.append(Object) | CharBuffer | <xodd9z>
+sbuf.append(Object) | CharsRef | <xodd9z>
+sbuf.append(Object) | CharsRefOff | <xodd9z>
+sbuf.append(Object) | Odd | <T<xodd9z>>
+sbuf.append(Object) | Odd2 | <T<xodd9z>>
+sbuf.append(Object) | NoTs | <NoTs@H>
+sbuf.append(Object) | Anon | <A<xodd9z>>
+sbuf.append(Object) | Proxy | <P<xodd9z>>
+sbuf.append(CS,1,4) | String | <odd>
+sbuf.append(CS,1,4) | StringBuilder | <odd>
+sbuf.append(CS,1,4) | StringBuffer | <odd>
+sbuf.append(CS,1,4) | CharBuffer | <odd>
+sbuf.append(CS,1,4) | CharsRef | <odd>
+sbuf.append(CS,1,4) | CharsRefOff | <odd>
+sbuf.append(CS,1,4) | Odd | <<xo>
+sbuf.append(CS,1,4) | Odd2 | <<xo>
+sbuf.append(CS,1,4) | NoTs | <27P>
+sbuf.append(CS,1,4) | Anon | <<xo>
+sbuf.append(CS,1,4) | Proxy | <<xo>
+sbuf.insert(1,CS) | String | axodd9zb
+sbuf.insert(1,CS) | StringBuilder | axodd9zb
+sbuf.insert(1,CS) | StringBuffer | axodd9zb
+sbuf.insert(1,CS) | CharBuffer | axodd9zb
+sbuf.insert(1,CS) | CharsRef | axodd9zb
+sbuf.insert(1,CS) | CharsRefOff | axodd9zb
+sbuf.insert(1,CS) | Odd | aT<xodd9z>b
+sbuf.insert(1,CS) | Odd2 | aT<xodd9z>b
+sbuf.insert(1,CS) | NoTs | aNoTs@Hb
+sbuf.insert(1,CS) | Anon | aA<xodd9z>b
+sbuf.insert(1,CS) | Proxy | aP<xodd9z>b
+sbuf.insert(1,CS,2,5) | String | add9b
+sbuf.insert(1,CS,2,5) | StringBuilder | add9b
+sbuf.insert(1,CS,2,5) | StringBuffer | add9b
+sbuf.insert(1,CS,2,5) | CharBuffer | add9b
+sbuf.insert(1,CS,2,5) | CharsRef | add9b
+sbuf.insert(1,CS,2,5) | CharsRefOff | add9b
+sbuf.insert(1,CS,2,5) | Odd | axodb
+sbuf.insert(1,CS,2,5) | Odd2 | axodb
+sbuf.insert(1,CS,2,5) | NoTs | a7Prb
+sbuf.insert(1,CS,2,5) | Anon | axodb
+sbuf.insert(1,CS,2,5) | Proxy | axodb
+new SBuf(CS) | String | xodd9z
+new SBuf(CS) | StringBuilder | xodd9z
+new SBuf(CS) | StringBuffer | xodd9z
+new SBuf(CS) | CharBuffer | xodd9z
+new SBuf(CS) | CharsRef | xodd9z
+new SBuf(CS) | CharsRefOff | xodd9z
+new SBuf(CS) | Odd | T<xodd9z>
+new SBuf(CS) | Odd2 | T<xodd9z>
+new SBuf(CS) | NoTs | NoTs@H
+new SBuf(CS) | Anon | A<xodd9z>
+new SBuf(CS) | Proxy | P<xodd9z>
+contentEquals chars | String | true
+contentEquals chars | StringBuilder | true
+contentEquals chars | StringBuffer | true
+contentEquals chars | CharBuffer | true
+contentEquals chars | CharsRef | true
+contentEquals chars | CharsRefOff | true
+contentEquals chars | Odd | false
+contentEquals chars | Odd2 | false
+contentEquals chars | NoTs | false
+contentEquals chars | Anon | false
+contentEquals chars | Proxy | false
+contentEquals toString | String | true
+contentEquals toString | StringBuilder | true
+contentEquals toString | StringBuffer | true
+contentEquals toString | CharBuffer | true
+contentEquals toString | CharsRef | true
+contentEquals toString | CharsRefOff | true
+contentEquals toString | Odd | true
+contentEquals toString | Odd2 | true
+contentEquals toString | NoTs | true
+contentEquals toString | Anon | true
+contentEquals toString | Proxy | true
+contentEquals other | String | false
+contentEquals other | StringBuilder | false
+contentEquals other | StringBuffer | false
+contentEquals other | CharBuffer | false
+contentEquals other | CharsRef | false
+contentEquals other | CharsRefOff | false
+contentEquals other | Odd | false
+contentEquals other | Odd2 | false
+contentEquals other | NoTs | false
+contentEquals other | Anon | false
+contentEquals other | Proxy | false
+String.join(-,CS,CS) | String | xodd9z-xodd9z
+String.join(-,CS,CS) | StringBuilder | xodd9z-xodd9z
+String.join(-,CS,CS) | StringBuffer | xodd9z-xodd9z
+String.join(-,CS,CS) | CharBuffer | xodd9z-xodd9z
+String.join(-,CS,CS) | CharsRef | xodd9z-xodd9z
+String.join(-,CS,CS) | CharsRefOff | xodd9z-xodd9z
+String.join(-,CS,CS) | Odd | T<xodd9z>-T<xodd9z>
+String.join(-,CS,CS) | Odd2 | T<xodd9z>-T<xodd9z>
+String.join(-,CS,CS) | NoTs | NoTs@H-NoTs@H
+String.join(-,CS,CS) | Anon | A<xodd9z>-A<xodd9z>
+String.join(-,CS,CS) | Proxy | P<xodd9z>-P<xodd9z>
+String.join(CS,list) | String | axodd9zb
+String.join(CS,list) | StringBuilder | axodd9zb
+String.join(CS,list) | StringBuffer | axodd9zb
+String.join(CS,list) | CharBuffer | axodd9zb
+String.join(CS,list) | CharsRef | axodd9zb
+String.join(CS,list) | CharsRefOff | axodd9zb
+String.join(CS,list) | Odd | aT<xodd9z>b
+String.join(CS,list) | Odd2 | aT<xodd9z>b
+String.join(CS,list) | NoTs | aNoTs@Hb
+String.join(CS,list) | Anon | aA<xodd9z>b
+String.join(CS,list) | Proxy | aP<xodd9z>b
+String.join(-,iter) | String | xodd9z-q
+String.join(-,iter) | StringBuilder | xodd9z-q
+String.join(-,iter) | StringBuffer | xodd9z-q
+String.join(-,iter) | CharBuffer | xodd9z-q
+String.join(-,iter) | CharsRef | xodd9z-q
+String.join(-,iter) | CharsRefOff | xodd9z-q
+String.join(-,iter) | Odd | T<xodd9z>-q
+String.join(-,iter) | Odd2 | T<xodd9z>-q
+String.join(-,iter) | NoTs | NoTs@H-q
+String.join(-,iter) | Anon | A<xodd9z>-q
+String.join(-,iter) | Proxy | P<xodd9z>-q
+String.valueOf | String | xodd9z
+String.valueOf | StringBuilder | xodd9z
+String.valueOf | StringBuffer | xodd9z
+String.valueOf | CharBuffer | xodd9z
+String.valueOf | CharsRef | xodd9z
+String.valueOf | CharsRefOff | xodd9z
+String.valueOf | Odd | T<xodd9z>
+String.valueOf | Odd2 | T<xodd9z>
+String.valueOf | NoTs | NoTs@H
+String.valueOf | Anon | A<xodd9z>
+String.valueOf | Proxy | P<xodd9z>
+valueOf(Object) | String | xodd9z
+valueOf(Object) | StringBuilder | xodd9z
+valueOf(Object) | StringBuffer | xodd9z
+valueOf(Object) | CharBuffer | xodd9z
+valueOf(Object) | CharsRef | xodd9z
+valueOf(Object) | CharsRefOff | xodd9z
+valueOf(Object) | Odd | T<xodd9z>
+valueOf(Object) | Odd2 | T<xodd9z>
+valueOf(Object) | NoTs | NoTs@H
+valueOf(Object) | Anon | A<xodd9z>
+valueOf(Object) | Proxy | P<xodd9z>
+concat indy | String | [xodd9z]
+concat indy | StringBuilder | [xodd9z]
+concat indy | StringBuffer | [xodd9z]
+concat indy | CharBuffer | [xodd9z]
+concat indy | CharsRef | [xodd9z]
+concat indy | CharsRefOff | [xodd9z]
+concat indy | Odd | [T<xodd9z>]
+concat indy | Odd2 | [T<xodd9z>]
+concat indy | NoTs | [NoTs@H]
+concat indy | Anon | [A<xodd9z>]
+concat indy | Proxy | [P<xodd9z>]
+toString() | String | xodd9z
+toString() | StringBuilder | xodd9z
+toString() | StringBuffer | xodd9z
+toString() | CharBuffer | xodd9z
+toString() | CharsRef | xodd9z
+toString() | CharsRefOff | xodd9z
+toString() | Odd | T<xodd9z>
+toString() | Odd2 | T<xodd9z>
+toString() | NoTs | NoTs@H
+toString() | Anon | A<xodd9z>
+toString() | Proxy | P<xodd9z>
+Objects.toString | String | xodd9z
+Objects.toString | StringBuilder | xodd9z
+Objects.toString | StringBuffer | xodd9z
+Objects.toString | CharBuffer | xodd9z
+Objects.toString | CharsRef | xodd9z
+Objects.toString | CharsRefOff | xodd9z
+Objects.toString | Odd | T<xodd9z>
+Objects.toString | Odd2 | T<xodd9z>
+Objects.toString | NoTs | NoTs@H
+Objects.toString | Anon | A<xodd9z>
+Objects.toString | Proxy | P<xodd9z>
+String.format %s | String | xodd9z|  xod
+String.format %s | StringBuilder | xodd9z|  xod
+String.format %s | StringBuffer | xodd9z|  xod
+String.format %s | CharBuffer | xodd9z|  xod
+String.format %s | CharsRef | xodd9z|  xod
+String.format %s | CharsRefOff | xodd9z|  xod
+String.format %s | Odd | T<xodd9z>|  T<x
+String.format %s | Odd2 | T<xodd9z>|  T<x
+String.format %s | NoTs | NoTs@H|  S27
+String.format %s | Anon | A<xodd9z>|  A<x
+String.format %s | Proxy | P<xodd9z>|  P<x
+length | String | 6
+length | StringBuilder | 6
+length | StringBuffer | 6
+length | CharBuffer | 6
+length | CharsRef | 6
+length | CharsRefOff | 6
+length | Odd | 6
+length | Odd2 | 6
+length | NoTs | 6
+length | Anon | 6
+length | Proxy | 6
+charAt(1) | String | o
+charAt(1) | StringBuilder | o
+charAt(1) | StringBuffer | o
+charAt(1) | CharBuffer | o
+charAt(1) | CharsRef | o
+charAt(1) | CharsRefOff | o
+charAt(1) | Odd | o
+charAt(1) | Odd2 | O
+charAt(1) | NoTs | o
+charAt(1) | Anon | o
+charAt(1) | Proxy | o
+subSequence(1,4) | String | odd
+subSequence(1,4) | StringBuilder | odd
+subSequence(1,4) | StringBuffer | odd
+subSequence(1,4) | CharBuffer | odd
+subSequence(1,4) | CharsRef | odd
+subSequence(1,4) | CharsRefOff | odd
+subSequence(1,4) | Odd | T<odd>
+subSequence(1,4) | Odd2 | T<odd>
+subSequence(1,4) | NoTs | odd
+subSequence(1,4) | Anon | odd
+subSequence(1,4) | Proxy | odd
+isEmpty | String | false
+isEmpty | StringBuilder | false
+isEmpty | StringBuffer | false
+isEmpty | CharBuffer | false
+isEmpty | CharsRef | false
+isEmpty | CharsRefOff | false
+isEmpty | Odd | false
+isEmpty | Odd2 | false
+isEmpty | NoTs | false
+isEmpty | Anon | false
+isEmpty | Proxy | false
+chars().sum | String | 610
+chars().sum | StringBuilder | 610
+chars().sum | StringBuffer | 610
+chars().sum | CharBuffer | 610
+chars().sum | CharsRef | 610
+chars().sum | CharsRefOff | 610
+chars().sum | Odd | 816
+chars().sum | Odd2 | 816
+chars().sum | NoTs | 1727
+chars().sum | Anon | 797
+chars().sum | Proxy | EXC java.lang.UnsupportedOperationException
+codePoints().count | String | 6
+codePoints().count | StringBuilder | 6
+codePoints().count | StringBuffer | 6
+codePoints().count | CharBuffer | 6
+codePoints().count | CharsRef | 6
+codePoints().count | CharsRefOff | 6
+codePoints().count | Odd | 9
+codePoints().count | Odd2 | 9
+codePoints().count | NoTs | 22
+codePoints().count | Anon | 9
+codePoints().count | Proxy | EXC java.lang.UnsupportedOperationException
+CharSequence.compare | String | 0,-2
+CharSequence.compare | StringBuilder | 0,-2
+CharSequence.compare | StringBuffer | 0,-2
+CharSequence.compare | CharBuffer | 0,-2
+CharSequence.compare | CharsRef | 0,-2
+CharSequence.compare | CharsRefOff | 0,-2
+CharSequence.compare | Odd | 0,-2
+CharSequence.compare | Odd2 | -32,32
+CharSequence.compare | NoTs | 0,-2
+CharSequence.compare | Anon | 0,-2
+CharSequence.compare | Proxy | 0,-2
+String.contains | String | true,true
+String.contains | StringBuilder | true,true
+String.contains | StringBuffer | true,true
+String.contains | CharBuffer | true,true
+String.contains | CharsRef | true,true
+String.contains | CharsRefOff | true,true
+String.contains | Odd | false,true
+String.contains | Odd2 | false,true
+String.contains | NoTs | false,false
+String.contains | Anon | false,false
+String.contains | Proxy | false,false
+String.replace(CS,CS) | String | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | StringBuilder | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | StringBuffer | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | CharBuffer | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | CharsRef | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | CharsRefOff | 1Z2T<Z>3,axodd9z
+String.replace(CS,CS) | Odd | 1xodd9z2Z3,aT<xodd9z>
+String.replace(CS,CS) | Odd2 | 1xodd9z2Z3,aT<xodd9z>
+String.replace(CS,CS) | NoTs | 1xodd9z2T<xodd9z>3,aNoTs@H
+String.replace(CS,CS) | Anon | 1xodd9z2T<xodd9z>3,aA<xodd9z>
+String.replace(CS,CS) | Proxy | 1xodd9z2T<xodd9z>3,aP<xodd9z>
+Character.codePointAt | String | 111,111,6,3
+Character.codePointAt | StringBuilder | 111,111,6,3
+Character.codePointAt | StringBuffer | 111,111,6,3
+Character.codePointAt | CharBuffer | 111,111,6,3
+Character.codePointAt | CharsRef | 111,111,6,3
+Character.codePointAt | CharsRefOff | 111,111,6,3
+Character.codePointAt | Odd | 60,60,6,3
+Character.codePointAt | Odd2 | 60,60,6,3
+Character.codePointAt | NoTs | 50,50,6,3
+Character.codePointAt | Anon | 60,60,6,3
+Character.codePointAt | Proxy | 60,60,6,3
+Pattern.matcher.find | String | odd:dd:1-4:2
+Pattern.matcher.find | StringBuilder | odd:dd:1-4:2
+Pattern.matcher.find | StringBuffer | odd:dd:1-4:2
+Pattern.matcher.find | CharBuffer | odd:dd:1-4:2
+Pattern.matcher.find | CharsRef | odd:dd:1-4:2
+Pattern.matcher.find | CharsRefOff | odd:dd:1-4:2
+Pattern.matcher.find | Odd | T<d9z>:T<9z>:3-6:4
+Pattern.matcher.find | Odd2 | T<d9z>:T<9z>:3-6:4
+Pattern.matcher.find | NoTs | nomatch
+Pattern.matcher.find | Anon | d9z:9z:3-6:4
+Pattern.matcher.find | Proxy | d9z:9z:3-6:4
+Matcher named group | String | dd:2-4
+Matcher named group | StringBuilder | dd:2-4
+Matcher named group | StringBuffer | dd:2-4
+Matcher named group | CharBuffer | dd:2-4
+Matcher named group | CharsRef | dd:2-4
+Matcher named group | CharsRefOff | dd:2-4
+Matcher named group | Odd | T<9z>:4-6
+Matcher named group | Odd2 | T<9z>:4-6
+Matcher named group | NoTs | nomatch
+Matcher named group | Anon | 9z:4-6
+Matcher named group | Proxy | 9z:4-6
+Matcher.replaceFirst | String | xoDd9z,xodd9z
+Matcher.replaceFirst | StringBuilder | xoDd9z,xodd9z
+Matcher.replaceFirst | StringBuffer | xoDd9z,xodd9z
+Matcher.replaceFirst | CharBuffer | xoDd9z,xodd9z
+Matcher.replaceFirst | CharsRef | xoDd9z,xodd9z
+Matcher.replaceFirst | CharsRefOff | xoDd9z,xodd9z
+Matcher.replaceFirst | Odd | T<xoDd9z>,T<xodd9z>
+Matcher.replaceFirst | Odd2 | T<xoDd9z>,T<xodd9z>
+Matcher.replaceFirst | NoTs | NoTs@5bc262Da,NoTs@H
+Matcher.replaceFirst | Anon | A<xoDd9z>,A<xodd9z>
+Matcher.replaceFirst | Proxy | P<xoDd9z>,P<xodd9z>
+Pattern.splitAsStream | String | [xo, , 9z]
+Pattern.splitAsStream | StringBuilder | [xo, , 9z]
+Pattern.splitAsStream | StringBuffer | [xo, , 9z]
+Pattern.splitAsStream | CharBuffer | [xo, , 9z]
+Pattern.splitAsStream | CharsRef | [xo, , 9z]
+Pattern.splitAsStream | CharsRefOff | [xo, , 9z]
+Pattern.splitAsStream | Odd | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.splitAsStream | Odd2 | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.splitAsStream | NoTs | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.splitAsStream | Anon | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.splitAsStream | Proxy | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split limit | String | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | StringBuilder | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | StringBuffer | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | CharBuffer | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | CharsRef | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | CharsRefOff | [xo, d9z][xodd9z][xodd9z]
+Pattern.split limit | Odd | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split limit | Odd2 | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split limit | NoTs | [NoTs@H][NoTs@H][NoTs@H]
+Pattern.split limit | Anon | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split limit | Proxy | EXC java.lang.StringIndexOutOfBoundsException
+Integer.parseInt(CS,b,e,r) | String | 9,9
+Integer.parseInt(CS,b,e,r) | StringBuilder | 9,9
+Integer.parseInt(CS,b,e,r) | StringBuffer | 9,9
+Integer.parseInt(CS,b,e,r) | CharBuffer | 9,9
+Integer.parseInt(CS,b,e,r) | CharsRef | 9,9
+Integer.parseInt(CS,b,e,r) | CharsRefOff | 9,9
+Integer.parseInt(CS,b,e,r) | Odd | EXC java.lang.NumberFormatException
+Integer.parseInt(CS,b,e,r) | Odd2 | EXC java.lang.NumberFormatException
+Integer.parseInt(CS,b,e,r) | NoTs | EXC java.lang.NumberFormatException
+Integer.parseInt(CS,b,e,r) | Anon | EXC java.lang.NumberFormatException
+Integer.parseInt(CS,b,e,r) | Proxy | EXC java.lang.NumberFormatException
+Pattern.matches | String | true,false
+Pattern.matches | StringBuilder | true,false
+Pattern.matches | StringBuffer | true,false
+Pattern.matches | CharBuffer | true,false
+Pattern.matches | CharsRef | true,false
+Pattern.matches | CharsRefOff | true,false
+Pattern.matches | Odd | false,true
+Pattern.matches | Odd2 | false,true
+Pattern.matches | NoTs | false,false
+Pattern.matches | Anon | false,false
+Pattern.matches | Proxy | false,false
+Matcher.matches | String | true
+Matcher.matches | StringBuilder | true
+Matcher.matches | StringBuffer | true
+Matcher.matches | CharBuffer | true
+Matcher.matches | CharsRef | true
+Matcher.matches | CharsRefOff | true
+Matcher.matches | Odd | false
+Matcher.matches | Odd2 | false
+Matcher.matches | NoTs | false
+Matcher.matches | Anon | false
+Matcher.matches | Proxy | false
+Matcher.lookingAt | String | true
+Matcher.lookingAt | StringBuilder | true
+Matcher.lookingAt | StringBuffer | true
+Matcher.lookingAt | CharBuffer | true
+Matcher.lookingAt | CharsRef | true
+Matcher.lookingAt | CharsRefOff | true
+Matcher.lookingAt | Odd | false
+Matcher.lookingAt | Odd2 | false
+Matcher.lookingAt | NoTs | false
+Matcher.lookingAt | Anon | false
+Matcher.lookingAt | Proxy | false
+Matcher.replaceAll | String | xoDD9z
+Matcher.replaceAll | StringBuilder | xoDD9z
+Matcher.replaceAll | StringBuffer | xoDD9z
+Matcher.replaceAll | CharBuffer | xoDD9z
+Matcher.replaceAll | CharsRef | xoDD9z
+Matcher.replaceAll | CharsRefOff | xoDD9z
+Matcher.replaceAll | Odd | T<xoDD9z>
+Matcher.replaceAll | Odd2 | T<xoDD9z>
+Matcher.replaceAll | NoTs | NoTs@H
+Matcher.replaceAll | Anon | A<xoDD9z>
+Matcher.replaceAll | Proxy | P<xoDD9z>
+Matcher.reset | String | true:4
+Matcher.reset | StringBuilder | true:4
+Matcher.reset | StringBuffer | true:4
+Matcher.reset | CharBuffer | true:4
+Matcher.reset | CharsRef | true:4
+Matcher.reset | CharsRefOff | true:4
+Matcher.reset | Odd | true:6
+Matcher.reset | Odd2 | true:6
+Matcher.reset | NoTs | true:1
+Matcher.reset | Anon | true:6
+Matcher.reset | Proxy | true:6
+Pattern.split | String | [xo, , 9z]
+Pattern.split | StringBuilder | [xo, , 9z]
+Pattern.split | StringBuffer | [xo, , 9z]
+Pattern.split | CharBuffer | [xo, , 9z]
+Pattern.split | CharsRef | [xo, , 9z]
+Pattern.split | CharsRefOff | [xo, , 9z]
+Pattern.split | Odd | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split | Odd2 | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split | NoTs | [NoTs@H]
+Pattern.split | Anon | EXC java.lang.StringIndexOutOfBoundsException
+Pattern.split | Proxy | EXC java.lang.StringIndexOutOfBoundsException
+Matcher.appendRepl | String | xo__9z
+Matcher.appendRepl | StringBuilder | xo__9z
+Matcher.appendRepl | StringBuffer | xo__9z
+Matcher.appendRepl | CharBuffer | xo__9z
+Matcher.appendRepl | CharsRef | xo__9z
+Matcher.appendRepl | CharsRefOff | xo__9z
+Matcher.appendRepl | Odd | T<xo__9z>
+Matcher.appendRepl | Odd2 | T<xo__9z>
+Matcher.appendRepl | NoTs | NoTs@H
+Matcher.appendRepl | Anon | A<xo__9z>
+Matcher.appendRepl | Proxy | P<xo__9z>
+Appendable(SB).append | String | <xodd9zod
+Appendable(SB).append | StringBuilder | <xodd9zod
+Appendable(SB).append | StringBuffer | <xodd9zod
+Appendable(SB).append | CharBuffer | <xodd9zod
+Appendable(SB).append | CharsRef | <xodd9zod
+Appendable(SB).append | CharsRefOff | <xodd9zod
+Appendable(SB).append | Odd | <T<xodd9z><x
+Appendable(SB).append | Odd2 | <T<xodd9z><x
+Appendable(SB).append | NoTs | <NoTs@H27
+Appendable(SB).append | Anon | <A<xodd9z><x
+Appendable(SB).append | Proxy | <P<xodd9z><x
+StringWriter.append | String | xodd9zod
+StringWriter.append | StringBuilder | xodd9zod
+StringWriter.append | StringBuffer | xodd9zod
+StringWriter.append | CharBuffer | xodd9zod
+StringWriter.append | CharsRef | xodd9zod
+StringWriter.append | CharsRefOff | xodd9zod
+StringWriter.append | Odd | T<xodd9z>T<od>
+StringWriter.append | Odd2 | T<xodd9z>T<od>
+StringWriter.append | NoTs | NoTs@Hod
+StringWriter.append | Anon | A<xodd9z>od
+StringWriter.append | Proxy | P<xodd9z>od
+Writer(PrintWriter).append | String | xodd9zodxodd9z
+Writer(PrintWriter).append | StringBuilder | xodd9zodxodd9z
+Writer(PrintWriter).append | StringBuffer | xodd9zodxodd9z
+Writer(PrintWriter).append | CharBuffer | xodd9zodxodd9z
+Writer(PrintWriter).append | CharsRef | xodd9zodxodd9z
+Writer(PrintWriter).append | CharsRefOff | xodd9zodxodd9z
+Writer(PrintWriter).append | Odd | T<xodd9z>T<od>T<xodd9z>
+Writer(PrintWriter).append | Odd2 | T<xodd9z>T<od>T<xodd9z>
+Writer(PrintWriter).append | NoTs | NoTs@HodNoTs@H
+Writer(PrintWriter).append | Anon | A<xodd9z>odA<xodd9z>
+Writer(PrintWriter).append | Proxy | P<xodd9z>odP<xodd9z>
+PrintStream.append | String | xodd9zodxodd9z
+PrintStream.append | StringBuilder | xodd9zodxodd9z
+PrintStream.append | StringBuffer | xodd9zodxodd9z
+PrintStream.append | CharBuffer | xodd9zodxodd9z
+PrintStream.append | CharsRef | xodd9zodxodd9z
+PrintStream.append | CharsRefOff | xodd9zodxodd9z
+PrintStream.append | Odd | T<xodd9z>T<od>T<xodd9z>
+PrintStream.append | Odd2 | T<xodd9z>T<od>T<xodd9z>
+PrintStream.append | NoTs | NoTs@HodNoTs@H
+PrintStream.append | Anon | A<xodd9z>odA<xodd9z>
+PrintStream.append | Proxy | P<xodd9z>odP<xodd9z>
+StringJoiner | String | [axodd9zxodd9zxodd9zb]
+StringJoiner | StringBuilder | [axodd9zxodd9zxodd9zb]
+StringJoiner | StringBuffer | [axodd9zxodd9zxodd9zb]
+StringJoiner | CharBuffer | [axodd9zxodd9zxodd9zb]
+StringJoiner | CharsRef | [axodd9zxodd9zxodd9zb]
+StringJoiner | CharsRefOff | [axodd9zxodd9zxodd9zb]
+StringJoiner | Odd | [aT<xodd9z>T<xodd9z>T<xodd9z>b]
+StringJoiner | Odd2 | [aT<xodd9z>T<xodd9z>T<xodd9z>b]
+StringJoiner | NoTs | [aNoTs@HNoTs@HNoTs@Hb]
+StringJoiner | Anon | [aA<xodd9z>A<xodd9z>A<xodd9z>b]
+StringJoiner | Proxy | [aP<xodd9z>P<xodd9z>P<xodd9z>b]
+Collectors.joining() | String | xodd9zxodd9z
+Collectors.joining() | StringBuilder | xodd9zxodd9z
+Collectors.joining() | StringBuffer | xodd9zxodd9z
+Collectors.joining() | CharBuffer | xodd9zxodd9z
+Collectors.joining() | CharsRef | xodd9zxodd9z
+Collectors.joining() | CharsRefOff | xodd9zxodd9z
+Collectors.joining() | Odd | T<xodd9z>T<xodd9z>
+Collectors.joining() | Odd2 | T<xodd9z>T<xodd9z>
+Collectors.joining() | NoTs | NoTs@HNoTs@H
+Collectors.joining() | Anon | A<xodd9z>A<xodd9z>
+Collectors.joining() | Proxy | P<xodd9z>P<xodd9z>
+Collectors.joining(CS) | String | xodd9zxodd9zq
+Collectors.joining(CS) | StringBuilder | xodd9zxodd9zq
+Collectors.joining(CS) | StringBuffer | xodd9zxodd9zq
+Collectors.joining(CS) | CharBuffer | xodd9zxodd9zq
+Collectors.joining(CS) | CharsRef | xodd9zxodd9zq
+Collectors.joining(CS) | CharsRefOff | xodd9zxodd9zq
+Collectors.joining(CS) | Odd | T<xodd9z>T<xodd9z>q
+Collectors.joining(CS) | Odd2 | T<xodd9z>T<xodd9z>q
+Collectors.joining(CS) | NoTs | NoTs@HNoTs@Hq
+Collectors.joining(CS) | Anon | A<xodd9z>A<xodd9z>q
+Collectors.joining(CS) | Proxy | P<xodd9z>P<xodd9z>q
+CharBuffer.wrap(CS) | String | xodd9z,od
+CharBuffer.wrap(CS) | StringBuilder | xodd9z,od
+CharBuffer.wrap(CS) | StringBuffer | xodd9z,od
+CharBuffer.wrap(CS) | CharBuffer | xodd9z,od
+CharBuffer.wrap(CS) | CharsRef | xodd9z,od
+CharBuffer.wrap(CS) | CharsRefOff | xodd9z,od
+CharBuffer.wrap(CS) | Odd | T<xodd9z>,T<od>
+CharBuffer.wrap(CS) | Odd2 | T<xodd9z>,T<od>
+CharBuffer.wrap(CS) | NoTs | xodd9z,od
+CharBuffer.wrap(CS) | Anon | xodd9z,od
+CharBuffer.wrap(CS) | Proxy | xodd9z,od
+CharBuffer slice/get/chars | String | dd9,d,257,3,dd
+CharBuffer slice/get/chars | StringBuilder | dd9,d,257,3,dd
+CharBuffer slice/get/chars | StringBuffer | dd9,d,257,3,dd
+CharBuffer slice/get/chars | CharBuffer | dd9,d,257,3,dd
+CharBuffer slice/get/chars | CharsRef | dd9,d,257,3,dd
+CharBuffer slice/get/chars | CharsRefOff | dd9,d,257,3,dd
+CharBuffer slice/get/chars | Odd | T<dd9>,d,257,3,T<dd>
+CharBuffer slice/get/chars | Odd2 | T<dd9>,D,193,3,T<dd>
+CharBuffer slice/get/chars | NoTs | dd9,d,257,3,dd
+CharBuffer slice/get/chars | Anon | dd9,d,257,3,dd
+CharBuffer slice/get/chars | Proxy | dd9,d,257,3,dd
+Matcher.results/toMatchResult | String | d|d:d:2
+Matcher.results/toMatchResult | StringBuilder | d|d:d:2
+Matcher.results/toMatchResult | StringBuffer | d|d:d:2
+Matcher.results/toMatchResult | CharBuffer | d|d:d:2
+Matcher.results/toMatchResult | CharsRef | d|d:d:2
+Matcher.results/toMatchResult | CharsRefOff | d|d:d:2
+Matcher.results/toMatchResult | Odd | T|T:T:4
+Matcher.results/toMatchResult | Odd2 | T|T:T:4
+Matcher.results/toMatchResult | NoTs | :none
+Matcher.results/toMatchResult | Anon | 9|z:9:4
+Matcher.results/toMatchResult | Proxy | 9|z:9:4
+String.contentEquals SB | String | true
+String.contentEquals SB | StringBuilder | true
+String.contentEquals SB | StringBuffer | true
+String.contentEquals SB | CharBuffer | true
+String.contentEquals SB | CharsRef | true
+String.contentEquals SB | CharsRefOff | true
+String.contentEquals SB | Odd | false
+String.contentEquals SB | Odd2 | false
+String.contentEquals SB | NoTs | false
+String.contentEquals SB | Anon | false
+String.contentEquals SB | Proxy | false
+sb.compareTo | String | 0
+sb.compareTo | StringBuilder | 0
+sb.compareTo | StringBuffer | 0
+sb.compareTo | CharBuffer | 0
+sb.compareTo | CharsRef | 0
+sb.compareTo | CharsRefOff | 0
+sb.compareTo | Odd | -36
+sb.compareTo | Odd2 | -36
+sb.compareTo | NoTs | -37
+sb.compareTo | Anon | -55
+sb.compareTo | Proxy | -40
+sb.append(CS) twice | String | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | StringBuilder | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | StringBuffer | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | CharBuffer | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | CharsRef | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | CharsRefOff | xodd9z,xodd9z,xodd9z,
+sb.append(CS) twice | Odd | T<xodd9z>,T<xodd9z>,T<xodd9z>,
+sb.append(CS) twice | Odd2 | T<xodd9z>,T<xodd9z>,T<xodd9z>,
+sb.append(CS) twice | NoTs | NoTs@H,NoTs@H,NoTs@H,
+sb.append(CS) twice | Anon | A<xodd9z>,A<xodd9z>,A<xodd9z>,
+sb.append(CS) twice | Proxy | P<xodd9z>,P<xodd9z>,P<xodd9z>,
+sb.append(null CS) | String | nullnullul
+sb.append(null CS) | StringBuilder | nullnullul
+sb.append(null CS) | StringBuffer | nullnullul
+sb.append(null CS) | CharBuffer | nullnullul
+sb.append(null CS) | CharsRef | nullnullul
+sb.append(null CS) | CharsRefOff | nullnullul
+sb.append(null CS) | Odd | nullnullul
+sb.append(null CS) | Odd2 | nullnullul
+sb.append(null CS) | NoTs | nullnullul
+sb.append(null CS) | Anon | nullnullul
+sb.append(null CS) | Proxy | nullnullul
+lines 715

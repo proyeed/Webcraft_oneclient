@@ -1,0 +1,4 @@
+handler$ID$fabric-model-loading-api-v1$onHeadReload  <- @Inject at insn #7 (args loaded: slot0,slot1,slot2,slot3,slot4,aconst_null)
+modifyReturnValue$ID$fabric-model-loading-api-v1$resetEventDispatcherFuture  <- wraps returned value, then areturn
+modifyReturnValue$ID$fabric-model-loading-api-v1$resetEventDispatcherFuture  <- wraps returned value, then areturn
+modifyReturnValue$ID$fabric-model-loading-api-v1$resetEventDispatcherFuture  <- wraps returned value, then areturn

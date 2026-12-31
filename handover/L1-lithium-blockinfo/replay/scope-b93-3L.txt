@@ -1,0 +1,23 @@
+end of file: 0 unclosed bracket(s) (0 = lexer stayed in sync)
+offset 16366477: 6 open blocks, innermost at 16349708,16362601,16362685
+  sn param?@1 depth 0 shares 0 block(s) with target (ENCLOSES target) "(sn=>{\"use strict\";let ce=/^-?[0-9]{1,10}$/,tc=Arra"
+  sn list@13333272 depth 2 shares 1 block(s) with target  "matException\",\"Invalid raster layout\")},sn=()=>{throw W(lc+\"ArrayIndexOutOfBoundsException"
+  sn list@14271929 depth 5 shares 1 block(s) with target  "e(\"Unsupported field: \"+A.jtStrOf(t))}),sn=function(e,t){var a=zu(e,c,\"range\",\"(Ljava/time"
+  sn list@14580180 depth 4 shares 1 block(s) with target  "rray(1),ln=new BigInt64Array(rn.buffer),sn=function(n){if(!n)return 0;let r=1;for(let t=0;"
+  sn list@14841385 depth 4 shares 1 block(s) with target  "1/0?e:0===e?-nn(1):nn(an(e)+(0<e?-1:1)),sn=(e,t)=>{e=Number(e);let a,n;n=(t|=0)<0?(t=Math."
+  sn list@15135663 depth 5 shares 1 block(s) with target  "s:N});let ln=fc+\"ByteArrayOutputStream\",sn=e=>A(Gu(e,ln,\"toByteArray\",\"()[B\",xc));function"
+  sn function@15356017 depth 5 shares 1 block(s) with target  "\"+M(ft(e._zcrc))+\")\")}return n}function sn(e){return an(e),null!=e._ent&&o(e,\"closeEntry\","
+  sn list@15578387 depth 5 shares 1 block(s) with target  "f(t<0||0===t&&!e._lI)return!0}return!1},sn=(e,t)=>{if(!e._te){t=lt(e._m,t,e._hi);if(0<t||0"
+  sn param?@16141210 depth 2 shares 1 block(s) with target  ")return window.MinecraftWebJvmBridge}if(sn){if(sn.EaglerJvmBridge)return sn.EaglerJvmBridg"
+  sn param?@16366485 depth 5 shares 5 block(s) with target (ENCLOSES target) "ailed: \"+(__x&&__x.stack||__x))}})(D,ee,sn),((D,q)=>{try{if(!q||q.__e096)return;q.__e096=1"
+  cn function@12461258 depth 1 shares 1 block(s) with target (ENCLOSES target) "ameters:null,exceptions:null});function cn(e){let ue=oe(e),t=null,ce=0;function he(){if(ce"
+  cn var@13334110 depth 3 shares 1 block(s) with target  "_pixels[e]=t}}});for(let n of[0,3]){var cn=3===n?\"[I\":\"[B\";Y(an+(3===n?\"Int\":\"Byte\"),{supe"
+  cn list@14272672 depth 5 shares 1 block(s) with target  "(1,1e9):v(1,999999999)}return t._range},cn=function(e,t,a){if(null==a)throw $u(jc,\"field\")"
+  cn function@14581637 depth 4 shares 1 block(s) with target  "ng;\"]=function(e){return t(e)}}function cn(e,t,n,a){if(!e||!n)throw $u(jc,\"null argument\")"
+  cn list@14846597 depth 4 shares 1 block(s) with target  "random/RandomGenerator\",un=0x5deece66dn,cn=(1n<<48n)-1n,hn=15525485,fn=1502,gn=16777216,mn"
+  cn list@15136731 depth 5 shares 1 block(s) with target  "}}});let un=fc+\"UTFDataFormatException\",cn=function(t){let a=t.length,n=a;for(let e=0;e<a;"
+  cn function@15357493 depth 5 shares 1 block(s) with target  "d=8,e._zfin=!1,e._zosClosed=!1}function cn(e){if(8===e._method)return 20;if(0===e._method)"
+  cn list@15578567 depth 5 shares 1 block(s) with target  "t,e._lo))&&(e._te||0<=lt(e._m,e._hi,t)),cn=(e,t,a)=>(a?on:un)(e,t);function hn(e){var t=T("
+  cn list@15823753 depth 4 shares 1 block(s) with target  "S5r(key){const dot=key.lastIndexOf(\".\"),cn=key.slice(0,dot),fn=key.slice(dot+1),d=cn.index"
+sn: 7 declaration(s); visible here: none
+cn: 9 declaration(s); visible here: function@12461258 (depth 1) "cn(e){let ue=oe(e),t=null,ce=0;function he(){if(ce>=ue.length)throw ne"

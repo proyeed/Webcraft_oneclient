@@ -1,0 +1,7 @@
+{
+ "package": "net.kyori.adventure.platform.fabric.impl.mixin",
+ "parent": "adventure-platform-mod-shared.parent.mixins.json",
+ "mixins": [
+  "minecraft.server.level.ServerPlayerMixin"
+ ]
+}

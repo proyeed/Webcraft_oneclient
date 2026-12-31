@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "dev.kirant.cwb.mixin",
+ "client": [
+  "GuiMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

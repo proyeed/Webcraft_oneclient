@@ -1,0 +1,1 @@
+str renderAllFeatures(Lnet/minecraft/client/renderer/SubmitNodeStorage;)V prepareFrame(Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "PP5-411-canblock-reads-fiber-depth",
+  "why": "PP5: BrowserFetch.canBlock() (NET1 recipe 280) ran as a plain native, and the fiber interpreter sets _bgNativeDepth=1 before every plain native call, so it returned false on Dispatchers.IO worker fibers too and every PolyPlus Ktor call threw 'was started on the render thread'. Mark it __waits like Thread.sleep, so it reads the caller's real depth.",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"canBlock()Z\"(){return U._bgActiveFiber&&0===U._bgNativeDepth?1:0},",
+  "replacement": "\"canBlock()Z\":(function(){var pp5CanBlock=function(){return U._bgActiveFiber&&0===U._bgNativeDepth?1:0};pp5CanBlock.__waits=!0;return pp5CanBlock})(),"
+ }
+]

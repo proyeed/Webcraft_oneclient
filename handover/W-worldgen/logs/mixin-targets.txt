@@ -1,0 +1,403 @@
+== c2me-base.mixins.json (78)
+   ok       access.IAquiferSamplerFluidLevel -> net/minecraft/world/level/levelgen/Aquifer$FluidStatus
+   ok       access.IAquiferSamplerImpl -> net/minecraft/world/level/levelgen/Aquifer$NoiseBasedAquifer
+   ok       access.IAtomicSimpleRandomDeriver -> net/minecraft/world/level/levelgen/LegacyRandomSource$LegacyPositionalRandomFactory
+   ok       access.IBelowZeroRetrogen -> net/minecraft/world/level/levelgen/BelowZeroRetrogen
+   ok       access.IBlender -> net/minecraft/world/level/levelgen/blending/Blender
+   ok       access.IBlendingData -> net/minecraft/world/level/levelgen/blending/BlendingData
+   ok       access.IBlockEntity -> net/minecraft/world/level/block/entity/BlockEntity
+   ok       access.ICheckedRandomSplitter -> net/minecraft/world/level/levelgen/LegacyRandomSource$LegacyPositionalRandomFactory
+   ok       access.IChunkGenerator -> net/minecraft/world/level/chunk/ChunkGenerator
+   ok       access.IChunkHolder -> net/minecraft/server/level/ChunkHolder
+   ok       access.IChunkLevelManager -> net/minecraft/server/level/DistanceManager
+   ok       access.IChunkLevelManagerDistanceFromNearestPlayerTracker -> net/minecraft/server/level/DistanceManager$FixedPlayerDistanceChunkTracker
+   ok       access.IChunkLevelManagerNearbyChunkTicketUpdater -> net/minecraft/server/level/DistanceManager$PlayerTicketTracker
+   ok       access.IChunkNoiseSampler -> net/minecraft/world/level/levelgen/NoiseChunk
+   NOTARGET access.IChunkNoiseSamplerDensityInterpolator -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator
+   ok       access.IChunkSection -> net/minecraft/world/level/chunk/LevelChunkSection
+   ok       access.IChunkTicket -> net/minecraft/server/level/Ticket
+   ok       access.IChunkTickScheduler -> net/minecraft/world/ticks/LevelChunkTicks
+   NOTARGET access.IDensityFunctionTypesEndIslands -> MISSING:net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction
+   ok       access.IDoublePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/NormalNoise
+   ok       access.IFlowableFluid -> net/minecraft/world/level/material/FlowingFluid
+   ok       access.IInterpolatedNoiseSampler -> net/minecraft/world/level/levelgen/synth/BlendedNoise
+   ok       access.IMultiNoiseBiomeSource -> net/minecraft/world/level/biome/MultiNoiseBiomeSource
+   ok       access.IMultiNoiseUtilEntries -> net/minecraft/world/level/biome/Climate$ParameterList
+   ok       access.IMultiNoiseUtilSearchTree -> net/minecraft/world/level/biome/Climate$RTree
+   ok       access.IMultiNoiseUtilSearchTreeTreeBranchNode -> net/minecraft/world/level/biome/Climate$RTree$SubTree
+   ok       access.IMultiNoiseUtilSearchTreeTreeLeafNode -> net/minecraft/world/level/biome/Climate$RTree$Leaf
+   ok       access.IMultiNoiseUtilSearchTreeTreeNode -> net/minecraft/world/level/biome/Climate$RTree$Node
+   ok       access.INameableExecutor -> net/minecraft/TracingExecutor
+   ok       access.INbtCompound -> net/minecraft/nbt/CompoundTag
+   ok       access.INbtList -> net/minecraft/nbt/ListTag
+   ok       access.INoiseChunkGenerator -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       access.IOctavePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/PerlinNoise
+   NOTARGET access.IPerlinNoiseSampler -> MISSING:net/minecraft/world/level/levelgen/synth/ImprovedNoise
+   ok       access.IPlayerEntity -> net/minecraft/world/entity/player/Player
+   ok       access.IRegionBasedStorage -> net/minecraft/world/level/chunk/storage/RegionFileStorage
+   ok       access.IRegionFile -> net/minecraft/world/level/chunk/storage/RegionFile
+   ok       access.ISerializingRegionBasedStorage -> net/minecraft/world/level/chunk/storage/SectionStorage
+   ok       access.IServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       access.IServerEntityManager -> net/minecraft/world/level/entity/PersistentEntitySectionManager
+   ok       access.IServerLightingProvider -> net/minecraft/server/level/ThreadedLevelLightEngine
+   ok       access.ISimpleRandom -> net/minecraft/world/level/levelgen/SingleThreadedRandomSource
+   ok       access.ISimpleTickScheduler -> net/minecraft/world/ticks/ProtoChunkTicks
+   ok       access.ISimplexNoiseSampler -> net/minecraft/world/level/levelgen/synth/SimplexNoise
+   ok       access.ISimulationDistanceLevelPropagator -> net/minecraft/server/level/SimulationChunkTracker
+   ok       access.IState -> net/minecraft/world/level/block/state/StateHolder
+   ok       access.IStorageIoWorker -> net/minecraft/world/level/chunk/storage/IOWorker
+   ok       access.IStructurePiece -> net/minecraft/world/level/levelgen/structure/StructurePiece
+   ok       access.IStructureStart -> net/minecraft/world/level/levelgen/structure/StructureStart
+   ok       access.IStructureWeightSampler -> net/minecraft/world/level/levelgen/Beardifier
+   ok       access.ISyncedClientOptions -> net/minecraft/server/level/ClientInformation
+   ok       access.IThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       access.IThreadedAnvilChunkStorageLevelManager -> net/minecraft/server/level/ChunkMap$DistanceManager
+   ok       access.IThreadExecutor -> net/minecraft/util/thread/BlockableEventLoop
+   ok       access.IUpgradeData -> net/minecraft/world/level/chunk/UpgradeData
+   ok       access.IVersionedChunkStorage -> net/minecraft/world/level/chunk/storage/SimpleRegionStorage
+   ok       access.IWeightedList -> net/minecraft/world/entity/ai/behavior/ShufflingList
+   ok       access.IWeightedListEntry -> net/minecraft/world/entity/ai/behavior/ShufflingList$WeightedEntry
+   ok       access.IWorld -> net/minecraft/world/level/Level
+   ok       access.IWorldChunk -> net/minecraft/world/level/chunk/LevelChunk
+   ok       access.IXoroshiro128PlusPlusRandom -> net/minecraft/world/level/levelgen/XoroshiroRandomSource
+   ok       access.IXoroshiro128PlusPlusRandomDeriver -> net/minecraft/world/level/levelgen/XoroshiroRandomSource$XoroshiroPositionalRandomFactory
+   ok       access.IXoroshiro128PlusPlusRandomImpl -> net/minecraft/world/level/levelgen/Xoroshiro128PlusPlus
+   ok       access.IXoroshiro128PlusPlusRandomSplitter -> net/minecraft/world/level/levelgen/XoroshiroRandomSource$XoroshiroPositionalRandomFactory
+   ok       access.fapi.IArrayBackedEvent -> net/fabricmc/fabric/impl/base/event/ArrayBackedEvent
+   ok       bugfixes.config_enforce_main.MixinServerConfigurationNetworkHandler -> net/minecraft/server/network/ServerConfigurationPacketListenerImpl
+   ok       exp_warning.MixinDedicatedServerMain -> net/minecraft/server/Main
+   ok       instrumentation.MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       report.MixinDedicatedServerWatchdog -> net/minecraft/server/dedicated/ServerWatchdog
+   ok       scheduler.MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       scheduler.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       theinterface.MixinStorageIoWorker -> net/minecraft/world/level/chunk/storage/IOWorker
+   ok       util.log4j2shutdownhookisnomore.MixinMain -> net/minecraft/server/Main
+   ok       util.log4j2shutdownhookisnomore.MixinMinecraftDedicatedServer -> net/minecraft/server/dedicated/DedicatedServer
+   ok       client.priority.MixinMinecraftClient -> net/minecraft/client/Minecraft
+   ok       client.taskredir.MixinChunkBuilder -> net/minecraft/client/renderer/chunk/SectionRenderDispatcher
+   ok       client.taskredir.MixinChunkRenderingDataPreparer -> net/minecraft/client/renderer/SectionOcclusionGraph
+   ok       exp_warning.MixinMinecraftClient -> net/minecraft/client/Minecraft
+== c2me-client-uncapvd.mixins.json (5)
+   ok       ISimpleOption -> net/minecraft/client/OptionInstance
+   ok       MixinGameOptions -> net/minecraft/client/Options
+   ok       MixinSyncedClientOptions -> net/minecraft/server/level/ClientInformation
+   ok       pseudo MixinVKModOptions -> net/vulkanmod/config/option/Options
+   ok       rendering.MixinFogRenderer -> net/minecraft/client/renderer/fog/FogRenderer
+== c2me-fixes-chunkio-threading-issues.mixins.json (1)
+   ok       MixinStructurePoolElement -> net/minecraft/world/level/levelgen/structure/pools/StructurePoolElement
+== c2me-fixes-general-threading-issues.mixins.json (4)
+   ok       asynccatchers.MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       asynccatchers.MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       asynccatchers.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       shutdown.MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+== c2me-fixes-worldgen-threading-issues.mixins.json (37)
+   ok       deadlocks.MixinDataFixerType -> com/mojang/datafixers/types/Type
+   ok       threading.MixinChunk -> net/minecraft/world/level/chunk/ChunkAccess
+   ok       threading.MixinChunkRegion -> net/minecraft/server/level/WorldGenRegion
+   ok       threading.MixinDesertTempleGenerator -> net/minecraft/world/level/levelgen/structure/structures/DesertPyramidPiece
+   ok       threading.MixinJungleTempleGenerator -> net/minecraft/world/level/levelgen/structure/structures/JungleTemplePiece
+   ok       threading.MixinLightStorage -> net/minecraft/world/level/lighting/LayerLightSectionStorage
+   ok       threading.MixinMineshaftGeneratorMineshaftCorridor -> net/minecraft/world/level/levelgen/structure/structures/MineshaftPieces$MineShaftCorridor
+   ok       threading.MixinMineshaftGeneratorMineshaftRoom -> net/minecraft/world/level/levelgen/structure/structures/MineshaftPieces$MineShaftRoom
+   ok       threading.MixinNetherFortressGeneratorBridgePlatform -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$MonsterThrone
+   ok       threading.MixinNetherFortressGeneratorCorridorLeftTurn -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$CastleSmallCorridorLeftTurnPiece
+   ok       threading.MixinNetherFortressGeneratorCorridorRightTurn -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$CastleSmallCorridorRightTurnPiece
+   ok       threading.MixinNetherFortressGeneratorPiece -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$NetherBridgePiece
+   ok       threading.MixinNetherFortressGeneratorPieceData -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$PieceWeight
+   ok       threading.MixinNetherFortressGeneratorStart -> net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$StartPiece
+   ok       threading.MixinNoiseChunkGenerator -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       threading.MixinOceanMonumentGeneratorBase -> net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$MonumentBuilding
+   ok       threading.MixinOceanMonumentGeneratorPieceSetting -> net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$RoomDefinition
+   ok       threading.MixinRandomizedIntBlockStateProvider -> net/minecraft/world/level/levelgen/feature/stateproviders/RandomizedIntStateProvider
+   ok       threading.MixinServerWorld -> net/minecraft/server/level/ServerLevel
+   ok       threading.MixinShiftableStructurePiece -> net/minecraft/world/level/levelgen/structure/ScatteredFeaturePiece
+   ok       threading.MixinStrongholdGenerator -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces
+   ok       threading.MixinStrongholdGeneratorChestCorridor -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$ChestCorridor
+   ok       threading.MixinStrongholdGeneratorPieceData -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PieceWeight
+   ok       threading.MixinStrongholdGeneratorPortalRoom -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PortalRoom
+   ok       threading.MixinStrongholdGeneratorSpiralStaircase -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StairsDown
+   ok       threading.MixinStrongholdGeneratorStart -> net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StartPiece
+   ok       threading.MixinStructure -> net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate
+   ok       threading.MixinStructureChecker -> net/minecraft/world/level/levelgen/structure/StructureCheck
+   ok       threading.MixinStructurePalettedBlockInfoList -> net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$Palette
+   ok       threading.MixinStructurePlacementData -> net/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings
+   ok       threading.MixinStructureStart -> net/minecraft/world/level/levelgen/structure/StructureStart
+   ok       threading.MixinSwampHutGenerator -> net/minecraft/world/level/levelgen/structure/structures/SwampHutPiece
+   ok       threading.MixinWoodlandMansionGeneratorGenerationPiece -> net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$PlacementData
+   ok       threading.MixinWoodlandMansionGeneratorMansionParameters -> net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$MansionGrid
+   ok       threading.math.MixinAffineTransformation -> com/mojang/math/Transformation
+   ok       threading_detections.random_instances.MixinWorld -> net/minecraft/world/level/Level
+   ok       threading_detections.readonly_protection.MixinChunkRegion -> net/minecraft/server/level/WorldGenRegion
+== c2me-fixes-worldgen-vanilla-bugs.mixins.json (1)
+   ok       ensure_chunk_status_before_callback.MixinChunkHolder -> net/minecraft/server/level/ChunkHolder
+== c2me-notickvd.mixins.json (16)
+   ok       MixinChunkDataSender -> net/minecraft/server/network/PlayerChunkSender
+   ok       MixinChunkHolder -> net/minecraft/server/level/ChunkHolder
+   ok       MixinChunkLevelManager -> net/minecraft/server/level/DistanceManager
+   ok       MixinChunkLevelManagerNearbyChunkTicketUpdater -> net/minecraft/server/level/DistanceManager$PlayerTicketTracker
+   ok       MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       MixinPlayerManager -> net/minecraft/server/players/PlayerList
+   ok       MixinServerAccessibleChunkSending -> com/ishland/c2me/rewrites/chunksystem/common/statuses/ServerAccessibleChunkSending
+   ok       pseudo MixinServerBlockTicking -> com/ishland/c2me/rewrites/chunksystem/common/statuses/ServerBlockTicking
+   ok       MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       MixinSimulationDistanceLevelPropagator -> net/minecraft/server/level/SimulationChunkTracker
+   ok       MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       MixinWorld -> net/minecraft/world/level/Level
+   ok       MixinWorldChunk -> net/minecraft/world/level/chunk/LevelChunk
+   ok       ext_render_distance.MixinServerConfigurationNetworkHandler -> net/minecraft/server/network/ServerConfigurationPacketListenerImpl
+   ok       ext_render_distance.MixinServerPlayNetworkHandler -> net/minecraft/server/network/ServerGamePacketListenerImpl
+   ok       client.MixinIntegratedServer -> net/minecraft/client/server/IntegratedServer
+== c2me-opts-allocs.mixins.json (12)
+   ok       MixinIdentifier -> net/minecraft/resources/Identifier
+   ok       MixinNbtCompound -> net/minecraft/nbt/CompoundTag
+   ok       MixinNbtCompound1 -> net/minecraft/nbt/CompoundTag$1
+   ok       MixinNbtList -> net/minecraft/nbt/ListTag
+   ok       MixinUtil -> net/minecraft/util/Util
+   ok       object_pooling_caching.MixinOreFeature -> net/minecraft/world/level/levelgen/feature/OreFeature
+   ok       predicates.MixinAllOfBlockPredicate -> net/minecraft/world/level/levelgen/blockpredicates/AllOfPredicate
+   ok       predicates.MixinAnyOfBlockPredicate -> net/minecraft/world/level/levelgen/blockpredicates/AnyOfPredicate
+   ok       predicates.MixinCombinedBlockPredicate -> net/minecraft/world/level/levelgen/blockpredicates/CombiningPredicate
+   ok       predicates.MixinOffsetPredicate -> net/minecraft/world/level/levelgen/blockpredicates/StateTestingPredicate
+   NOTARGET surfacebuilder.MixinMaterialRulesSequenceBlockStateRule -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$SequenceRule
+   NOTARGET surfacebuilder.MixinMaterialRulesSequenceMaterialRule -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource
+== c2me-opts-chunkio.mixins.json (2)
+   ok       hide_sync_disk_writes_behind_flag.MixinRegionBasedStorage -> net/minecraft/world/level/chunk/storage/RegionFileStorage
+   ok       limit_nbt_cache.MixinStorageIoWorker -> net/minecraft/world/level/chunk/storage/IOWorker
+== c2me-opts-dfc.mixins.json (20)
+   ok       MixinChunkNoiseSampler -> net/minecraft/world/level/levelgen/NoiseChunk
+   NOTARGET MixinChunkNoiseSampler1 -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$1
+   NOTARGET MixinChunkNoiseSamplerCache2D -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$Cache2D
+   NOTARGET MixinChunkNoiseSamplerCacheOnce -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$CacheOnce
+   NOTARGET MixinChunkNoiseSamplerCellCache -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$CacheAllInCell
+   NOTARGET MixinChunkNoiseSamplerDensityInterpolator -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator
+   NOTARGET MixinChunkNoiseSamplerFlatCache -> MISSING:net/minecraft/world/level/levelgen/NoiseChunk$FlatCache
+   NOTARGET MixinDensityFunctionVisitorWrapper -> MISSING:net/minecraft/world/level/levelgen/DensityFunction$1RecursiveVisitor
+   NOTARGET MixinDFTBinaryOperation -> MISSING:net/minecraft/world/level/levelgen/DensityFunctions$Ap2
+   NOTARGET MixinDFTWrapping -> MISSING:net/minecraft/world/level/levelgen/DensityFunctions$Marker
+   ok       MixinNoiseConfig -> net/minecraft/world/level/levelgen/RandomState
+   ok       MixinNoiseRouter -> net/minecraft/world/level/levelgen/NoiseRouter
+   ok       MixinSplineImplementation -> net/minecraft/util/CubicSpline$Multipoint
+   NOTARGET equality.MixinDensityFunctionNoise -> MISSING:net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder
+   NOTARGET equality.MixinDFTEndIslands -> MISSING:net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction
+   ok       equality.MixinDoublePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/NormalNoise
+   ok       equality.MixinInterpolatedNoiseSampler -> net/minecraft/world/level/levelgen/synth/BlendedNoise
+   ok       equality.MixinOctavePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/PerlinNoise
+   NOTARGET equality.MixinPerlinNoiseSampler -> MISSING:net/minecraft/world/level/levelgen/synth/ImprovedNoise
+   ok       equality.MixinSimplexNoiseSampler -> net/minecraft/world/level/levelgen/synth/SimplexNoise
+== c2me-opts-math.mixins.json (2)
+   ok       MixinOctavePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/PerlinNoise
+   NOTARGET MixinPerlinNoiseSampler -> MISSING:net/minecraft/world/level/levelgen/synth/ImprovedNoise
+== c2me-opts-natives-math.mixins.json (4)
+   ok       MixinBiomeAccess -> net/minecraft/world/level/biome/BiomeManager
+   NOTARGET MixinDFTypesEndIslands -> MISSING:net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction
+   ok       MixinDoublePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/NormalNoise
+   ok       MixinInterpolatedNoiseSampler -> net/minecraft/world/level/levelgen/synth/BlendedNoise
+== c2me-opts-scheduling.mixins.json (15)
+   ok       general_overheads.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       idle_tasks.autosave.disable_vanilla_mid_tick_autosave.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       idle_tasks.autosave.enhanced_autosave.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       mid_tick_chunk_tasks.MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       mid_tick_chunk_tasks.MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       mid_tick_chunk_tasks.MixinServerWorld -> net/minecraft/server/level/ServerLevel
+   ok       mid_tick_chunk_tasks.MixinWorld -> net/minecraft/world/level/Level
+   ok       ordering.player_move.MixinServerPlayNetworkHandler -> net/minecraft/server/network/ServerGamePacketListenerImpl
+   ok       shutdown.MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       shutdown.MixinServerEntityManager -> net/minecraft/world/level/entity/PersistentEntitySectionManager
+   ok       shutdown.MixinServerWorld -> net/minecraft/server/level/ServerLevel
+   ok       task_scheduling.MixinChunkHolder -> net/minecraft/server/level/ChunkHolder
+   ok       task_scheduling.MixinEntityChunkDataAccess -> net/minecraft/world/level/chunk/storage/EntityStorage
+   ok       task_scheduling.MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+== c2me-opts-worldgen-general.mixins.json (3)
+   ok       random_instances.MixinAtomicSimpleRandomFactory -> net/minecraft/world/level/levelgen/LegacyRandomSource$LegacyPositionalRandomFactory
+   ok       random_instances.MixinRedirectAtomicSimpleRandom -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator net/minecraft/world/level/levelgen/feature/GeodeFeature net/minecraft/world/level/chunk/ChunkGenerator net/minecraft/world/level/levelgen/structure/placement/RandomSpreadStructurePlacement
+   ok       random_instances.MixinRedirectAtomicSimpleRandomStatic -> net/minecraft/world/level/levelgen/structure/placement/StructurePlacement
+== c2me-opts-worldgen-vanilla.mixins.json (4)
+   ok       aquifer.MixinAquiferSamplerImpl -> net/minecraft/world/level/levelgen/Aquifer$NoiseBasedAquifer
+   ok       structure_weight_sampler.MixinStructureWeightSampler -> net/minecraft/world/level/levelgen/Beardifier
+   ok       the_end_biome_cache.MixinTheEndBiomeSource -> net/minecraft/world/level/biome/TheEndBiomeSource
+   ok       tlcache.MixinBlock -> net/minecraft/world/level/block/Block
+== c2me-rewrites-chunk-serializer.mixins.json (5)
+   ok       ChunkStatusMixin -> net/minecraft/world/level/chunk/status/ChunkStatus
+   ok       HeightMapTypeMixin -> net/minecraft/world/level/levelgen/Heightmap$Types
+   ok       IdentifierMixin -> net/minecraft/resources/Identifier
+   ok       pseudo IStarlightSaveState -> ca/spottedleaf/starlight/common/light/SWMRNibbleArray$SaveState
+   ok       MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+== c2me-rewrites-chunk-system.mixins.json (20)
+   ok       MixinChunkGenerator -> net/minecraft/world/level/chunk/ChunkGenerator
+   ok       MixinChunkHolder -> net/minecraft/server/level/ChunkHolder
+   ok       MixinChunkLevelManager -> net/minecraft/server/level/DistanceManager
+   ok       MixinChunkTicketManagerTicketDistanceLevelPropagator -> net/minecraft/server/level/LoadingChunkTracker
+   ok       MixinMinecraftServer -> net/minecraft/server/MinecraftServer
+   ok       MixinNoiseChunkGenerator -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       MixinPointOfInterestStorage -> net/minecraft/world/entity/ai/village/poi/PoiManager
+   ok       MixinSerializingRegionBasedStorage -> net/minecraft/world/level/chunk/storage/SectionStorage
+   ok       MixinServerChunkManager -> net/minecraft/server/level/ServerChunkCache
+   ok       MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       MixinWorldChunk -> net/minecraft/world/level/chunk/LevelChunk
+   ok       async_serialization.MixinBlender -> net/minecraft/world/level/levelgen/blending/Blender
+   ok       async_serialization.MixinChunkRegion -> net/minecraft/server/level/WorldGenRegion
+   ok       async_serialization.MixinChunkSerializer -> net/minecraft/world/level/chunk/storage/SerializableChunkData
+   ok       async_serialization.MixinProtoChunk -> net/minecraft/world/level/chunk/ProtoChunk
+   ok       async_serialization.MixinStorageIoWorker -> net/minecraft/world/level/chunk/storage/IOWorker
+   ok       async_serialization.MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       fixes.MixinServerEntityManager -> net/minecraft/world/level/entity/PersistentEntitySectionManager
+   ok       fluid_postprocessing.MixinWorldChunk -> net/minecraft/world/level/chunk/LevelChunk
+   ok       scalablelux.MixinChunkSystemHooks -> ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks
+== c2me-rewrites-chunkio.mixins.json (3)
+   ok       MixinRecreationStorage -> net/minecraft/world/level/chunk/storage/RecreatingSimpleRegionStorage
+   ok       MixinStorageIoWorker -> net/minecraft/world/level/chunk/storage/IOWorker
+   ok       MixinVersionedChunkStorage -> net/minecraft/world/level/chunk/storage/SimpleRegionStorage
+== c2me-server-utils.mixins.json (1)
+   ok       MixinCommandManager -> net/minecraft/commands/Commands
+== c2me-threading-lighting.mixins.json (3)
+   ok       MixinServerLightingProvider -> net/minecraft/server/level/ThreadedLevelLightEngine
+   ok       MixinThreadedAnvilChunkStorage -> net/minecraft/server/level/ChunkMap
+   ok       pseudo scalablelux.MixinSchedulingUtil -> ca/spottedleaf/starlight/common/thread/SchedulingUtil
+== c2me.mixins.json (0)
+== mixinsquared.fabric.init.mixins.json (0)
+== zfastnoise.mixins.json (5)
+   ok       perf.noise.NoiseChunkGeneratorMixin -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       perf.biome.ChunkMixin -> net/minecraft/world/level/chunk/ChunkAccess
+   NOTARGET perf.ore.OreVeinSamplerMixin -> MISSING:net/minecraft/world/level/levelgen/OreVeinifier
+   ok       debug.disable_carve_features_and_entities.ChunkGeneratingMixin -> net/minecraft/world/level/chunk/status/ChunkStatusTasks
+   ok       HeightmapAccessor -> net/minecraft/world/level/levelgen/Heightmap
+== zfastsurface.mixins.json (3)
+   ok       perf.surface.NoiseChunkGeneratorMixin -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       HeightmapAccessor -> net/minecraft/world/level/levelgen/Heightmap
+   ok       pseudo MaterialRuleInterpreterMixin -> org/codeberg/zenxarch/matcomp/compiler/MaterialRuleInterpreter
+== zmatcomp.mixins.json (16)
+   NOTARGET perf.compiler.SurfaceBuilderMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceSystem
+   NOTARGET perf.compiler.SequenceMaterialRuleMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource
+   NOTARGET perf.surface.BiomeMaterialConditionMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource
+   NOTARGET perf.surface.ConditionMaterialRuleMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$TestRuleSource
+   NOTARGET perf.surface.AboveYMaterialConditionMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$YConditionSource
+   NOTARGET perf.surface.SurfaceBuilderMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceSystem
+   NOTARGET perf.biome.SurfaceBuilderMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceSystem
+   ok       perf.packed.ChunkGeneratingMixin -> net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+   ok       pseudo lithostitched.SlopeConditionMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/condition/SlopeCondition
+   ok       pseudo lithostitched.AnyOfConditionMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/condition/AnyOfCondition
+   ok       pseudo lithostitched.AllOfConditionMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/condition/AllOfCondition
+   ok       pseudo lithostitched.BandlandsRuleMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/rule/BandlandsRule
+   ok       pseudo lithostitched.BandlandsRuleMixin$BandlandsMixin -> dev/worldgen/lithostitched/impl/worldgen/bandlands/Bandlands
+   ok       pseudo lithostitched.ExtraMaterialRules$LithostitchedBiomeConditionMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/condition/BiomeCondition
+   ok       pseudo lithostitched.ExtraMaterialRules$TagFilledConditionMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/condition/internal/TagFilledCondition
+   ok       pseudo lithostitched.ExtraMaterialRules$ReferenceRuleMixin -> dev/worldgen/lithostitched/impl/worldgen/surface/rule/ReferenceRule
+== modernfix-common.mixins.json (117)
+   ok       bugfix.chunk_deadlock.EntityMixin -> net/minecraft/world/entity/Entity
+   ok       bugfix.chunk_deadlock.ChunkMapLoadMixin -> net/minecraft/world/level/chunk/status/ChunkStatusTasks
+   ok       bugfix.chunk_deadlock.ServerChunkCacheAccessor -> net/minecraft/server/level/ServerChunkCache
+   ok       pseudo bugfix.cofh_core_crash.FlagManagerMixin -> cofh/lib/util/flags/FlagManager
+   ok       bugfix.chunk_deadlock.ServerLevelMixin -> net/minecraft/server/level/ServerLevel
+   ok       bugfix.extra_experimental_screen.CreateWorldScreenMixin -> net/minecraft/client/gui/screens/worldselection/CreateWorldScreen
+   ok       bugfix.paper_chunk_patches.SortedArraySetMixin -> net/minecraft/util/SortedArraySet
+   ok       bugfix.restore_old_dragon_movement.EnderDragonMixin -> net/minecraft/world/entity/boss/enderdragon/EnderDragon
+   ok       pseudo bugfix.unsafe_modded_shape_caches.ShapeCacheCyclicMixin -> com/lothrazar/cyclic/block/cable/ShapeCache
+   ok       pseudo bugfix.unsafe_modded_shape_caches.ShapeCacheRSMixin -> com/refinedmods/refinedstorage/block/shape/ShapeCache
+   ok       core.BootstrapMixin -> net/minecraft/server/Bootstrap
+   ok       core.MinecraftServerMixin -> net/minecraft/server/MinecraftServer
+   ok       feature.blockentity_incorrect_thread.ChunkAccessMixin -> net/minecraft/world/level/chunk/ChunkAccess
+   ok       feature.blockentity_incorrect_thread.LevelThreadAccessor -> net/minecraft/world/level/Level
+   ok       feature.cause_lag_by_disabling_threads.UtilMixin -> net/minecraft/util/Util
+   ok       feature.direct_stack_trace.CrashReportMixin -> net/minecraft/CrashReport
+   ok       feature.mcfunction_profiling.ServerFunctionManagerMixin -> net/minecraft/server/ServerFunctionManager
+   ok       feature.measure_time.BootstrapMixin -> net/minecraft/server/Bootstrap
+   ok       feature.measure_time.ProfiledReloadInstanceMixin -> net/minecraft/server/packs/resources/ProfiledReloadInstance
+   ok       feature.measure_time.SimpleReloadInstanceMixin -> net/minecraft/server/packs/resources/SimpleReloadInstance
+   ok       feature.measure_time.WorldLoaderMixin -> net/minecraft/server/WorldLoader
+   ok       feature.stalled_chunk_load_detection.ServerChunkCacheMixin -> net/minecraft/server/level/ServerChunkCache
+   ok       perf.cache_blockstate_cache_arrays.AbstractBlockStateCacheMixin -> net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache
+   ok       perf.cache_strongholds.ChunkGeneratorMixin -> net/minecraft/world/level/chunk/ChunkGeneratorStructureState
+   ok       perf.cache_strongholds.ConcentricRingsStructurePlacementMixin -> net/minecraft/world/level/levelgen/structure/placement/ConcentricRingsStructurePlacement
+   ok       perf.cache_strongholds.ServerLevelMixin -> net/minecraft/server/level/ServerLevel
+   ok       perf.attribute_supplier_dedup.AttributeSupplierMixin -> net/minecraft/world/entity/ai/attributes/AttributeSupplier
+   ok       perf.compact_bit_storage.PalettedContainerMixin -> net/minecraft/world/level/chunk/PalettedContainer
+   ok       perf.compact_imposterprotochunks.ChunkAccessMixin -> net/minecraft/world/level/chunk/ChunkAccess
+   ok       perf.compact_imposterprotochunks.ImposterProtoChunkMixin -> net/minecraft/world/level/chunk/ImposterProtoChunk
+   ok       perf.compact_mojang_registries.BlockStateDataMixin -> net/minecraft/util/datafix/fixes/BlockStateData
+   ok       perf.compact_mojang_registries.MappedRegistryMixin -> net/minecraft/core/MappedRegistry
+   ok       perf.compact_mojang_registries.VanillaRegistriesMixin -> net/minecraft/data/registries/VanillaRegistries
+   ok       perf.datapack_reload_exceptions.RecipeManagerMixin -> net/minecraft/world/item/crafting/RecipeManager
+   ok       perf.dedicated_reload_executor.MinecraftServerMixin -> net/minecraft/server/MinecraftServer
+   ok       perf.deduplicate_climate_parameters.ParameterMixin -> net/minecraft/world/level/biome/Climate$Parameter net/minecraft/world/level/biome/Climate$ParameterPoint
+   ok       perf.deduplicate_location.MixinIdentifier -> net/minecraft/resources/Identifier
+   ok       perf.deduplicate_wall_shapes.WallBlockMixin -> net/minecraft/world/level/block/WallBlock
+   ok       perf.dynamic_dfu.DataFixersMixin -> net/minecraft/util/datafix/DataFixers
+   ok       perf.dynamic_dfu.DataFixTypesMixin -> net/minecraft/util/datafix/DataFixTypes
+   ok       perf.dynamic_structure_manager.StructureManagerMixin -> net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager
+   ok       perf.encoder_cache_leak.DataComponentsAccessor -> net/minecraft/core/component/DataComponents
+   ok       perf.encoder_cache_leak.EncoderCacheAccessor -> net/minecraft/util/EncoderCache
+   ok       perf.encoder_cache_leak.ReloadableServerResourcesMixin -> net/minecraft/server/ReloadableServerResources
+   ok       perf.mojang_registry_size.ResourceKeyInvoker -> net/minecraft/resources/ResourceKey
+   ok       perf.mojang_registry_size.ResourceKeyMixin -> net/minecraft/resources/ResourceKey
+   ok       perf.release_protochunks.GenerationChunkHolderAccessor -> net/minecraft/server/level/GenerationChunkHolder
+   ok       perf.release_protochunks.ChunkHolderMixin -> net/minecraft/server/level/ChunkHolder
+   ok       perf.release_protochunks.ChunkMapMixin -> net/minecraft/server/level/ChunkMap
+   ok       perf.release_protochunks.ImposterProtoChunkMixin -> net/minecraft/world/level/chunk/ImposterProtoChunk
+   ok       perf.resourcepacks.FilePackResourcesMixin -> net/minecraft/server/packs/FilePackResources
+   ok       perf.resourcepacks.SharedZipFileAccessAccessor -> net/minecraft/server/packs/FilePackResources$SharedZipFileAccess
+   ok       perf.resourcepacks.PathPackResourcesMixin -> net/minecraft/server/packs/PathPackResources
+   ok       perf.remove_biome_temperature_cache.BiomeMixin -> net/minecraft/world/level/biome/Biome
+   ok       perf.state_definition_construct.StateDefinitionMixin -> net/minecraft/world/level/block/state/StateDefinition
+   ok       perf.tag_id_caching.TagEntryMixin -> net/minecraft/tags/TagEntry
+   ok       perf.tag_id_caching.TagOrElementLocationMixin -> net/minecraft/util/ExtraCodecs$TagOrElementLocation
+   ok       perf.thread_priorities.UtilMixin -> net/minecraft/util/Util
+   ok       perf.ticking_chunk_alloc.BatMixin -> net/minecraft/world/entity/ambient/Bat
+   ok       perf.ticking_chunk_alloc.ChunkAccessMixin -> net/minecraft/world/level/chunk/ChunkAccess
+   ok       perf.worldgen_allocation.NoiseChunkMixin -> net/minecraft/world/level/levelgen/NoiseChunk
+   NOTARGET perf.worldgen_allocation.SequenceRuleMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$SequenceRule
+   NOTARGET perf.worldgen_allocation.SurfaceRulesContextMixin -> MISSING:net/minecraft/world/level/levelgen/SurfaceRules$Context
+   ok       bugfix.concurrency.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       bugfix.missing_block_entities.LevelChunkMixin -> net/minecraft/world/level/chunk/LevelChunk
+   ok       bugfix.world_leaks.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       bugfix.world_screen_skipped.WorldSelectionListMixin -> net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry
+   ok       core.ClientPlayNetHandlerMixin -> net/minecraft/client/multiplayer/ClientPacketListener
+   ok       devenv.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       devenv.NarratorMixin -> net/minecraft/client/GameNarrator
+   ok       feature.branding.DebugScreenEntriesInvoker -> net/minecraft/client/gui/components/debug/DebugScreenEntries
+   ok       feature.branding.DebugScreenEntriesMixin -> net/minecraft/client/gui/components/debug/DebugScreenEntries
+   ok       feature.cause_lag_by_disabling_threads.ChunkRenderDispatcherMixin -> net/minecraft/client/renderer/chunk/SectionRenderDispatcher
+   ok       feature.measure_time.ConnectScreenMixin -> net/minecraft/client/gui/screens/ConnectScreen
+   ok       feature.measure_time.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       feature.suppress_narrator_stacktrace.GameNarratorMixin -> net/minecraft/client/GameNarrator
+   ok       feature.remove_chat_signing.ChatTrustLevelMixin -> net/minecraft/client/multiplayer/chat/ChatTrustLevel
+   NOTARGET feature.remove_chat_signing.ProfileKeyPairManagerMixin -> MISSING:net/minecraft/client/multiplayer/ProfileKeyPairManager
+   ok       feature.remove_telemetry.ClientTelemetryManagerMixin -> net/minecraft/client/telemetry/ClientTelemetryManager
+   ok       feature.remove_telemetry.MinecraftMixin_Telemetry -> net/minecraft/client/Minecraft
+   ok       feature.spark_profile_world_join.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       feature.spark_profile_world_join.WorldLoaderMixin -> net/minecraft/server/WorldLoader
+   ok       perf.cache_profile_texture_url.SkinManagerMixin -> net/minecraft/client/resources/SkinManager$TextureCache
+   ok       perf.chunk_meshing.RebuildTaskMixin -> net/minecraft/client/renderer/chunk/SectionCompiler
+   ok       perf.compact_entity_models.CubeDefinitionMixin -> net/minecraft/client/model/geom/builders/CubeDefinition
+   ok       perf.compress_unihex_font.GlyphProviderTypeMixin -> net/minecraft/client/gui/font/providers/GlyphProviderType
+   ok       perf.compress_unihex_font.UnihexProviderByteContentsMixin -> net/minecraft/client/gui/font/providers/UnihexProvider$ByteContents
+   ok       perf.compress_unihex_font.UnihexProviderShortContentsMixin -> net/minecraft/client/gui/font/providers/UnihexProvider$ShortContents
+   ok       perf.dedicated_reload_executor.CreateWorldScreenMixin -> net/minecraft/client/gui/screens/worldselection/CreateWorldScreen
+   ok       perf.dedicated_reload_executor.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       perf.dedicated_reload_executor.WorldOpenFlowsMixin -> net/minecraft/client/gui/screens/worldselection/WorldOpenFlows
+   ok       perf.dynamic_entity_renderers.EntityRenderDispatcherMixin -> net/minecraft/client/renderer/entity/EntityRenderDispatcher
+   ok       perf.dynamic_entity_renderers.EntityRenderersMixin -> net/minecraft/client/renderer/entity/EntityRenderers
+   ok       perf.dynamic_languages.ClientLanguageMixin -> net/minecraft/client/resources/language/ClientLanguage
+   ok       perf.dynamic_resources.BlockStateDefinitionsAccessor -> net/minecraft/client/resources/model/BlockStateDefinitions
+   ok       perf.dynamic_resources.IdMapperAccessor -> net/minecraft/core/IdMapper
+   ok       perf.dynamic_resources.MixinBlockState -> net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase
+   ok       perf.dynamic_resources.MixinBlockStateModelLoader -> net/minecraft/client/resources/model/BlockStateModelLoader
+   ok       perf.dynamic_resources.MixinClientItemInfoLoader -> net/minecraft/client/resources/model/ClientItemInfoLoader
+   ok       perf.dynamic_resources.MixinModelBakery -> net/minecraft/client/resources/model/ModelBakery
+   ok       perf.dynamic_resources.MixinModelManager -> net/minecraft/client/resources/model/ModelManager
+   ok       perf.dynamic_resources.MixinTextureSlots -> net/minecraft/client/resources/model/sprite/TextureSlots
+   ok       perf.dynamic_resources.ModelDiscoveryAccessor -> net/minecraft/client/resources/model/ModelDiscovery
+   ok       perf.dynamic_sounds.SoundBufferLibraryMixin -> net/minecraft/client/sounds/SoundBufferLibrary
+   ok       perf.encoder_cache_leak.ClientConfigurationPacketListenerImplMixin -> net/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl
+   ok       perf.encoder_cache_leak.MinecraftMixin -> net/minecraft/client/Minecraft
+   ok       perf.faster_item_rendering.GameRendererMixin -> net/minecraft/client/renderer/GameRenderer
+   ok       perf.faster_item_rendering.ItemStackRenderStateAccessor -> net/minecraft/client/renderer/item/ItemStackRenderState
+   ok       perf.faster_texture_stitching.StitcherMixin -> net/minecraft/client/renderer/texture/Stitcher
+   ok       bugfix.recipe_book_type_desync.RecipeBookSettingsMixin -> net/minecraft/stats/RecipeBookSettings
+   ok       perf.lazy_search_tree_registry.SessionSearchTreesMixin -> net/minecraft/client/multiplayer/SessionSearchTrees
+   ok       perf.memoize_creative_tab_build.CreativeModeTabMixin -> net/minecraft/world/item/CreativeModeTab
+   ok       perf.model_optimizations.PropertyMixin -> net/minecraft/world/level/block/state/properties/Property
+   ok       perf.model_optimizations.TransformationMatrixMixin -> com/mojang/math/Transformation
+   ok       perf.thread_priorities.IntegratedServerMixin -> net/minecraft/client/server/IntegratedServer
+   ok       safety.BlockColorsMixin -> net/minecraft/client/color/block/BlockColors
+   ok       safety.LivingEntityRendererMixin -> net/minecraft/client/renderer/entity/LivingEntityRenderer

@@ -1,0 +1,22 @@
+S2 ready: mod data directories persist across starts (00:40 PST Dec 26)
+
+Recipe: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes2\050-S2-moddata-persist.json (2 entries, target jvm:js_bridge.js)
+Generator with the full reasoning: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\tools\mkrecipes2.py
+Add after the S1 recipes (see handover\S1-startup-speed\startup-ready.txt). Anchors are identical on beta.70 and beta.84.
+
+What: Webcraft's engine persists only /config, /saves, /resourcepacks, /downloads, /schematics and plain root *.dat/*.nbt
+(WebSaves.java). Root directories that mods create (/smartsearch-db, /oneconfig, /wwaypoints, /polydium, /data in this
+pack) lived only in memory, so SmartSearch re-indexed all 2443 documents on every start. The recipe keeps those
+directories in IndexedDB "minecraft_web263_moddata" (key "<client|server>:<path>"): restored at attachEngine only
+into a directory that does not exist yet, and saved every 10 s and on pagehide as one consistent snapshot per
+IndexedDB transaction (changed files by size+lastModified, plus deletions). Limits: dirs over 64 MB, dot-dirs and the
+known roots are not stored (logged). Log lines: "[S2-moddata] client: restored ... / stored ...".
+
+Proof (140 jars + AWT stand-in, S1-a9 = S1-a8 + 050, unthrottled; logs C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\logs\a9-0/1.console.log):
+  cold:  "[mod:SmartSearchClient] Added 2443 and updated 0 documents in 96718ms"
+  warm:  "[S2-moddata] client: restored /smartsearch-db: 6 file(s), 460 KB" (+ /oneconfig 45 files, /wwaypoints 4, /polydium 2, /data 1)
+         "[mod:SmartSearchClient] Added 0 and updated 0 documents in 14411ms"   (was 68-76 s on every warm start)
+  records cold and warm: 96 active / 42 partial / 4 error, 478 left-out lines (same as S1-a8).
+Note: the main-thread block after the menu is still there (a9 warm usable 262 s unthrottled). The a9p profile shows the
+render thread waiting in SpriteLoader / SpriteSourceList.load (continuity + noxesium wraps) on background atlas work
+that runs in the interpreter. That is the next fix (060).

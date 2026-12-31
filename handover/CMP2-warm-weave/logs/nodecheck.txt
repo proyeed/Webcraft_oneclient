@@ -1,0 +1,2 @@
+c2L jvm_js_translator.js node --check exit 0
+c2P jvm_js_translator.js node --check exit 0

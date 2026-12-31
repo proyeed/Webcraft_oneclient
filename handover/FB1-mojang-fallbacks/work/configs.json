@@ -1,0 +1,1815 @@
+{
+ "fabric-advancement-api-v1.mixins.json": {
+  "mod": "fabric-advancement-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-advancement-api-v1-1.0.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.advancement"
+ },
+ "fabric-api-lookup-api-v1.mixins.json": {
+  "mod": "fabric-api-lookup-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-api-lookup-api-v1-2.0.27+3434d6d95d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.lookup"
+ },
+ "fabric-biome-api-v1.mixins.json": {
+  "mod": "fabric-biome-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-biome-api-v1-20.2.3+423307765d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.biome"
+ },
+ "fabric-block-api-v1.mixins.json": {
+  "mod": "fabric-block-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-block-api-v1-3.1.3+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.block"
+ },
+ "fabric-block-getter-api-v2.mixins.json": {
+  "mod": "fabric-block-getter-api-v2",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-block-getter-api-v2-2.0.12+ac417a8a5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.blockgetter"
+ },
+ "fabric-block-getter-api-v2.client.mixins.json": {
+  "mod": "fabric-block-getter-api-v2",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-block-getter-api-v2-2.0.12+ac417a8a5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.blockgetter.client"
+ },
+ "fabric-command-api-v2.mixins.json": {
+  "mod": "fabric-command-api-v2",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-command-api-v2-3.1.5+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.command"
+ },
+ "fabric-command-api-v2.client.mixins.json": {
+  "mod": "fabric-command-api-v2",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-command-api-v2-3.1.5+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.command.client"
+ },
+ "fabric-content-registries-v0.mixins.json": {
+  "mod": "fabric-content-registries-v0",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-content-registries-v0-15.0.10+74ed1ea55d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.content.registry"
+ },
+ "fabric-content-registries-v0.client.mixins.json": {
+  "mod": "fabric-content-registries-v0",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-content-registries-v0-15.0.10+74ed1ea55d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.content.registry.client.fluid"
+ },
+ "fabric-convention-tags-api-v2.mixins.json": {
+  "mod": "fabric-convention-tags-v2",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-convention-tags-v2-4.10.8+187b64905d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.tag.convention"
+ },
+ "fabric-crash-report-info-v1.mixins.json": {
+  "mod": "fabric-crash-report-info-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-crash-report-info-v1-1.0.9+fcdff87f5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.crash.report.info"
+ },
+ "fabric-creative-tab-api-v1.mixins.json": {
+  "mod": "fabric-creative-tab-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-creative-tab-api-v1-5.0.25+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.creativetab"
+ },
+ "fabric-creative-tab-api-v1.client.mixins.json": {
+  "mod": "fabric-creative-tab-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-creative-tab-api-v1-5.0.25+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.creativetab.client"
+ },
+ "fabric-data-attachment-api-v1.mixins.json": {
+  "mod": "fabric-data-attachment-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-data-attachment-api-v1-2.2.38+af2d4d095d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.attachment"
+ },
+ "fabric-data-attachment-api-v1.client.mixins.json": {
+  "mod": "fabric-data-attachment-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-data-attachment-api-v1-2.2.38+af2d4d095d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.attachment.client"
+ },
+ "fabric-data-generation-api-v1.mixins.json": {
+  "mod": "fabric-data-generation-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-data-generation-api-v1-27.4.6+187b64905d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.datagen"
+ },
+ "fabric-data-generation-api-v1.client.mixins.json": {
+  "mod": "fabric-data-generation-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-data-generation-api-v1-27.4.6+187b64905d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.datagen.client"
+ },
+ "fabric-debug-api-v1.mixins.json": {
+  "mod": "fabric-debug-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-debug-api-v1-1.0.8+5af7744b5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.debug"
+ },
+ "fabric-debug-api-v1.client.mixins.json": {
+  "mod": "fabric-debug-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-debug-api-v1-1.0.8+5af7744b5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.debug.client"
+ },
+ "fabric-dimensions-v1.mixins.json": {
+  "mod": "fabric-dimensions-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-dimensions-v1-5.1.23+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.dimension"
+ },
+ "fabric-entity-events-v1.mixins.json": {
+  "mod": "fabric-entity-events-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-entity-events-v1-6.0.7+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.entity.event"
+ },
+ "fabric-events-interaction-v0.mixins.json": {
+  "mod": "fabric-events-interaction-v0",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-events-interaction-v0-5.3.13+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.event.interaction"
+ },
+ "fabric-events-interaction-v0.client.mixins.json": {
+  "mod": "fabric-events-interaction-v0",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-events-interaction-v0-5.3.13+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.event.interaction.client"
+ },
+ "fabric-game-rule-api-v1.mixins.json": {
+  "mod": "fabric-game-rule-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-game-rule-api-v1-4.0.13+3434d6d95d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.gamerule"
+ },
+ "fabric-game-rule-api-v1.client.mixins.json": {
+  "mod": "fabric-game-rule-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-game-rule-api-v1-4.0.13+3434d6d95d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.gamerule.client"
+ },
+ "fabric-item-api-v1.mixins.json": {
+  "mod": "fabric-item-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-item-api-v1-14.8.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.item"
+ },
+ "fabric-item-api-v1.client.mixins.json": {
+  "mod": "fabric-item-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-item-api-v1-14.8.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.item.client"
+ },
+ "fabric-key-mapping-api-v1.mixins.json": {
+  "mod": "fabric-key-mapping-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-key-mapping-api-v1-2.1.2+eef706a05d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.keymapping"
+ },
+ "fabric-lifecycle-events-v1.mixins.json": {
+  "mod": "fabric-lifecycle-events-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-lifecycle-events-v1-4.1.12+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.event.lifecycle"
+ },
+ "fabric-lifecycle-events-v1.client.mixins.json": {
+  "mod": "fabric-lifecycle-events-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-lifecycle-events-v1-4.1.12+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.event.lifecycle.client"
+ },
+ "fabric-loot-api-v3.mixins.json": {
+  "mod": "fabric-loot-api-v3",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-loot-api-v3-4.0.12+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.loot"
+ },
+ "fabric-menu-api-v1.mixins.json": {
+  "mod": "fabric-menu-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-menu-api-v1-2.0.34+ed66f0a35d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.menu"
+ },
+ "fabric-message-api-v1.mixins.json": {
+  "mod": "fabric-message-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-message-api-v1-7.1.3+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.message"
+ },
+ "fabric-message-api-v1.client.mixins.json": {
+  "mod": "fabric-message-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-message-api-v1-7.1.3+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.message"
+ },
+ "fabric-mod-protocol-api-v1.mixins.json": {
+  "mod": "fabric-mod-protocol-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-mod-protocol-api-v1-1.0.2+35b73b605d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.modprotocol"
+ },
+ "fabric-mod-protocol-api-v1.client.mixins.json": {
+  "mod": "fabric-mod-protocol-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-mod-protocol-api-v1-1.0.2+35b73b605d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.modprotocol.client"
+ },
+ "fabric-model-loading-api-v1.mixins.json": {
+  "mod": "fabric-model-loading-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-model-loading-api-v1-8.1.4+54bb04825d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.model.loading"
+ },
+ "fabric-networking-api-v1.mixins.json": {
+  "mod": "fabric-networking-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-networking-api-v1-6.4.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.networking"
+ },
+ "fabric-networking-api-v1.client.mixins.json": {
+  "mod": "fabric-networking-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-networking-api-v1-6.4.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.networking.client"
+ },
+ "fabric-object-builder-v1.mixins.json": {
+  "mod": "fabric-object-builder-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-object-builder-api-v1-24.1.16+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.object.builder"
+ },
+ "fabric-object-builder-v1.client.mixins.json": {
+  "mod": "fabric-object-builder-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-object-builder-api-v1-24.1.16+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.object.builder.client"
+ },
+ "fabric-particles-v1.mixins.json": {
+  "mod": "fabric-particles-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-particles-v1-5.0.31+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.particle"
+ },
+ "fabric-particles-v1.client.mixins.json": {
+  "mod": "fabric-particles-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-particles-v1-5.0.31+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.particle"
+ },
+ "fabric-permission-api-v1.mixins.json": {
+  "mod": "fabric-permission-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-permission-api-v1-1.0.11+fcdff87f5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.permission"
+ },
+ "fabric-recipe-api-v1.mixins.json": {
+  "mod": "fabric-recipe-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-recipe-api-v1-10.0.15+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.recipe"
+ },
+ "fabric-recipe-api-v1.client.mixins.json": {
+  "mod": "fabric-recipe-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-recipe-api-v1-10.0.15+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.recipe.client"
+ },
+ "fabric-registry-sync-v0.mixins.json": {
+  "mod": "fabric-registry-sync-v0",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-registry-sync-v0-8.0.8+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.registry.sync"
+ },
+ "fabric-registry-sync-v0.client.mixins.json": {
+  "mod": "fabric-registry-sync-v0",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-registry-sync-v0-8.0.8+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.registry.sync.client"
+ },
+ "fabric-renderer-api-v1.mixins.json": {
+  "mod": "fabric-renderer-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-renderer-api-v1-17.0.22+79385d0b5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.renderer"
+ },
+ "fabric-renderer-indigo.mixins.json": {
+  "mod": "fabric-renderer-indigo",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-renderer-indigo-9.1.30+b9d63e335d.jar",
+  "plugin": "net.fabricmc.fabric.impl.client.indigo.IndigoMixinConfigPlugin",
+  "package": "net.fabricmc.fabric.mixin.client.indigo.renderer"
+ },
+ "fabric-rendering-fluids-v1.mixins.json": {
+  "mod": "fabric-rendering-fluids-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-rendering-fluids-v1-6.0.9+3434d6d95d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.rendering.fluid"
+ },
+ "fabric-rendering-v1.mixins.json": {
+  "mod": "fabric-rendering-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-rendering-v1-27.3.4+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.rendering"
+ },
+ "fabric-resource-conditions-api-v1.mixins.json": {
+  "mod": "fabric-resource-conditions-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-resource-conditions-api-v1-6.2.3+fd3b1d565d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.resource.conditions"
+ },
+ "fabric-resource-loader-v1.mixins.json": {
+  "mod": "fabric-resource-loader-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-resource-loader-v1-3.1.3+67333dbc5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.resource"
+ },
+ "fabric-resource-loader-v1.client.mixins.json": {
+  "mod": "fabric-resource-loader-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-resource-loader-v1-3.1.3+67333dbc5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.resource.client"
+ },
+ "fabric-screen-api-v1.mixins.json": {
+  "mod": "fabric-screen-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-screen-api-v1-5.2.7+12f409e25d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.screen"
+ },
+ "fabric-serialization-api-v1.mixins.json": {
+  "mod": "fabric-serialization-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-serialization-api-v1-2.0.10+bb0d41e65d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.serialization"
+ },
+ "fabric-sound-api-v1.mixins.json": {
+  "mod": "fabric-sound-api-v1",
+  "env": "client",
+  "src": "webcraft-fabric-api!fabric-sound-api-v1-2.0.9+3434d6d95d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.client.sound"
+ },
+ "fabric-tag-api-v1.mixins.json": {
+  "mod": "fabric-tag-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-tag-api-v1-2.1.14+fcdff87f5d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.tag"
+ },
+ "fabric-transfer-api-v1.mixins.json": {
+  "mod": "fabric-transfer-api-v1",
+  "env": "both",
+  "src": "webcraft-fabric-api!fabric-transfer-api-v1-8.0.30+c8357e785d.jar",
+  "plugin": null,
+  "package": "net.fabricmc.fabric.mixin.transfer"
+ },
+ "mixins.chatblock.json": {
+  "mod": "chatblock",
+  "env": "both",
+  "src": "ChatBlock-1.8.0-26.2+_fabric.jar",
+  "plugin": "tomeko.chatblock.plugins.MixinPlugin",
+  "package": "tomeko.chatblock.mixins"
+ },
+ "controlling.mixins.json": {
+  "mod": "controlling",
+  "env": "client",
+  "src": "Controlling-fabric-26.2-26.2.4.jar",
+  "plugin": null,
+  "package": "com.blamejared.controlling.mixin"
+ },
+ "controlling.fabric.mixins.json": {
+  "mod": "controlling",
+  "env": "client",
+  "src": "Controlling-fabric-26.2-26.2.4.jar",
+  "plugin": null,
+  "package": "com.blamejared.controlling.mixin"
+ },
+ "mixins.crashpatch.json": {
+  "mod": "crashpatch",
+  "env": "both",
+  "src": "CrashPatch-2.3.0+26.2.jar",
+  "plugin": "org.polyfrost.crashpatch.plugin.MixinPlugin",
+  "package": "org.polyfrost.crashpatch.mixin"
+ },
+ "detailab.mixins.json": {
+  "mod": "detailabreconst",
+  "env": "both",
+  "src": "DetailArmorBarReconstructed-5.3.2-26.2-fabric.jar",
+  "plugin": null,
+  "package": "com.redlimerl.detailab.mixins"
+ },
+ "detailab.overflowingbars.mixins.json": {
+  "mod": "detailabreconst",
+  "env": "both",
+  "src": "DetailArmorBarReconstructed-5.3.2-26.2-fabric.jar",
+  "plugin": "com.redlimerl.detailab.mixins.OverflowingBarsMixinPlugin",
+  "package": "com.redlimerl.detailab.mixins"
+ },
+ "fastserverpings.mixins.json": {
+  "mod": "fastserverpings",
+  "env": "both",
+  "src": "FastServerPings-1.1.5+26.4.jar",
+  "plugin": null,
+  "package": "net.vansen.fastserverpings.mixin"
+ },
+ "gammautils.mixins.json": {
+  "mod": "gammautils",
+  "env": "both",
+  "src": "Gamma-Utils-Fabric-3.1.3+mc26.2.jar",
+  "plugin": null,
+  "package": "io.github.sjouwer.gammautils.mixin"
+ },
+ "gnetum.mixins.json": {
+  "mod": "gnetum",
+  "env": "both",
+  "src": "Gnetum-4.6.5+26.2-fabric.jar",
+  "plugin": null,
+  "package": "me.decce.gnetum.mixins"
+ },
+ "gnetum.fabric.mixins.json": {
+  "mod": "gnetum",
+  "env": "both",
+  "src": "Gnetum-4.6.5+26.2-fabric.jar",
+  "plugin": null,
+  "package": "me.decce.gnetum.mixins"
+ },
+ "immediatelyfast-common.mixins.json": {
+  "mod": "immediatelyfast",
+  "env": "both",
+  "src": "ImmediatelyFast-Fabric-1.16.5+26.2.jar",
+  "plugin": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+  "package": "net.raphimc.immediatelyfast.injection.mixins"
+ },
+ "immediatelyfast-fabric.mixins.json": {
+  "mod": "immediatelyfast",
+  "env": "both",
+  "src": "ImmediatelyFast-Fabric-1.16.5+26.2.jar",
+  "plugin": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+  "package": "net.raphimc.immediatelyfast.fabric.injection.mixins"
+ },
+ "itemphysiclite.mixins.json": {
+  "mod": "itemphysiclite",
+  "env": "both",
+  "src": "ItemPhysicLite_FABRIC_v1.6.12_mc26.2.jar",
+  "plugin": null,
+  "package": "team.creative.itemphysiclite.mixin"
+ },
+ "ixeris.mixins.json": {
+  "mod": "ixeris",
+  "env": "client",
+  "src": "Ixeris-4.6.11+26.2-fabric.jar",
+  "plugin": "me.decce.ixeris.IxerisMixinPlugin",
+  "package": "me.decce.ixeris.mixins"
+ },
+ "ixeris.core.mixins.json": {
+  "mod": "ixeris",
+  "env": "client",
+  "src": "Ixeris-4.6.11+26.2-fabric.jar",
+  "plugin": "me.decce.ixeris.IxerisCoreMixinPlugin",
+  "package": "me.decce.ixeris.core.mixins"
+ },
+ "nbtac.mixins.json": {
+  "mod": "nbtac",
+  "env": "both",
+  "src": "NBTac-FABRIC-26.2-2.1.jar",
+  "plugin": null,
+  "package": "net.mt1006.nbtac.mixin"
+ },
+ "nbtac.fabric.mixins.json": {
+  "mod": "nbtac",
+  "env": "both",
+  "src": "NBTac-FABRIC-26.2-2.1.jar",
+  "plugin": null,
+  "package": "net.mt1006.nbtac.mixin"
+ },
+ "nochatrestrictions.mixins.json": {
+  "mod": "nochatrestrictions",
+  "env": "both",
+  "src": "NoChatRestrictions-Fabric-MC26.2-v1.3.0.jar",
+  "plugin": "com.aizistral.nochatrestrictions.core.NCRMixinPlugin",
+  "package": "com.aizistral.nochatrestrictions.mixins"
+ },
+ "mixins.oneconfigv1.init.json": {
+  "mod": "oneconfig",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar",
+  "plugin": "org.polyfrost.oneconfig.internal.OneConfigEarlyMixinInit",
+  "package": "org.polyfrost.oneconfig.internal.mixin.init"
+ },
+ "mixins.oneconfigv1.json": {
+  "mod": "oneconfig",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar",
+  "plugin": "org.polyfrost.oneconfig.internal.OneConfigMixinInit",
+  "package": "org.polyfrost.oneconfig.internal.mixin"
+ },
+ "adventure-platform-fabric.accessor.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.fabric.impl.accessor"
+ },
+ "adventure-platform-fabric.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.fabric.impl.mixin"
+ },
+ "adventure-platform-mod-shared.accessor.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.modcommon.impl.accessor"
+ },
+ "adventure-platform-mod-shared.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "both",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.modcommon.impl.mixin"
+ },
+ "adventure-platform-fabric.client.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "client",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.fabric.impl.client.mixin"
+ },
+ "adventure-platform-mod-shared.client.mixins.json": {
+  "mod": "adventure-platform-fabric",
+  "env": "client",
+  "src": "OneConfig-26.2-fabric-1.9.5.jar!adventure-platform-fabric-7.1.1.jar",
+  "plugin": null,
+  "package": "net.kyori.adventure.platform.modcommon.impl.client.mixin"
+ },
+ "mixins.redaction.json": {
+  "mod": "redaction",
+  "env": "both",
+  "src": "REDACTION-2.2.0+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.redaction.mixin"
+ },
+ "resourcefulconfig.mixins.json": {
+  "mod": "resourcefulconfig",
+  "env": "both",
+  "src": "ResourcefulConfig-5.0.1.jar",
+  "plugin": null,
+  "package": "com.teamresourceful.resourcefulconfig.mixins"
+ },
+ "mixins.resourcify.json": {
+  "mod": "resourcify",
+  "env": "both",
+  "src": "Resourcify (26.2-fabric)-1.8.7.jar",
+  "plugin": null,
+  "package": "dev.dediamondpro.resourcify.mixins"
+ },
+ "scalablelux.mixins.json": {
+  "mod": "scalablelux",
+  "env": "both",
+  "src": "ScalableLux-0.2.1+fabric.2b08348-all.jar",
+  "plugin": null,
+  "package": "ca.spottedleaf.starlight.mixin"
+ },
+ "searchables.mixins.json": {
+  "mod": "searchables",
+  "env": "client",
+  "src": "Searchables-fabric-26.2-1.0.1.jar",
+  "plugin": null,
+  "package": "com.blamejared.searchables.mixin"
+ },
+ "searchables.fabric.mixins.json": {
+  "mod": "searchables",
+  "env": "client",
+  "src": "Searchables-fabric-26.2-1.0.1.jar",
+  "plugin": null,
+  "package": "com.blamejared.searchables.mixin"
+ },
+ "shieldfixes.mixins.json": {
+  "mod": "shieldfixes",
+  "env": "both",
+  "src": "ShieldFixes-2.1.0+26.2.jar",
+  "plugin": null,
+  "package": "walksy.shieldfixes.mixin"
+ },
+ "smoothscrollingrefurbished.mixins.json": {
+  "mod": "smoothscrollingrefurbished",
+  "env": "both",
+  "src": "SmoothScrollingRefurbished+26.2-1.9.0.jar",
+  "plugin": null,
+  "package": "me.wolfii.smoothscrollingrefurbished.mixin"
+ },
+ "walksylib.mixins.json": {
+  "mod": "walksylib",
+  "env": "both",
+  "src": "WalksyLib-2.0.7+26.2.jar",
+  "plugin": "main.walksy.lib.core.integration.WalksyLibMixinPlugin",
+  "package": "main.walksy.lib.core.mixin"
+ },
+ "animatica.mixins.json": {
+  "mod": "animatica",
+  "env": "both",
+  "src": "animatica-0.6.3+26.2.jar",
+  "plugin": null,
+  "package": "io.github.foundationgames.animatica.mixin"
+ },
+ "appleskin.mixins.json": {
+  "mod": "appleskin",
+  "env": "both",
+  "src": "appleskin-fabric-mc26.2-3.0.10.jar",
+  "plugin": null,
+  "package": "squeek.appleskin.mixin"
+ },
+ "appleskin.jei.mixins.json": {
+  "mod": "appleskin",
+  "env": "client",
+  "src": "appleskin-fabric-mc26.2-3.0.10.jar",
+  "plugin": null,
+  "package": "squeek.appleskin.mixin"
+ },
+ "architectury-common.mixins.json": {
+  "mod": "architectury",
+  "env": "both",
+  "src": "architectury-fabric-21.2.14.jar",
+  "plugin": null,
+  "package": "dev.architectury.mixin"
+ },
+ "architectury.mixins.json": {
+  "mod": "architectury",
+  "env": "both",
+  "src": "architectury-fabric-21.2.14.jar",
+  "plugin": "dev.architectury.plugin.fabric.ArchitecturyMixinPlugin",
+  "package": "dev.architectury.mixin.fabric"
+ },
+ "mixins.behindyouv3.json": {
+  "mod": "behindyouv3",
+  "env": "both",
+  "src": "behindyouv3-3.5.2+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.behindyou.mixin"
+ },
+ "better-selection.mixins.json": {
+  "mod": "better-selection",
+  "env": "both",
+  "src": "better-selection-mc-1.9.1.jar",
+  "plugin": null,
+  "package": "com.mdlc.betterselection.mixin"
+ },
+ "bettermounthud.mixins.json": {
+  "mod": "bettermounthud",
+  "env": "client",
+  "src": "bettermounthud-1.3.1.jar",
+  "plugin": null,
+  "package": "me.lortseam.bettermounthud.mixin"
+ },
+ "betternarratorerror.mixins.json": {
+  "mod": "betternarratorerror",
+  "env": "both",
+  "src": "betternarratorerror-1.1.0-dev.jar",
+  "plugin": null,
+  "package": "com.awakenedredstone.betternarratorerror.mixin"
+ },
+ "betternightvision.mixins.json": {
+  "mod": "betternightvision",
+  "env": "both",
+  "src": "betternightvision-1.0.7+26.3-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.betternightvision.mixin"
+ },
+ "betterscreens.mixins.json": {
+  "mod": "betterscreens",
+  "env": "both",
+  "src": "betterscreens-4.0.4+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.betterscreens.mixin"
+ },
+ "betterstats.mixin.hooks.json": {
+  "mod": "betterstats",
+  "env": "both",
+  "src": "betterstats-5.5.6+fn-26.2.jar",
+  "plugin": null,
+  "package": "com.thecsdev.betterstats.mixin.hooks"
+ },
+ "blackbarconcealer.mixins.json": {
+  "mod": "blackbarconcealer",
+  "env": "both",
+  "src": "blackbarconcealer-1.0.9.jar",
+  "plugin": null,
+  "package": "de.gerrygames.blackbarconcealer.mixin"
+ },
+ "customblockhighlight.mixins.json": {
+  "mod": "custom-block-highlight",
+  "env": "both",
+  "src": "blockhighlight-2.96+26.2.jar",
+  "plugin": null,
+  "package": "tektonikal.customblockhighlight.mixin"
+ },
+ "customblockhighlight.yacl.mixins.json": {
+  "mod": "custom-block-highlight",
+  "env": "both",
+  "src": "blockhighlight-2.96+26.2.jar",
+  "plugin": null,
+  "package": "tektonikal.customblockhighlight.mixin"
+ },
+ "blur.mixins.json": {
+  "mod": "blur",
+  "env": "both",
+  "src": "blur-fabric-6.3.1+26.2.jar",
+  "plugin": null,
+  "package": "eu.midnightdust.blur.mixin"
+ },
+ "midnightlib.mixins.json": {
+  "mod": "midnightlib",
+  "env": "both",
+  "src": "blur-fabric-6.3.1+26.2.jar!midnightlib-1.9.3+26.2-fabric.jar",
+  "plugin": null,
+  "package": "eu.midnightdust.core.mixin"
+ },
+ "c2me-base.mixins.json": {
+  "mod": "c2me-base",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar",
+  "plugin": "com.ishland.c2me.base.TheMixinPlugin",
+  "package": "com.ishland.c2me.base.mixin"
+ },
+ "c2me-client-uncapvd.mixins.json": {
+  "mod": "c2me-client-uncapvd",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-client-uncapvd-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.client.uncapvd.mixin"
+ },
+ "c2me-fixes-chunkio-threading-issues.mixins.json": {
+  "mod": "c2me-fixes-chunkio-threading-issues",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-fixes-chunkio-threading-issues-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.fixes.chunkio.threading_issues.mixin"
+ },
+ "c2me-fixes-general-threading-issues.mixins.json": {
+  "mod": "c2me-fixes-general-threading-issues",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-fixes-general-threading-issues-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.fixes.general.threading_issues.mixin"
+ },
+ "c2me-fixes-worldgen-threading-issues.mixins.json": {
+  "mod": "c2me-fixes-worldgen-threading-issues",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-fixes-worldgen-threading-issues-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.fixes.worldgen.threading_issues.MixinPlugin",
+  "package": "com.ishland.c2me.fixes.worldgen.threading_issues.mixin"
+ },
+ "c2me-fixes-worldgen-vanilla-bugs.mixins.json": {
+  "mod": "c2me-fixes-worldgen-vanilla-bugs",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-fixes-worldgen-vanilla-bugs-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.fixes.worldgen.vanilla_bugs.mixin"
+ },
+ "c2me-notickvd.mixins.json": {
+  "mod": "c2me-notickvd",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-notickvd-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.notickvd.MixinPlugin",
+  "package": "com.ishland.c2me.notickvd.mixin"
+ },
+ "c2me-opts-allocs.mixins.json": {
+  "mod": "c2me-opts-allocs",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-allocs-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.opts.allocs.MixinPlugin",
+  "package": "com.ishland.c2me.opts.allocs.mixin"
+ },
+ "c2me-opts-chunkio.mixins.json": {
+  "mod": "c2me-opts-chunkio",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-chunkio-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.opts.chunkio.MixinPlugin",
+  "package": "com.ishland.c2me.opts.chunkio.mixin"
+ },
+ "c2me-opts-dfc.mixins.json": {
+  "mod": "c2me-opts-dfc",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.opts.dfc.mixin"
+ },
+ "c2me-opts-math.mixins.json": {
+  "mod": "c2me-opts-math",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-math-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.opts.math.mixin"
+ },
+ "c2me-opts-natives-math.mixins.json": {
+  "mod": "c2me-opts-natives-math",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.opts.natives_math.mixin"
+ },
+ "c2me-opts-scheduling.mixins.json": {
+  "mod": "c2me-opts-scheduling",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-scheduling-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.opts.scheduling.mixin.MixinPlugin",
+  "package": "com.ishland.c2me.opts.scheduling.mixin"
+ },
+ "c2me-opts-worldgen-general.mixins.json": {
+  "mod": "c2me-opts-worldgen-general",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-worldgen-general-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.opts.worldgen.general.mixin"
+ },
+ "c2me-opts-worldgen-vanilla.mixins.json": {
+  "mod": "c2me-opts-worldgen-vanilla",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-opts-worldgen-vanilla-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.opts.worldgen.vanilla.MixinPlugin",
+  "package": "com.ishland.c2me.opts.worldgen.vanilla.mixin"
+ },
+ "c2me-rewrites-chunk-serializer.mixins.json": {
+  "mod": "c2me-rewrites-chunk-serializer",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-rewrites-chunk-serializer-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.rewrites.chunk_serializer.mixin"
+ },
+ "c2me-rewrites-chunk-system.mixins.json": {
+  "mod": "c2me-rewrites-chunk-system",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-rewrites-chunk-system-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.rewrites.chunksystem.MixinPlugin",
+  "package": "com.ishland.c2me.rewrites.chunksystem.mixin"
+ },
+ "c2me-rewrites-chunkio.mixins.json": {
+  "mod": "c2me-rewrites-chunkio",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-rewrites-chunkio-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.rewrites.chunkio.mixin"
+ },
+ "c2me-server-utils.mixins.json": {
+  "mod": "c2me-server-utils",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-server-utils-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.server.utils.mixin"
+ },
+ "c2me-threading-lighting.mixins.json": {
+  "mod": "c2me-threading-lighting",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!c2me-fabric-threading-lighting-mc26.2-0.4.2-alpha.0.73.jar",
+  "plugin": "com.ishland.c2me.base.common.ModuleMixinPlugin",
+  "package": "com.ishland.c2me.threading.lighting.mixin"
+ },
+ "mixinsquared.fabric.init.mixins.json": {
+  "mod": "mixinsquared",
+  "env": "both",
+  "src": "c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar!mixinsquared-fabric-0.3.7-beta.1.jar",
+  "plugin": "com.bawnorton.mixinsquared.platform.fabric.MixinSquaredMixinConfigPlugin",
+  "package": "com.bawnorton.mixinsquared.platform.fabric.mixin"
+ },
+ "mixins.chatting.json": {
+  "mod": "chatting",
+  "env": "both",
+  "src": "chatting-3.2.7+26.2.jar",
+  "plugin": "org.polyfrost.chatting.mixin.ChattingMixinPlugin",
+  "package": "org.polyfrost.chatting.mixin"
+ },
+ "chattweaks.mixins.json": {
+  "mod": "chattweaks",
+  "env": "both",
+  "src": "chattweaks-1.2.5+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.chattweaks.mixins"
+ },
+ "collective_fabric.mixins.json": {
+  "mod": "collective",
+  "env": "both",
+  "src": "collective-26.2.0-8.67.jar",
+  "plugin": "com.natamus.collective.fabric.mixin.plugin.FabricMixinConfigPlugin",
+  "package": "com.natamus.collective.fabric.mixin"
+ },
+ "collective_fabric.crop.mixins.json": {
+  "mod": "collective",
+  "env": "both",
+  "src": "collective-26.2.0-8.67.jar",
+  "plugin": "com.natamus.collective.fabric.mixin.plugin.FabricMixinConfigPlugin",
+  "package": "com.natamus.collective.fabric.mixin.crop"
+ },
+ "mixins.colorsaturation.json": {
+  "mod": "colorsaturation",
+  "env": "both",
+  "src": "colorsaturation-1.3.4+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.colorsaturation.mixin"
+ },
+ "confirmdisconnect.mixins.json": {
+  "mod": "confirmdisconnect",
+  "env": "both",
+  "src": "confirmdisconnect-1.1.9+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.confirmdisconnect.mixin"
+ },
+ "mixinsquared.init.mixins.json": {
+  "mod": "mixinsquared",
+  "env": "both",
+  "src": "confirmdisconnect-1.1.9+26.2-fabric.jar!mixinsquared-fabric-0.3.3.jar",
+  "plugin": "com.bawnorton.mixinsquared.platform.fabric.MixinSquaredMixinConfigPlugin",
+  "package": "com.bawnorton.mixinsquared.platform.fabric.mixin"
+ },
+ "confirmresetkeys.mixins.json": {
+  "mod": "confirmresetkeys",
+  "env": "both",
+  "src": "confirmresetkeys-1.0.1+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.confirmresetkeys.mixin"
+ },
+ "continuity.mixins.json": {
+  "mod": "continuity",
+  "env": "both",
+  "src": "continuity-3.0.1+26.2.jar",
+  "plugin": null,
+  "package": "me.pepperbell.continuity.client.mixin"
+ },
+ "countdown.mixins.json": {
+  "mod": "countdown",
+  "env": "both",
+  "src": "countdown-2.1.5+mc26.2.jar",
+  "plugin": null,
+  "package": "org.codeberg.chromatic.countdown.mixin"
+ },
+ "cull-fewer-leaves.mixins.json": {
+  "mod": "cull-fewer-leaves",
+  "env": "both",
+  "src": "cull-fewer-leaves-1.1.3+26.1-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.cullfewerleaves.mixin"
+ },
+ "cwb.mixins.json": {
+  "mod": "cwb",
+  "env": "both",
+  "src": "cwb-5.0.0+26.2.jar",
+  "plugin": null,
+  "package": "dev.kirant.cwb.mixin"
+ },
+ "mixins.damagetint.json": {
+  "mod": "damagetint",
+  "env": "both",
+  "src": "damagetint-3.7.4+26.2.jar",
+  "plugin": "org.polyfrost.damagetint.plugin.DamageTintMixinPlugin",
+  "package": "org.polyfrost.damagetint.mixin"
+ },
+ "debugify.mixins.json": {
+  "mod": "debugify",
+  "env": "both",
+  "src": "debugify-26.2.0.1.jar",
+  "plugin": "dev.isxander.debugify.mixinplugin.MixinPlugin",
+  "package": "dev.isxander.debugify.mixins"
+ },
+ "debugify.client.mixins.json": {
+  "mod": "debugify",
+  "env": "client",
+  "src": "debugify-26.2.0.1.jar",
+  "plugin": "dev.isxander.debugify.mixinplugin.MixinPlugin",
+  "package": "dev.isxander.debugify.client.mixins"
+ },
+ "droppeditemtweaks.mixins.json": {
+  "mod": "droppeditemtweaks",
+  "env": "both",
+  "src": "droppeditemtweaks-2.0.3+26.3-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.droppeditemtweaks.mixin"
+ },
+ "effecttimerplus.mixins.json": {
+  "mod": "effecttimerplus",
+  "env": "both",
+  "src": "effecttimerplus-fabric-3.103.1+26.2.jar",
+  "plugin": "dev.terminalmc.effecttimerplus.util.MixinConfigPlugin",
+  "package": "dev.terminalmc.effecttimerplus.mixin"
+ },
+ "effecttimerplus.fabric.mixins.json": {
+  "mod": "effecttimerplus",
+  "env": "both",
+  "src": "effecttimerplus-fabric-3.103.1+26.2.jar",
+  "plugin": "dev.terminalmc.effecttimerplus.util.MixinConfigPlugin",
+  "package": "dev.terminalmc.effecttimerplus.mixin"
+ },
+ "entity_model_features.mixins.json": {
+  "mod": "entity_model_features",
+  "env": "both",
+  "src": "entity_model_features-3.3.13-26.2-fabric.jar",
+  "plugin": "traben.entity_model_features.mixin.Plugin",
+  "package": "traben.entity_model_features.mixin.mixins"
+ },
+ "entity_sound_features.mixins.json": {
+  "mod": "entity_sound_features",
+  "env": "both",
+  "src": "entity_sound_features-0.8.2-26.1-fabric.jar",
+  "plugin": "traben.entity_sound_features.mixin.Plugin",
+  "package": "traben.entity_sound_features.mixin.mixins"
+ },
+ "entity_texture_features.mixins.json": {
+  "mod": "entity_texture_features",
+  "env": "both",
+  "src": "entity_texture_features-7.2.8-26.2-fabric.jar",
+  "plugin": "traben.entity_texture_features.mixin.Plugin",
+  "package": "traben.entity_texture_features.mixin.mixins"
+ },
+ "entityculling.mixins.json": {
+  "mod": "entityculling",
+  "env": "both",
+  "src": "entityculling-fabric-1.12.2-mc26.2.jar",
+  "plugin": null,
+  "package": "dev.tr7zw.entityculling.mixin"
+ },
+ "transition.mixins.json": {
+  "mod": "transition",
+  "env": "both",
+  "src": "entityculling-fabric-1.12.2-mc26.2.jar!TRansition-1.0.28-26.2-fabric-SNAPSHOT.jar",
+  "plugin": null,
+  "package": "dev.tr7zw.transition.mixin"
+ },
+ "trender.mixins.json": {
+  "mod": "trender",
+  "env": "both",
+  "src": "entityculling-fabric-1.12.2-mc26.2.jar!TRender-1.0.17-26.2-fabric-SNAPSHOT.jar",
+  "plugin": "dev.tr7zw.trender.gui.impl.LibGuiMixinPlugin",
+  "package": "dev.tr7zw.trender.gui.impl.mixin"
+ },
+ "mixins.evergreenhud.json": {
+  "mod": "evergreenhud",
+  "env": "both",
+  "src": "evergreenhud-3.10.2+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.evergreenhud.mixins"
+ },
+ "ferritecore.accessors.mixin.json": {
+  "mod": "ferritecore",
+  "env": "both",
+  "src": "ferritecore-9.0.0-fabric.jar",
+  "plugin": null,
+  "package": "malte0811.ferritecore.mixin.accessors"
+ },
+ "ferritecore.blockstatecache.mixin.json": {
+  "mod": "ferritecore",
+  "env": "both",
+  "src": "ferritecore-9.0.0-fabric.jar",
+  "plugin": "malte0811.ferritecore.mixin.blockstatecache.Config",
+  "package": "malte0811.ferritecore.mixin.blockstatecache"
+ },
+ "ferritecore.fastmap.mixin.json": {
+  "mod": "ferritecore",
+  "env": "both",
+  "src": "ferritecore-9.0.0-fabric.jar",
+  "plugin": "malte0811.ferritecore.mixin.fastmap.Config",
+  "package": "malte0811.ferritecore.mixin.fastmap"
+ },
+ "ferritecore.datacomponents.mixin.json": {
+  "mod": "ferritecore",
+  "env": "both",
+  "src": "ferritecore-9.0.0-fabric.jar",
+  "plugin": "malte0811.ferritecore.mixin.datacomponents.Config",
+  "package": "malte0811.ferritecore.mixin.datacomponents"
+ },
+ "ferritecore.threaddetec.mixin.json": {
+  "mod": "ferritecore",
+  "env": "both",
+  "src": "ferritecore-9.0.0-fabric.jar",
+  "plugin": "malte0811.ferritecore.mixin.threaddetec.Config",
+  "package": "malte0811.ferritecore.mixin.threaddetec"
+ },
+ "fovchanger.mixins.json": {
+  "mod": "fovchanger",
+  "env": "both",
+  "src": "fovchanger-1.0.6+26.2.jar",
+  "plugin": null,
+  "package": "org.codeberg.chromatic.fovchanger.mixin"
+ },
+ "freelook.mixins.json": {
+  "mod": "freelook",
+  "env": "both",
+  "src": "freelook-2.3.5+mc26.2.jar",
+  "plugin": null,
+  "package": "org.codeberg.chromatic.freelook.mixin"
+ },
+ "hypixelautotip.client.mixins.json": {
+  "mod": "hypixelautotip",
+  "env": "client",
+  "src": "hypixelautotip-1.5.1+26.2.jar",
+  "plugin": null,
+  "package": "com.lilyy2565.hypixelautotip.mixin.client"
+ },
+ "itemphysicliteconfig.mixins.json": {
+  "mod": "itemphysicliteconfig",
+  "env": "both",
+  "src": "itemphysicliteconfig-1.1.2+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.itemphysicliteconfig.mixin"
+ },
+ "lambdabettergrass.mixins.json": {
+  "mod": "lambdabettergrass",
+  "env": "both",
+  "src": "lambdabettergrass-2.8.1+26.2.jar",
+  "plugin": null,
+  "package": "dev.lambdaurora.lambdabettergrass.mixin"
+ },
+ "spruceui.mixins.json": {
+  "mod": "spruceui",
+  "env": "both",
+  "src": "lambdabettergrass-2.8.1+26.2.jar!spruceui-11.0.0+26.2.jar",
+  "plugin": null,
+  "package": "dev.lambdaurora.spruceui.mixin"
+ },
+ "spruceui.fabric.mixins.json": {
+  "mod": "spruceui",
+  "env": "both",
+  "src": "lambdabettergrass-2.8.1+26.2.jar!spruceui-11.0.0+26.2.jar",
+  "plugin": null,
+  "package": "dev.lambdaurora.spruceui.mixin.fabric"
+ },
+ "yumi_mc_core.mixins.json": {
+  "mod": "yumi_mc_core",
+  "env": "both",
+  "src": "lambdabettergrass-2.8.1+26.2.jar!yumi-mc-foundation-1.1.1+26.2.jar",
+  "plugin": null,
+  "package": "dev.yumi.mc.core.mixin"
+ },
+ "yumi_mc_core.neoforge.mixins.json": {
+  "mod": "yumi_mc_core",
+  "env": "both",
+  "src": "lambdabettergrass-2.8.1+26.2.jar!yumi-mc-foundation-1.1.1+26.2.jar",
+  "plugin": "dev.yumi.mc.core.impl.neoforge.YumiFoundationNeoMixinPlugin",
+  "package": "dev.yumi.mc.core.mixin.neoforge"
+ },
+ "lambdynlights.mixins.json": {
+  "mod": "lambdynlights",
+  "env": "both",
+  "src": "lambdynamiclights-4.12.4+26.2.jar",
+  "plugin": "dev.lambdaurora.lambdynlights.LambDynLightsMixinPlugin",
+  "package": "dev.lambdaurora.lambdynlights.mixin"
+ },
+ "lambdynlights.lightsource.mixins.json": {
+  "mod": "lambdynlights",
+  "env": "both",
+  "src": "lambdynamiclights-4.12.4+26.2.jar",
+  "plugin": null,
+  "package": "dev.lambdaurora.lambdynlights.mixin.lightsource"
+ },
+ "languagereload.mixins.json": {
+  "mod": "languagereload",
+  "env": "both",
+  "src": "language-reload-1.7.8+26.2.jar",
+  "plugin": null,
+  "package": "jerozgen.languagereload.mixin"
+ },
+ "libjf-base.mixins.json": {
+  "mod": "libjf-base",
+  "env": "both",
+  "src": "libjf-26.2.2.jar!libjf-base-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.mixin"
+ },
+ "libjf-base.client.mixins.json": {
+  "mod": "libjf-base",
+  "env": "client",
+  "src": "libjf-26.2.2.jar!libjf-base-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.client.mixin"
+ },
+ "libjf-config-ui-tiny.client.mixins.json": {
+  "mod": "libjf-config-ui-tiny",
+  "env": "client",
+  "src": "libjf-26.2.2.jar!libjf-config-ui-tiny-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.config.impl.ui.tiny.mixin"
+ },
+ "libjf-data-manipulation-v0.mixins.json": {
+  "mod": "libjf-data-manipulation-v0",
+  "env": "both",
+  "src": "libjf-26.2.2.jar!libjf-data-manipulation-v0-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.data.manipulation.impl.mixin"
+ },
+ "libjf-data-v0.mixins.json": {
+  "mod": "libjf-data-v0",
+  "env": "both",
+  "src": "libjf-26.2.2.jar!libjf-data-v0-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.data.mixin"
+ },
+ "libjf-mainhttp-v0.mixins.json": {
+  "mod": "libjf-mainhttp-v0",
+  "env": "both",
+  "src": "libjf-26.2.2.jar!libjf-mainhttp-v0-26.2.2.jar",
+  "plugin": "dev.jfronny.libjf.mainhttp.impl.mixin.JfMainHTTPMixinPlugin",
+  "package": "dev.jfronny.libjf.mainhttp.impl.mixin"
+ },
+ "libjf-resource-pack-entry-widgets-v0.client.mixins.json": {
+  "mod": "libjf-resource-pack-entry-widgets-v0",
+  "env": "client",
+  "src": "libjf-26.2.2.jar!libjf-resource-pack-entry-widgets-v0-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.libjf.entrywidgets.impl.mixin"
+ },
+ "libjf-unsafe-v0.mixins.json": {
+  "mod": "libjf-unsafe-v0",
+  "env": "both",
+  "src": "libjf-26.2.2.jar!libjf-unsafe-v0-26.2.2.jar",
+  "plugin": "dev.jfronny.libjf.unsafe.MixinPlugin",
+  "package": "dev.jfronny.libjf.data.mixin"
+ },
+ "lithium.mixins.json": {
+  "mod": "lithium",
+  "env": "both",
+  "src": "lithium-fabric-0.25.3+mc26.2.jar",
+  "plugin": "net.caffeinemc.mods.lithium.mixin.LithiumMixinPlugin",
+  "package": "net.caffeinemc.mods.lithium.mixin"
+ },
+ "lithium-fabric.mixins.json": {
+  "mod": "lithium",
+  "env": "both",
+  "src": "lithium-fabric-0.25.3+mc26.2.jar",
+  "plugin": "net.caffeinemc.mods.lithium.mixin.LithiumMixinPlugin",
+  "package": "net.caffeinemc.mods.lithium.fabric.mixin"
+ },
+ "macos_input_fixes.client.mixins.json": {
+  "mod": "macos_input_fixes",
+  "env": "client",
+  "src": "macos-input-fixes-1.16.jar!macos-input-fixes-1.16+1.21.11.jar",
+  "plugin": "com.hamarb123.macos_input_fixes.client.MixinPlugin",
+  "package": "com.hamarb123.macos_input_fixes.client.mixin"
+ },
+ "modernfix-fabric.mixins.json": {
+  "mod": "modernfix",
+  "env": "both",
+  "src": "modernfix-5.27.19-build.2.jar",
+  "plugin": "org.embeddedt.modernfix.core.ModernFixMixinPlugin",
+  "package": "org.embeddedt.modernfix.fabric.mixin"
+ },
+ "modernfix-common.mixins.json": {
+  "mod": "modernfix",
+  "env": "both",
+  "src": "modernfix-5.27.19-build.2.jar",
+  "plugin": "org.embeddedt.modernfix.core.ModernFixMixinPlugin",
+  "package": "org.embeddedt.modernfix.common.mixin"
+ },
+ "mixinextras.init.mixins.json": {
+  "mod": "mixinextras",
+  "env": "both",
+  "src": "modernfix-5.27.19-build.2.jar!mixinextras-fabric-0.5.4.jar",
+  "plugin": "com.llamalad7.mixinextras.platform.fabric.MixinExtrasConfigPlugin",
+  "package": "com.llamalad7.mixinextras.platform.fabric.mixins"
+ },
+ "mixins.modmenu.json": {
+  "mod": "modmenu",
+  "env": "both",
+  "src": "modmenu-20.0.3.jar",
+  "plugin": null,
+  "package": "com.terraformersmc.modmenu.mixin"
+ },
+ "mountopacity.mixins.json": {
+  "mod": "mountopacity",
+  "env": "both",
+  "src": "mountopacity-1.2.7+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.mountopacity.mixin"
+ },
+ "notenoughcrashes.mixins.json": {
+  "mod": "notenoughcrashes",
+  "env": "both",
+  "src": "notenoughcrashes-fabric-4.4.9+26.2.jar",
+  "plugin": null,
+  "package": "fudge.notenoughcrashes.mixins"
+ },
+ "notenoughcrashes.fabric.mixins.json": {
+  "mod": "notenoughcrashes",
+  "env": "both",
+  "src": "notenoughcrashes-fabric-4.4.9+26.2.jar",
+  "plugin": null,
+  "package": "fudge.notenoughcrashes.fabric.mixins"
+ },
+ "noxesium.mixins.json": {
+  "mod": "noxesium",
+  "env": "both",
+  "src": "noxesium-fabric-3.2.5.jar",
+  "plugin": "com.noxcrew.noxesium.core.fabric.NoxesiumMixinPlugin",
+  "package": "com.noxcrew.noxesium.core.fabric.mixin"
+ },
+ "noxesium-sodium.mixins.json": {
+  "mod": "noxesium",
+  "env": "both",
+  "src": "noxesium-fabric-3.2.5.jar",
+  "plugin": "com.noxcrew.noxesium.core.fabric.NoxesiumMixinPlugin",
+  "package": "com.noxcrew.noxesium.core.fabric.mixin.sodium"
+ },
+ "numericalenchantments.mixins.json": {
+  "mod": "numericalenchantments",
+  "env": "both",
+  "src": "numericalenchantments-1.0.2+26.1.1-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.numericalenchantments.mixin"
+ },
+ "obe.client.mixins.json": {
+  "mod": "obe",
+  "env": "client",
+  "src": "obe+26.2-1.2.16.jar",
+  "plugin": null,
+  "package": "fr.madu59.obe.client.mixin"
+ },
+ "optigui.mixins.json": {
+  "mod": "optigui",
+  "env": "both",
+  "src": "optigui-2.3.0-beta.10+26.2.jar",
+  "plugin": null,
+  "package": "opekope2.optigui.mixin"
+ },
+ "overflowanimations.mixins.json": {
+  "mod": "overflowanimations",
+  "env": "both",
+  "src": "overflowanimations-5.1.13+26.2-fabric.jar",
+  "plugin": null,
+  "package": "org.polyfrost.overflowanimations.mixins"
+ },
+ "mixins.overflowparticles.json": {
+  "mod": "overflowparticles",
+  "env": "both",
+  "src": "overflowparticles-1.2.8+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.overflowparticles.mixin"
+ },
+ "overlaytweaks.mixins.json": {
+  "mod": "overlaytweaks",
+  "env": "both",
+  "src": "overlaytweaks-2.0.4+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.overlaytweaks.mixin"
+ },
+ "packed_packs.mixins.json": {
+  "mod": "packed_packs",
+  "env": "client",
+  "src": "packed_packs-fabric-2.4.0+26.2.jar",
+  "plugin": null,
+  "package": "io.github.fishstiz.packed_packs.transform.mixin"
+ },
+ "packed_packs.fabric.mixins.json": {
+  "mod": "packed_packs",
+  "env": "client",
+  "src": "packed_packs-fabric-2.4.0+26.2.jar",
+  "plugin": "io.github.fishstiz.packed_packs.platform.FabricMixinConfigPlugin",
+  "package": "io.github.fishstiz.packed_packs.transform.mixin"
+ },
+ "fidgetz.v0.mixins.json": {
+  "mod": "fidgetz",
+  "env": "client",
+  "src": "packed_packs-fabric-2.4.0+26.2.jar!fidgetz-fabric-0.7.5+26.2.jar",
+  "plugin": "io.github.fishstiz.fidgetz.v0.inject.MixinConfigPlugin",
+  "package": "io.github.fishstiz.fidgetz.v0.inject.mixins"
+ },
+ "particle_core.mixins.json": {
+  "mod": "particle_core",
+  "env": "both",
+  "src": "particle_core-0.3.3+fix1+26.2.jar",
+  "plugin": "me.fzzyhmstrs.particle_core.plugin.PcMixinPlugin",
+  "package": "me.fzzyhmstrs.particle_core.mixins"
+ },
+ "mixins.polyblur.json": {
+  "mod": "polyblur",
+  "env": "both",
+  "src": "polyblur-2.2.11+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.polyblur.mixin"
+ },
+ "mixins.polycompose.json": {
+  "mod": "polycompose",
+  "env": "both",
+  "src": "polycompose-26.2-fabric-3.0.10.jar",
+  "plugin": "org.polyfrost.compose.minecraft.PolyComposeMixinPlugin",
+  "package": "org.polyfrost.compose.minecraft.mixin"
+ },
+ "mixins.polycompose.optional.json": {
+  "mod": "polycompose",
+  "env": "both",
+  "src": "polycompose-26.2-fabric-3.0.10.jar",
+  "plugin": "org.polyfrost.compose.minecraft.PolyComposeOptionalMixinPlugin",
+  "package": "org.polyfrost.compose.minecraft.mixin"
+ },
+ "polycrosshair.mixins.json": {
+  "mod": "polycrosshair",
+  "env": "both",
+  "src": "polycrosshair-2.0.12+26.2.jar",
+  "plugin": "org.polyfrost.crosshair.CompatPlugin",
+  "package": "org.polyfrost.crosshair.mixin"
+ },
+ "mixins.polydium.json": {
+  "mod": "polydium",
+  "env": "both",
+  "src": "polydium-1.4.25+26.2.jar",
+  "plugin": "org.polyfrost.polydium.mixin.PolydiumMixinPlugin",
+  "package": "org.polyfrost.polydium.mixin"
+ },
+ "mixins.polyhitbox.json": {
+  "mod": "polyhitbox",
+  "env": "both",
+  "src": "polyhitbox-1.4.5+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.polyhitbox.mixin"
+ },
+ "mixins.polynametag.json": {
+  "mod": "polynametag",
+  "env": "both",
+  "src": "polynametag-1.2.7+26.2.jar",
+  "plugin": "org.polyfrost.polynametag.plugin.PolyNametagMixinPlugin",
+  "package": "org.polyfrost.polynametag.mixin"
+ },
+ "mixins.polyplus.json": {
+  "mod": "polyplus",
+  "env": "both",
+  "src": "polyplus-2.4.1+26.2.jar",
+  "plugin": "org.polyfrost.polyplus.mixin.PolyPlusMixinPlugin",
+  "package": "org.polyfrost.polyplus.mixin"
+ },
+ "mixins.polysprint.json": {
+  "mod": "polysprint",
+  "env": "both",
+  "src": "polysprint-1.3.5+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.polysprint.mixins"
+ },
+ "mixins.polytime.json": {
+  "mod": "polytime",
+  "env": "both",
+  "src": "polytime-1.3.4+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.polytime.mixin"
+ },
+ "polytone.mixins.json": {
+  "mod": "polytone",
+  "env": "both",
+  "src": "polytone-fabric-26.2-5.10.2.jar",
+  "plugin": null,
+  "package": "net.mehvahdjukaar.polytone.mixins.fabric"
+ },
+ "polytone-common.mixins.json": {
+  "mod": "polytone",
+  "env": "both",
+  "src": "polytone-fabric-26.2-5.10.2.jar",
+  "plugin": null,
+  "package": "net.mehvahdjukaar.polytone.mixins"
+ },
+ "mixins.polyweather.json": {
+  "mod": "polyweather",
+  "env": "both",
+  "src": "polyweather-1.3.3+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.polyweather.mixin"
+ },
+ "quick-pack.mixins.json": {
+  "mod": "quick-pack",
+  "env": "both",
+  "src": "quick-pack-fabric-1.5.2+26.2.jar",
+  "plugin": null,
+  "package": "me.drex.quickpack.mixin"
+ },
+ "remember-my-txt.mixins.json": {
+  "mod": "remember-my-txt",
+  "env": "both",
+  "src": "remember-my-txt-1.0.6+MC26.1.2.jar",
+  "plugin": null,
+  "package": "me.duncanruns.remembermytxt.mixin"
+ },
+ "rendertweaks.mixins.json": {
+  "mod": "rendertweaks",
+  "env": "both",
+  "src": "rendertweaks-2.2.0+26.3-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.rendertweaks.mixin"
+ },
+ "respackopts.mixins.json": {
+  "mod": "respackopts",
+  "env": "both",
+  "src": "respackopts-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.respackopts.mixin"
+ },
+ "respackopts.client.mixins.json": {
+  "mod": "respackopts",
+  "env": "client",
+  "src": "respackopts-26.2.2.jar",
+  "plugin": null,
+  "package": "dev.jfronny.respackopts.mixin"
+ },
+ "rsls.mixins.json": {
+  "mod": "rsls",
+  "env": "both",
+  "src": "rsls-1.3.1.jar",
+  "plugin": "com.ishland.fabric.rsls.mixin.RSLSMixinPlugin",
+  "package": "com.ishland.fabric.rsls.mixin"
+ },
+ "sciophobia.mixins.json": {
+  "mod": "sciophobia",
+  "env": "both",
+  "src": "sciophobia-2.0.2+26.3-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.sciophobia.mixin"
+ },
+ "screencapper.mixins.json": {
+  "mod": "screencapper",
+  "env": "both",
+  "src": "screencapper-2.2.1+26.2.jar",
+  "plugin": null,
+  "package": "dev.deftu.screencapper.mixin"
+ },
+ "scrolltweaks.mixins.json": {
+  "mod": "scrolltweaks",
+  "env": "both",
+  "src": "scrolltweaks-1.0.7+26.1.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.scrolltweaks.mixin"
+ },
+ "secureskins.mixins.json": {
+  "mod": "secureskins",
+  "env": "both",
+  "src": "secureskins-1.0.1+26.1.1-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.skinfix.mixin"
+ },
+ "servercore.common.mixins.json": {
+  "mod": "servercore",
+  "env": "both",
+  "src": "servercore-fabric-1.5.19+26.2.jar",
+  "plugin": "me.wesley1808.servercore.mixin.ServerCoreMixinPlugin",
+  "package": "me.wesley1808.servercore.mixin"
+ },
+ "servercore.fabric.mixins.json": {
+  "mod": "servercore",
+  "env": "both",
+  "src": "servercore-fabric-1.5.19+26.2.jar",
+  "plugin": "me.wesley1808.servercore.mixin.ServerCoreMixinPlugin",
+  "package": "me.wesley1808.servercore.fabric.mixin"
+ },
+ "shaketweaks.mixins.json": {
+  "mod": "shaketweaks",
+  "env": "both",
+  "src": "shaketweaks-1.3.1+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.shaketweaks.mixin"
+ },
+ "simplenickhider.mixins.json": {
+  "mod": "simplenickhider",
+  "env": "both",
+  "src": "simplenickhider-0.2.1+26.1.1-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.simplenickhider.mixin"
+ },
+ "skinlayers3d.mixins.json": {
+  "mod": "skinlayers3d",
+  "env": "both",
+  "src": "skinlayers3d-fabric-1.11.4-mc26.2.jar",
+  "plugin": null,
+  "package": "dev.tr7zw.skinlayers.mixin"
+ },
+ "skyboxify.mixins.json": {
+  "mod": "skyboxify",
+  "env": "both",
+  "src": "skyboxify-3.4+26.2-fabric.jar",
+  "plugin": null,
+  "package": "btw.lowercase.skyboxify.mixins"
+ },
+ "slipstream.mixins.json": {
+  "mod": "slipstream",
+  "env": "both",
+  "src": "slipstream-26.3-fabric-0.1.0.jar",
+  "plugin": "dev.rdh.slipstream.b3d.MixinPlugin",
+  "package": "dev.rdh.slipstream.b3d.mixin"
+ },
+ "smoothskies.mixins.json": {
+  "mod": "smoothskies",
+  "env": "both",
+  "src": "smoothskies-2.12.2+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.microcontrollers.smoothskies.mixin"
+ },
+ "soundtweaks.mixins.json5": {
+  "mod": "soundtweaks",
+  "env": "both",
+  "src": "soundtweaks-1.0.2+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.soundtweaks.mixins"
+ },
+ "spark.mixins.json": {
+  "mod": "spark",
+  "env": "both",
+  "src": "spark-1.10.187-fabric.jar",
+  "plugin": "me.lucko.spark.fabric.plugin.FabricSparkMixinPlugin",
+  "package": "me.lucko.spark.fabric.mixin"
+ },
+ "status-effect-bars.mixins.json": {
+  "mod": "status-effect-bars",
+  "env": "client",
+  "src": "status-effect-bars-1.0.12.jar",
+  "plugin": null,
+  "package": "io.github.a5b84.statuseffectbars.mixin"
+ },
+ "structure_layout_optimizer.mixins.json": {
+  "mod": "structure_layout_optimizer",
+  "env": "both",
+  "src": "structure_layout_optimizer-1.1.4+26.1-fabric.jar",
+  "plugin": null,
+  "package": "telepathicgrunt.structure_layout_optimizer.mixins"
+ },
+ "tcdcommons.client.mixin.events.json": {
+  "mod": "tcdcommons",
+  "env": "both",
+  "src": "tcdcommons-5.5.6+fn-26.2.jar",
+  "plugin": null,
+  "package": "com.thecsdev.commonmc.client.mixin.events"
+ },
+ "tcdcommons.client.mixin.hooks.json": {
+  "mod": "tcdcommons",
+  "env": "both",
+  "src": "tcdcommons-5.5.6+fn-26.2.jar",
+  "plugin": null,
+  "package": "com.thecsdev.commonmc.client.mixin.hooks"
+ },
+ "tcdcommons.mixin.events.json": {
+  "mod": "tcdcommons",
+  "env": "both",
+  "src": "tcdcommons-5.5.6+fn-26.2.jar",
+  "plugin": null,
+  "package": "com.thecsdev.commonmc.mixin.events"
+ },
+ "tcdcommons.mixin.hooks.json": {
+  "mod": "tcdcommons",
+  "env": "both",
+  "src": "tcdcommons-5.5.6+fn-26.2.jar",
+  "plugin": null,
+  "package": "com.thecsdev.commonmc.mixin.hooks"
+ },
+ "toolscroll.mixins.json": {
+  "mod": "tooltipscroll",
+  "env": "both",
+  "src": "tooltip-scroll-1.5.1+26.2.jar",
+  "plugin": null,
+  "package": "com.provismet.tooltipscroll.mixin"
+ },
+ "ukulib-common.mixins.json": {
+  "mod": "ukulib",
+  "env": "both",
+  "src": "ukulib-fabric-2.1.1+26.2.jar",
+  "plugin": null,
+  "package": "net.uku3lig.ukulib.mixin"
+ },
+ "ukus-armor-hud.mixins.json": {
+  "mod": "ukus-armor-hud",
+  "env": "both",
+  "src": "ukus-armor-hud-fabric-0.12.0+mc26.2.jar",
+  "plugin": null,
+  "package": "ru.berdinskiybear.armorhud.mixin"
+ },
+ "mixins.vanillahud.json": {
+  "mod": "vanillahud",
+  "env": "both",
+  "src": "vanillahud-3.5.21+26.2.jar",
+  "plugin": null,
+  "package": "org.polyfrost.vanillahud.mixin"
+ },
+ "vmp.mixins.json": {
+  "mod": "vmp",
+  "env": "both",
+  "src": "vmp-fabric-mc26.2-0.2.0+beta.7.236-all.jar",
+  "plugin": "com.ishland.vmp.mixins.VMPMixinPlugin",
+  "package": "com.ishland.vmp.mixins"
+ },
+ "voicechat.mixins.json": {
+  "mod": "voicechat",
+  "env": "both",
+  "src": "voicechat-fabric-2.6.27+26.2.jar",
+  "plugin": null,
+  "package": "de.maxhenkel.voicechat.mixin"
+ },
+ "wwaypoints.client.mixins.json": {
+  "mod": "wwaypoints",
+  "env": "client",
+  "src": "wWaypoints 0.9.1 Fabric 26.2.jar",
+  "plugin": null,
+  "package": "com.wwaypoints.client.mixin"
+ },
+ "waveycapes.mixins.json": {
+  "mod": "waveycapes",
+  "env": "both",
+  "src": "waveycapes-fabric-1.11.3-mc26.2.jar",
+  "plugin": null,
+  "package": "dev.tr7zw.waveycapes.mixin"
+ },
+ "yacl.mixins.json": {
+  "mod": "yet_another_config_lib_v3",
+  "env": "*",
+  "src": "yet_another_config_lib_v3-3.9.7+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.isxander.yacl3.mixin"
+ },
+ "yacl-fabric.mixins.json": {
+  "mod": "yet_another_config_lib_v3",
+  "env": "*",
+  "src": "yet_another_config_lib_v3-3.9.7+26.2-fabric.jar",
+  "plugin": null,
+  "package": "dev.isxander.yacl3.mixin"
+ },
+ "zfastnoise.mixins.json": {
+  "mod": "zfastnoise",
+  "env": "both",
+  "src": "zfastnoise-1.1.1+26.2.jar",
+  "plugin": "org.codeberg.zenxarch.fastnoise.mixin.FastNoiseMixinPlugin",
+  "package": "org.codeberg.zenxarch.fastnoise.mixin"
+ },
+ "zfastsurface.mixins.json": {
+  "mod": "zfastsurface",
+  "env": "both",
+  "src": "zfastsurface-1.0.0+26.2.jar",
+  "plugin": "org.codeberg.zenxarch.fastsurface.mixin.FastSurfaceMixinPlugin",
+  "package": "org.codeberg.zenxarch.fastsurface.mixin"
+ },
+ "zmatcomp.mixins.json": {
+  "mod": "zmatcomp",
+  "env": "both",
+  "src": "zmatcomp-1.1.2+26.2.jar",
+  "plugin": "org.codeberg.zenxarch.matcomp.mixin.MaterialRuleCompilerMixinPlugin",
+  "package": "org.codeberg.zenxarch.matcomp.mixin"
+ },
+ "zoomify.mixins.json": {
+  "mod": "zoomify",
+  "env": "both",
+  "src": "zoomify-2.17.0+mc26.2-universal.jar",
+  "plugin": null,
+  "package": "dev.isxander.zoomify.mixins"
+ }
+}

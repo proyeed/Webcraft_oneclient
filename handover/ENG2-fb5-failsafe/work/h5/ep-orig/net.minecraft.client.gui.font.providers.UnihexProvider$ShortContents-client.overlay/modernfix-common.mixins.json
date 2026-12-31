@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.embeddedt.modernfix.common.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [],
+ "client": [
+  "perf.compress_unihex_font.UnihexProviderShortContentsMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

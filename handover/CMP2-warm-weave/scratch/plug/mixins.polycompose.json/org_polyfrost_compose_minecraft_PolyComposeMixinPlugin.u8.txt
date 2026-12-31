@@ -1,0 +1,512 @@
+Compiled from "PolyComposeMixinPlugin.java"
+public class org.polyfrost.compose.minecraft.PolyComposeMixinPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  private static final org.apache.logging.log4j.Logger LOGGER;
+
+  private static final java.lang.String MIXIN_PACKAGE;
+
+  private static final java.util.Set<java.lang.String> APPLIED;
+
+  private static final java.util.Set<java.lang.String> EXPECTED_PSEUDO;
+
+  private static final java.util.concurrent.atomic.AtomicBoolean PSEUDO_CHECKED;
+
+  private static final java.util.Set<java.lang.String> INJECTORS;
+
+  public org.polyfrost.compose.minecraft.PolyComposeMixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  protected boolean isOptional();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: return
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: new           #7                  // class java/util/ArrayList
+         3: dup
+         4: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: ldc           #10                 // String Mixin_HostReload
+        11: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: aload_1
+        18: ldc           #18                 // String Mixin_HostTick
+        20: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        25: pop
+        26: aload_1
+        27: ldc           #20                 // String host.Mixin_HostKeyboard
+        29: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        34: pop
+        35: aload_1
+        36: ldc           #22                 // String host.Mixin_HostMouse
+        38: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        43: pop
+        44: aload_1
+        45: ldc           #24                 // String render.Mixin_FramePresentHooks
+        47: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        52: pop
+        53: aload_1
+        54: ldc           #26                 // String blaze3d.GpuDeviceAccessor
+        56: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        61: pop
+        62: aload_1
+        63: ldc           #28                 // String blaze3d.GlDeviceAccessor
+        65: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        70: pop
+        71: aload_1
+        72: ldc           #30                 // String render.Mixin_ProjectionOrtho
+        74: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        79: pop
+        80: aload_1
+        81: ldc           #32                 // String render.GameRendererAccessor
+        83: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        88: pop
+        89: aload_1
+        90: ldc           #34                 // String render.GuiRendererAccessor
+        92: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        97: pop
+        98: aload_1
+        99: ldc           #36                 // String render.Mixin_GuiRendererLegacyTarget
+       101: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       106: pop
+       107: aload_1
+       108: ldc           #38                 // String render.BufferBuilderAccessor
+       110: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       115: pop
+       116: aload_1
+       117: ldc           #40                 // String render.RenderPipelinesAccessor
+       119: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       124: pop
+       125: aload_1
+       126: ldc           #42                 // String render.PostChainAccessor
+       128: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       133: pop
+       134: aload_1
+       135: ldc           #44                 // String render.PostPassAccessor
+       137: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       142: pop
+       143: aload_1
+       144: ldc           #46                 // String render.Mixin_GuiRendererKeptMeshes
+       146: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       151: pop
+       152: aload_1
+       153: ldc           #48                 // String render.Mixin_GuiRenderStateStacking
+       155: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       160: pop
+       161: aload_1
+       162: ldc           #50                 // String render.GuiRenderStateBlurAccessor
+       164: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       169: pop
+       170: aload_1
+       171: areturn
+
+  protected static java.util.List<java.lang.String> optionalMixins();
+    Code:
+         0: new           #7                  // class java/util/ArrayList
+         3: dup
+         4: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: ldc           #52                 // String Mixin_HostFrame
+        11: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: aload_0
+        18: ldc           #54                 // String Mixin_MainMenuFpsUncap
+        20: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        25: pop
+        26: aload_0
+        27: ldc           #56                 // String profile.Mixin_ProfilerCommand
+        29: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        34: pop
+        35: aload_0
+        36: ldc           #58                 // String profile.Mixin_ProfilerKeybind
+        38: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        43: pop
+        44: aload_0
+        45: ldc           #60                 // String render.Mixin_SkiaFrame
+        47: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        52: pop
+        53: aload_0
+        54: ldc           #62                 // String render.Mixin_ItemAtlasScissor
+        56: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        61: pop
+        62: invokestatic  #64                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+        65: ldc           #70                 // String controlify
+        67: invokeinterface #72,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+        72: ifeq          84
+        75: aload_0
+        76: ldc           #76                 // String compat.Mixin_ControlifyBack
+        78: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        83: pop
+        84: invokestatic  #64                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+        87: ldc           #78                 // String immediatelyfast
+        89: invokeinterface #72,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+        94: ifeq          106
+        97: aload_0
+        98: ldc           #80                 // String compat.Mixin_ImmediatelyFastItemAtlas
+       100: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       105: pop
+       106: aload_0
+       107: ldc           #82                 // String render.Mixin_OverlayPass
+       109: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       114: pop
+       115: aload_0
+       116: ldc           #84                 // String render.Mixin_UiBlur
+       118: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       123: pop
+       124: aload_0
+       125: ldc           #86                 // String render.Mixin_GuiRenderStateSharedBlur
+       127: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       132: pop
+       133: aload_0
+       134: ldc           #88                 // String render.Mixin_EffectShaderSource
+       136: invokestatic  #90                 // Method pseudo:(Ljava/util/List;Ljava/lang/String;)V
+       139: invokestatic  #64                 // InterfaceMethod net/fabricmc/loader/api/FabricLoader.getInstance:()Lnet/fabricmc/loader/api/FabricLoader;
+       142: ldc           #96                 // String gnetum
+       144: invokeinterface #72,  2           // InterfaceMethod net/fabricmc/loader/api/FabricLoader.isModLoaded:(Ljava/lang/String;)Z
+       149: ifeq          161
+       152: aload_0
+       153: ldc           #98                 // String compat.Mixin_GnetumOffscreenState
+       155: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       160: pop
+       161: aload_0
+       162: areturn
+
+  private static void pseudo(java.util.List<java.lang.String>, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #12,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+         7: pop
+         8: getstatic     #100                // Field EXPECTED_PSEUDO:Ljava/util/Set;
+        11: aload_1
+        12: invokedynamic #104,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        17: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        22: pop
+        23: return
+
+  public static void reportMissingPseudoTargets();
+    Code:
+         0: getstatic     #111                // Field PSEUDO_CHECKED:Ljava/util/concurrent/atomic/AtomicBoolean;
+         3: iconst_0
+         4: iconst_1
+         5: invokevirtual #115                // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+         8: ifne          12
+        11: return
+        12: getstatic     #100                // Field EXPECTED_PSEUDO:Ljava/util/Set;
+        15: invokeinterface #121,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        20: astore_0
+        21: aload_0
+        22: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          69
+        30: aload_0
+        31: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: checkcast     #135                // class java/lang/String
+        39: astore_1
+        40: getstatic     #137                // Field APPLIED:Ljava/util/Set;
+        43: aload_1
+        44: invokeinterface #140,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        49: ifeq          55
+        52: goto          21
+        55: getstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        58: ldc           #147                // String Optional hook {} found no target class; the feature it backs stays off. Another mod or game version probably changed that class.
+        60: aload_1
+        61: invokeinterface #149,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+        66: goto          21
+        69: return
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: getstatic     #137                // Field APPLIED:Ljava/util/Set;
+         3: aload_3
+         4: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+         9: pop
+        10: aload_0
+        11: invokevirtual #155                // Method isOptional:()Z
+        14: ifne          18
+        17: return
+        18: aload_1
+        19: aload_2
+        20: aload_3
+        21: aload         4
+        23: invokestatic  #158                // Method reportMissedInjections:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V
+        26: goto          45
+        29: astore        5
+        31: getstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        34: ldc           #166                // String Could not check optional hook {} on {}
+        36: aload_3
+        37: aload_1
+        38: aload         5
+        40: invokeinterface #168,  5          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        45: return
+      Exception table:
+         from    to  target type
+            18    26    29   Class java/lang/RuntimeException
+            18    26    29   Class java/lang/LinkageError
+
+  private static void reportMissedInjections(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_3
+         1: iconst_0
+         2: invokeinterface #172,  2          // InterfaceMethod org/spongepowered/asm/mixin/extensibility/IMixinInfo.getClassNode:(I)Lorg/objectweb/asm/tree/ClassNode;
+         7: astore        4
+         9: aload         4
+        11: ifnonnull     15
+        14: return
+        15: aload         4
+        17: getfield      #178                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+        20: invokeinterface #184,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        25: astore        5
+        27: aload         5
+        29: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          201
+        37: aload         5
+        39: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        44: checkcast     #185                // class org/objectweb/asm/tree/MethodNode
+        47: astore        6
+        49: aload         6
+        51: invokestatic  #187                // Method isInjector:(Lorg/objectweb/asm/tree/MethodNode;)Z
+        54: ifne          60
+        57: goto          27
+        60: aload         6
+        62: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+        65: invokedynamic #195,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        70: astore        7
+        72: new           #196                // class java/util/HashSet
+        75: dup
+        76: invokespecial #198                // Method java/util/HashSet."<init>":()V
+        79: astore        8
+        81: aload_1
+        82: getfield      #178                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+        85: invokeinterface #184,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        90: astore        9
+        92: aload         9
+        94: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        99: ifeq          159
+       102: aload         9
+       104: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       109: checkcast     #185                // class org/objectweb/asm/tree/MethodNode
+       112: astore        10
+       114: aload         10
+       116: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       119: aload         6
+       121: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       124: invokevirtual #199                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       127: ifne          143
+       130: aload         10
+       132: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       135: aload         7
+       137: invokevirtual #202                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       140: ifeq          156
+       143: aload         8
+       145: aload         10
+       147: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       150: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       155: pop
+       156: goto          92
+       159: aload         8
+       161: invokeinterface #205,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       166: ifne          27
+       169: aload_1
+       170: aload         8
+       172: invokestatic  #208                // Method isCalled:(Lorg/objectweb/asm/tree/ClassNode;Ljava/util/Set;)Z
+       175: ifeq          181
+       178: goto          27
+       181: getstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+       184: ldc           #212                // String Optional hook {}.{} did not apply to {}; the feature it backs stays off. Another mod probably changed the same code.
+       186: aload_2
+       187: aload         6
+       189: getfield      #191                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       192: aload_0
+       193: invokeinterface #214,  5          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       198: goto          27
+       201: return
+
+  private static boolean isInjector(org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_0
+         1: getfield      #216                // Field org/objectweb/asm/tree/MethodNode.visibleAnnotations:Ljava/util/List;
+         4: invokestatic  #219                // Method hasInjector:(Ljava/util/List;)Z
+         7: ifne          20
+        10: aload_0
+        11: getfield      #223                // Field org/objectweb/asm/tree/MethodNode.invisibleAnnotations:Ljava/util/List;
+        14: invokestatic  #219                // Method hasInjector:(Ljava/util/List;)Z
+        17: ifeq          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: ireturn
+
+  private static boolean hasInjector(java.util.List<org.objectweb.asm.tree.AnnotationNode>);
+    Code:
+         0: aload_0
+         1: ifnonnull     6
+         4: iconst_0
+         5: ireturn
+         6: aload_0
+         7: invokeinterface #184,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        12: astore_1
+        13: aload_1
+        14: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        19: ifeq          52
+        22: aload_1
+        23: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #226                // class org/objectweb/asm/tree/AnnotationNode
+        31: astore_2
+        32: getstatic     #228                // Field INJECTORS:Ljava/util/Set;
+        35: aload_2
+        36: getfield      #231                // Field org/objectweb/asm/tree/AnnotationNode.desc:Ljava/lang/String;
+        39: invokeinterface #140,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        44: ifeq          49
+        47: iconst_1
+        48: ireturn
+        49: goto          13
+        52: iconst_0
+        53: ireturn
+
+  private static boolean isCalled(org.objectweb.asm.tree.ClassNode, java.util.Set<java.lang.String>);
+    Code:
+         0: aload_0
+         1: getfield      #178                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+         4: invokeinterface #184,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore_2
+        10: aload_2
+        11: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          226
+        19: aload_2
+        20: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #185                // class org/objectweb/asm/tree/MethodNode
+        28: astore_3
+        29: aload_3
+        30: getfield      #234                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+        33: ifnonnull     39
+        36: goto          10
+        39: aload_3
+        40: getfield      #234                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+        43: invokevirtual #238                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+        46: astore        4
+        48: aload         4
+        50: invokeinterface #125,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        55: ifeq          223
+        58: aload         4
+        60: invokeinterface #131,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        65: checkcast     #243                // class org/objectweb/asm/tree/AbstractInsnNode
+        68: astore        5
+        70: aload         5
+        72: instanceof    #245                // class org/objectweb/asm/tree/MethodInsnNode
+        75: ifeq          116
+        78: aload         5
+        80: checkcast     #245                // class org/objectweb/asm/tree/MethodInsnNode
+        83: astore        6
+        85: aload         6
+        87: getfield      #247                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+        90: aload_0
+        91: getfield      #250                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+        94: invokevirtual #199                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        97: ifeq          220
+       100: aload_1
+       101: aload         6
+       103: getfield      #251                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+       106: invokeinterface #140,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       111: ifeq          220
+       114: iconst_1
+       115: ireturn
+       116: aload         5
+       118: instanceof    #252                // class org/objectweb/asm/tree/InvokeDynamicInsnNode
+       121: ifeq          220
+       124: aload         5
+       126: checkcast     #252                // class org/objectweb/asm/tree/InvokeDynamicInsnNode
+       129: astore        7
+       131: aload         7
+       133: getfield      #254                // Field org/objectweb/asm/tree/InvokeDynamicInsnNode.bsmArgs:[Ljava/lang/Object;
+       136: ifnull        220
+       139: aload         7
+       141: getfield      #254                // Field org/objectweb/asm/tree/InvokeDynamicInsnNode.bsmArgs:[Ljava/lang/Object;
+       144: astore        8
+       146: aload         8
+       148: arraylength
+       149: istore        9
+       151: iconst_0
+       152: istore        10
+       154: iload         10
+       156: iload         9
+       158: if_icmpge     220
+       161: aload         8
+       163: iload         10
+       165: aaload
+       166: astore        11
+       168: aload         11
+       170: instanceof    #258                // class org/objectweb/asm/Handle
+       173: ifeq          214
+       176: aload         11
+       178: checkcast     #258                // class org/objectweb/asm/Handle
+       181: astore        12
+       183: aload         12
+       185: invokevirtual #260                // Method org/objectweb/asm/Handle.getOwner:()Ljava/lang/String;
+       188: aload_0
+       189: getfield      #250                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       192: invokevirtual #199                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       195: ifeq          214
+       198: aload_1
+       199: aload         12
+       201: invokevirtual #264                // Method org/objectweb/asm/Handle.getName:()Ljava/lang/String;
+       204: invokeinterface #140,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       209: ifeq          214
+       212: iconst_1
+       213: ireturn
+       214: iinc          10, 1
+       217: goto          154
+       220: goto          48
+       223: goto          10
+       226: iconst_0
+       227: ireturn
+
+  static {};
+    Code:
+         0: ldc_w         #267                // String PolyCompose
+         3: invokestatic  #269                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         6: putstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+         9: invokestatic  #275                // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+        12: putstatic     #137                // Field APPLIED:Ljava/util/Set;
+        15: invokestatic  #275                // Method java/util/concurrent/ConcurrentHashMap.newKeySet:()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+        18: putstatic     #100                // Field EXPECTED_PSEUDO:Ljava/util/Set;
+        21: new           #116                // class java/util/concurrent/atomic/AtomicBoolean
+        24: dup
+        25: invokespecial #281                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":()V
+        28: putstatic     #111                // Field PSEUDO_CHECKED:Ljava/util/concurrent/atomic/AtomicBoolean;
+        31: ldc_w         #282                // String Lorg/spongepowered/asm/mixin/injection/Inject;
+        34: ldc_w         #284                // String Lorg/spongepowered/asm/mixin/injection/Redirect;
+        37: ldc_w         #286                // String Lorg/spongepowered/asm/mixin/injection/ModifyArg;
+        40: ldc_w         #288                // String Lorg/spongepowered/asm/mixin/injection/ModifyArgs;
+        43: ldc_w         #290                // String Lorg/spongepowered/asm/mixin/injection/ModifyVariable;
+        46: ldc_w         #292                // String Lorg/spongepowered/asm/mixin/injection/ModifyConstant;
+        49: invokestatic  #294                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+        52: putstatic     #228                // Field INJECTORS:Ljava/util/Set;
+        55: return
+}

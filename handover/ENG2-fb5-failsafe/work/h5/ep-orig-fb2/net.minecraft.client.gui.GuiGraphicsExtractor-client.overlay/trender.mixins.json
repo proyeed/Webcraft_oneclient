@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "dev.tr7zw.trender.gui.impl.mixin",
+ "client": [
+  "client.DrawContextAccessor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

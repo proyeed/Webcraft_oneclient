@@ -1,0 +1,21 @@
+﻿ok   old: submit ran inline, sync XHR blocked the thread 1269 ms (max heartbeat gap 1269 ms)
+ok   new: submit returned in 20 ms, max heartbeat gap 21 ms, 0 sync XHR
+ok   new: Future settles when the fiber ends (Runnable result null)
+ok   new: task body ran on the background fiber
+ok   same answer on both paths for /slow: status 200 bytes 3000
+ok   same answer on both paths for /404: status 404 FileNotFoundException
+ok   same answer on both paths for /500: status 500 IOException
+ok   connect 500 + read 1000, headers after 2.5 s -> java/net/SocketTimeoutException: Read timed out at 1550 ms
+ok   read 1000, body chunk every 400 ms for 2.4 s -> ok 3000 at 2504 ms (PC: no timeout)
+ok   (700 alone on the same trickle: java/net/SocketTimeoutException: Read timed out at 2061 ms, a timeout a PC would not have)
+ok   connect 500, read 0 (infinite), headers after 2.5 s -> ok 4 (no timeout added)
+ok   read 300 < 400 ms chunk gap -> java/net/SocketTimeoutException: Read timed out at 741 ms
+ok   non-network task: still inline, completed Future returned at once
+ok   task exception settles the Future exceptionally
+ok   one Console line names the moved task
+15 pass, 0 fail
+mutant "sink lookup broken": CAUGHT (3 checks failed)
+mutant "submit gate removed": CAUGHT (3 checks failed)
+mutant "no settle on fiber end": CAUGHT (2 checks failed)
+mutant "read deadline not reset per chunk": CAUGHT (1 checks failed)
+mutant "header deadline ignores a 0 timeout": CAUGHT (1 checks failed)

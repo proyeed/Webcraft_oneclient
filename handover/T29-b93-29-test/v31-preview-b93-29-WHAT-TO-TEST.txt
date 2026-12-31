@@ -1,0 +1,48 @@
+Webcraft preview b93-29 - what to test
+=======================================
+
+Files (in this folder):
+  webcraft-v31-preview-b93-29-lithium.html   (try this one first)
+  webcraft-v31-preview-b93-29.html
+
+Load your 140 mods plus webcraft-awt-standins.jar as usual.
+The first start took about 1 min 45 s to 1 min 55 s on our test PC with
+DevTools closed (Lithium file about 106 s, the other file about 112 s).
+Keep the Webcraft tab in front while it starts; a tab in the background
+starts much slower.
+
+What is new since b93-28
+- One more start-up fix: the code that runs around every mod-patched method
+  now skips an extra lookup for methods that never need it. It saves a
+  little time; on our PC the difference is smaller than the normal
+  run-to-run change, so you may not notice it.
+- We compared every "missing texture / sound / file" message and every
+  error about Immutable lists or ClassCastException with b93-28: no new ones.
+
+What we checked and it worked (both files)
+- First start reaches the OneClient lobby, with WebGPU, no reload into WebGL2,
+  and no "Resource reload failed" error.
+- The lobby Settings button opened on the first click.
+- FOV 92, GUI scale 1 and render distance 24 stayed after F5.
+- All saved settings and mod data were exactly the same after F5.
+- Right Shift opens OneConfig before and after F5.
+- 10 minutes in the lobby: no crash, no black screen, about 48-57 FPS.
+- Lithium file: joined a local server through OneClient's own
+  "All servers" -> "Direct connect" and played 5 minutes: no disconnect,
+  no "Ticking entity" errors.
+- PolyPlus did not show "Failed to authenticate with Mojang" and did not
+  keep reconnecting. (Without a Microsoft sign-in, friends/chat say
+  "not signed in"; that is normal.)
+
+Notes
+- After F5 a PolyPlus help card ("Where to change this later") can show.
+  Press "Got it" first, then Right Shift works.
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not come
+  back after F5. To join a server, use "All servers" (bottom right) -> "Direct connect".
+
+Please try
+1. First start with the Lithium file. How long until the lobby?
+2. Click around the lobby (Settings, Servers, Wardrobe). Does every click work?
+3. Change FOV, GUI scale and render distance, press F5, check they stayed.
+4. Join your server and play a while. Any missing textures or sounds,
+   disconnect or crash?

@@ -1,0 +1,728 @@
+public class net.minecraft.client.renderer.entity.EntityRenderDispatcher implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>> renderers;
+
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer>> playerRenderers;
+
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.entity.ClientMannequin>> mannequinRenderers;
+
+  public final net.minecraft.client.renderer.texture.TextureManager textureManager;
+
+  public net.minecraft.client.Camera camera;
+
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+
+  private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
+
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+
+  private final net.minecraft.client.gui.Font font;
+
+  public final net.minecraft.client.Options options;
+
+  private final java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet> entityModels;
+
+  private final net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+
+  private final net.minecraft.client.resources.palette.PalettedTextureManager palettedTextures;
+
+  private static final boolean WEB263_LAZY;
+
+  public static boolean web263SkipBlobShadows;
+
+  private net.minecraft.server.packs.resources.ResourceManager web263DeferredManager;
+
+  public static java.util.function.BiConsumer<net.minecraft.client.renderer.entity.EntityRendererProvider$Context, java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>>> webDynamicEntityRenderersHook;
+
+  private net.minecraft.client.renderer.entity.EntityRendererProvider$Context web263LastContext;
+
+  public <E extends net.minecraft.world.entity.Entity> int getPackedLightCoords(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: aload_1
+         6: fload_2
+         7: invokevirtual #75                 // Method net/minecraft/client/renderer/entity/EntityRenderer.getPackedLightCoords:(Lnet/minecraft/world/entity/Entity;F)I
+        10: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      11     2 partialTickTime   F
+
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher(net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.block.BlockModelResolver, net.minecraft.client.renderer.item.ItemModelResolver, net.minecraft.client.renderer.MapRenderer, net.minecraft.client.resources.model.sprite.AtlasManager, net.minecraft.client.gui.Font, net.minecraft.client.Options, java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet>, net.minecraft.client.resources.model.EquipmentAssetManager, net.minecraft.client.renderer.PlayerSkinRenderCache, net.minecraft.client.resources.palette.PalettedTextureManager);
+    Code:
+         0: aload_0
+         1: invokespecial #85                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #91                 // Method com/google/common/collect/ImmutableMap.of:()Lcom/google/common/collect/ImmutableMap;
+         8: putfield      #93                 // Field renderers:Ljava/util/Map;
+        11: aload_0
+        12: invokestatic  #98                 // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+        15: putfield      #100                // Field playerRenderers:Ljava/util/Map;
+        18: aload_0
+        19: invokestatic  #98                 // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+        22: putfield      #102                // Field mannequinRenderers:Ljava/util/Map;
+        25: aload_0
+        26: aload_1
+        27: putfield      #104                // Field textureManager:Lnet/minecraft/client/renderer/texture/TextureManager;
+        30: aload_0
+        31: aload_2
+        32: putfield      #106                // Field blockModelResolver:Lnet/minecraft/client/renderer/block/BlockModelResolver;
+        35: aload_0
+        36: aload_3
+        37: putfield      #108                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        40: aload_0
+        41: aload         4
+        43: putfield      #110                // Field mapRenderer:Lnet/minecraft/client/renderer/MapRenderer;
+        46: aload_0
+        47: aload         5
+        49: putfield      #112                // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        52: aload_0
+        53: aload         10
+        55: putfield      #114                // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        58: aload_0
+        59: aload         6
+        61: putfield      #116                // Field font:Lnet/minecraft/client/gui/Font;
+        64: aload_0
+        65: aload         7
+        67: putfield      #118                // Field options:Lnet/minecraft/client/Options;
+        70: aload_0
+        71: aload         8
+        73: putfield      #120                // Field entityModels:Ljava/util/function/Supplier;
+        76: aload_0
+        77: aload         9
+        79: putfield      #122                // Field equipmentAssets:Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+        82: aload_0
+        83: aload         11
+        85: putfield      #124                // Field palettedTextures:Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+        88: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      89     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      89     1 textureManager   Lnet/minecraft/client/renderer/texture/TextureManager;
+            0      89     2 blockModelResolver   Lnet/minecraft/client/renderer/block/BlockModelResolver;
+            0      89     3 itemModelResolver   Lnet/minecraft/client/renderer/item/ItemModelResolver;
+            0      89     4 mapRenderer   Lnet/minecraft/client/renderer/MapRenderer;
+            0      89     5 atlasManager   Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+            0      89     6  font   Lnet/minecraft/client/gui/Font;
+            0      89     7 options   Lnet/minecraft/client/Options;
+            0      89     8 entityModels   Ljava/util/function/Supplier;
+            0      89     9 equipmentAssets   Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+            0      89    10 playerSkinRenderCache   Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+            0      89    11 palettedTextures   Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+
+  public <T extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.EntityRenderer<? super T, ?> getRenderer(T);
+    Code:
+         0: aload_0
+         1: getfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #130                // Method web263EnsureLoaded:()V
+        11: aload_1
+        12: dup
+        13: invokestatic  #136                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: astore_2
+        18: iconst_0
+        19: istore_3
+        20: aload_2
+        21: iload_3
+        22: invokedynamic #152,  0            // InvokeDynamic #0:typeSwitch:(Lnet/minecraft/world/entity/Entity;I)I
+        27: lookupswitch  { // 2
+                       0: 52
+                       1: 71
+                 default: 90
+            }
+        52: aload_2
+        53: checkcast     #140                // class net/minecraft/client/player/AbstractClientPlayer
+        56: astore        4
+        58: aload_0
+        59: aload_0
+        60: getfield      #100                // Field playerRenderers:Ljava/util/Map;
+        63: aload         4
+        65: invokevirtual #156                // Method getAvatarRenderer:(Ljava/util/Map;Lnet/minecraft/world/entity/Avatar;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        68: goto          98
+        71: aload_2
+        72: checkcast     #142                // class net/minecraft/client/entity/ClientMannequin
+        75: astore        5
+        77: aload_0
+        78: aload_0
+        79: getfield      #102                // Field mannequinRenderers:Ljava/util/Map;
+        82: aload         5
+        84: invokevirtual #156                // Method getAvatarRenderer:(Ljava/util/Map;Lnet/minecraft/world/entity/Avatar;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        87: goto          98
+        90: aload_0
+        91: aload_1
+        92: invokevirtual #160                // Method net/minecraft/world/entity/Entity.getType:()Lnet/minecraft/world/entity/EntityType;
+        95: invokevirtual #164                // Method web263GetOrRefreshRenderer:(Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        98: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           58      13     4 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+           77      13     5 mannequin   Lnet/minecraft/client/entity/ClientMannequin;
+            0      99     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      99     1 entity   Lnet/minecraft/world/entity/Entity;
+
+  private <T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> net.minecraft.client.renderer.entity.player.AvatarRenderer<T> getAvatarRenderer(java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>>, T);
+    Code:
+         0: aload_2
+         1: checkcast     #172                // class net/minecraft/client/entity/ClientAvatarEntity
+         4: invokeinterface #176,  1          // InterfaceMethod net/minecraft/client/entity/ClientAvatarEntity.getSkin:()Lnet/minecraft/world/entity/player/PlayerSkin;
+         9: invokevirtual #182                // Method net/minecraft/world/entity/player/PlayerSkin.model:()Lnet/minecraft/world/entity/player/PlayerModelType;
+        12: astore_3
+        13: aload_1
+        14: aload_3
+        15: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        20: checkcast     #187                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        23: astore        4
+        25: aload         4
+        27: ifnull        33
+        30: aload         4
+        32: areturn
+        33: aload_1
+        34: getstatic     #193                // Field net/minecraft/world/entity/player/PlayerModelType.WIDE:Lnet/minecraft/world/entity/player/PlayerModelType;
+        37: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        42: checkcast     #187                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        45: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      46     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      46     1 renderers   Ljava/util/Map;
+            0      46     2 entity   Lnet/minecraft/world/entity/Avatar;
+           13      33     3 model   Lnet/minecraft/world/entity/player/PlayerModelType;
+           25      21     4 playerRenderer   Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer<?> getRenderer(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+    Code:
+         0: aload_0
+         1: getfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #130                // Method web263EnsureLoaded:()V
+        11: aload_0
+        12: getfield      #100                // Field playerRenderers:Ljava/util/Map;
+        15: aload_1
+        16: getfield      #206                // Field net/minecraft/client/renderer/entity/state/AvatarRenderState.skin:Lnet/minecraft/world/entity/player/PlayerSkin;
+        19: invokevirtual #182                // Method net/minecraft/world/entity/player/PlayerSkin.model:()Lnet/minecraft/world/entity/player/PlayerModelType;
+        22: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #187                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        30: astore_2
+        31: aload_2
+        32: ifnull        39
+        35: aload_2
+        36: goto          54
+        39: aload_0
+        40: getfield      #100                // Field playerRenderers:Ljava/util/Map;
+        43: getstatic     #193                // Field net/minecraft/world/entity/player/PlayerModelType.WIDE:Lnet/minecraft/world/entity/player/PlayerModelType;
+        46: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        51: checkcast     #187                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        54: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      55     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      55     1 state   Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;
+           31      24     2 playerRenderer   Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.client.renderer.entity.EntityRenderer<?, ? super S> getRenderer(S);
+    Code:
+         0: aload_0
+         1: getfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #130                // Method web263EnsureLoaded:()V
+        11: aload_1
+        12: instanceof    #202                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+        15: ifeq          31
+        18: aload_1
+        19: checkcast     #202                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+        22: astore_2
+        23: aload_0
+        24: aload_2
+        25: invokevirtual #213                // Method getRenderer:(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        28: goto          39
+        31: aload_0
+        32: aload_1
+        33: getfield      #219                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.entityType:Lnet/minecraft/world/entity/EntityType;
+        36: invokevirtual #164                // Method web263GetOrRefreshRenderer:(Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        39: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           23       8     2 avatarRenderState   Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;
+            0      40     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      40     1 entityRenderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+
+  public void prepare(net.minecraft.client.Camera, net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #227                // Field camera:Lnet/minecraft/client/Camera;
+         5: aload_0
+         6: aload_2
+         7: putfield      #229                // Field crosshairPickEntity:Lnet/minecraft/world/entity/Entity;
+        10: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 camera   Lnet/minecraft/client/Camera;
+            0      11     2 crosshairPickEntity   Lnet/minecraft/world/entity/Entity;
+
+  public <E extends net.minecraft.world.entity.Entity> boolean shouldRender(E, net.minecraft.client.renderer.culling.Frustum, double, double, double, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: astore        10
+         7: aload         10
+         9: aload_1
+        10: aload_2
+        11: dload_3
+        12: dload         5
+        14: dload         7
+        16: fload         9
+        18: invokevirtual #234                // Method net/minecraft/client/renderer/entity/EntityRenderer.shouldRender:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDF)Z
+        21: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      22     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      22     2 culler   Lnet/minecraft/client/renderer/culling/Frustum;
+            0      22     3  camX   D
+            0      22     5  camY   D
+            0      22     7  camZ   D
+            0      22     9 partialTicks   F
+            7      15    10 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: astore_3
+         6: aload_3
+         7: aload_1
+         8: fload_2
+         9: invokevirtual #252                // Method net/minecraft/client/renderer/entity/EntityRenderer.createRenderState:(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+        12: areturn
+        13: astore        4
+        15: aload         4
+        17: ldc           #254                // String Extracting render state for an entity in world
+        19: invokestatic  #260                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+        22: astore        5
+        24: aload         5
+        26: ldc_w         #262                // String Entity being extracted
+        29: invokevirtual #266                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+        32: astore        6
+        34: aload_1
+        35: aload         6
+        37: invokevirtual #270                // Method net/minecraft/world/entity/Entity.fillCrashReportCategory:(Lnet/minecraft/CrashReportCategory;)V
+        40: aload_0
+        41: aload_3
+        42: aload         5
+        44: invokevirtual #274                // Method fillRendererDetails:(Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/CrashReport;)Lnet/minecraft/CrashReportCategory;
+        47: astore        7
+        49: aload         7
+        51: ldc_w         #276                // String Delta
+        54: fload_2
+        55: invokestatic  #282                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+        58: invokevirtual #288                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;
+        61: pop
+        62: new           #290                // class net/minecraft/ReportedException
+        65: dup
+        66: aload         5
+        68: invokespecial #293                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+        71: athrow
+      Exception table:
+         from    to  target type
+             6    12    13   Class java/lang/Throwable
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           24      48     5 report   Lnet/minecraft/CrashReport;
+           34      38     6 entityCat   Lnet/minecraft/CrashReportCategory;
+           49      23     7 rendererCategory   Lnet/minecraft/CrashReportCategory;
+           15      57     4     t   Ljava/lang/Throwable;
+            0      72     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      72     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      72     2 partialTicks   F
+            6      66     3 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(S, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #305                // Method getRenderer:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: astore        11
+         7: aload         11
+         9: aload_1
+        10: invokevirtual #309                // Method net/minecraft/client/renderer/entity/EntityRenderer.getRenderOffset:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/world/phys/Vec3;
+        13: astore        12
+        15: dload_3
+        16: aload         12
+        18: invokevirtual #315                // Method net/minecraft/world/phys/Vec3.x:()D
+        21: dadd
+        22: dstore        13
+        24: dload         5
+        26: aload         12
+        28: invokevirtual #318                // Method net/minecraft/world/phys/Vec3.y:()D
+        31: dadd
+        32: dstore        15
+        34: dload         7
+        36: aload         12
+        38: invokevirtual #321                // Method net/minecraft/world/phys/Vec3.z:()D
+        41: dadd
+        42: dstore        17
+        44: aload         9
+        46: invokevirtual #326                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        49: aload         9
+        51: dload         13
+        53: dload         15
+        55: dload         17
+        57: invokevirtual #330                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+        60: aload         11
+        62: aload_1
+        63: aload         9
+        65: aload         10
+        67: aload_2
+        68: invokevirtual #333                // Method net/minecraft/client/renderer/entity/EntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        71: aload_1
+        72: getfield      #336                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.displayFireAnimation:Z
+        75: ifeq          105
+        78: aload         10
+        80: aload         9
+        82: aload_1
+        83: getstatic     #342                // Field net/minecraft/util/Mth.Y_AXIS:Lorg/joml/Vector3fc;
+        86: aload_2
+        87: getfield      #348                // Field net/minecraft/client/renderer/state/level/CameraRenderState.orientation:Lorg/joml/Quaternionf;
+        90: new           #350                // class org/joml/Quaternionf
+        93: dup
+        94: invokespecial #351                // Method org/joml/Quaternionf."<init>":()V
+        97: invokestatic  #355                // Method net/minecraft/util/Mth.rotationAroundAxis:(Lorg/joml/Vector3fc;Lorg/joml/Quaternionf;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+       100: invokeinterface #361,  4          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitFlame:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lorg/joml/Quaternionf;)V
+       105: aload_1
+       106: instanceof    #202                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+       109: ifeq          135
+       112: aload         9
+       114: aload         12
+       116: invokevirtual #315                // Method net/minecraft/world/phys/Vec3.x:()D
+       119: dneg
+       120: aload         12
+       122: invokevirtual #318                // Method net/minecraft/world/phys/Vec3.y:()D
+       125: dneg
+       126: aload         12
+       128: invokevirtual #321                // Method net/minecraft/world/phys/Vec3.z:()D
+       131: dneg
+       132: invokevirtual #330                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       135: getstatic     #363                // Field web263SkipBlobShadows:Z
+       138: ifne          170
+       141: aload_1
+       142: getfield      #367                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowPieces:Ljava/util/List;
+       145: invokeinterface #373,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       150: ifne          170
+       153: aload         10
+       155: aload         9
+       157: aload_1
+       158: getfield      #376                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowRadius:F
+       161: aload_1
+       162: getfield      #367                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowPieces:Ljava/util/List;
+       165: invokeinterface #380,  4          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitShadow:(Lcom/mojang/blaze3d/vertex/PoseStack;FLjava/util/List;)V
+       170: aload_1
+       171: instanceof    #202                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+       174: ifne          200
+       177: aload         9
+       179: aload         12
+       181: invokevirtual #315                // Method net/minecraft/world/phys/Vec3.x:()D
+       184: dneg
+       185: aload         12
+       187: invokevirtual #318                // Method net/minecraft/world/phys/Vec3.y:()D
+       190: dneg
+       191: aload         12
+       193: invokevirtual #321                // Method net/minecraft/world/phys/Vec3.z:()D
+       196: dneg
+       197: invokevirtual #330                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       200: aload         9
+       202: invokevirtual #383                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       205: goto          255
+       208: astore        12
+       210: aload         12
+       212: ldc_w         #385                // String Rendering entity in world
+       215: invokestatic  #260                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+       218: astore        13
+       220: aload         13
+       222: ldc_w         #387                // String EntityRenderState being rendered
+       225: invokevirtual #266                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+       228: astore        14
+       230: aload_1
+       231: aload         14
+       233: invokevirtual #388                // Method net/minecraft/client/renderer/entity/state/EntityRenderState.fillCrashReportCategory:(Lnet/minecraft/CrashReportCategory;)V
+       236: aload_0
+       237: aload         11
+       239: aload         13
+       241: invokevirtual #274                // Method fillRendererDetails:(Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/CrashReport;)Lnet/minecraft/CrashReportCategory;
+       244: pop
+       245: new           #290                // class net/minecraft/ReportedException
+       248: dup
+       249: aload         13
+       251: invokespecial #293                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+       254: athrow
+       255: return
+      Exception table:
+         from    to  target type
+             7   205   208   Class java/lang/Throwable
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           15     190    12   pos   Lnet/minecraft/world/phys/Vec3;
+           24     181    13 relativeX   D
+           34     171    15 relativeY   D
+           44     161    17 relativeZ   D
+          220      35    13 report   Lnet/minecraft/CrashReport;
+          230      25    14 entityCat   Lnet/minecraft/CrashReportCategory;
+          210      45    12 var19   Ljava/lang/Throwable;
+            0     256     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     256     1 renderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            0     256     2 camera   Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+            0     256     3     x   D
+            0     256     5     y   D
+            0     256     7     z   D
+            0     256     9 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0     256    10 submitNodeCollector   Lnet/minecraft/client/renderer/SubmitNodeCollector;
+            7     249    11 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  private <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.CrashReportCategory fillRendererDetails(net.minecraft.client.renderer.entity.EntityRenderer<?, S>, net.minecraft.CrashReport);
+    Code:
+         0: aload_2
+         1: ldc_w         #404                // String Renderer details
+         4: invokevirtual #266                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+         7: astore_3
+         8: aload_3
+         9: ldc_w         #406                // String Assigned renderer
+        12: aload_1
+        13: invokevirtual #288                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;
+        16: pop
+        17: aload_3
+        18: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      19     1 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+            0      19     2 report   Lnet/minecraft/CrashReport;
+            8      11     3 category   Lnet/minecraft/CrashReportCategory;
+
+  public void resetCamera();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #227                // Field camera:Lnet/minecraft/client/Camera;
+         5: aload_0
+         6: aconst_null
+         7: putfield      #229                // Field crosshairPickEntity:Lnet/minecraft/world/entity/Entity;
+        10: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+
+  public double distanceToSqr(net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: getfield      #227                // Field camera:Lnet/minecraft/client/Camera;
+         4: invokevirtual #417                // Method net/minecraft/client/Camera.position:()Lnet/minecraft/world/phys/Vec3;
+         7: aload_1
+         8: invokevirtual #418                // Method net/minecraft/world/entity/Entity.position:()Lnet/minecraft/world/phys/Vec3;
+        11: invokevirtual #421                // Method net/minecraft/world/phys/Vec3.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D
+        14: dreturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      15     1 entity   Lnet/minecraft/world/entity/Entity;
+
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: getstatic     #425                // Field WEB263_LAZY:Z
+         3: ifeq          31
+         6: aload_0
+         7: getfield      #93                 // Field renderers:Ljava/util/Map;
+        10: invokeinterface #426,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+        15: ifeq          31
+        18: aload_0
+        19: getfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        22: ifnonnull     31
+        25: aload_0
+        26: aload_1
+        27: putfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        30: return
+        31: aload_0
+        32: aconst_null
+        33: putfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        36: aload_0
+        37: aload_1
+        38: invokevirtual #429                // Method web263LoadRenderers:(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+        41: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      42     1 resourceManager   Lnet/minecraft/server/packs/resources/ResourceManager;
+
+  public void web263EnsureLoaded();
+    Code:
+         0: aload_0
+         1: getfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: astore_1
+         5: aload_1
+         6: ifnull        19
+         9: aload_0
+        10: aconst_null
+        11: putfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        14: aload_0
+        15: aload_1
+        16: invokevirtual #429                // Method web263LoadRenderers:(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+        19: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            5      15     1 manager   Lnet/minecraft/server/packs/resources/ResourceManager;
+
+  public void web263Cancel();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #127                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         5: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+
+  private net.minecraft.client.renderer.entity.EntityRenderer<?, ?> web263GetOrRefreshRenderer(net.minecraft.world.entity.EntityType<?>);
+    Code:
+         0: aload_0
+         1: getfield      #93                 // Field renderers:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #73                 // class net/minecraft/client/renderer/entity/EntityRenderer
+        13: astore_2
+        14: aload_2
+        15: ifnonnull     75
+        18: getstatic     #437                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        21: ifnull        75
+        24: aload_0
+        25: getfield      #439                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        28: ifnull        75
+        31: new           #441                // class java/util/HashMap
+        34: dup
+        35: aload_0
+        36: getfield      #93                 // Field renderers:Ljava/util/Map;
+        39: invokespecial #444                // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+        42: astore_3
+        43: getstatic     #437                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        46: aload_0
+        47: getfield      #439                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        50: aload_3
+        51: invokeinterface #450,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+        56: aload_0
+        57: aload_3
+        58: putfield      #93                 // Field renderers:Ljava/util/Map;
+        61: aload_0
+        62: getfield      #93                 // Field renderers:Ljava/util/Map;
+        65: aload_1
+        66: invokeinterface #185,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        71: checkcast     #73                 // class net/minecraft/client/renderer/entity/EntityRenderer
+        74: astore_2
+        75: aload_2
+        76: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           43      32     3 mutable   Ljava/util/Map;
+            0      77     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      77     1  type   Lnet/minecraft/world/entity/EntityType;
+           14      63     2     r   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.world.phys.AABB getBoundingBoxForCulling(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #71                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: aload_1
+         6: fload_2
+         7: invokevirtual #460                // Method net/minecraft/client/renderer/entity/EntityRenderer.getBoundingBoxForCulling:(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/world/phys/AABB;
+        10: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      11     2 partialTicks   F
+
+  private void web263LoadRenderers(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: new           #9                  // class net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+         3: dup
+         4: aload_0
+         5: aload_0
+         6: getfield      #106                // Field blockModelResolver:Lnet/minecraft/client/renderer/block/BlockModelResolver;
+         9: aload_0
+        10: getfield      #108                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        13: aload_0
+        14: getfield      #110                // Field mapRenderer:Lnet/minecraft/client/renderer/MapRenderer;
+        17: aload_1
+        18: aload_0
+        19: getfield      #120                // Field entityModels:Ljava/util/function/Supplier;
+        22: invokeinterface #465,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+        27: checkcast     #467                // class net/minecraft/client/model/geom/EntityModelSet
+        30: aload_0
+        31: getfield      #122                // Field equipmentAssets:Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+        34: aload_0
+        35: getfield      #112                // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        38: aload_0
+        39: getfield      #116                // Field font:Lnet/minecraft/client/gui/Font;
+        42: aload_0
+        43: getfield      #114                // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        46: aload_0
+        47: getfield      #124                // Field palettedTextures:Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+        50: invokespecial #470                // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context."<init>":(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lnet/minecraft/client/renderer/block/BlockModelResolver;Lnet/minecraft/client/renderer/item/ItemModelResolver;Lnet/minecraft/client/renderer/MapRenderer;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/EquipmentAssetManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/resources/palette/PalettedTextureManager;)V
+        53: astore_2
+        54: aload_0
+        55: aload_2
+        56: putfield      #439                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        59: new           #441                // class java/util/HashMap
+        62: dup
+        63: aload_2
+        64: invokestatic  #476                // Method net/minecraft/client/renderer/entity/EntityRenderers.createEntityRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+        67: invokespecial #444                // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+        70: astore_3
+        71: getstatic     #437                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        74: ifnull        87
+        77: getstatic     #437                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        80: aload_2
+        81: aload_3
+        82: invokeinterface #450,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+        87: aload_0
+        88: aload_3
+        89: putfield      #93                 // Field renderers:Ljava/util/Map;
+        92: aload_0
+        93: aload_2
+        94: invokestatic  #479                // Method net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+        97: putfield      #100                // Field playerRenderers:Ljava/util/Map;
+       100: aload_0
+       101: aload_2
+       102: invokestatic  #479                // Method net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+       105: putfield      #102                // Field mannequinRenderers:Ljava/util/Map;
+       108: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     109     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     109     1 resourceManager   Lnet/minecraft/server/packs/resources/ResourceManager;
+           54      55     2 context   Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+           71      38     3 loaded   Ljava/util/Map;
+
+  static {};
+    Code:
+         0: ldc_w         #484                // String true
+         3: ldc_w         #486                // String web263.lazyModels
+         6: invokestatic  #492                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         9: invokevirtual #498                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        12: putstatic     #425                // Field WEB263_LAZY:Z
+        15: return
+}

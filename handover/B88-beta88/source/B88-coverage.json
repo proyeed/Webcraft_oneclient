@@ -1,0 +1,716 @@
+[
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-blaze3d-device-classes",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-legacy-input-and-renames",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (8 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-guigraphics-guard",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-gpu-ports-classload",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (7 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-remap-trigger-1",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-remap-trigger-2",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-sourceport-jar-entry",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-arraylength-message",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "MISSING ['+Ft.name+', '+Vt.name+']"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-rsls-sources-property",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-peer-not-interface-1",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-peer-not-interface-2",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-bootstrap-redirect-log",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (5 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-bindgroup-window-shims",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (15 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-legacy-getkey",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-legacy-iskeydown",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (3 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-legacy-keyevent-ctor",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-mixin-config-filter",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (15 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-aw-rename-1",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-aw-rename-2",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-ixeris-allowed",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-server-roots-def",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-server-roots-remember",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-server-jars",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-kotlin-static-entry",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "tr-mixin-cache-keys",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "regex recipe (U3)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "boot-stage-server-and-repair",
+  "target": "js_all:js_boot_main.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (9 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "boot-asset-snapshot",
+  "target": "js_all:js_boot_main.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "runtime-asset-body-repair-fn",
+  "target": "js_all:runtime.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (26 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "runtime-asset-body-repair-call",
+  "target": "js_all:runtime.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "MISSING [\"body=repairOfflineAssetBody(body);return new Function('wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);\"]"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "modrinth-size-limits",
+  "target": "js_all:js_modrinth.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "regex recipe (U3)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "modrinth-ixeris-allowed",
+  "target": "js_all:js_modrinth.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "openal-mono-sources-attr",
+  "target": "boot:5",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "openal-mono-sources-query",
+  "target": "boot:5",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "openal-source-cap",
+  "target": "boot:5",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "01__010-v29-hooks-C.json",
+  "id": "openal-configure-sources",
+  "target": "boot:5",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "MISSING ['Invalid source capacity ']"
+ },
+ {
+  "file": "02__020-updater-off.json",
+  "id": "ota-boot-override-off",
+  "target": "inline:webcraft.ota.pendingBoot",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "02__020-updater-off.json",
+  "id": "updater-no-inplace",
+  "target": "js_all:js_updater.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "02__020-updater-off.json",
+  "id": "updater-no-check",
+  "target": "js_all:js_updater.js",
+  "carried_by": "U3 patch (A.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "03__040-ctor-wrapop.json",
+  "id": "c2-ctor-wrapop-1",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "03__040-ctor-wrapop.json",
+  "id": "c2-ctor-wrapop-2",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "03__040-ctor-wrapop.json",
+  "id": "c2-ctor-wrapop-3",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "03__040-ctor-wrapop.json",
+  "id": "c2-ctor-wrapop-4",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "03__040-ctor-wrapop.json",
+  "id": "c2-ctor-wrapop-5",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "04__041-gameconfig-gamedata.json",
+  "id": "c2-gameconfig-gamedata",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "05__042-gameconfig-game-field.json",
+  "id": "c2-gameconfig-game-field",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (4 strings)"
+ },
+ {
+  "file": "06__030-accessor-ifaces.E4-1838.json",
+  "id": "E-accessor-ifaces-early-classes",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json); live E 030 diff 3642bf7",
+  "evidence": "ok (121 strings)"
+ },
+ {
+  "file": "07__032-engine-mixin-field-inits.json",
+  "id": "E-engine-view-mixin-field-inits",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (4 strings)"
+ },
+ {
+  "file": "07__032-engine-mixin-field-inits.json",
+  "id": "E-engine-view-mixin-field-inits-version",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "08__040-A2-queue-iterator-remove.json",
+  "id": "A2-queue-iterator-remove",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "09__050-A2-narrator-speech.json",
+  "id": "A2-narrator-speech-synthesis",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (8 strings)"
+ },
+ {
+  "file": "10__060-A2-native-nbt-alloc-mixins.json",
+  "id": "A2-native-nbt-alloc-mixins",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (13 strings)"
+ },
+ {
+  "file": "11__071-A2-plugin-accessors-hold-keptmesh.json",
+  "id": "A2-plugin-accessors-hold-keptmesh",
+  "target": "jvm:js_translator.js",
+  "carried_by": "833d90e B (070 removed db08467)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "12__b3-zip-only.json",
+  "id": "b3-zip-tag-engine-alloc",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "12__b3-zip-only.json",
+  "id": "b3-zip-instanceof",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "12__b3-zip-only.json",
+  "id": "b3-zip-init-arg",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "12__b3-zip-only.json",
+  "id": "b3-zip-view-methods",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (B.json)",
+  "evidence": "ok (18 strings)"
+ },
+ {
+  "file": "13__047-c3-zip-engine.json",
+  "id": "c3-zip-engine-receiver",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (ALL-u2 (C3 047))",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "13__047-c3-zip-engine.json",
+  "id": "c3-zip-engine-path",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (ALL-u2 (C3 047))",
+  "evidence": "ok (7 strings)"
+ },
+ {
+  "file": "13__047-c3-zip-engine.json",
+  "id": "c3-zip-engine-path-js",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (ALL-u2 (C3 047))",
+  "evidence": "ok (7 strings)"
+ },
+ {
+  "file": "13__047-c3-zip-engine.json",
+  "id": "c3-zip-engine-entry",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (ALL-u2 (C3 047))",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "14__080-A2-collections-sequenced.json",
+  "id": "A2-collections-unmodifiable-sequenced",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (3 strings)"
+ },
+ {
+  "file": "15__033-bg-threads-progress.json",
+  "id": "E-bg-threads-progress",
+  "target": "jvm:js_translator.js",
+  "carried_by": "U3 patch (C.json)",
+  "evidence": "ok (9 strings)"
+ },
+ {
+  "file": "16__130-S3-bg-fair-least-used-first.json",
+  "id": "S3-bg-fair-least-used-first",
+  "target": "jvm:js_translator.js",
+  "carried_by": "d284e95 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "17__131-S3-bg-idle-time-steps.json",
+  "id": "S3-bg-idle-time-steps",
+  "target": "jvm:js_translator.js",
+  "carried_by": "d284e95 B",
+  "evidence": "ok (6 strings)"
+ },
+ {
+  "file": "18__092-A3-connectscreen-native-hooks.json",
+  "id": "A3-connectscreen-native-hooks",
+  "target": "jvm:js_translator.js",
+  "carried_by": "f451fce B; CI fix 580f646",
+  "evidence": "ok (24 strings)"
+ },
+ {
+  "file": "19__094-A6-renderiteminhand-native-hooks.json",
+  "id": "A6-renderiteminhand-native-hooks",
+  "target": "jvm:js_translator.js",
+  "carried_by": "30a8f67 B",
+  "evidence": "ok (49 strings)"
+ },
+ {
+  "file": "20__093-A4-early-class-mixin-field-inits.json",
+  "id": "A4-early-class-mixin-field-inits",
+  "target": "jvm:js_translator.js",
+  "carried_by": "ec31580 B",
+  "evidence": "ok (11 strings)"
+ },
+ {
+  "file": "21__010-S1-mixin-config-lenient.json",
+  "id": "S1-010-mixin-config-lenient",
+  "target": "jvm:js_translator.js",
+  "carried_by": "dadeb97 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "22__020-S1-interp-field-ic.json",
+  "id": "S1-020-interp-field-ic-method",
+  "target": "jvm:js_translator.js",
+  "carried_by": "088c9a7 B",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "22__020-S1-interp-field-ic.json",
+  "id": "S1-020-interp-field-ic-use",
+  "target": "jvm:js_translator.js",
+  "carried_by": "5c52e7c B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "23__021-S1-interp-virtual-ic.json",
+  "id": "S1-021-interp-virtual-ic",
+  "target": "jvm:js_translator.js",
+  "carried_by": "5c52e7c B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "23__021-S1-interp-virtual-ic.json",
+  "id": "S1-021-interp-desc-cache",
+  "target": "jvm:js_translator.js",
+  "carried_by": "df56e4f B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "24__022-S1-interp-clock-check.json",
+  "id": "S1-022-interp-clock-check",
+  "target": "jvm:js_translator.js",
+  "carried_by": "b8b759b B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "25__023-S1-remap-scan-indexof.json",
+  "id": "S1-023-remap-scan-indexof",
+  "target": "jvm:js_translator.js",
+  "carried_by": "6e02d37 B",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "26__024-S1-loop-budget-working-loops.json",
+  "id": "S1-024-loop-budget-working-loops",
+  "target": "jvm:js_translator.js",
+  "carried_by": "6e02d37 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "27__030-S1-file-creation-time.json",
+  "id": "S1-030-file-creation-time",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "de0da58 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "28__031-S1-filechannel-open-dir.json",
+  "id": "S1-031-filechannel-open-dir",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "de0da58 B",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "29__040-S1-first-menu-is-title.json",
+  "id": "S1-040-first-menu-is-title",
+  "target": "boot:4",
+  "carried_by": "446854f B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "30__050-S2-moddata-persist.json",
+  "id": "S2-050-moddata-persist-init",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "de0da58 B",
+  "evidence": "ok (32 strings)"
+ },
+ {
+  "file": "30__050-S2-moddata-persist.json",
+  "id": "S2-050-moddata-persist-attach",
+  "target": "jvm:js_bridge.js",
+  "carried_by": "b977a4b B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "31__060-S2-interp-compiled-leaves.json",
+  "id": "S2-060-interp-leaf-def",
+  "target": "jvm:js_translator.js",
+  "carried_by": "ec881ad B; dedup 580f646",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "31__060-S2-interp-compiled-leaves.json",
+  "id": "S2-060-interp-leaf-use",
+  "target": "jvm:js_translator.js",
+  "carried_by": "2175deb B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "31__060-S2-interp-compiled-leaves.json",
+  "id": "S2-060-interp-leaf-native-depth",
+  "target": "jvm:js_translator.js",
+  "carried_by": "420299a B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "32__070-S2-lazy-stack-trace.json",
+  "id": "S2-070-lazy-stack-trace",
+  "target": "js_all:runtime.js",
+  "carried_by": "446854f B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "33__080-S2-semaphore-blocks.json",
+  "id": "S2-080-semaphore-blocks-acquire",
+  "target": "jvm:js_translator.js",
+  "carried_by": "8be635d B",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "33__080-S2-semaphore-blocks.json",
+  "id": "S2-080-semaphore-blocks-release",
+  "target": "jvm:js_translator.js",
+  "carried_by": "8be635d (hand port, with -acquire)",
+  "evidence": "ok (1 strings)"
+ },
+ {
+  "file": "34__081-S2-onspinwait-yields.json",
+  "id": "S2-081-onspinwait-yields",
+  "target": "jvm:js_translator.js",
+  "carried_by": "92827cb B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "35__100-S3-compiled-calls-by-receiver.json",
+  "id": "S3-100-cha-safe-def",
+  "target": "jvm:js_translator.js",
+  "carried_by": "409393c B; dedup 580f646",
+  "evidence": "ok (14 strings)"
+ },
+ {
+  "file": "35__100-S3-compiled-calls-by-receiver.json",
+  "id": "S3-100-cha-safe-use",
+  "target": "jvm:js_translator.js",
+  "carried_by": "3a8aed6 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "35__100-S3-compiled-calls-by-receiver.json",
+  "id": "S3-100-cha-safe-run",
+  "target": "jvm:js_translator.js",
+  "carried_by": "8be635d B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "36__110-S3-mixin-reuse-parent-configs.json",
+  "id": "S3-110-mixin-reuse-parent-configs",
+  "target": "jvm:js_translator.js",
+  "carried_by": "3626f02 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "37__140-S4-engine-zipfile-entry-stream.json",
+  "id": "S4-zip-getentry-sig",
+  "target": "jvm:js_translator.js",
+  "carried_by": "dc81ca5 B",
+  "evidence": "ok (2 strings)"
+ },
+ {
+  "file": "37__140-S4-engine-zipfile-entry-stream.json",
+  "id": "S4-zip-keep-bytes",
+  "target": "jvm:js_translator.js",
+  "carried_by": "dc81ca5 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "37__140-S4-engine-zipfile-entry-stream.json",
+  "id": "S4-zip-getentry-stream",
+  "target": "jvm:js_translator.js",
+  "carried_by": "dc81ca5 B",
+  "evidence": "ok (11 strings)"
+ },
+ {
+  "file": "38__160-S5-held-field-readers.json",
+  "id": "S5-160-hold-finds-nest-readers",
+  "target": "jvm:js_translator.js",
+  "carried_by": "3d85337 S",
+  "evidence": "MISSING [' is kept here; readers in its nest: ', '[S5-160] ']"
+ },
+ {
+  "file": "38__160-S5-held-field-readers.json",
+  "id": "S5-160-no-setter-keeps-value",
+  "target": "jvm:js_translator.js",
+  "carried_by": "3d85337 S",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "38__160-S5-held-field-readers.json",
+  "id": "S5-160-no-setter-holds",
+  "target": "jvm:js_translator.js",
+  "carried_by": "3d85337 S",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "39__161-B88-139-keep-pack-mods.json",
+  "id": "B88-139-native-safe-pack-mods",
+  "target": "jvm:js_translator.js",
+  "carried_by": "ff51e8b B",
+  "evidence": "ok (12 strings)"
+ },
+ {
+  "file": "39__161-B88-139-keep-pack-mods.json",
+  "id": "B88-139-voicechat-allowed",
+  "target": "jvm:js_translator.js",
+  "carried_by": "088002b B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "39__161-B88-139-keep-pack-mods.json",
+  "id": "B88-139-modrinth-native-safe-pack-mods",
+  "target": "js_all:js_modrinth.js",
+  "carried_by": "b1281c4 B",
+  "evidence": "ok (12 strings)"
+ },
+ {
+  "file": "39__161-B88-139-keep-pack-mods.json",
+  "id": "B88-139-modrinth-voicechat-allowed",
+  "target": "js_all:js_modrinth.js",
+  "carried_by": "27e4002 B",
+  "evidence": "ok (0 strings)"
+ },
+ {
+  "file": "39__161-B88-139-keep-pack-mods.json",
+  "id": "B88-139-modrinth-voicechat-project-allowed",
+  "target": "js_all:js_modrinth.js",
+  "carried_by": "2709d78 B",
+  "evidence": "ok (0 strings)"
+ }
+]

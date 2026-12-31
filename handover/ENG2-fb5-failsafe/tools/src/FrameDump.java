@@ -1,0 +1,4 @@
+import java.nio.file.*; import java.io.*; import org.objectweb.asm.*; import org.objectweb.asm.tree.*; import org.objectweb.asm.util.*;
+public class FrameDump { public static void main(String[] a) throws Exception { ClassNode n = new ClassNode(); new ClassReader(Files.readAllBytes(Paths.get(a[0]))).accept(n, ClassReader.EXPAND_FRAMES);
+ for (MethodNode m : n.methods) { if (!m.name.equals(a[1])) continue; Textifier t = new Textifier(); m.accept(new TraceMethodVisitor(t)); StringWriter w = new StringWriter(); t.print(new PrintWriter(w));
+ for (String l : w.toString().split("\n")) if (l.contains("FRAME") || l.contains("RETURN")) System.out.println(l.length() > 420 ? "..." + l.substring(400) : l); } } }

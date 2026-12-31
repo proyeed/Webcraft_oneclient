@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.embeddedt.modernfix.common.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [],
+ "client": [
+  "perf.faster_item_rendering.GameRendererMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

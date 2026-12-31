@@ -1,0 +1,17 @@
+# PX1 proxy for Webcraft (JJ's own Cloudflare account, free plan). See ..\SETUP.md.
+name = "webcraft-px1"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Cloudflare's own logs would record request URLs (WebSocket URLs carry ?token=). Keep them off.
+[observability]
+enabled = false
+
+[vars]
+# "wispcraft" (default, same Microsoft client id as Webcraft's vault and WispCraft) or "vex" (fallback client).
+AUTH_FLOW = "wispcraft"
+# Extra page origins allowed besides "null" (a downloaded file:// page). Comma list, e.g. "https://jj.github.io".
+ALLOW_ORIGINS = ""
+
+# The key is a secret, never put it here:  npx wrangler secret put PX1_KEY

@@ -1,0 +1,2 @@
+exact render web263UpdateGlobals
+str update(IIDJLnet/minecraft/client/DeltaTracker;ILnet/minecraft/world/phys/Vec3;Z)V update(IIDJFILnet/minecraft/world/phys/Vec3;Z)V

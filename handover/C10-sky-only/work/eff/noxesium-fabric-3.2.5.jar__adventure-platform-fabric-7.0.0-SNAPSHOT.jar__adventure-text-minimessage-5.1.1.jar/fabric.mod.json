@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "net_kyori_adventure-text-minimessage",
+  "version": "5.1.1",
+  "name": "adventure-text-minimessage",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

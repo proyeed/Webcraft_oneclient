@@ -1,0 +1,1 @@
+fdesc currentSwing Lnet/minecraft/world/entity/LivingEntity$SwingDescription;

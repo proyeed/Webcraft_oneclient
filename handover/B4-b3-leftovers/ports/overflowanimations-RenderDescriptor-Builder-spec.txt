@@ -1,0 +1,3 @@
+insn com/mojang/blaze3d/systems/RenderSystem outputColorTextureOverride Lcom/mojang/blaze3d/textures/GpuTextureView; org/polyfrost/overflowanimations/handler/rendering/pipeline/RenderPipelineExtenstionKt outputColorTextureOverride Lcom/mojang/blaze3d/textures/GpuTextureView;
+insn com/mojang/blaze3d/systems/RenderSystem outputDepthTextureOverride Lcom/mojang/blaze3d/textures/GpuTextureView; org/polyfrost/overflowanimations/handler/rendering/pipeline/RenderPipelineExtenstionKt outputDepthTextureOverride Lcom/mojang/blaze3d/textures/GpuTextureView;
+require 4

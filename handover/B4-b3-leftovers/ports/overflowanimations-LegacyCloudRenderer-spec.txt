@@ -1,0 +1,2 @@
+scall net/minecraft/client/renderer/LevelRenderer cloudsTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget; org/polyfrost/overflowanimations/handler/rendering/pipeline/RenderPipelineExtenstionKt cloudsTarget (Lnet/minecraft/client/renderer/LevelRenderer;)Lcom/mojang/blaze3d/pipeline/RenderTarget;
+require 1

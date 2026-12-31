@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "me.decce.ixeris.mixins",
+ "refmap": "ixeris.mixins.refmap.json",
+ "minVersion": "0.8",
+ "client": [
+  "TitleScreenMixin"
+ ],
+ "mixins": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

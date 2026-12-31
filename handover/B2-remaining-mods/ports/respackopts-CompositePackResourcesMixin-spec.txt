@@ -1,0 +1,2 @@
+rename primaryPackResources primaryPackMetadataResources
+fdesc primaryPackMetadataResources Lnet/minecraft/server/packs/PackMetadataResources;

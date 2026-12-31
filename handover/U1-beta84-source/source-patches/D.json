@@ -1,0 +1,98 @@
+[
+ {
+  "recipe_file": "051-X2-members.json",
+  "id": "x2-member-ports",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Member-port block inserted before both if(c.name===\"com/mojang/blaze3d/platform/InputConstants\"){const gkOld=... checks (both sites, recipe count 2). Names: A->c, M->ci, q->keysOf, ne->here, ae->compiledFn, Ka(en)->ACC_PUBLIC, yo->ACC_STATIC. The recipe anchor is text that 010-D tr-bindgroup-window-shims inserts at the same spot; X2 code goes ahead of it, so a source patch for 010-D-v29-hooks will touch the same lines."
+ },
+ {
+  "recipe_file": "051-X2-members.json",
+  "id": "x2-static-field-ports",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Inserted before if(c.name===\"com/mojang/blaze3d/platform/InputConstants$Type\"){ (static-field compat block after MobEffects). Names: A->c, mc(Mc)->_HOP, z->rt."
+ },
+ {
+  "recipe_file": "051-X2-members.json",
+  "id": "x2-narrator-speech-synthesis",
+  "target": "jvm:js_bridge.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+  "status": "source-patch",
+  "note": "_materialize(cn), the text2speech/Narrator _R(...) call: say/clear/destroy/active now use speechSynthesis. Names: Zm->toJsStr, e->_narEmpty."
+ },
+ {
+  "recipe_file": "061-X3-members.json",
+  "id": "x3-member-ports",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Inserted right after the X2 member-port block at both InputConstants getKey sites (same order as the recipes: X2, X3, then the 010-D shims). Same name map as x2-member-ports."
+ },
+ {
+  "recipe_file": "061-X3-members.json",
+  "id": "x3-static-field-ports",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Inserted right after the X2 static-field block, before the InputConstants$Type static fields. Names: A->c, mc(Mc)->_HOP."
+ },
+ {
+  "recipe_file": "071-X4-text2speech.json",
+  "id": "x4-text2speech-mixin-bytes",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Mixin engine classBytes(n): b=EM.classBytes(n)||(globalThis.__x4T2SB||...)(n), the embedded text2speech class bytes as fallback."
+ },
+ {
+  "recipe_file": "071-X4-text2speech.json",
+  "id": "x4-plugin-mixins-polynametag",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "mixinsTargeting(targetCls): inserted before for(const mxName of mixList). Names: t->c, a->m, n->cfgJson, i->pkg, l->mixList, q->rt, Vo->extractZipEntry, nn->parseClass, Qe->remap262ClassBytes, Mt->INTERMEDIARY_CLASSES, Tt->SRG_METHODS, tc->_IA. The recipe runs after 070-A2-plugin-mixins-targeting, which inserts at the same spot; the A2 patch will touch the same lines."
+ },
+ {
+  "recipe_file": "071-X4-text2speech.json",
+  "id": "x4-text2speech-classes",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "runtime _resolveClassNoInit: after tryMcPackResolve, const t2sHit=(function(__rt,__n){...})(this,canon); if(t2sHit)return t2sHit; (the minified form reused e). Names: nn->parseClass, t->canon."
+ },
+ {
+  "recipe_file": "071-X4-text2speech.json",
+  "id": "x4-browser-speech-native",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "regNew(\"webcraft/x4/BrowserSpeech\",...) added after regNew(_JUC+\"ConcurrentLinkedQueue\",...). Names: Y->regNew, G->_js."
+ },
+ {
+  "recipe_file": "090-W3-java-lang-foreign.json",
+  "id": "W3-java-lang-foreign",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "installBuffers(rt): the W3 (function (j){...})(rt) block is the first statement (minified (j=>{ is installBuffers inlined; j = rt). The block reads no other outer name."
+ },
+ {
+  "recipe_file": "090-W3-java-lang-foreign.json",
+  "id": "W3-java-lang-foreign-varhandle-get",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "vhGet(vh,args): if(vh._w3get)return vh._w3get(args); before the _arrayType check."
+ },
+ {
+  "recipe_file": "090-W3-java-lang-foreign.json",
+  "id": "W3-java-lang-foreign-varhandle-set",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "vhSet(vh,args): if(vh._w3set)return vh._w3set(args); before the _arrayType check."
+ }
+]

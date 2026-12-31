@@ -1,0 +1,16 @@
+{
+ "required": true,
+ "package": "me.fzzyhmstrs.particle_core.mixins",
+ "compatibilityLevel": "JAVA_16",
+ "mixins": [],
+ "client": [
+  "ParticleGroupAccessor",
+  "ParticleGroupBrightnessTickMixin",
+  "ParticleGroupCachedPosMixin",
+  "ParticleGroupCountMixin"
+ ],
+ "server": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

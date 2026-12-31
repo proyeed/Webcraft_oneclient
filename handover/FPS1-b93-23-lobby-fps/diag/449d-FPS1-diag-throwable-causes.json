@@ -1,0 +1,9 @@
+[
+ {
+  "id": "FPS1-449d-throwable-causes",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r=\"[\"+i+\":\"+n+\"] \"+t;\"error\"===e",
+  "replacement": "t=t+(\"function\"==typeof globalThis.__fps1Cause?globalThis.__fps1Cause(r):\"\"),r=\"[\"+i+\":\"+n+\"] \"+t;\"error\"===e",
+  "count": 1
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "id": "A2-queue-iterator-remove",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"iterator()Ljava/util/Iterator;\"(){return g(l(this).slice())}",
+  "replacement": "\"iterator()Ljava/util/Iterator;\"(){var __q=l(this),__it={__cls:sc,_items:__q,_backing:__q,_idx:0};return __it.hasNext=function(){return __it._idx<__q.length},__it.next=function(){if(__it._idx>=__q.length)throw W(Ic,\"End of iterator\");return __q[__it._idx++]},__it.remove=function(){if(__it._idx<=0)throw W(\"java/lang/IllegalStateException\",null);__q.splice(--__it._idx,1)},__it}",
+  "binds": {
+   "sc": "function g(e){let t=0;return{__cls:sc",
+   "W": "throw W(Ic,\"End of iterator\")",
+   "Ic": "throw W(Ic,\"End of iterator\")"
+  }
+ }
+]

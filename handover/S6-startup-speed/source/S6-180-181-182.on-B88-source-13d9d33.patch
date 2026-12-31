@@ -1,0 +1,144 @@
+diff --git a/gradle/web263/wasm-runtime-patch.gradle.kts b/gradle/web263/wasm-runtime-patch.gradle.kts
+index 4346d1a..9dd0648 100644
+--- a/gradle/web263/wasm-runtime-patch.gradle.kts
++++ b/gradle/web263/wasm-runtime-patch.gradle.kts
+@@ -108,6 +108,85 @@ fun patchRuntimeFiles() {
+ 				takeStackAt >= 0 -> source = source.replace(takeStackOriginal, takeStackFixed)
+ 				else -> throw GradleException("TeaVM runtime takeStackTrace changed; update the lazy stack trace patch")
+ 			}
++			// S6-180: one JS stack capture per Java exception. The engine passes the same exception to
++			// takeStackTrace and decorateException; the JavaError reuses the stack captured by takeStackTrace
++			// (same throw site) instead of walking the stack again in its own super().
++			val oneStackPairs = listOf(
++				"""
++        takeStackTrace() {
++            let error = new Error();
++""".trimStart() to """
++        takeStackTrace(javaException) {
++            let error = new Error();
++            if (javaException !== undefined && javaException !== null) {
++                context.pendingStackException = javaException;
++                context.pendingStackError = error;
++            }
++""".trimStart(),
++				"""
++        decorateException(javaException) {
++            new JavaError(context, javaException);
++        },
++""".trimStart() to """
++        decorateException(javaException) {
++            let stackSource = javaException !== undefined && javaException !== null
++                && context.pendingStackException === javaException ? context.pendingStackError : null;
++            context.pendingStackException = null;
++            context.pendingStackError = null;
++            new JavaError(context, javaException, stackSource);
++        },
++""".trimStart(),
++				"""
++    constructor(context, javaException) {
++        super();
++        this.#context = context;
++""" to """
++    constructor(context, javaException, stackSource) {
++        let limit = Error.stackTraceLimit;
++        let reuse = stackSource !== undefined && stackSource !== null && typeof limit === "number";
++        if (reuse) {
++            Error.stackTraceLimit = 0;
++        }
++        try {
++            super();
++        } finally {
++            if (reuse) {
++                Error.stackTraceLimit = limit;
++            }
++        }
++        if (reuse) {
++            Object.defineProperty(this, "stack", {
++                configurable: true,
++                enumerable: false,
++                get() {
++                    let text = String(stackSource.stack);
++                    let lineEnd = text.indexOf("\n");
++                    let message;
++                    try {
++                        message = this.message;
++                    } catch (e) {
++                        message = "";
++                    }
++                    return this.name + (message ? ": " + message : "") + (lineEnd < 0 ? "" : text.slice(lineEnd));
++                },
++                set(value) {
++                    Object.defineProperty(this, "stack", {value, writable: true, configurable: true, enumerable: false});
++                }
++            });
++        }
++        this.#context = context;
++"""
++			)
++			for ((oneStackOriginal, oneStackFixed) in oneStackPairs) {
++				val oneStackAt = source.indexOf(oneStackOriginal)
++				when {
++					source.contains(oneStackFixed) -> Unit
++					oneStackAt != source.lastIndexOf(oneStackOriginal) ->
++						throw GradleException("TeaVM runtime has more than one copy of an S6-180 patch site")
++					oneStackAt >= 0 -> source = source.replace(oneStackOriginal, oneStackFixed)
++					else -> throw GradleException("TeaVM runtime exception decoration changed; update the S6-180 one-stack patch")
++				}
++			}
+ 			val exportsLine = "            context.exports = exports;\n"
+ 			val exportsPublished = exportsLine + "            globalThis.__teavmMemory = exports[\"teavm.memory\"];\n"
+ 			if (!source.contains(exportsPublished)) {
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index dd6ad33..b7a2b21 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -18847,6 +18847,28 @@ const d=n===undefined?1:(n|0);
+ if(d<0)throw rt.makeException("java/lang/IllegalArgumentException",null);
+ this._permits=(this._permits|0)+d;
+ if(this._s2wait)rt._bgNotifyObject(this._s2wait,true);};
++// S4-150 / S6-181: a timed tryAcquire on a background thread waits for a permit up to its timeout (Java semantics)
++// instead of failing at once, so a caller that retries does not spin. Waits on the object _semRelNotify wakes.
++// shortcut: on the render thread or inside native code it still answers at once (nothing can block there); an
++// interrupt during the wait is not delivered as InterruptedException.
++const _SEM_UNIT_MS={NANOSECONDS:1e-6,MICROSECONDS:1e-3,MILLISECONDS:1,SECONDS:1e3,MINUTES:6e4,HOURS:36e5,DAYS:864e5};
++const _semTryTimed=function(n,timeout,unit){
++if(n<0)throw rt.makeException("java/lang/IllegalArgumentException",null);
++const f=rt._bgActiveFiber;
++if((this._permits|0)>=n){this._permits=(this._permits|0)-n;if(f&&f._s4semObj===this)f._s4semObj=null;return 1;}
++const k=unit&&_SEM_UNIT_MS[unit._enumName],ms=Number(timeout)*(k===undefined?1:k);
++if(!(ms>0))return 0;
++if(f&&rt._bgNativeDepth===0&&typeof rt._bgYieldWait==="function"){
++const now=rt._bgVirtualNowMs||0;
++if(f._s4semObj!==this){f._s4semObj=this;f._s4semEnd=now+ms;}
++if(now>=f._s4semEnd){f._s4semObj=null;return 0;}
++f._retryInvoke=true;
++rt._bgYieldWait(this._s2wait||(this._s2wait={}),Math.max(1,Math.ceil(f._s4semEnd-now)));}
++return 0;};
++const _semTryTimed1=function(timeout,unit){return _semTryTimed.call(this,1,timeout,unit);};
++_semTryTimed1.__waits=true;
++const _semTryTimedN=function(n,timeout,unit){return _semTryTimed.call(this,n|0,timeout,unit);};
++_semTryTimedN.__waits=true;
+ regNew(_JUC+"Semaphore",{
+ interfaces:[_SER],
+ methods:withBare({
+@@ -18855,8 +18877,8 @@ methods:withBare({
+ acquire:_semAcqWait,"acquire()V":_semAcqWait,"acquire(I)V":_semAcqWait,
+ acquireUninterruptibly:_semAcqWait,"acquireUninterruptibly()V":_semAcqWait,"acquireUninterruptibly(I)V":_semAcqWait,
+ tryAcquire:_semTry,"tryAcquire()Z"(){return _semTry.call(this,1);},"tryAcquire(I)Z":_semTry,
+-"tryAcquire(JLjava/util/concurrent/TimeUnit;)Z"(){return _semTry.call(this,1);},
+-"tryAcquire(IJLjava/util/concurrent/TimeUnit;)Z":_semTry,
++"tryAcquire(JLjava/util/concurrent/TimeUnit;)Z":_semTryTimed1,
++"tryAcquire(IJLjava/util/concurrent/TimeUnit;)Z":_semTryTimedN,
+ release:_semRelNotify,"release()V":_semRelNotify,"release(I)V":_semRelNotify,
+ "availablePermits()I"(){return this._permits|0;},
+ "drainPermits()I"(){const p=Math.max(0,this._permits|0);this._permits=0;return p;},
+@@ -55380,7 +55402,8 @@ if(anc.instanceFieldDefs[i].name===fieldName)return putSlot(fieldName+"\0"+declC
+ if(anc.isNative&&anc.fields&&_HOP.call(anc.fields,fieldName))return putSlot(fieldName+"\0"+declCls.name);
+ anc=anc.superName?this._resolveClassNoInit(anc.superName):null;}
+ return putSlot(fieldName);},
+-_s1GetFieldIC(fieldName,obj){var c=fieldName.__s1f;if(void 0!==c&&null!=obj&&"object"==typeof obj&&obj.__cls===c.c&&c.ce===this._cacheEpoch&&c.fe===this._fieldLayoutEpoch&&!this._deferInvalidate){var s=c.s;if(1===c.k){var v=s in obj?obj[s]:void 0;return void 0!==v?coerceFieldDesc(v,fieldName.descriptor):defaultValueForDesc(fieldName.descriptor)}if(!(obj.__fields&&_HOP.call(obj.__fields,s))&&s in obj&&"function"!=typeof obj[s])return coerceFieldDesc(obj[s],fieldName.descriptor)}if(null!=obj&&"object"==typeof obj&&"string"==typeof obj.__cls&&!this._deferInvalidate){var ce=this._cacheEpoch,fe=this._fieldLayoutEpoch,t=fieldName.owner,a=fieldName.name,n=fieldName.descriptor,r=this._getClassName(obj),i=this.resolveMemberAliasInHierarchy(t||r,a,n),l=this._resolveFieldSlot(t||r,i,n,r);if(l!==i)fieldName.__s1f={c:obj.__cls,ce:ce,fe:fe,k:1,s:l};else if(i===a&&!isReservedFieldKey(i)&&!this._hasFieldTraps(this._resolveClassNoInit(r)))fieldName.__s1f={c:obj.__cls,ce:ce,fe:fe,k:2,s:i};else fieldName.__s1f=void 0}return this.getField(obj,fieldName.owner,fieldName.name,fieldName.descriptor)},getField(obj,owner,name,desc){
++// S6-182: the only caller (interpreter getfield, bgPushRet) coerces by descriptor; the cached paths return the raw value so it is coerced once.
++_s1GetFieldIC(fieldName,obj){var c=fieldName.__s1f;if(void 0!==c&&null!=obj&&"object"==typeof obj&&obj.__cls===c.c&&c.ce===this._cacheEpoch&&c.fe===this._fieldLayoutEpoch&&!this._deferInvalidate){var s=c.s;if(1===c.k){var v=s in obj?obj[s]:void 0;return void 0!==v?v:defaultValueForDesc(fieldName.descriptor)}if(!(obj.__fields&&_HOP.call(obj.__fields,s))&&s in obj&&"function"!=typeof obj[s])return obj[s]}if(null!=obj&&"object"==typeof obj&&"string"==typeof obj.__cls&&!this._deferInvalidate){var ce=this._cacheEpoch,fe=this._fieldLayoutEpoch,t=fieldName.owner,a=fieldName.name,n=fieldName.descriptor,r=this._getClassName(obj),i=this.resolveMemberAliasInHierarchy(t||r,a,n),l=this._resolveFieldSlot(t||r,i,n,r);if(l!==i)fieldName.__s1f={c:obj.__cls,ce:ce,fe:fe,k:1,s:l};else if(i===a&&!isReservedFieldKey(i)&&!this._hasFieldTraps(this._resolveClassNoInit(r)))fieldName.__s1f={c:obj.__cls,ce:ce,fe:fe,k:2,s:i};else fieldName.__s1f=void 0}return this.getField(obj,fieldName.owner,fieldName.name,fieldName.descriptor)},getField(obj,owner,name,desc){
+ if(obj==null){
+ throw this.makeException(_NPE,"Cannot read field "+name+" on null");}
+ const clsName=this._getClassName(obj);

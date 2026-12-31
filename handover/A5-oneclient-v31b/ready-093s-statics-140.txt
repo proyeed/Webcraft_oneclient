@@ -1,0 +1,7 @@
+A5 part 3: 093 statics at 140 jars (2026-12-26 06:17 PST)
+Build: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\A2-a5s4.html (a4-build-c6.py a5s4 --093s; recipe C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\recipes-test\093s-A5-early-class-mixin-field-inits-statics.json from tools\make_093_statics.py + tools\patch_093s_defer.py)
+Change: a mixin's <clinit> on an early-defined class now runs at the first object of that class (_mixinFieldInits) instead of at definition time, which was before Bootstrap (a5s3: lithium PathNavigationRegion.DEFAULT_BLOCK = Blocks.AIR... broke the engine REGISTRY getter).
+a5s4 (6 jars + lithium): static fields 1, initializers deferred 1; 0 'modded game failed'; probe screen PolyPlusLobbyScreen. Log: WORK\webcraft-A2\logs\a5s4.log
+a5s5 (140 jars): static fields 14+6, initializers deferred 6+4; 0 'modded game failed'; probe screen PolyPlusLobbyScreen. Log: WORK\webcraft-A2\logs\a5s5.log
+Open: ModernFix ChunkRenderDispatcherMixin deferred <clinit> fails (NoSuchMethodError SectionRenderDispatcher.computeNumThreads()I, a 26.3 port row). 093s is still a test recipe.
+Shortcut: a static read before any object of its class exists still sees null.

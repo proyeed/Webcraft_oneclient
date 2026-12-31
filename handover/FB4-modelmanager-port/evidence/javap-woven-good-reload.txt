@@ -1,0 +1,83 @@
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.server.packs.resources.PreparableReloadListener$SharedState, java.util.concurrent.Executor, net.minecraft.server.packs.resources.PreparableReloadListener$PreparationBarrier, java.util.concurrent.Executor);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aconst_null
+         7: invokevirtual #229                // Method "handler$zza000$fabric-model-loading-api-v1$onHeadReload":(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+        10: aload_0
+        11: getfield      #214                // Field blockStateModelSet:Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+        14: ifnull        43
+        17: aload_0
+        18: getfield      #231                // Field web263Pending:Ljava/util/concurrent/CompletableFuture;
+        21: ifnonnull     43
+        24: aload_0
+        25: aload_1
+        26: aload_2
+        27: invokedynamic #250,  0            // InvokeDynamic #0:get:()Ljava/util/function/Supplier;
+        32: aload_2
+        33: invokestatic  #256                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        36: aload_3
+        37: aload         4
+        39: invokevirtual #260                // Method web263Reload:(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        42: areturn
+        43: aload_0
+        44: getfield      #231                // Field web263Pending:Ljava/util/concurrent/CompletableFuture;
+        47: ifnull        60
+        50: aload_0
+        51: getfield      #231                // Field web263Pending:Ljava/util/concurrent/CompletableFuture;
+        54: invokevirtual #263                // Method java/util/concurrent/CompletableFuture.isDone:()Z
+        57: ifeq          71
+        60: aload_0
+        61: new           #252                // class java/util/concurrent/CompletableFuture
+        64: dup
+        65: invokespecial #264                // Method java/util/concurrent/CompletableFuture."<init>":()V
+        68: putfield      #231                // Field web263Pending:Ljava/util/concurrent/CompletableFuture;
+        71: aload_0
+        72: getfield      #231                // Field web263Pending:Ljava/util/concurrent/CompletableFuture;
+        75: astore        5
+        77: aload_0
+        78: aconst_null
+        79: putfield      #266                // Field web263Starting:Ljava/lang/Thread;
+        82: aload_0
+        83: aconst_null
+        84: putfield      #268                // Field web263Deferred:Ljava/util/function/Supplier;
+        87: getstatic     #270                // Field WEB263_LAZY:Z
+        90: ifeq          144
+        93: aload_0
+        94: getfield      #272                // Field web263Requested:Z
+        97: ifne          144
+       100: aconst_null
+       101: invokestatic  #276                // Method java/util/concurrent/CompletableFuture.completedFuture:(Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+       104: aload_3
+       105: dup
+       106: invokestatic  #282                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       109: pop
+       110: invokedynamic #293,  0            // InvokeDynamic #1:apply:(Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;)Ljava/util/function/Function;
+       115: invokevirtual #297                // Method java/util/concurrent/CompletableFuture.thenCompose:(Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+       118: aload_0
+       119: aload         5
+       121: aload_1
+       122: aload_2
+       123: invokedynamic #307,  0            // InvokeDynamic #2:run:(Lnet/minecraft/client/resources/model/ModelManager;Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;)Ljava/lang/Runnable;
+       128: aload         4
+       130: invokevirtual #311                // Method java/util/concurrent/CompletableFuture.thenRunAsync:(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+       133: aload         5
+       135: invokedynamic #324,  0            // InvokeDynamic #3:accept:(Ljava/util/concurrent/CompletableFuture;)Ljava/util/function/BiConsumer;
+       140: invokevirtual #328                // Method java/util/concurrent/CompletableFuture.whenComplete:(Ljava/util/function/BiConsumer;)Ljava/util/concurrent/CompletableFuture;
+       143: areturn
+       144: aload_0
+       145: aload         5
+       147: aload_0
+       148: aload_1
+       149: aload_2
+       150: aload_3
+       151: aload         4
+       153: invokedynamic #337,  0            // InvokeDynamic #4:get:(Lnet/minecraft/client/resources/model/ModelManager;Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/function/Supplier;
+       158: invokevirtual #341                // Method web263Load:(Ljava/util/concurrent/CompletableFuture;Ljava/util/function/Supplier;)V
+       161: aload         5
+       163: areturn
+
+

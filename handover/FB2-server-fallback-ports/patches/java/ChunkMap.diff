@@ -1,0 +1,24 @@
+--- port263/java/net/minecraft/server/level/ChunkMap.java
++++ FB2/net/minecraft/server/level/ChunkMap.java
+@@ -575,8 +575,9 @@
+             if (this.pendingUnloads.get(pos) == chunkHolder) {
+                if (chunk != null) {
+                   BooleanSupplier haveTime = this.activeUnloadHaveTime;
+-                  int saveStatus = this.saveIfTime(chunk, haveTime, true);
+-                  if (saveStatus < 0) {
++                  // FB2: the time budget is checked before the chunk leaves pendingUnloads, then the unload runs in
++                  // Mojang's order (remove, setLoaded(false), save) so Fabric's CHUNK_UNLOAD fires just before the save.
++                  if (haveTime != null && chunk.isUnsaved() && !haveTime.getAsBoolean()) {
+                      this.unloadTaskDeferred = true;
+                      this.scheduleUnload(pos, chunkHolder);
+                      return;
+@@ -587,7 +588,8 @@
+                   if (chunk instanceof LevelChunk levelChunk) {
+                      levelChunk.setLoaded(false);
+                   }
+-                  if (saveStatus > 0) {
++                  boolean saved = this.save(chunk);
++                  if (saved) {
+                      net.minecraft.server.Web263ServerLoad.savesUnload++;
+                      this.unloadSavesThisTick++;
+                   }

@@ -1,0 +1,7 @@
+exec(open("probe4.py",encoding="utf-8-sig").read().split("dump(\"lithium\"")[0].replace("print([","0 and print(["))
+dump("lithium","net/caffeinemc/mods/lithium/mixin/util/block_tracking/LevelChunkSection$BlockCounterMixin.class")
+dump("lithium","net/caffeinemc/mods/lithium/mixin/util/block_tracking/LevelChunkSectionMixin.class")
+dump("lithium","net/caffeinemc/mods/lithium/mixin/world/chunk_ticking/random_block_ticking/LevelChunkSectionMixin.class")
+dump("lithium","net/caffeinemc/mods/lithium/mixin/ai/pathing/WalkNodeEvaluatorMixin.class")
+dump("entityculling",[h for h in hits[("client","net/minecraft/world/level/chunk/LevelChunkSection")] if h["mod"]=="entityculling"][0]["mixin"]+".class")
+z=mods["lithium"]["zip"]; c=json.loads(z.read("lithium.mixins.json")); print({k:v for k,v in c.items() if k not in ("mixins","client","server")})

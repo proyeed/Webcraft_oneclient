@@ -1,0 +1,20 @@
+﻿eval:(()=>{const raf=window.requestAnimationFrame.bind(window);const q=[];window.requestAnimationFrame=f=>{q.push(f);return 1e6+q.length};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide start (rAF held, visibility hidden)');setTimeout(()=>{window.requestAnimationFrame=raf;delete document.visibilityState;delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide end, releasing '+q.length+' rAF callbacks');const t=performance.now();q.splice(0).forEach(f=>{try{f(t)}catch(e){console.error(e)}})},60000);return 'ok'})()
+shot:hidden
+sleep:75
+shot:back1
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-screen.js
+sleep:8
+shot:back2
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-sections.js
+eval:(()=>{const raf=window.requestAnimationFrame.bind(window);const q=[];window.requestAnimationFrame=f=>{q.push(f);return 1e6+q.length};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide start (rAF held, visibility hidden)');setTimeout(()=>{window.requestAnimationFrame=raf;delete document.visibilityState;delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide end, releasing '+q.length+' rAF callbacks');const t=performance.now();q.splice(0).forEach(f=>{try{f(t)}catch(e){console.error(e)}})},60000);return 'ok'})()
+sleep:75
+shot:back3
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-sections.js
+reload
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-showing.js:400
+eval:(()=>{const raf=window.requestAnimationFrame.bind(window);const q=[];window.requestAnimationFrame=f=>{q.push(f);return 1e6+q.length};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide start (rAF held, visibility hidden)');setTimeout(()=>{window.requestAnimationFrame=raf;delete document.visibilityState;delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));console.info('[FRZ2] emulated hide end, releasing '+q.length+' rAF callbacks');const t=performance.now();q.splice(0).forEach(f=>{try{f(t)}catch(e){console.error(e)}})},60000);return 'ok'})()
+sleep:75
+shot:back4
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-sections.js
+sleep:10
+shot:back5

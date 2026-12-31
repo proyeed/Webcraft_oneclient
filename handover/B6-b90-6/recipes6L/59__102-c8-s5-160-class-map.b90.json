@@ -1,0 +1,10 @@
+[
+    {
+        "id":  "C8-S5-160-nest-scan-class-map-b90",
+        "_note":  "Beta.90 fix for recipe 160-S5-held-field-readers: its nest scan S5r iterates the class-name map under its beta.88 name $; in beta.90 that map is K (the same function\u0027s neighbour Pt reads K.get(r), Y(o), yt(o)), and $ there is not iterable, so the first write of a mixin-added field on an engine class (Polydium MixinRenderTypeEquality\u0027s polydium$index on RenderTypeFeatureRenderer$Group, in getOrAddDraw) threw \u0027is not iterable\u0027 inside Render Frame and the world pass drew nothing (sky only, 33 renderable sections). Must apply after 160.",
+        "anchor":  "for(const[nm,ci]of $){if(nm!==top",
+        "replacement":  "for(const[nm,ci]of K){if(nm!==top",
+        "count":  1,
+        "target":  "jvm:js_translator.js"
+    }
+]

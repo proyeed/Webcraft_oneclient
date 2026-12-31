@@ -1,0 +1,49 @@
+A3 OneClient multiplayer screens, 2026-12-25 23:50 PST. The screens and PolyPlus's connect hooks are ready. The join itself
+fails after the relay, in the connection protocol (see "Not working").
+
+Add to the oneconfig-ready.txt build:
+  recipe  WORK\webcraft-A2\recipes\092-A3-connectscreen-native-hooks.json (written by tools\make_092.py), after 080
+  port    WORK\webcraft-A2\ports\A2-MixinConnectScreen.json (already in WORK\webcraft-A2\ports)
+  port    WORK\webcraft-A2\ports\A2-ProfilerKeybind.json (already in WORK\webcraft-A2\ports)
+
+A port onto a native engine method (conductor ruling 22:59, option C):
+  PolyPlus 2.4.1 mixin.client.MixinConnectScreen has @Inject(HEAD, cancellable) polyplus$blockWhileConnecting and
+  @Inject(HEAD) polyplus$trackConnectAttempt on static ConnectScreen.startConnecting(Screen, Minecraft, ServerAddress,
+  ServerData, boolean, TransferState), plus @WrapWithCondition polyplus$keepLobbyScene on its
+  Minecraft.disconnectWithProgressScreen(Z) call. Applied as a mixin, Webcraft ran Mojang's body as mod code. Its
+  ReportEnvironment.thirdParty call has no callable for mods: engine70 has no chat/report classes, and the engine
+  function is internal. Play therefore froze with "SecurityException ... thirdParty is not for mods".
+  - Port A2-MixinConnectScreen: the injector targets point at webcraft$notInBrowser, so the loader leaves the mixin out
+    and lists it as dropped. The handler methods stay unchanged.
+  - Recipe 092, in js_translator.js next to Webcraft's own KeyboardHandler/MouseHandler/Minecraft.runTick compat
+    hooks, uses Webcraft's existing helpers. The collector r() builds MixinConnectScreen__CompatInput and finds the two
+    @Inject handlers, and u() runs a handler with a real CallbackInfo. With them, 092:
+      T._engine.own(ConnectScreen, "startConnecting(...)V") keeps the native function.
+      T._engine.replace(...) wraps it for engine callers (vanilla JoinMultiplayerScreen; the hook passes a leading null,
+        which is dropped), and T._engine.answer(...) wraps it for mod callers (PolyPlus lobby, party, P2P, session refresh).
+        Both run the HEAD handlers in mixin order, stop on CallbackInfo.cancel(), then call the native body.
+      T._engine.replace(Minecraft, "disconnectWithProgressScreen(Z)V") calls polyplus$keepLobbyScene(Minecraft, Z) while
+        the native startConnecting runs, and skips the real call when it returns false. Mojang's body makes that call:
+        javap of WORK\webcraft-X\engine70 net/minecraft/client/gui/screens/ConnectScreen.class, startConnecting offset
+        84, invokevirtual Minecraft.disconnectWithProgressScreen:(Z)V.
+  - No blocked, auth, session or token member becomes reachable from mod code. The native body runs as the engine runs
+    it; the handlers are PolyPlus code under mod rules.
+
+Evidence (WORK\webcraft-A2\logs\a3m8.log, OUT\A2-a3m8.html, 6 jars a-pp6.json, RELAY_URL=ws://127.0.0.1:8765/socket/):
+  boot 1, OneClient lobby: All servers, then Add server (a3m2-add1.png). Name typed, Ctrl+A, retyped ("Relay Test"),
+    relay URL, Save; the lobby panel shows Relay Test with Play (a3m2-add3.png). Play logs:
+      [mods] A3: startConnecting HEAD handler polyplus$blockWhileConnecting fires
+      [mods] A3: startConnecting HEAD handler polyplus$trackConnectAttempt fires
+      [mods] A3: disconnectWithProgressScreen inside startConnecting: polyplus$keepLobbyScene -> skip
+      [INFO] minecraft - Connecting to ws://127.0.0.1:8765/socket/, 25565
+  boot 2 (page reload): "Use vanilla..." opens the OneClient v1 main menu. Multiplayer opens vanilla
+    JoinMultiplayerScreen with the saved server. Select it and press Enter: replace() caller (7 args), both handlers fire,
+    keepLobbyScene -> call, "Connecting to ws://127.0.0.1:8765/socket/, 25565".
+  PolyPlus's DisconnectedShellScreen draws the failure with Reconnect / Back to Server List (a3m7-join1.png).
+
+Not working (both callers, same lines; for the multiplayer task):
+  WebSocket handshake 'Unexpected response code: 400' (status ping),
+  Local connection exception: protocol=STATUS, listener=net.minecraft.client.web.via.WebVia$3, Received unknown packet id 3
+  Local connection exception: protocol=unknown, Pipeline has no inbound protocol configured
+  (a3m5 once got further: protocol=LOGIN ... login_compression ... found 7 bytes extra).
+Not reached because of that: edit server, the in-server OneClient pause screen, Disconnect.

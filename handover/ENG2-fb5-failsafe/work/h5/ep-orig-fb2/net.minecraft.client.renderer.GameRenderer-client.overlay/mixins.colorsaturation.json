@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "minVersion": "0.7",
+ "package": "org.polyfrost.colorsaturation.mixin",
+ "refmap": "mixins.colorsaturation.refmap.json",
+ "injectors": {
+  "defaultRequire": 1,
+  "maxShiftBy": 5
+ },
+ "client": [
+  "client.Mixin_ApplySaturation"
+ ]
+}

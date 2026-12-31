@@ -1,0 +1,203 @@
+## fast PC (x1), chk5 first start, empty device (shape from chk1, speed measured here)
+true start 5:05 (305 s); countdown ends at 305 s ("Start-up took 5:05")
+first number at 35 s; biggest rise between two ticks 0.2 s; negative shown: false; median error after 25%: 5%, worst 9% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 4:50
+  10%: shown "estimating time left… · now: Compiling mods" true 4:34
+  25%: shown "about 3:47 left · now: Loading resources, pass 1" true 3:49
+  50%: shown "about 2:23 left · now: Building the menu" true 2:32
+  75%: shown "about 1:13 left · now: Loading resources, pass 2" true 1:16
+  90%: shown "about 0:32 left · now: Opening the title screen" true 0:30
+  98%: shown "about 0:09 left · now: Opening the title screen" true 0:06
+## fast PC (x1), build A first start, empty device (circular: the shape is this same log)
+true start 4:57 (297 s); countdown ends at 297 s ("Start-up took 4:57")
+first number at 34 s; biggest rise between two ticks 0.0 s; negative shown: false; median error after 25%: 1%, worst 3% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 4:42
+  10%: shown "estimating time left… · now: Compiling mods" true 4:27
+  25%: shown "about 3:41 left · now: Loading resources, pass 1" true 3:43
+  50%: shown "about 2:28 left · now: Building the menu" true 2:29
+  75%: shown "about 1:16 left · now: Loading resources, pass 2" true 1:15
+  90%: shown "about 0:30 left · now: Opening the title screen" true 0:30
+  98%: shown "about 0:06 left · now: Opening the title screen" true 0:06
+## fast PC (x1), build A after F5
+true start 3:51 (231 s); countdown ends at 231 s ("Start-up took 3:51")
+first number at 1 s; biggest rise between two ticks 1.9 s; negative shown: false; median error after 25%: 16%, worst 30% (error / max(30 s, true left))
+  5%: shown "about 4:52 left · now: Compiling mods" true 3:39
+  10%: shown "about 4:52 left · now: Compiling mods" true 3:28
+  25%: shown "about 2:53 left · now: Loading resources, pass 1" true 2:53
+  50%: shown "about 2:16 left · now: Building the menu" true 1:56
+  75%: shown "about 0:47 left · now: Loading resources, pass 2" true 0:58
+  90%: shown "about 0:24 left · now: Loading resources, pass 2" true 0:24
+  98%: shown "about 0:09 left · now: Opening the title screen" true 0:05
+## fast PC (x1), build A second F5 (warm history now exists; replays chk5's F5)
+true start 3:59 (239 s); countdown ends at 239 s ("Start-up took 3:59")
+first number at 1 s; biggest rise between two ticks 0.9 s; negative shown: false; median error after 25%: 16%, worst 42% (error / max(30 s, true left))
+  5%: shown "about 3:46 left · now: Compiling mods" true 3:47
+  10%: shown "about 3:19 left · now: Starting Minecraft" true 3:35
+  25%: shown "about 2:39 left · now: Loading resources, pass 1" true 2:59
+  50%: shown "about 1:41 left · now: Building the menu" true 2:00
+  75%: shown "about 0:45 left · now: Loading resources, pass 2" true 1:00
+  90%: shown "about 0:19 left · now: Opening the title screen" true 0:24
+  98%: shown "almost done · now: Opening the title screen" true 0:05
+## fast PC (x1), new build B first start (cold, history from A)
+true start 5:05 (305 s); countdown ends at 305 s ("Start-up took 5:05")
+first number at 1 s; biggest rise between two ticks 1.0 s; negative shown: false; median error after 25%: 5%, worst 11% (error / max(30 s, true left))
+  5%: shown "about 4:50 left · now: Compiling mods" true 4:50
+  10%: shown "about 4:50 left · now: Compiling mods" true 4:34
+  25%: shown "about 3:49 left · now: Loading resources, pass 1" true 3:49
+  50%: shown "about 2:24 left · now: Building the menu" true 2:32
+  75%: shown "about 1:12 left · now: Loading resources, pass 2" true 1:16
+  90%: shown "about 0:32 left · now: Opening the title screen" true 0:30
+  98%: shown "about 0:09 left · now: Opening the title screen" true 0:06
+## fast PC (x1), build B after F5
+true start 3:59 (239 s); countdown ends at 239 s ("Start-up took 3:59")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 7%, worst 50% (error / max(30 s, true left))
+  5%: shown "about 5:00 left · now: Compiling mods" true 3:47
+  10%: shown "about 4:06 left · now: Starting Minecraft" true 3:35
+  25%: shown "about 2:40 left · now: Loading resources, pass 1" true 2:59
+  50%: shown "about 2:07 left · now: Building the menu" true 2:00
+  75%: shown "about 0:38 left · now: Loading resources, pass 2" true 1:00
+  90%: shown "about 0:21 left · now: Opening the title screen" true 0:24
+  98%: shown "about 0:03 left · now: Opening the title screen" true 0:05
+## fast PC (x1), b93-style first start (pass 2)
+true start 4:57 (297 s); countdown ends at 297 s ("Start-up took 4:57")
+first number at 34 s; biggest rise between two ticks 0.0 s; negative shown: false; median error after 25%: 1%, worst 3% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 4:42
+  10%: shown "estimating time left… · now: Compiling mods" true 4:27
+  25%: shown "about 3:41 left · now: Loading resources, pass 1" true 3:43
+  50%: shown "about 2:28 left · now: Building the menu" true 2:29
+  75%: shown "about 1:16 left · now: Loading resources, pass 2" true 1:15
+  90%: shown "about 0:30 left · now: Opening the title screen" true 0:30
+  98%: shown "about 0:06 left · now: Opening the title screen" true 0:06
+## fast PC (x1), b93-style F5 (options saved, no pass 2)
+true start 2:22 (142 s); countdown ends at 143 s ("Start-up took 2:23")
+first number at 1 s; biggest rise between two ticks 0.9 s; negative shown: false; median error after 25%: 39%, worst 69% (error / max(30 s, true left))
+  5%: shown "about 3:07 left · now: Compiling mods" true 2:15
+  10%: shown "about 3:07 left · now: Compiling mods" true 2:08
+  25%: shown "about 1:51 left · now: Starting Minecraft" true 1:46
+  50%: shown "about 1:19 left · now: Loading resources, pass 1" true 1:11
+  75%: shown "about 0:56 left · now: Building the menu" true 0:35
+  90%: shown "about 0:35 left · now: Building the menu" true 0:14
+  98%: shown "about 0:24 left · now: Building the menu" true 0:03
+## fast PC (x1), b93-style second F5 (warm no-pass-2 history; replays chk5's F5 without pass 2)
+true start 2:18 (138 s); countdown ends at 139 s ("Start-up took 2:19")
+first number at 1 s; biggest rise between two ticks 0.0 s; negative shown: false; median error after 25%: 4%, worst 6% (error / max(30 s, true left))
+  5%: shown "about 2:18 left · now: Compiling mods" true 2:11
+  10%: shown "about 2:18 left · now: Compiling mods" true 2:04
+  25%: shown "about 1:37 left · now: Starting Minecraft" true 1:43
+  50%: shown "about 1:07 left · now: Loading resources, pass 1" true 1:09
+  75%: shown "about 0:32 left · now: Building the menu" true 0:34
+  90%: shown "about 0:12 left · now: Building the menu" true 0:14
+  98%: shown "about 0:01 left · now: Building the menu" true 0:03
+## Chromebook (x4), chk5 first start, empty device (shape from chk1, speed measured here)
+true start 20:20 (1220 s); countdown ends at 1220 s ("Start-up took 20:20")
+first number at 140 s; biggest rise between two ticks 0.5 s; negative shown: false; median error after 25%: 5%, worst 36% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 19:19
+  10%: shown "estimating time left… · now: Compiling mods" true 18:18
+  25%: shown "about 15:08 left · now: Loading resources, pass 1" true 15:15
+  50%: shown "about 9:35 left · now: Building the menu" true 10:10
+  75%: shown "about 4:53 left · now: Loading resources, pass 2" true 5:05
+  90%: shown "about 2:12 left · now: Opening the title screen" true 2:02
+  98%: shown "about 0:35 left · now: Opening the title screen" true 0:24
+## Chromebook (x4), build A first start, empty device (circular: the shape is this same log)
+true start 19:46 (1186 s); countdown ends at 1187 s ("Start-up took 19:46")
+first number at 136 s; biggest rise between two ticks 0.3 s; negative shown: false; median error after 25%: 1%, worst 3% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 18:47
+  10%: shown "estimating time left… · now: Compiling mods" true 17:47
+  25%: shown "about 14:45 left · now: Loading resources, pass 1" true 14:49
+  50%: shown "about 9:50 left · now: Building the menu" true 9:53
+  75%: shown "about 5:00 left · now: Loading resources, pass 2" true 4:56
+  90%: shown "about 1:58 left · now: Opening the title screen" true 1:58
+  98%: shown "about 0:23 left · now: Opening the title screen" true 0:23
+## Chromebook (x4), build A after F5
+true start 15:22 (922 s); countdown ends at 923 s ("Start-up took 15:22")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 17%, worst 65% (error / max(30 s, true left))
+  5%: shown "about 19:23 left · now: Compiling mods" true 14:36
+  10%: shown "about 19:23 left · now: Compiling mods" true 13:50
+  25%: shown "about 11:33 left · now: Loading resources, pass 1" true 11:31
+  50%: shown "about 9:05 left · now: Building the menu" true 7:41
+  75%: shown "about 3:09 left · now: Loading resources, pass 2" true 3:50
+  90%: shown "about 1:42 left · now: Loading resources, pass 2" true 1:32
+  98%: shown "about 0:38 left · now: Opening the title screen" true 0:18
+## Chromebook (x4), build A second F5 (warm history now exists; replays chk5's F5)
+true start 15:55 (955 s); countdown ends at 956 s ("Start-up took 15:55")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 18%, worst 61% (error / max(30 s, true left))
+  5%: shown "about 15:00 left · now: Compiling mods" true 15:07
+  10%: shown "about 12:59 left · now: Starting Minecraft" true 14:19
+  25%: shown "about 10:36 left · now: Loading resources, pass 1" true 11:56
+  50%: shown "about 6:41 left · now: Building the menu" true 7:57
+  75%: shown "about 3:00 left · now: Loading resources, pass 2" true 3:59
+  90%: shown "about 1:17 left · now: Opening the title screen" true 1:35
+  98%: shown "almost done · now: Opening the title screen" true 0:19
+## Chromebook (x4), new build B first start (cold, history from A)
+true start 20:20 (1220 s); countdown ends at 1220 s ("Start-up took 20:20")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 5%, worst 37% (error / max(30 s, true left))
+  5%: shown "about 19:17 left · now: Compiling mods" true 19:19
+  10%: shown "about 19:17 left · now: Compiling mods" true 18:18
+  25%: shown "about 15:13 left · now: Loading resources, pass 1" true 15:15
+  50%: shown "about 9:39 left · now: Building the menu" true 10:10
+  75%: shown "about 4:49 left · now: Loading resources, pass 2" true 5:05
+  90%: shown "about 2:13 left · now: Opening the title screen" true 2:02
+  98%: shown "about 0:35 left · now: Opening the title screen" true 0:24
+## Chromebook (x4), build B after F5
+true start 15:55 (955 s); countdown ends at 956 s ("Start-up took 15:55")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 11%, worst 50% (error / max(30 s, true left))
+  5%: shown "about 19:58 left · now: Compiling mods" true 15:07
+  10%: shown "about 14:56 left · now: Starting Minecraft" true 14:19
+  25%: shown "about 10:40 left · now: Loading resources, pass 1" true 11:56
+  50%: shown "about 8:26 left · now: Building the menu" true 7:57
+  75%: shown "about 2:31 left · now: Loading resources, pass 2" true 3:59
+  90%: shown "about 1:28 left · now: Opening the title screen" true 1:35
+  98%: shown "about 0:12 left · now: Opening the title screen" true 0:19
+## Chromebook (x4), b93-style first start (pass 2)
+true start 19:46 (1186 s); countdown ends at 1187 s ("Start-up took 19:46")
+first number at 136 s; biggest rise between two ticks 0.3 s; negative shown: false; median error after 25%: 1%, worst 3% (error / max(30 s, true left))
+  5%: shown "estimating time left… · now: Compiling mods" true 18:47
+  10%: shown "estimating time left… · now: Compiling mods" true 17:47
+  25%: shown "about 14:45 left · now: Loading resources, pass 1" true 14:49
+  50%: shown "about 9:50 left · now: Building the menu" true 9:53
+  75%: shown "about 5:00 left · now: Loading resources, pass 2" true 4:56
+  90%: shown "about 1:58 left · now: Opening the title screen" true 1:58
+  98%: shown "about 0:23 left · now: Opening the title screen" true 0:23
+## Chromebook (x4), b93-style F5 (options saved, no pass 2)
+true start 9:29 (569 s); countdown ends at 570 s ("Start-up took 9:30")
+first number at 1 s; biggest rise between two ticks 1.0 s; negative shown: false; median error after 25%: 39%, worst 278% (error / max(30 s, true left))
+  5%: shown "about 12:27 left · now: Compiling mods" true 9:01
+  10%: shown "about 12:27 left · now: Compiling mods" true 8:32
+  25%: shown "about 7:28 left · now: Starting Minecraft" true 7:07
+  50%: shown "about 5:15 left · now: Loading resources, pass 1" true 4:44
+  75%: shown "about 3:45 left · now: Building the menu" true 2:22
+  90%: shown "about 2:20 left · now: Building the menu" true 0:57
+  98%: shown "about 1:34 left · now: Building the menu" true 0:11
+## Chromebook (x4), b93-style second F5 (warm no-pass-2 history; replays chk5's F5 without pass 2)
+true start 9:13 (553 s); countdown ends at 553 s ("Start-up took 9:13")
+first number at 1 s; biggest rise between two ticks 1.5 s; negative shown: false; median error after 25%: 5%, worst 30% (error / max(30 s, true left))
+  5%: shown "about 9:08 left · now: Compiling mods" true 8:45
+  10%: shown "about 9:08 left · now: Compiling mods" true 8:18
+  25%: shown "about 6:29 left · now: Starting Minecraft" true 6:55
+  50%: shown "about 4:25 left · now: Loading resources, pass 1" true 4:37
+  75%: shown "about 2:09 left · now: Building the menu" true 2:18
+  90%: shown "about 0:46 left · now: Building the menu" true 0:55
+  98%: shown "about 0:02 left · now: Building the menu" true 0:11
+## Chromebook x4 first start, then F5 at x6 (device slower than its history)
+true start 23:03 (1383 s); countdown ends at 1384 s ("Start-up took 23:03")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 17%, worst 98% (error / max(30 s, true left))
+  5%: shown "about 19:11 left · now: Compiling mods" true 21:54
+  10%: shown "about 19:11 left · now: Compiling mods" true 20:45
+  25%: shown "about 17:21 left · now: Loading resources, pass 1" true 17:17
+  50%: shown "about 13:37 left · now: Building the menu" true 11:31
+  75%: shown "about 4:44 left · now: Loading resources, pass 2" true 5:46
+  90%: shown "about 2:34 left · now: Loading resources, pass 2" true 2:18
+  98%: shown "about 0:57 left · now: Opening the title screen" true 0:28
+## Chromebook x6 history, then F5 at x3 (device faster than its history)
+true start 11:32 (692 s); countdown ends at 692 s ("Start-up took 11:32")
+first number at 1 s; biggest rise between two ticks 2.0 s; negative shown: false; median error after 25%: 17%, worst 49% (error / max(30 s, true left))
+  5%: shown "about 29:23 left · now: Compiling mods" true 10:57
+  10%: shown "about 29:23 left · now: Compiling mods" true 10:23
+  25%: shown "about 8:40 left · now: Loading resources, pass 1" true 8:39
+  50%: shown "about 6:48 left · now: Building the menu" true 5:46
+  75%: shown "about 2:21 left · now: Loading resources, pass 2" true 2:53
+  90%: shown "about 1:16 left · now: Loading resources, pass 2" true 1:10
+  98%: shown "about 0:28 left · now: Opening the title screen" true 0:14
+
+SUMMARY: 20 runs; no negative time: true; biggest rise per 1 s tick <= 3 s: true; median error per run: 5% 1% 16% 16% 5% 7% 1% 39% 4% 5% 1% 17% 18% 5% 11% 1% 39% 5% 17% 17%
+ALL PASS (safety checks)

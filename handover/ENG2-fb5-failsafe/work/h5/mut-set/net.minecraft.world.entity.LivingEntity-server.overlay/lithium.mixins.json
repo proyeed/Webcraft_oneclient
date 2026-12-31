@@ -1,0 +1,26 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "entity.collisions.unpushable_cramming.LivingEntityMixin",
+  "entity.equipment_tracking.enchantment_ticking.LivingEntityMixin",
+  "entity.equipment_tracking.equipment_changes.LivingEntityMixin",
+  "entity.fast_elytra_check.LivingEntityMixin",
+  "entity.fast_powder_snow_check.LivingEntityMixin",
+  "entity.inactive_navigations.LivingEntityMixin",
+  "util.in_world_tracking.entity.LivingEntityMixin"
+ ],
+ "client": [
+  "client_tick.entity.unused_brain.LivingEntityMixin"
+ ]
+}

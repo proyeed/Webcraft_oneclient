@@ -1,0 +1,26 @@
+[FB2 overlay] fb2.engine port/net/minecraft/world/entity/LivingEntity.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\LivingEntity-port-javac.class (148908 bytes)
+[FB2 overlay] fb2.engine port/net/minecraft/server/level/ChunkMap.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\ChunkMap-port-javac.class (77439 bytes)
+[FB2 overlay] fb2.engine port/net/minecraft/server/level/ServerLevel.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\ServerLevel-port-javac.class (99538 bytes)
+[FB2 overlay] fb2.mods net/caffeinemc/mods/lithium/mixin/world/explosions/block_raycast/skip_air/no_air_counting/ServerLevelMixin.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\lithium-ServerLevelMixin-fb2.class (4680 bytes)
+[FB2 overlay] fb2.mods dev/isxander/debugify/mixins/basic/mc224729/ChunkMapMixin.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\debugify-ChunkMapMixin-fb2.class (4103 bytes)
+[FB2 overlay] fb2.mods org/codeberg/zenxarch/fastnoise/mixin/perf/noise/NoiseChunkGeneratorMixin.class <- C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB5-chop-frame-locals\work\out\zfastnoise-NoiseChunkGeneratorMixin-fb2.class (12186 bytes)
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 2] Reference map 'quick_pack.refmap.json' for quick-pack.mixins.json could not be read. If this is a development environment you can ignore this message
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] modernfix-common.mixins.json:perf.resourcepacks.FilePackResourcesMixin from mod modernfix->@Inject::mf$getNamespaces(Lnet/minecraft/server/packs/PackType;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] modernfix-common.mixins.json:perf.resourcepacks.FilePackResourcesMixin from mod modernfix->@Inject::mf$listResources(Lnet/minecraft/server/packs/PackType;Ljava/lang/String;Ljava/lang/String;Lnet/minecraft/server/packs/PackResources$ResourceOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
+[log 4] modernfix-common.mixins.json:perf.resourcepacks.FilePackResourcesMixin from mod modernfix->@Inject::mf$invalidateIndex(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] modernfix-common.mixins.json:perf.resourcepacks.FilePackResourcesMixin from mod modernfix->@Inject::mf$invalidateIndex(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] modernfix-common.mixins.json:perf.resourcepacks.FilePackResourcesMixin from mod modernfix->@Inject::mf$invalidateIndex(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] quick-pack.mixins.json:FilePackResourcesMixin from mod quick-pack->@Inject::onClose(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] quick-pack.mixins.json:FilePackResourcesMixin from mod quick-pack->@Inject::onClose(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] quick-pack.mixins.json:FilePackResourcesMixin from mod quick-pack->@Inject::onClose(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

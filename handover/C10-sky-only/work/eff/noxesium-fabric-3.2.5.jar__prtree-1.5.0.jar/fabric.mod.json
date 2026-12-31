@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "org_khelekore_prtree",
+  "version": "1.5.0",
+  "name": "prtree",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "entity.fast_retrieval.EntitySectionStorageMixin",
+  "minimal_nonvanilla.spawning.EntitySectionStorageMixin",
+  "util.entity_section_position.EntitySectionStorageMixin"
+ ],
+ "client": []
+}

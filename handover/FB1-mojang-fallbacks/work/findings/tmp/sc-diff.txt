@@ -1,0 +1,229 @@
+﻿--- mojang compile
++++ port web263Compile
+@@ -1,15 +1,8 @@
+-### compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+-    // parameter final  sectionPos
+-    // parameter final  region
+-    // parameter final  vertexSorting
+-    // parameter final  builders
++### web263Compile(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+     TRYCATCHBLOCK L L L java/lang/Throwable
+-   L
+-    NEW net/minecraft/client/renderer/chunk/SectionCompiler$Results
+-    DUP
+-    INVOKESPECIAL net/minecraft/client/renderer/chunk/SectionCompiler$Results.<init> ()V
+-    ASTORE 5
+-   L
+-    ALOAD 1
++    TRYCATCHBLOCK L L L null
++    TRYCATCHBLOCK L L L null
++   L
++    ALOAD 2
+     INVOKEVIRTUAL net/minecraft/core/SectionPos.origin ()Lnet/minecraft/core/BlockPos;
+     ASTORE 6
+@@ -28,4 +21,5 @@
+    L
+     INVOKESTATIC net/minecraft/client/renderer/block/BlockModelLighter.enableCaching ()V
++   L
+     NEW net/minecraft/client/renderer/block/ModelBlockRenderer
+     DUP
+@@ -52,7 +46,8 @@
+    L
+     ALOAD 0
++    ALOAD 1
+     ALOAD 11
+-    ALOAD 4
+-    INVOKEDYNAMIC put(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput; [
++    ALOAD 5
++    INVOKEDYNAMIC put(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput; [
+       // handle kind 0x6 : INVOKESTATIC
+       java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+@@ -60,5 +55,5 @@
+       (FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
+       // handle kind 0x5 : INVOKEVIRTUAL
+-      net/minecraft/client/renderer/chunk/SectionCompiler.lambda$compile$0(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
++      net/minecraft/client/renderer/chunk/SectionCompiler.lambda$web263Compile$0(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
+       (FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V
+     ]
+@@ -66,7 +61,8 @@
+    L
+     ALOAD 0
++    ALOAD 1
+     ALOAD 11
+-    ALOAD 4
+-    INVOKEDYNAMIC put(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput; [
++    ALOAD 5
++    INVOKEDYNAMIC put(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput; [
+       // handle kind 0x6 : INVOKESTATIC
+       java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+@@ -74,21 +70,16 @@
+       (FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
+       // handle kind 0x5 : INVOKEVIRTUAL
+-      net/minecraft/client/renderer/chunk/SectionCompiler.lambda$compile$1(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
++      net/minecraft/client/renderer/chunk/SectionCompiler.lambda$web263Compile$1(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V,
+       (FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V
+     ]
+     ASTORE 13
+    L
++    NEW net/minecraft/client/renderer/chunk/SectionCompiler$1
++    DUP
+     ALOAD 0
+     ALOAD 11
+-    ALOAD 4
+-    INVOKEDYNAMIC getBuilder(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/FluidRenderer$Output; [
+-      // handle kind 0x6 : INVOKESTATIC
+-      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+-      // arguments:
+-      (Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;,
+-      // handle kind 0x5 : INVOKEVIRTUAL
+-      net/minecraft/client/renderer/chunk/SectionCompiler.lambda$compile$2(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;,
+-      (Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+-    ]
++    ALOAD 5
++    ALOAD 1
++    INVOKESPECIAL net/minecraft/client/renderer/chunk/SectionCompiler$1.<init> (Lnet/minecraft/client/renderer/chunk/SectionCompiler;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;)V
+     ASTORE 14
+    L
+@@ -107,5 +98,5 @@
+     ASTORE 16
+    L
+-    ALOAD 2
++    ALOAD 3
+     ALOAD 16
+     INVOKEVIRTUAL net/minecraft/client/renderer/chunk/RenderSectionRegion.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+@@ -114,6 +105,5 @@
+     ALOAD 17
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isAir ()Z
+-    IFEQ L
+-    GOTO L
++    IFNE L
+    L
+     ALOAD 17
+@@ -127,5 +117,5 @@
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.hasBlockEntity ()Z
+     IFEQ L
+-    ALOAD 2
++    ALOAD 3
+     ALOAD 16
+     INVOKEVIRTUAL net/minecraft/client/renderer/chunk/RenderSectionRegion.getBlockEntity (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+@@ -135,5 +125,5 @@
+     IFNULL L
+     ALOAD 0
+-    ALOAD 5
++    ALOAD 1
+     ALOAD 18
+     INVOKEVIRTUAL net/minecraft/client/renderer/chunk/SectionCompiler.handleBlockEntity (Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/world/level/block/entity/BlockEntity;)V
+@@ -146,6 +136,13 @@
+     INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.isEmpty ()Z
+     IFNE L
++    GETSTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling : Z
++    IFEQ L
++    ALOAD 18
++    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.createLegacyBlock ()Lnet/minecraft/world/level/block/state/BlockState;
++    INVOKESTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor (Lnet/minecraft/world/level/block/state/BlockState;)I
++    PUTSTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.current : I
++   L
+     ALOAD 10
+-    ALOAD 2
++    ALOAD 3
+     ALOAD 16
+     ALOAD 14
+@@ -158,4 +155,10 @@
+     GETSTATIC net/minecraft/world/level/block/RenderShape.MODEL : Lnet/minecraft/world/level/block/RenderShape;
+     IF_ACMPNE L
++    GETSTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling : Z
++    IFEQ L
++    ALOAD 17
++    INVOKESTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor (Lnet/minecraft/world/level/block/state/BlockState;)I
++    PUTSTATIC net/minecraft/client/web/shaderpack/ShaderBlockIds.current : I
++   L
+     ALOAD 9
+     ALOAD 0
+@@ -181,5 +184,5 @@
+     INVOKESTATIC net/minecraft/core/SectionPos.sectionRelative (I)I
+     I2F
+-    ALOAD 2
++    ALOAD 3
+     ALOAD 16
+     ALOAD 17
+@@ -208,5 +211,5 @@
+    L
+     ALOAD 20
+-    ALOAD 2
++    ALOAD 3
+     ALOAD 16
+     ALOAD 17
+@@ -249,14 +252,16 @@
+     GETSTATIC net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT : Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+     IF_ACMPNE L
++    ALOAD 1
++    ALOAD 18
+     ALOAD 5
++    ALOAD 17
++    INVOKEVIRTUAL net/minecraft/client/renderer/SectionBufferBuilderPack.buffer (Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+     ALOAD 18
+     ALOAD 4
+-    ALOAD 17
+-    INVOKEVIRTUAL net/minecraft/client/renderer/SectionBufferBuilderPack.buffer (Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+-    ALOAD 3
++    INVOKESTATIC net/minecraft/client/renderer/chunk/SectionCompiler.web263SortTranslucent (Lcom/mojang/blaze3d/vertex/MeshData;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/VertexSorting;
+     INVOKEVIRTUAL com/mojang/blaze3d/vertex/MeshData.sortQuads (Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/MeshData$SortState;
+     PUTFIELD net/minecraft/client/renderer/chunk/SectionCompiler$Results.transparencyState : Lcom/mojang/blaze3d/vertex/MeshData$SortState;
+    L
+-    ALOAD 5
++    ALOAD 1
+     GETFIELD net/minecraft/client/renderer/chunk/SectionCompiler$Results.renderedLayers : Ljava/util/Map;
+     ALOAD 17
+@@ -268,9 +273,17 @@
+    L
+     INVOKESTATIC net/minecraft/client/renderer/block/BlockModelLighter.clearCache ()V
+-    ALOAD 5
++    GOTO L
++   L
++    ASTORE 21
++   L
++    INVOKESTATIC net/minecraft/client/renderer/block/BlockModelLighter.clearCache ()V
++    ALOAD 21
++    ATHROW
++   L
++    ALOAD 1
+     ALOAD 8
+     INVOKEVIRTUAL net/minecraft/client/renderer/chunk/VisGraph.resolve ()Lnet/minecraft/client/renderer/chunk/VisibilitySet;
+     PUTFIELD net/minecraft/client/renderer/chunk/SectionCompiler$Results.visibilitySet : Lnet/minecraft/client/renderer/chunk/VisibilitySet;
+-    ALOAD 5
++    ALOAD 1
+     ARETURN
+    L
+@@ -279,5 +292,5 @@
+     LOCALVARIABLE report Lnet/minecraft/CrashReport; L L 19
+     LOCALVARIABLE category Lnet/minecraft/CrashReportCategory; L L 20
+-    LOCALVARIABLE t Ljava/lang/Throwable; L L 18
++    LOCALVARIABLE var21 Ljava/lang/Throwable; L L 18
+     LOCALVARIABLE blockState Lnet/minecraft/world/level/block/state/BlockState; L L 17
+     LOCALVARIABLE pos Lnet/minecraft/core/BlockPos; L L 16
+@@ -285,13 +298,4 @@
+     LOCALVARIABLE mesh Lcom/mojang/blaze3d/vertex/MeshData; L L 18
+     LOCALVARIABLE entry Ljava/util/Map$Entry; L L 16
+-    LOCALVARIABLE this Lnet/minecraft/client/renderer/chunk/SectionCompiler; L L 0
+-    LOCALVARIABLE sectionPos Lnet/minecraft/core/SectionPos; L L 1
+-    LOCALVARIABLE region Lnet/minecraft/client/renderer/chunk/RenderSectionRegion; L L 2
+-    LOCALVARIABLE vertexSorting Lcom/mojang/blaze3d/vertex/VertexSorting; L L 3
+-    LOCALVARIABLE builders Lnet/minecraft/client/renderer/SectionBufferBuilderPack; L L 4
+-    LOCALVARIABLE results Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results; L L 5
+-    LOCALVARIABLE minPos Lnet/minecraft/core/BlockPos; L L 6
+-    LOCALVARIABLE maxPos Lnet/minecraft/core/BlockPos; L L 7
+-    LOCALVARIABLE visGraph Lnet/minecraft/client/renderer/chunk/VisGraph; L L 8
+     LOCALVARIABLE blockRenderer Lnet/minecraft/client/renderer/block/ModelBlockRenderer; L L 9
+     LOCALVARIABLE fluidRenderer Lnet/minecraft/client/renderer/block/FluidRenderer; L L 10
+@@ -300,2 +304,11 @@
+     LOCALVARIABLE opaqueQuadOutput Lnet/minecraft/client/renderer/block/BlockQuadOutput; L L 13
+     LOCALVARIABLE fluidOutput Lnet/minecraft/client/renderer/block/FluidRenderer$Output; L L 14
++    LOCALVARIABLE this Lnet/minecraft/client/renderer/chunk/SectionCompiler; L L 0
++    LOCALVARIABLE results Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results; L L 1
++    LOCALVARIABLE sectionPos Lnet/minecraft/core/SectionPos; L L 2
++    LOCALVARIABLE region Lnet/minecraft/client/renderer/chunk/RenderSectionRegion; L L 3
++    LOCALVARIABLE vertexSorting Lcom/mojang/blaze3d/vertex/VertexSorting; L L 4
++    LOCALVARIABLE builders Lnet/minecraft/client/renderer/SectionBufferBuilderPack; L L 5
++    LOCALVARIABLE minPos Lnet/minecraft/core/BlockPos; L L 6
++    LOCALVARIABLE maxPos Lnet/minecraft/core/BlockPos; L L 7
++    LOCALVARIABLE visGraph Lnet/minecraft/client/renderer/chunk/VisGraph; L L 8

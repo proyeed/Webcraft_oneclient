@@ -1,0 +1,17 @@
+{
+ "required": true,
+ "package": "dev.isxander.debugify.client.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "client": [
+  "basic.mc143474.ClientPacketListenerMixin",
+  "basic.mc90683.ClientPacketListenerMixin",
+  "gameplay.mc159163.ClientPacketListenerMixin"
+ ],
+ "mixins": []
+}

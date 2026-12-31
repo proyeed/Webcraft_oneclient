@@ -1,0 +1,7 @@
+KeyEvent.scancode() ports (B5), ready 2026-12-25 18:15 PST, read-only for other tasks:
+C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B5-b4-rows\entries\b5-entries.json
+(11 entries; the 7 scancode ones are walksylib-KeyboardHandlerMixin, eclipseui-AbstractWidget, skyboxify-DebugScreen,
+tcdcommons-TScreenWrapper, fzzy-SuggestionBackedTextFieldWidget, fzzy-CustomWidget-KeyEvent,
+fzzy-ValidatedIdentifier-PopupIdentifierTextFieldWidget; each also as entries\<id>.json).
+Apply before H4\all-entries.json and D\ports. Details: HANDOVER.md, section "KeyEvent.scancode()".
+Checked on OUT\B5-a3.html, 140 jars: key presses and F3+T reached the game with 0 scancode errors (logs\B5-a3-all-s2.log).

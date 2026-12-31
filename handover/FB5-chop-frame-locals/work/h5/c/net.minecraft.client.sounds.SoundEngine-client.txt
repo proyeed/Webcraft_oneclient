@@ -1,0 +1,29 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 3] Mixing events.Mixin_MusicDucking from mixins.oneconfigv1.json into net.minecraft.client.sounds.SoundEngine
+[log 4] mixins.oneconfigv1.json:events.Mixin_MusicDucking from mod oneconfig->@Inject::oneconfig$duckMusic(FLnet/minecraft/sounds/SoundSource;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] noxesium.mixins.json:feature.sound.CustomNoxesiumSoundsMixin from mod noxesium->@Inject::handleNoxesiumSounds(Lnet/minecraft/client/resources/sounds/SoundInstance;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] noxesium.mixins.json:feature.sound.CustomNoxesiumSoundsMixin from mod noxesium->@Inject::handleNoxesiumSounds(Lnet/minecraft/client/resources/sounds/SoundInstance;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] noxesium.mixins.json:feature.sound.CustomNoxesiumSoundsMixin from mod noxesium->@Inject::handleNoxesiumSounds(Lnet/minecraft/client/resources/sounds/SoundInstance;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.MixinSoundListenerThrottle from mod polydium->@Inject::polydium$forgetSentListener(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onReload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onReload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] rsls.mixins.json:MixinSoundSystem from mod rsls->@Inject::onReload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] collective_fabric.mixins.json:SoundEngineMixin from mod collective->@Inject::SoundEngine_play(Lnet/minecraft/client/resources/sounds/SoundInstance;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

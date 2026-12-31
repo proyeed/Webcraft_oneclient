@@ -1,0 +1,479 @@
+OK       MixinAlertScreen net/minecraft/client/gui/screens/AlertScreen | 
+NEITHER  MixinVulkanStartupProbe net/minecraft/client/Minecraft [port] | ModifyExpressionValue polydium$recordVanillaProbe -> [<init>] (no target insn)
+ABSENT  compat/mountopacity/MixinMountOpacityAlpha dev/microcontrollers/mountopacity/hook/EntityHook
+OK       perf/AABBAccessor net/minecraft/world/phys/AABB | 
+OK       perf/BaseSpawnerSpinAccessor net/minecraft/world/level/BaseSpawner | 
+OK       perf/BlockDisplayRenderStateAccessor net/minecraft/client/renderer/entity/state/BlockDisplayEntityRenderState | 
+OK       perf/BlockStateModelWrapperAccessor net/minecraft/client/renderer/block/model/BlockStateModelWrapper | 
+OK       perf/CameraNearPlaneAccessor net/minecraft/client/Camera$NearPlane [port] | 
+OK       perf/ChestLidControllerAccessor net/minecraft/world/level/block/entity/ChestLidController | 
+OK       perf/ChestLidHolderAccessor net/minecraft/world/level/block/entity/ChestBlockEntity | 
+ABSENT  perf/DirectStateAccessInvoker com/mojang/blaze3d/opengl/DirectStateAccess
+OK       perf/DrawableGizmoPrimitivesAccessor net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives | 
+OK       perf/EnderChestLidHolderAccessor net/minecraft/world/level/block/entity/EnderChestBlockEntity | 
+OK       perf/EntityCollideShapesInvoker net/minecraft/world/entity/Entity [port] | 
+OK       perf/GizmoLineAccessor net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line | 
+ABSENT  perf/GlBufferAccessor com/mojang/blaze3d/opengl/GlBuffer
+ABSENT  perf/GlBufferDirectAccessor com/mojang/blaze3d/opengl/GlBuffer$Direct
+OK       perf/ItemBoundsLayerAccessor net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState | 
+OK       perf/ItemFrameRenderStateAccessor net/minecraft/client/renderer/entity/state/ItemFrameRenderState | 
+OK       perf/LeashDataAccessor net/minecraft/world/entity/Leashable$LeashData | 
+OK       perf/MinecraftProfileFutureAccessor net/minecraft/client/Minecraft [port] | 
+OK       perf/MixinAnimateTickFluid net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/MixinAnimatedSpriteOrder net/minecraft/client/renderer/texture/TextureAtlas [port] | 
+OK       perf/MixinAnimatedSpriteOrderState net/minecraft/client/renderer/texture/SpriteContents$AnimationState [port] | 
+OK       perf/MixinAnimatedSpriteOrderTexture net/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture [port] | 
+OK       perf/MixinAtlasScratchView net/minecraft/client/renderer/texture/TextureAtlas [port] | 
+OK       perf/MixinAudioDeviceReuse net/minecraft/client/sounds/SoundEngine [port] | 
+MOJANG   perf/MixinAudioDeviceReuseLibrary com/mojang/blaze3d/audio/Library [port] | WrapOperation polydium$keepContext -> [cleanup] (no target insn); WrapOperation polydium$keepOpenDevice -> [cleanup] (no target insn)
+OK       perf/MixinBareArmorStand net/minecraft/client/renderer/entity/LivingEntityRenderer | 
+OK       perf/MixinBatchPipelineSort net/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase | 
+OK       perf/MixinBlockDisplaySharedModel net/minecraft/client/renderer/entity/DisplayRenderer$BlockDisplayRenderer | 
+OK       perf/MixinBlockEntityCullBox net/minecraft/world/level/block/entity/BlockEntity | 
+OK       perf/MixinBlockEntityLightCache net/minecraft/client/renderer/blockentity/state/BlockEntityRenderState | 
+OK       perf/MixinBlockEntityLightCacheChunks net/minecraft/client/multiplayer/ClientChunkCache | 
+OK       perf/MixinBlockEntityLightCacheCombiner net/minecraft/client/renderer/blockentity/BrightnessCombiner | 
+OK       perf/MixinBlockEntityLightCacheHolder net/minecraft/world/level/block/entity/BlockEntity | 
+OK       perf/MixinBlockEntityLightCacheLevel net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/MixinBlockEntityRenderDistance net/minecraft/client/renderer/blockentity/BlockEntityRenderer | 
+MOJANG   perf/MixinBlockEntityRendererCache net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher [port] | WrapOperation polydium$cachedRenderer -> [getRenderer(Lnet/minecraft/world/level/block/entity/BlockEntity;)Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;] (no target insn)
+OK       perf/MixinBlockModelHookPrecheck net/minecraft/client/renderer/block/BlockStateModelSet | 
+NEITHER  perf/MixinBlocksParallelCache net/minecraft/world/level/block/Blocks [port] | WrapOperation polydium$deferCache -> [<clinit>] (no target insn)
+NEITHER  perf/MixinBobbySkyFog net/minecraft/client/renderer/LevelRenderer [port] | Inject polydium$keepFogUnlessUpdated -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+NEITHER  perf/MixinBobbySkyFogUpdate net/minecraft/client/renderer/GameRenderer [port] | Inject polydium$resetSkyFogUpdated -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$markSkyFogUpdated -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+OK       perf/MixinBootstrapParallelCache net/minecraft/server/Bootstrap | 
+OK       perf/MixinBrushableBlockSkip net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher [port] | 
+MOJANG   perf/MixinBufferBuilderElements com/mojang/blaze3d/vertex/BufferBuilder [port] | WrapOperation polydium$cachedElement -> [<init>] (no target insn)
+OK       perf/MixinBufferBuilderElementsFormat com/mojang/renderpearl/api/vertex/VertexFormat | 
+OK       perf/MixinBufferGrowth com/mojang/blaze3d/vertex/ByteBufferBuilder | 
+OK       perf/MixinCameraFluidCache net/minecraft/client/Camera [port] | 
+OK       perf/MixinClimateSearchScratch net/minecraft/world/level/biome/Climate$RTree [port] | 
+NEITHER  perf/MixinCuboidItemSharedQuads net/minecraft/client/renderer/item/CuboidItemModelWrapper | WrapOperation polydium$shareQuads -> [update] (no target insn)
+OK       perf/MixinCutoutTypeCache net/minecraft/client/renderer/rendertype/RenderTypes | 
+OK       perf/MixinCutoutTypeCacheClear net/minecraft/client/renderer/extract/LevelExtractor [port] | 
+OK       perf/MixinDebugChartMerge net/minecraft/client/gui/components/debugchart/AbstractDebugChart | 
+OK       perf/MixinDebugChartMergeState net/minecraft/client/renderer/state/gui/GuiRenderState [port] | 
+OK       perf/MixinDebugEntryCache net/minecraft/client/gui/components/DebugScreenOverlay [port] | 
+OK       perf/MixinDebugEntrySet net/minecraft/client/gui/components/debug/DebugScreenEntryList [port] | 
+OK       perf/MixinDebugLineFastPath net/minecraft/client/renderer/feature/GizmoFeatureRenderer | 
+OK       perf/MixinDecalRotationCache com/mojang/blaze3d/vertex/SheetedDecalTextureGenerator | 
+OK       perf/MixinDecoratedPotSpriteCache net/minecraft/client/renderer/blockentity/DecoratedPotRenderer | 
+OK       perf/MixinDefaultTextureMatrix net/minecraft/client/renderer/rendertype/RenderType | 
+NEITHER  perf/MixinDeferredSky net/minecraft/client/renderer/LevelRenderer [port] | WrapOperation polydium$drawSkyAfterTerrain -> [lambda$addMainPass$0] (no target insn)
+NEITHER  perf/MixinDisplayCullLerp net/minecraft/client/renderer/entity/DisplayRenderer | ModifyExpressionValue polydium$lerpCullBox -> [getBoundingBoxForCulling(Lnet/minecraft/world/entity/Display;)Lnet/minecraft/world/phys/AABB;] [no method getBoundingBoxForCulling(Lnet/minecraft/world/entity/Display;)Lnet/minecraft/world/phys/AABB;]
+OK       perf/MixinDisplayViewRange net/minecraft/world/entity/Display | 
+OK       perf/MixinEmptyFeaturePhase net/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase | 
+OK       perf/MixinEmptyFeaturePhaseFrame net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame [port] | 
+OK       perf/MixinEnchantmentEmptyIteration net/minecraft/world/item/enchantment/EnchantmentHelper | 
+MOJANG   perf/MixinEnclosedFluid net/minecraft/client/renderer/chunk/SectionCompiler [port] | WrapWithCondition polydium$skipEnclosedFluid -> [compile] (no target insn)
+OK       perf/MixinEntityCullBoxMemo net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinEntityCullBoxReuse net/minecraft/client/renderer/entity/EntityRenderer | 
+NEITHER  perf/MixinEntityCullLerp net/minecraft/client/renderer/entity/EntityRenderer | ModifyExpressionValue polydium$lerpCullBox -> [getBoundingBoxForCulling] (no target insn)
+NEITHER  perf/MixinEntityCullPartialTick net/minecraft/client/renderer/extract/LevelExtractor [port] | ModifyArg polydium$cullAtPartialTick -> [extractVisibleEntities] (no target insn)
+NEITHER  perf/MixinEntityCullingBlockEntityBox net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher [port] | WrapOperation polydium$inline$cachedBox -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Redirect polydium$cachedInflate -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Redirect polydium$cacheTestedBox -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+ABSENT  perf/MixinEntityCullingPrefetch dev/tr7zw/entityculling/EntityCullingModBase
+OK       perf/MixinEntityCullingPrefetchChunk net/minecraft/world/level/chunk/LevelChunk | 
+OK       perf/MixinEntityNameStripMemo net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinEntityNameTagMemo net/minecraft/world/entity/Entity [port] | 
+NEITHER  perf/MixinEntityOutlineGate net/minecraft/client/renderer/LevelRenderer [port] | ModifyExpressionValue polydium$clearOnlyWithOutlines -> [lambda$addMainPass$0] (no target insn); ModifyExpressionValue polydium$blitOnlyWithOutlines -> [doEntityOutline] [no method doEntityOutline]
+MOJANG   perf/MixinEntityRendererCache net/minecraft/client/renderer/entity/EntityRenderDispatcher [port] | WrapOperation polydium$cachedRenderer -> [getRenderer(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;] (no target insn); WrapOperation polydium$cachedStateRenderer -> [getRenderer(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/client/renderer/entity/EntityRenderer;] (no target insn)
+OK       perf/MixinEntityRendererCacheHolder net/minecraft/world/entity/EntityType | 
+OK       perf/MixinEntityRendererCacheHolder net/minecraft/world/level/block/entity/BlockEntityType | 
+OK       perf/MixinEntityRendererNameTagMemo net/minecraft/client/renderer/entity/EntityRenderer | 
+OK       perf/MixinEntityShadowBlockCache net/minecraft/client/renderer/entity/EntityRenderer | 
+OK       perf/MixinEntityStateHolder net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinEntityStateReuse net/minecraft/client/renderer/entity/EntityRenderer | 
+OK       perf/MixinEntityStateReusePass net/minecraft/client/renderer/extract/LevelExtractor [port] | 
+OK       perf/MixinEntitySyncedDataCopy net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinEnvironmentAttributeMemo net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe | 
+OK       perf/MixinEquipmentCullingHead net/minecraft/world/entity/EntityEquipment | 
+OK       perf/MixinEtfSubmitDataPool net/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit | 
+OK       perf/MixinFeatureRendererList net/minecraft/client/renderer/feature/FeatureRendererMap | 
+ABSENT  perf/MixinFerriteCoreCacheLock malte0811/ferritecore/impl/BlockStateCacheImpl
+OK       perf/MixinFontGeneration net/minecraft/client/gui/font/FontManager [port] | 
+OK       perf/MixinFontProviderInvalidate net/minecraft/client/gui/font/FontManager$CachedFontProvider [port] | 
+ABSENT  perf/MixinFontTextureNodeFreeSpace net/minecraft/client/gui/font/FontTexture$Node
+ABSENT  perf/MixinFontrastConfig dev/isxander/yacl3/config/v2/impl/ConfigClassHandlerImpl
+OK       perf/MixinFpsLimitDebugEntry net/minecraft/client/gui/components/debug/DebugEntryFps | 
+MOJANG   perf/MixinFpsLimitMinecraft net/minecraft/client/Minecraft [port] | ModifyExpressionValue polydium$unlimitedCutoff -> [renderFrame] (no target insn)
+OK       perf/MixinFpsLimitOptions net/minecraft/client/Options [port] | 
+ABSENT  perf/MixinFpsLimitSodium net/caffeinemc/mods/sodium/client/gui/SodiumConfigBuilder
+ABSENT  perf/MixinFpsLimitSodium net/caffeinemc/mods/sodium/client/gui/SodiumGameOptionPages
+ABSENT  perf/MixinFpsLimitSodiumFormatter net/caffeinemc/mods/sodium/client/gui/options/control/ControlValueFormatterImpls
+ABSENT  perf/MixinFpsLimitSodiumFormatterInterface net/caffeinemc/mods/sodium/client/gui/options/control/ControlValueFormatter
+OK       perf/MixinFrustumBoxTest net/minecraft/client/renderer/culling/Frustum | 
+OK       perf/MixinFullCubeShape net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase [port] | 
+OK       perf/MixinGizmoCollectionReuse net/minecraft/client/renderer/LevelRenderer [port] | 
+OK       perf/MixinGizmoCollectorCache net/minecraft/gizmos/Gizmos | 
+OK       perf/MixinGizmoCollectorCacheTemporary net/minecraft/gizmos/Gizmos$TemporaryCollection | 
+ABSENT  perf/MixinGlPresentWaitMeter com/mojang/blaze3d/opengl/GlSurface
+ABSENT  perf/MixinGlRecycleSubmitIndex com/mojang/blaze3d/opengl/GlCommandEncoder
+ABSENT  perf/MixinGlSubmitWaitMeter com/mojang/blaze3d/opengl/GlCommandEncoder
+OK       perf/MixinGlobalSettingsUniformRing net/minecraft/client/renderer/GlobalSettingsUniform | 
+OK       perf/MixinGlowSpectatorCache net/minecraft/client/Minecraft [port] | 
+ABSENT  perf/MixinGradientRandomRoll net/minecraft/world/level/levelgen/SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition
+MOJANG   perf/MixinGuiGlyphMatrixReuse net/minecraft/client/renderer/state/gui/GlyphRenderState [port] | WrapOperation polydium$reuseMatrix -> [buildVertices] (no target insn)
+OK       perf/MixinGuiIntersectionIndexed net/minecraft/client/renderer/state/gui/GuiRenderState [port] | 
+OK       perf/MixinGuiItemBake net/minecraft/client/gui/render/GuiRenderer [port] | 
+OK       perf/MixinGuiItemBakeAtlas net/minecraft/client/gui/render/GuiItemAtlas | 
+OK       perf/MixinGuiItemBakeModel net/minecraft/client/renderer/item/CuboidItemModelWrapper | 
+OK       perf/MixinGuiItemBakeSlot net/minecraft/client/gui/render/DynamicAtlasAllocator$Slot | 
+OK       perf/MixinGuiItemBakeState net/minecraft/client/renderer/item/ItemStackRenderState | 
+OK       perf/MixinGuiItemBakeTick net/minecraft/client/renderer/texture/TextureManager | 
+OK       perf/MixinGuiTextureSetupReuse net/minecraft/client/gui/render/TextureSetup | 
+OK       perf/MixinHideReloadOverlay net/minecraft/client/gui/screens/LoadingOverlay | 
+OK       perf/MixinHideTitleFade net/minecraft/client/gui/screens/TitleScreen [port] | 
+NEITHER  perf/MixinHitboxCullPartialTick net/minecraft/client/renderer/debug/EntityHitboxDebugRenderer | ModifyArg polydium$cullAtPartialTick -> [emitGizmos] (no target insn)
+OK       perf/MixinIdleBlockEntityTick net/minecraft/world/level/chunk/LevelChunk$BoundTickingBlockEntity | 
+OK       perf/MixinInitialScreensProfile net/minecraft/client/gui/Gui [port] | 
+OK       perf/MixinInventoryClassPreload net/minecraft/client/Minecraft [port] | 
+OK       perf/MixinItemBoundsCache net/minecraft/client/renderer/item/ItemStackRenderState | 
+OK       perf/MixinItemFramePreparedModel net/minecraft/client/renderer/entity/ItemFrameRenderer | 
+OK       perf/MixinItemFrameRenderOffset net/minecraft/client/renderer/entity/ItemFrameRenderer | 
+NEITHER  perf/MixinItemLayerSharedQuads net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState | shadow field quads Ljava/util/List;; Inject polydium$copySharedQuads -> [prepareQuadList] [no method prepareQuadList]
+OK       perf/MixinItemLayersOnDemand net/minecraft/client/renderer/item/ItemStackRenderState | 
+OK       perf/MixinItemModelUpscale net/minecraft/client/resources/model/cuboid/ItemModelGenerator | 
+OK       perf/MixinItemVertexBuilderReuse net/minecraft/client/renderer/feature/ItemFeatureRenderer | 
+NEITHER  perf/MixinLazyPipelines net/minecraft/client/renderer/ShaderManager [port] | Inject polydium$rememberLazyPipelines -> [apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V] [no method apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V]; WrapOperation polydium$compileLazyPipelines -> [apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V] [no method apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V]
+OK       perf/MixinLeashHolderLookup net/minecraft/client/renderer/entity/EntityRenderer | 
+OK       perf/MixinLevelLoadCloseDelay net/minecraft/client/multiplayer/LevelLoadTracker [port] | 
+OK       perf/MixinLevelProjectionRing net/minecraft/client/renderer/ProjectionMatrixBuffer | 
+OK       perf/MixinLevelProjectionRingOwner net/minecraft/client/renderer/GameRenderer [port] | 
+NEITHER  perf/MixinLinkFsExists net/minecraft/server/packs/VanillaPackResources [port] | WrapOperation polydium$existsWithoutThrow -> [lambda$getResource$0] [no method lambda$getResource$0]
+OK       perf/MixinLinkFsExistsPath net/minecraft/server/packs/linkfs/LinkFSPath | 
+OK       perf/MixinLivingEntityCullingHead net/minecraft/world/entity/LivingEntity [port] | 
+NEITHER  perf/MixinLivingRendererCullingHead net/minecraft/client/renderer/entity/LivingEntityRenderer | WrapOperation polydium$cullingHead -> [getBoundingBoxForCulling(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/AABB;] [no method getBoundingBoxForCulling(Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/phys/AABB;]
+OK       perf/MixinLtrTextFastPath net/minecraft/client/resources/language/FormattedBidiReorder | 
+MOJANG?  perf/MixinMainStartupBackground net/minecraft/client/main/Main | no class
+OK       perf/MixinMapColorTable net/minecraft/client/resources/MapTextureManager$MapInstance | 
+OK       perf/MixinModelPartCallbackPool net/minecraft/client/model/geom/ModelPart [port] | 
+OK       perf/MixinModelPoseReset net/minecraft/client/model/Model | 
+MOJANG   perf/MixinModelWarningsBackground net/minecraft/client/resources/model/ModelManager [port] | WrapOperation polydium$logMissingTexturesInBackground -> [lambda$loadModels$1] [no method lambda$loadModels$1]
+OK       perf/MixinNameTagWidthCache net/minecraft/client/renderer/SubmitNodeCollection | 
+NEITHER  perf/MixinOcclusionDepthCapture net/minecraft/client/renderer/LevelRenderer [port] | Inject polydium$captureOpaqueDepth -> [lambda$addMainPass$0] (no target insn)
+OK       perf/MixinOrderedRecyclePolling net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool [port] | 
+OK       perf/MixinOutlineScissorDraw net/minecraft/client/renderer/StagedVertexBuffer$Draw [port] | 
+OK       perf/MixinOutlineScissorFrame net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame [port] | 
+OK       perf/MixinOutlineScissorGameRenderer net/minecraft/client/renderer/GameRenderer [port] | 
+OK       perf/MixinOutlineScissorGroup net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group [port] | 
+NEITHER  perf/MixinOutlineScissorLevelRenderer net/minecraft/client/renderer/LevelRenderer [port] | WrapOperation polydium$blendInsideOutline -> [doEntityOutline] [no method doEntityOutline]
+NEITHER  perf/MixinOutlineScissorPostChain net/minecraft/client/renderer/PostChain | ModifyArg polydium$dropOutlineDepth -> [addToFrame] (no target insn)
+OK       perf/MixinOutlineScissorPostPass net/minecraft/client/renderer/PostPass | 
+OK       perf/MixinOutlineScissorPreparedType net/minecraft/client/renderer/rendertype/PreparedRenderType [port] | 
+OK       perf/MixinOutlineScissorRenderTarget com/mojang/blaze3d/pipeline/RenderTarget | 
+NEITHER  perf/MixinOutlineScissorRenderType net/minecraft/client/renderer/rendertype/RenderType | ModifyArg polydium$keepOutlineModelView -> [writeDynamicTransforms] (no target insn)
+OK       perf/MixinPaneCapCull net/minecraft/client/resources/model/cuboid/UnbakedCuboidGeometry | 
+OK       perf/MixinParticleAirCollision net/minecraft/client/particle/Particle | 
+OK       perf/MixinParticleCollisionReach net/minecraft/world/level/chunk/PalettedContainer [port] | 
+OK       perf/MixinParticleCollisionReachChunk net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/MixinParticleCollisionReachSection net/minecraft/world/level/chunk/LevelChunkSection [port] | 
+OK       perf/MixinParticleCollisionReachViewRadius net/minecraft/client/multiplayer/ClientChunkCache | 
+OK       perf/MixinParticleDrawMapPool net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer | 
+OK       perf/MixinParticleLightCache net/minecraft/client/particle/Particle | 
+MOJANG   perf/MixinParticleRotationReuse net/minecraft/client/particle/SingleQuadParticle [port] | WrapOperation polydium$reuseRotation -> [extract(Lnet/minecraft/client/renderer/state/level/QuadParticleRenderState;Lnet/minecraft/client/Camera;F)V] (no target insn)
+OK       perf/MixinParticleSoundClientThread net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/MixinParticleTickCycle net/minecraft/client/particle/ParticleGroup [port] | 
+OK       perf/MixinPerfClockFrame net/minecraft/client/renderer/GameRenderer [port] | 
+OK       perf/MixinPlayerPassengerCount net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinPrecipitationCache net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/MixinPrecipitationCacheInvalidation net/minecraft/client/multiplayer/ClientChunkCache | 
+OK       perf/MixinPrecipitationCacheWeather net/minecraft/client/renderer/WeatherEffectRenderer [port] | 
+OK       perf/MixinPreparedFrameRecover net/minecraft/client/renderer/feature/FeatureRenderDispatcher [port] | 
+OK       perf/MixinPreparedLanguage net/minecraft/client/resources/language/LanguageManager | 
+OK       perf/MixinPreparedLanguageReload net/minecraft/server/packs/resources/ResourceManagerReloadListener | 
+OK       perf/MixinPreparedTextCache net/minecraft/client/gui/Font | 
+OK       perf/MixinPreparedTextCacheManager net/minecraft/client/gui/font/FontManager [port] | 
+OK       perf/MixinProjectionUploadSkip net/minecraft/client/renderer/ProjectionMatrixBuffer | 
+MOJANG   perf/MixinQuadParticleLayerCache net/minecraft/client/renderer/state/level/QuadParticleRenderState [port] | WrapOperation polydium$reuseLayerStorage -> [add] (no target insn)
+OK       perf/MixinRainFogTickCache net/minecraft/client/renderer/fog/environment/AtmosphericFogEnvironment | 
+ABSENT  perf/MixinRenderThreadStack org/lwjgl/system/MemoryStack
+OK       perf/MixinRenderThreadStackCapture net/minecraft/client/Minecraft [port] | 
+MOJANG   perf/MixinRenderTypeEquality net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group [port] | WrapOperation polydium$indexOfPrepared -> [getOrAddDraw] (no target insn)
+OK       perf/MixinRenderTypeTextures net/minecraft/client/renderer/rendertype/RenderSetup | 
+OK       perf/MixinRenderTypeTexturesVersion net/minecraft/client/renderer/texture/TextureManager | 
+NEITHER  perf/MixinScissorRenderAreaY com/mojang/renderpearl/api/commands/RenderPass | shadow field renderArea Lcom/mojang/renderpearl/api/commands/RenderPass$RenderArea;; ModifyExpressionValue polydium$offsetByAreaY -> [enableScissor] (no target insn)
+OK       perf/MixinSectionAirCount net/minecraft/world/level/chunk/LevelChunkSection [port] | 
+OK       perf/MixinShaderConfigsIncludesDigest net/minecraft/client/renderer/ShaderManager$Configs [port] | 
+NEITHER  perf/MixinShaderSourcePatch net/minecraft/client/renderer/ShaderManager [port] | ModifyExpressionValue polydium$patchSources -> [loadShader] (no target insn)
+OK       perf/MixinSkipFirstMainClear net/minecraft/client/renderer/GameRenderer [port] | 
+OK       perf/MixinSkyFarPlane net/minecraft/client/renderer/SkyRenderer | 
+ABSENT  perf/MixinSodiumExtraFrameCounter me/flashyreese/mods/sodiumextra/client/FrameCounter
+OK       perf/MixinSortCentroidPool net/minecraft/client/renderer/StagedVertexBuffer [port] | 
+ABSENT  perf/MixinSortCentroidScope net/minecraft/client/renderer/MultiBufferSource$BufferSource
+OK       perf/MixinSortSharedOrder com/mojang/blaze3d/vertex/MeshData$SortState | 
+OK       perf/MixinSoundChannelSpin net/minecraft/client/sounds/SoundEngine [port] | 
+OK       perf/MixinSoundListenerThrottle net/minecraft/client/sounds/SoundEngine [port] | 
+ABSENT  perf/MixinSparkBackgroundProfiler me/lucko/spark/common/sampler/BackgroundSamplerManager
+ABSENT  perf/MixinSpirvCache com/mojang/blaze3d/vulkan/glsl/GlslCompiler
+OK       perf/MixinSpriteContentsUpscale net/minecraft/client/renderer/texture/SpriteContents [port] | 
+OK       perf/MixinSpriteMipRelease net/minecraft/client/renderer/texture/TextureAtlas [port] | 
+OK       perf/MixinSpriteMipUpscale net/minecraft/client/renderer/texture/SpriteLoader | 
+OK       perf/MixinStagedVertexBufferPool net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool [port] | 
+OK       perf/MixinSubmitCollectionReuse net/minecraft/client/renderer/SubmitNodeStorage [port] | 
+OK       perf/MixinSubmitPosePool net/minecraft/client/renderer/SubmitNodeCollection | 
+OK       perf/MixinSubmitPosePoolFrame net/minecraft/client/Minecraft [port] | 
+OK       perf/MixinSyncedDataStore net/minecraft/network/syncher/SynchedEntityData | 
+OK       perf/MixinTaskWakeCoalesce net/minecraft/util/thread/BlockableEventLoop [port] | 
+OK       perf/MixinTextDisplaySplitter net/minecraft/client/renderer/entity/DisplayRenderer$TextDisplayRenderer | 
+OK       perf/MixinTextEffectMerge net/minecraft/client/gui/Font$PreparedTextBuilder | 
+OK       perf/MixinTextWidthCache net/minecraft/client/gui/Font | 
+OK       perf/MixinTextWidthCacheManager net/minecraft/client/gui/font/FontManager [port] | 
+ABSENT  perf/MixinTransformDirectWrite net/minecraft/client/renderer/DynamicUniforms$Transform
+ABSENT  perf/MixinTransformEquality net/minecraft/client/renderer/DynamicUniformStorage
+OK       perf/MixinTransitionRefHolder net/minecraft/world/entity/Entity [port] | 
+OK       perf/MixinTransitionRefShare net/minecraft/client/renderer/entity/state/EntityRenderState | 
+OK       perf/MixinTranslationTemplateCache net/minecraft/network/chat/contents/TranslatableContents | 
+OK       perf/MixinTranslucentFeatureStableSort net/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase | 
+OK       perf/MixinTranslucentSortCentroids com/mojang/blaze3d/vertex/MeshData | 
+OK       perf/MixinUnboundKeyPoll com/mojang/blaze3d/platform/InputConstants | 
+OK       perf/MixinUnfocusedFullscreenThrottle com/mojang/blaze3d/platform/FramerateLimitTracker | 
+OK       perf/MixinUnifontCache net/minecraft/client/gui/font/providers/UnihexProvider$Definition [port] | 
+OK       perf/MixinUtilPlatformCache net/minecraft/util/Util [port] | 
+OK       perf/MixinVillagerTextureCache net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer | 
+OK       perf/MixinWorldBorderInset net/minecraft/client/renderer/WorldBorderRenderer | 
+OK       perf/MixinZipPackIndex net/minecraft/server/packs/FilePackResources [port] | 
+OK       perf/OutlineScissorDispatcherAccessor net/minecraft/client/renderer/feature/FeatureRenderDispatcher [port] | 
+OK       perf/OutlineScissorGroupAccessor net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup [port] | 
+OK       perf/OutlineScissorRendererAccessor net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer [port] | 
+OK       perf/ParticleBufferBuilderAccessor com/mojang/blaze3d/vertex/BufferBuilder [port] | 
+ABSENT  perf/PipelineCacheAccessor com/mojang/blaze3d/opengl/GlDevice
+ABSENT  perf/PipelineCacheAccessor com/mojang/blaze3d/vulkan/VulkanDevice
+OK       perf/PreparedFrameAccessor net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame [port] | 
+OK       perf/QuadParticleStorageAccessor net/minecraft/client/renderer/state/level/QuadParticleRenderState$Storage [port] | 
+OK       perf/RenderSetupBindingAccessor net/minecraft/client/renderer/rendertype/RenderSetup$TextureBinding | 
+NEITHER  perf/RenderSystemPipelineCacheAccessor com/mojang/renderpearl/api/device/GpuDevice | accessor backend
+OK       perf/SpriteContentsAccessor net/minecraft/client/renderer/texture/SpriteContents [port] | 
+OK       perf/SpriteContentsMipAccessor net/minecraft/client/renderer/texture/SpriteContents [port] | 
+OK       perf/StagedVertexBufferAccessor net/minecraft/client/renderer/StagedVertexBuffer [port] | 
+OK       perf/TextureManagerAccessor net/minecraft/client/renderer/texture/TextureManager | 
+OK       perf/WindowExclusiveFullscreenAccessor com/mojang/blaze3d/platform/Window | 
+OK       perf/XoroshiroPositionalFactoryAccessor net/minecraft/world/level/levelgen/XoroshiroRandomSource$XoroshiroPositionalRandomFactory | 
+NEITHER  perf/cirrus/MixinCirrusSkyRenderer net/minecraft/client/renderer/SkyRenderer | WrapWithCondition polydium$keepCirrusDepth -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+ABSENT  perf/cirrus/MixinCirrusVertexBuffer com/jvn/cirrus/client/render/CirrusVertexBuffer
+ABSENT  perf/cullfewerleaves/MixinLeafCullScratchPos dev/microcontrollers/cullfewerleaves/CullFewerLeaves
+ABSENT  perf/dh/MixinDhBlazeMetaRenderer com/seibel/distanthorizons/common/render/blaze/BlazeDhMetaRenderer
+ABSENT  perf/dh/MixinDhGlMetaRenderer com/seibel/distanthorizons/common/render/openGl/GlDhMetaRenderer
+ABSENT  perf/dh/MixinDhGlShader com/seibel/distanthorizons/common/render/openGl/glObject/shader/GlShader
+ABSENT  perf/emf/MixinEmfTypeStringCache traben/entity_model_features/models/animation/state/EMFEntityRenderStateViaReference
+ABSENT  perf/etf/MixinEtfSubmitDataMap traben/entity_texture_features/features/state/ETFSubmitData
+ABSENT  perf/flashback/MixinReplayEntityTickets com/moulberry/flashback/playback/ReplayServer
+ABSENT  perf/flashback/MixinReplayEntityTickets com/moulberry/flashback/playback/ReplayGamePacketHandler
+OK       perf/gammautils/MixinGammaOptionGate net/minecraft/client/OptionInstance | 
+OK       perf/gpuprofile/MixinGpuProfileFrame net/minecraft/client/Minecraft [port] | 
+NEITHER  perf/gpuprofile/MixinGpuProfileFrontendEncoder com/mojang/renderpearl/api/commands/CommandEncoder | shadow field backend Lcom/mojang/blaze3d/systems/CommandEncoderBackend;; Inject polydium$profileClearEnd -> [clearColorTexture, clearColorAndDepthTextures, clearDepthTexture] (no target insn); Inject polydium$profileOpEnd -> [writeToBuffer, copyToBuffer, writeToTexture, copyBufferToTexture, copyTextureToBuffer, copyTextureToTexture] (no target insn)
+NEITHER  perf/gpuprofile/MixinGpuProfileFrontendPass com/mojang/renderpearl/api/commands/RenderPass | Inject polydium$profileDrawEnd -> [drawIndexed, multiDrawIndexed, drawIndexedIndirect, draw, multiDraw, drawIndirect, drawMultipleIndexed] (no target insn)
+ABSENT  perf/gpuprofile/MixinGpuProfileGlEncoder com/mojang/blaze3d/opengl/GlCommandEncoder
+ABSENT  perf/gpuprofile/MixinGpuProfileGlSwap com/mojang/blaze3d/opengl/GlSurface
+ABSENT  perf/gpuprofile/MixinGpuProfileIrisComposite net/irisshaders/iris/pipeline/CompositeRenderer
+ABSENT  perf/gpuprofile/MixinGpuProfileIrisCompute net/irisshaders/iris/gl/program/ComputeProgram
+ABSENT  perf/gpuprofile/MixinGpuProfileVulkanDevice com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/gpuprofile/MixinGpuProfileVulkanSurface com/mojang/blaze3d/vulkan/VulkanGpuSurface
+ABSENT  perf/gpuprofile/VulkanCommandEncoderInvoker com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/gpuprofile/VulkanQueryPoolAccessor com/mojang/blaze3d/vulkan/VulkanQueryPool
+ABSENT  perf/immediatelyfast/MixinBatchableBufferSetPool net/raphimc/immediatelyfast/feature/core/BatchableBufferSource
+NEITHER  perf/iris/MixinClientLevelData net/minecraft/client/multiplayer/ClientLevel$ClientLevelData [port] | WrapOperation polydium$extractedFogType -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+NEITHER  perf/iris/MixinFogRenderer net/minecraft/client/renderer/fog/FogRenderer [port] | Inject polydium$skipWithoutPack -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+ABSENT  perf/iris/MixinGlCommandEncoder com/mojang/blaze3d/opengl/GlCommandEncoder
+ABSENT  perf/iris/MixinHandRenderer net/irisshaders/iris/pathways/HandRenderer
+ABSENT  perf/iris/MixinIrisReloadWithoutPack net/irisshaders/iris/Iris
+ABSENT  perf/iris/MixinIrisTimeUniforms net/irisshaders/iris/uniforms/IrisTimeUniforms
+NEITHER  perf/iris/MixinLevelRenderer net/minecraft/client/renderer/LevelRenderer [port] | WrapWithCondition polydium$deferUpdateTime -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$updateTimeWithPack -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$skipEmptySetupPass -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$pushIrisFinal -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$popIrisFinal -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$skipTranslucentSetup -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$pushPreTranslucent -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$popPreTranslucent -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$extractedFogType -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$skipMainCamera -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$skipCameraPosition -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapOperation polydium$skipCameraEntity -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+NEITHER  perf/iris/MixinSkyRenderer net/minecraft/client/renderer/SkyRenderer | WrapOperation polydium$noZeroTiltQuaternion -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; WrapWithCondition polydium$skipZeroTilt -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]; Inject polydium$sunriseCancel -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+NEITHER  perf/iris/MixinSpriteContents net/minecraft/client/renderer/texture/SpriteContents [port] | Inject polydium$markPbrHolder -> [getOrCreatePBRHolder] [no method getOrCreatePBRHolder]; Inject polydium$markPbrSpritesActive -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+ABSENT  perf/iris/MixinVanillaRenderingPipeline net/irisshaders/iris/pipeline/VanillaRenderingPipeline
+ABSENT  perf/lambdabettergrass/MixinLayerAlternateScanSkip dev/lambdaurora/lambdabettergrass/metadata/layer/LBGCompiledLayerMetadata
+ABSENT  perf/lambdabettergrass/MixinLayerMatchLoop dev/lambdaurora/lambdabettergrass/metadata/layer/LBGLayerTypeData
+ABSENT  perf/lambdynlights/MixinDynamicLightOptimisticRead dev/lambdaurora/lambdynlights/LambDynLights
+ABSENT  perf/lambdynlights/MixinLightEntryPosition dev/lambdaurora/lambdynlights/engine/lookup/SpatialLookupEntityEntry
+ABSENT  perf/lambdynlights/MixinLightSourceSetRemove dev/lambdaurora/lambdynlights/LambDynLights
+ABSENT  perf/lambdynlights/MixinParticleLightBatch dev/lambdaurora/lambdynlights/engine/source/ParticleLightSourceBehavior
+OK       perf/lambdynlights/MixinParticleLightDrain net/minecraft/client/particle/ParticleEngine [port] | 
+OK       perf/lambdynlights/ParticleLevelAccessor net/minecraft/client/particle/Particle | 
+ABSENT  perf/lambdynlights/ParticleLightSourceInvoker dev/lambdaurora/lambdynlights/engine/source/ParticleLightSourceBehavior
+ABSENT  perf/nuit/MixinNuitRenderBackend me/flashyreese/mods/nuit/render/NuitRenderBackend
+ABSENT  perf/nuit/MixinNuitSkyDisc me/flashyreese/mods/nuit/SkyboxManager$1
+ABSENT  perf/opengl/GlBooleanStateAccessor com/mojang/blaze3d/opengl/GlStateManager$BooleanState
+ABSENT  perf/opengl/MixinGlBlendEnableIndexed com/mojang/blaze3d/opengl/GlStateManager
+ABSENT  perf/opengl/MixinGlBufferMapFlags com/mojang/blaze3d/opengl/GlBuffer$Direct
+ABSENT  perf/opengl/MixinGlBufferNoUnmapFlush com/mojang/blaze3d/opengl/DirectStateAccess$Core
+ABSENT  perf/opengl/MixinGlBufferNoUnmapFlush com/mojang/blaze3d/opengl/DirectStateAccess$Emulated
+ABSENT  perf/opengl/MixinGlBufferStorageCoherent com/mojang/blaze3d/opengl/GlConst
+ABSENT  perf/opengl/MixinGlCreateBufferErrorSync com/mojang/blaze3d/opengl/GlDevice
+ABSENT  perf/opengl/MixinGlDrawSetupDedup com/mojang/blaze3d/opengl/GlCommandEncoder
+ABSENT  perf/opengl/MixinGlFallbackCloseFree com/mojang/blaze3d/opengl/GlTransientMemory$Fallback
+ABSENT  perf/opengl/MixinGlRenderPassDirty com/mojang/blaze3d/opengl/GlRenderPass
+ABSENT  perf/opengl/MixinGlTexBufferCache com/mojang/blaze3d/opengl/GlCommandEncoder
+ABSENT  perf/opengl/MixinVertexArrayLookup com/mojang/blaze3d/opengl/VertexArrayCache$Separate
+ABSENT  perf/opengl/MixinVertexArrayLookup com/mojang/blaze3d/opengl/VertexArrayCache$Emulated
+ABSENT  perf/overflow/MixinAbstractRenderer org/polyfrost/overflowanimations/renderer/impl/AbstractRenderer
+ABSENT  perf/overflow/MixinLegacySkyRenderer org/polyfrost/overflowanimations/handler/rendering/LegacySkyRenderer
+OK       perf/particle_core/MixinParticleCoreAsyncThreshold net/minecraft/client/particle/ParticleEngine [port] | 
+NEITHER  perf/particle_core/MixinParticleCoreFinalizeCycle net/minecraft/client/particle/ParticleEngine [port] | WrapOperation polydium$cycleFinalizeQueue -> [finalizeParticles] [no method finalizeParticles]; WrapOperation polydium$cycleFinalizeCollection -> [finalizeParticles] [no method finalizeParticles]
+NEITHER  perf/particle_core/MixinParticleCoreFinalizeDead net/minecraft/client/particle/ParticleEngine [port] | WrapOperation polydium$deadOnlyFinalize -> [finalizeParticles] [no method finalizeParticles]
+NEITHER  perf/particle_core/MixinParticleCoreLightCacheRead net/minecraft/client/particle/Particle | Redirect polydium$readFirst -> [particle_core_tickLightUpdate] [no method particle_core_tickLightUpdate]
+OK       perf/particle_core/MixinParticleExtractDefer net/minecraft/client/renderer/extract/LevelExtractor [port] | 
+OK       perf/particle_core/MixinParticleExtractDeferSubmit net/minecraft/client/renderer/state/level/ParticlesRenderState | 
+OK       perf/particle_core/MixinParticleGroupVanillaOnly net/minecraft/client/particle/ParticleGroup [port] | 
+OK       perf/particle_core/MixinParticleTickOverlap net/minecraft/client/particle/ParticleEngine [port] | 
+OK       perf/particle_core/MixinParticleTickOverlapFrame net/minecraft/client/Minecraft [port] | 
+ABSENT  perf/polytone/MixinPolytoneTypelessMenu net/mehvahdjukaar/polytone/content/slotify/GuiModifierManager
+ABSENT  perf/punchy/MixinPunchyAnimationMergeCache punchy/client/render/ToolTuning
+ABSENT  perf/punchy/MixinPunchyArmorArmCloneCache punchy/client/render/PunchyArmRenderer
+ABSENT  perf/punchy/MixinPunchyBlacklistCache punchy/config/PunchyConfig
+ABSENT  perf/punchy/MixinPunchyIrisHandRendererCache net/minecraft/client/renderer/ItemInHandRenderer
+ABSENT  perf/punchy/MixinPunchyIrisShaderPackCache punchy/compat/IrisShaderPackCompat
+ABSENT  perf/punchy/MixinPunchyMixOptionCache punchy/config/PunchyTuningConfig
+ABSENT  perf/punchy/MixinPunchySlimeCheckCache punchy/client/state/MovementStateMachine
+OK       perf/scalablelux/ChunkSkyLightSourcesAccessor net/minecraft/world/level/chunk/ChunkAccess [port] | 
+OK       perf/scalablelux/MixinChunkLoadDirtyOnce net/minecraft/client/multiplayer/ClientPacketListener [port] | 
+ABSENT  perf/scalablelux/MixinClientLightBudget ca/spottedleaf/starlight/common/light/StarLightInterface
+OK       perf/scalablelux/MixinClientLightBudgetFlush net/minecraft/client/multiplayer/ClientLevel [port] | 
+OK       perf/scalablelux/MixinClientLightBudgetTick net/minecraft/client/Minecraft [port] | 
+ABSENT  perf/scalablelux/MixinLightNibbleView ca/spottedleaf/starlight/common/light/SWMRNibbleArray
+OK       perf/scalablelux/MixinSkyLightSourcesFallback net/minecraft/world/level/chunk/ChunkAccess [port] | 
+OK       perf/scalablelux/MixinSkyLightSourcesUpdate net/minecraft/world/level/chunk/LevelChunk | 
+OK       perf/scalablelux/MixinSkyLightSourcesUpdate net/minecraft/world/level/chunk/ProtoChunk | 
+NEITHER  perf/shieldstatus/MixinShieldStatusIdentityCheck net/minecraft/client/gui/render/GuiRenderer [port] | WrapOperation polydium$cachedShieldCheck -> [@MixinSquared:Handler] [no method @MixinSquared:Handler]
+ABSENT  perf/skinlayers/MixinSkinTextureNoPackProbe dev/tr7zw/skinlayers/SkinUtil
+ABSENT  perf/skyboxify/MixinEventManager btw/lowercase/skyboxify/events/EventManager
+ABSENT  perf/skyboxify/MixinSkyFeatureRenderer btw/lowercase/skyboxify/skybox/renderer/SkyFeatureRenderer
+ABSENT  perf/skyboxify/MixinSkyboxManager btw/lowercase/skyboxify/skybox/SkyboxManager
+ABSENT  perf/sodium/BitArrayAccessor net/caffeinemc/mods/sodium/client/util/collections/BitArray
+OK       perf/sodium/MixinAnimatedSpriteMarksAnimationState net/minecraft/client/renderer/texture/SpriteContents$AnimationState [port] | 
+ABSENT  perf/sodium/MixinAnimatedSpriteMarksManager net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager
+ABSENT  perf/sodium/MixinAnimatedSpriteMarksRegion net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion
+ABSENT  perf/sodium/MixinBlockRendererLambdaCache net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer
+ABSENT  perf/sodium/MixinClonedLightView net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection
+ABSENT  perf/sodium/MixinCuboidNormals net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer
+ABSENT  perf/sodium/MixinCullTaskTreePool net/caffeinemc/mods/sodium/client/render/chunk/async/CullTask
+ABSENT  perf/sodium/MixinCullTreeArray net/caffeinemc/mods/sodium/client/render/chunk/tree/Tree
+ABSENT  perf/sodium/MixinCullTreeRelease net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager
+ABSENT  perf/sodium/MixinDirectVertexCuboid net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer
+OK       perf/sodium/MixinDirectVertexGlyph net/minecraft/client/gui/font/glyphs/BakedSheetGlyph | 
+ABSENT  perf/sodium/MixinDirectVertexItemQuad net/caffeinemc/mods/sodium/client/render/immediate/model/BakedModelEncoder
+ABSENT  perf/sodium/MixinFluidDefaultDirect net/caffeinemc/mods/sodium/fabric/render/FluidRendererImpl
+ABSENT  perf/sodium/MixinFullTQuadPackedVertices net/caffeinemc/mods/sodium/client/render/chunk/translucent_sorting/quad/FullTQuad
+ABSENT  perf/sodium/MixinGlIndirectTerrainBatch net/caffeinemc/mods/sodium/client/gpu/device/batch/GLDrawBatch
+ABSENT  perf/sodium/MixinGlIndirectTerrainPrepare net/caffeinemc/mods/sodium/client/render/chunk/DefaultChunkRenderer
+ABSENT  perf/sodium/MixinGlRenderPassIrisTessellation com/mojang/blaze3d/opengl/GlRenderPass
+ABSENT  perf/sodium/MixinIndirectRingRotate net/caffeinemc/mods/sodium/client/gpu/device/context/VKIndirectContext
+ABSENT  perf/sodium/MixinIndirectTerrainDraws net/caffeinemc/mods/sodium/client/gpu/device/backend/DrawBackend
+ABSENT  perf/sodium/MixinMatrixHelperSharedTrig net/caffeinemc/mods/sodium/api/math/MatrixHelper
+MOJANG   perf/sodium/MixinModelCubeWrites net/minecraft/client/model/geom/ModelPart [port] | ModifyExpressionValue polydium$writeCuboids -> [compile] (no target insn); ModifyExpressionValue polydium$renderChildrenFromArray -> [render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V] (no target insn)
+OK       perf/sodium/MixinModelPartIdentity net/minecraft/client/model/geom/ModelPart [port] | 
+ABSENT  perf/sodium/MixinModernFixModelCacheReset net/caffeinemc/mods/sodium/client/render/SodiumWorldRenderer
+ABSENT  perf/sodium/MixinOcclusionBoundsBuffers net/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildBuffers
+ABSENT  perf/sodium/MixinOcclusionBoundsConsumer net/caffeinemc/mods/sodium/client/render/chunk/compile/buffers/ChunkVertexConsumer
+ABSENT  perf/sodium/MixinOcclusionBoundsInfo net/caffeinemc/mods/sodium/client/render/chunk/data/BuiltSectionInfo
+ABSENT  perf/sodium/MixinOcclusionBoundsSection net/caffeinemc/mods/sodium/client/render/chunk/RenderSection
+ABSENT  perf/sodium/MixinOcclusionBoundsSprite net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer
+ABSENT  perf/sodium/MixinOcclusionBoundsSpriteFluid net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer
+ABSENT  perf/sodium/MixinOcclusionBoundsVertex net/caffeinemc/mods/sodium/client/render/chunk/vertex/builder/ChunkMeshBufferBuilder
+ABSENT  perf/sodium/MixinOcclusionListAccessor net/caffeinemc/mods/sodium/client/render/chunk/lists/ChunkRenderList
+ABSENT  perf/sodium/MixinOcclusionRegion net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion
+OK       perf/sodium/MixinOcclusionReset net/minecraft/client/Minecraft [port] | 
+ABSENT  perf/sodium/MixinOcclusionSectionFilter net/caffeinemc/mods/sodium/client/render/chunk/DefaultChunkRenderer
+OK       perf/sodium/MixinParticleSectionCull net/minecraft/client/particle/QuadParticleGroup [port] | 
+OK       perf/sodium/MixinParticleSectionTick net/minecraft/client/particle/SingleQuadParticle [port] | 
+NEITHER  perf/sodium/MixinQuadParticleBatchWrite net/minecraft/client/renderer/state/level/QuadParticleRenderState [port] | WrapOperation polydium$reuseRotatedCorner -> [sodium$emitVertices] [no method sodium$emitVertices]
+ABSENT  perf/sodium/MixinRegionList net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegionManager
+ABSENT  perf/sodium/MixinRegionPassArrays net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion
+ABSENT  perf/sodium/MixinSectionCacheSize net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSectionCache
+ABSENT  perf/sodium/MixinSectionCacheSizeBlockEntities net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection
+ABSENT  perf/sodium/MixinSectionCopyCacheCleanup net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSectionCache
+ABSENT  perf/sodium/MixinSharedStateUnpack net/caffeinemc/mods/sodium/client/world/LevelSlice
+ABSENT  perf/sodium/MixinSharedStateUnpackSection net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection
+ABSENT  perf/sodium/MixinSkinLayersBatchWrite dev/tr7zw/skinlayers/render/CustomizableModelPart
+ABSENT  perf/sodium/MixinSodiumBoxPredicate net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager
+ABSENT  perf/sodium/MixinSodiumEnclosedFluid net/caffeinemc/mods/sodium/client/render/chunk/compile/tasks/ChunkBuilderMeshingTask
+ABSENT  perf/sodium/MixinSodiumIntelGlStaging net/caffeinemc/mods/sodium/client/gpu/arena/staging/MojangStagingBuffer
+ABSENT  perf/sodium/MixinSodiumNearestPlaneOrder net/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildBuffers
+ABSENT  perf/sodium/MixinSodiumPerFrameChecksEstimator net/caffeinemc/mods/sodium/client/render/chunk/compile/estimation/Estimator
+ABSENT  perf/sodium/MixinSodiumVisibleChunkCount net/caffeinemc/mods/sodium/client/render/SodiumWorldRenderer
+ABSENT  perf/sodium/MixinSortReuse net/caffeinemc/mods/sodium/client/util/sorting/VertexSorters$AbstractSorter
+ABSENT  perf/sodium/MixinSpriteSetManager net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager
+ABSENT  perf/sodium/MixinSpriteSetRegion net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion
+ABSENT  perf/sodium/MixinTerrainRgssSkip net/caffeinemc/mods/sodium/client/gl/shader/ShaderLoader
+ABSENT  perf/sodium/MixinTransitionVertexWrite dev/tr7zw/transition/mc/VertexConsumerUtil
+ABSENT  perf/sodium/MixinTranslucentSortSmall net/caffeinemc/mods/sodium/client/util/sorting/RadixSort
+OK       perf/sodium/MixinUnusedRegionCache net/minecraft/client/renderer/extract/LevelExtractor [port] | 
+OK       perf/sodium/MixinVanillaGraphSkip net/minecraft/client/renderer/LevelRenderer [port] | 
+ABSENT  perf/sodium/MixinVisGraphScratch net/caffeinemc/mods/sodium/client/render/chunk/occlusion/DirectionalVisGraph
+ABSENT  perf/sodium/RegularTQuadAccessor net/caffeinemc/mods/sodium/client/render/chunk/translucent_sorting/quad/RegularTQuad
+ABSENT  perf/sodiumextra/MixinExpandedCylindricalGate net/caffeinemc/mods/sodium/client/render/chunk/occlusion/OcclusionCuller
+ABSENT  perf/tiertagger/MixinTierTaggerModeCache net/uku3lig/tiertagger/TierCache
+ABSENT  perf/tiertagger/MixinTierTaggerModeCache com/kevin/tiertagger/TierCache
+ABSENT  perf/voxy/MixinVoxyShaderLoader me/cortex/voxy/client/core/gl/shader/ShaderLoader
+OK       perf/vulkan/MixinAutoVulkan net/minecraft/client/Minecraft [port] | 
+ABSENT  perf/vulkan/MixinDynamicGpuDataPersistentWrite net/minecraft/client/renderer/DynamicUniformStorage
+ABSENT  perf/vulkan/MixinFrontendRenderPassUniforms com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinFrontendRenderPassUniforms com/mojang/blaze3d/opengl/GlRenderPass
+ABSENT  perf/vulkan/MixinGlfwContextlessWindowInput org/lwjgl/glfw/GLFW
+NEITHER  perf/vulkan/MixinGpuSurfaceDiscard com/mojang/renderpearl/api/device/GpuSurface | shadow field backend Lcom/mojang/blaze3d/systems/GpuSurfaceBackend;; shadow field hasImageAcquired Z; shadow field hasBlittedTexture Z
+OK       perf/vulkan/MixinGraphicsApiTooltip net/minecraft/client/Options [port] | 
+OK       perf/vulkan/MixinIrisUppercasePaths net/minecraft/resources/Identifier | 
+OK       perf/vulkan/MixinKeepVulkanOptions net/minecraft/client/Options [port] | 
+OK       perf/vulkan/MixinLevelRendererVertexCopy net/minecraft/client/renderer/LevelRenderer [port] | 
+OK       perf/vulkan/MixinMappableRingBufferPersistentMap net/minecraft/client/renderer/MappableRingBuffer | 
+NEITHER  perf/vulkan/MixinMinecraftPresentThread net/minecraft/client/Minecraft [port] | ModifyExpressionValue polydium$deferAcquire -> [renderFrame] (no target insn); WrapOperation polydium$skipDeferredSuboptimal -> [renderFrame] (no target insn); WrapOperation polydium$dropEarlyBeforeConfigure -> [renderFrame] (no target insn); WrapOperation polydium$useEarlyAcquire -> [renderFrame] (no target insn); ModifyExpressionValue polydium$consumeEarlyWhenMinimized -> [renderFrame] (no target insn); ModifyExpressionValue polydium$skipDeferredAcquire -> [renderFrame] (no target insn); WrapOperation polydium$acquireBeforeBlit -> [renderFrame] (no target insn); WrapOperation polydium$presentOnPresentThread -> [renderFrame] (no target insn); WrapOperation polydium$keepPresentCallSite -> [renderFrame] (no target insn)
+OK       perf/vulkan/MixinStagedDrawAccessor net/minecraft/client/renderer/StagedVertexBuffer$Draw [port] | 
+OK       perf/vulkan/MixinStagedPoolMappable net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool [port] | 
+OK       perf/vulkan/MixinStagedRecyclePoll net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool$PendingRecycle [port] | 
+OK       perf/vulkan/MixinStagedVertexDirectCopy net/minecraft/client/renderer/StagedVertexBuffer [port] | 
+ABSENT  perf/vulkan/MixinTransientBlockRecycle com/mojang/blaze3d/util/TransientBlockAllocator
+ABSENT  perf/vulkan/MixinTransientHeapPlacement com/mojang/blaze3d/vulkan/VulkanTransientMemory
+ABSENT  perf/vulkan/MixinVmaAllocatorPolicy com/mojang/blaze3d/vulkan/VulkanBackend
+ABSENT  perf/vulkan/MixinVmaBufferPolicy com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct
+ABSENT  perf/vulkan/MixinVmaImagePolicy com/mojang/blaze3d/vulkan/VulkanGpuTexture
+ABSENT  perf/vulkan/MixinVulkanBackgroundDestroy com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanBackgroundDestroyDrain com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/vulkan/MixinVulkanBindGroupLayoutSlots com/mojang/blaze3d/vulkan/VulkanBindGroupLayout
+ABSENT  perf/vulkan/MixinVulkanBindSkip com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanBlitLayout com/mojang/blaze3d/vulkan/VulkanGpuSurface
+ABSENT  perf/vulkan/MixinVulkanBufferMapping com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct
+ABSENT  perf/vulkan/MixinVulkanBufferMappingUnmap com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct$1
+ABSENT  perf/vulkan/MixinVulkanCheckpointsOff com/mojang/blaze3d/vulkan/VulkanBackend
+ABSENT  perf/vulkan/MixinVulkanClosedTextureSkip com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanCommandEncoderPresentThread com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanDeferPipelineDestroy com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/vulkan/MixinVulkanDeferral com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanDepthBiasEnable com/mojang/blaze3d/vulkan/VulkanRenderPipeline
+ABSENT  perf/vulkan/MixinVulkanDescriptorPushSkip com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanDescriptorWrite com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanDynamicState com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanDynamicStateReset com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanFencePollAccessor com/mojang/blaze3d/vulkan/VulkanCommandEncoder$1
+ABSENT  perf/vulkan/MixinVulkanFencePollAccessor com/mojang/blaze3d/opengl/GlFence
+ABSENT  perf/vulkan/MixinVulkanGpuSurfacePresentThread com/mojang/blaze3d/vulkan/VulkanGpuSurface
+ABSENT  perf/vulkan/MixinVulkanLazyTransient com/mojang/blaze3d/vulkan/VulkanTransientMemory
+ABSENT  perf/vulkan/MixinVulkanLazyTransientEncoderAccessor com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanLazyTransientStageAccessor com/mojang/blaze3d/vulkan/VulkanQueue$Submission$SubmitStage
+ABSENT  perf/vulkan/MixinVulkanLazyTransientSubmission com/mojang/blaze3d/vulkan/VulkanQueue$Submission
+ABSENT  perf/vulkan/MixinVulkanLegacyBindGroupLayout com/mojang/blaze3d/vulkan/VulkanBindGroupLayout
+ABSENT  perf/vulkan/MixinVulkanLegacyDescriptors com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanLegacyDevice com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/vulkan/MixinVulkanLegacyEncoder com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanLegacyFeatures com/mojang/blaze3d/vulkan/VulkanBackend
+ABSENT  perf/vulkan/MixinVulkanLegacyPipeline com/mojang/blaze3d/vulkan/VulkanRenderPipeline
+ABSENT  perf/vulkan/MixinVulkanLegacyRenderPass com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanLegacySubmission com/mojang/blaze3d/vulkan/VulkanQueue$Submission
+ABSENT  perf/vulkan/MixinVulkanLegacySurface com/mojang/blaze3d/vulkan/VulkanGpuSurface
+ABSENT  perf/vulkan/MixinVulkanPipelineCache com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/vulkan/MixinVulkanPipelineCacheUse com/mojang/blaze3d/vulkan/VulkanRenderPipeline
+ABSENT  perf/vulkan/MixinVulkanQueuePresentDrain com/mojang/blaze3d/vulkan/VulkanQueue
+ABSENT  perf/vulkan/MixinVulkanRawGl com/mojang/blaze3d/vulkan/VulkanDevice
+ABSENT  perf/vulkan/MixinVulkanRenderPassTexelView com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanSampledAttachment com/mojang/blaze3d/vulkan/VulkanRenderPass
+ABSENT  perf/vulkan/MixinVulkanSemaphoreCounterRead com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/MixinVulkanSubmissionPresentDrain com/mojang/blaze3d/vulkan/VulkanQueue$Submission
+ABSENT  perf/vulkan/MixinVulkanTexelViewCache com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct
+ABSENT  perf/vulkan/MixinVulkanTextureViewsAccessor com/mojang/blaze3d/vulkan/VulkanGpuTexture
+ABSENT  perf/vulkan/MixinVulkanVertexCopyFinish com/mojang/blaze3d/vulkan/VulkanCommandEncoder
+ABSENT  perf/vulkan/VulkanTextureBindingAccessor com/mojang/blaze3d/vulkan/VulkanRenderPass$TextureViewAndSampler
+ABSENT  perf/wwaypoints/MixinClientDimensionUtils com/wwaypoints/client/util/ClientDimensionUtils
+ABSENT  perf/wwaypoints/MixinEssentialSharingContextResolver com/wwaypoints/client/sharing/EssentialSharingContextResolver
+ABSENT  perf/wwaypoints/MixinHideWaypointCycle com/wwaypoints/client/HideWaypointCycle
+ABSENT  perf/wwaypoints/MixinSharingContextResolver com/wwaypoints/client/sharing/SharingContextResolver
+ABSENT  perf/xaero/MixinMapProcessor xaero/map/MapProcessor
+ABSENT  perf/xaero/MixinMinimapPipRenderer xaero/hud/minimap/render/MinimapPipRenderer
+ABSENT  perf/xaero/MixinRadarIconManager xaero/hud/minimap/radar/icon/RadarIconManager

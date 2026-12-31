@@ -1,0 +1,4 @@
+STARTUP A1-cold-b36s first-screens(s)={"GenericMessageScreen": 65.2, "Screen": 115.6} peak_tree_MB=6762 peak_renderer_MB=6221
+STARTUP A2-warm-b36s first-screens(s)={"GenericMessageScreen": 67.7, "Screen": 121.2} peak_tree_MB=6831 peak_renderer_MB=6205
+STARTUP B1-wgp1-same-tab first-screens(s)={"GenericMessageScreen": 63.6, "Screen": 117.4} peak_tree_MB=7271 peak_renderer_MB=6623
+STARTUP B2-wgp1-warm first-screens(s)={"GenericMessageScreen": 48.9, "Screen": 94.0} peak_tree_MB=7873 peak_renderer_MB=7284

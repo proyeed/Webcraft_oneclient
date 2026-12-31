@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A2-collections-unmodifiable-sequenced",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;\"(e){return y(Er,e)},",
+  "replacement": "\"unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;\"(e){return y(Er,e)},\"unmodifiableSequencedSet(Ljava/util/SequencedSet;)Ljava/util/SequencedSet;\"(e){return e},\"unmodifiableSequencedCollection(Ljava/util/SequencedCollection;)Ljava/util/SequencedCollection;\"(e){return e},\"unmodifiableSequencedMap(Ljava/util/SequencedMap;)Ljava/util/SequencedMap;\"(e){return e},",
+  "count": 1
+ }
+]

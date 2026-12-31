@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "package": "main.walksy.lib.core.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "events.MultiPlayerGameModeMixin",
+  "mods.MultiPlayerGameModeMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

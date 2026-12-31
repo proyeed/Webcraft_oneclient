@@ -1,0 +1,4 @@
+hstr onLockCursorAfter Lcom/mojang/blaze3d/platform/InputConstants;grabOrReleaseMouse(Lcom/mojang/blaze3d/platform/Window;IDD)V Lcom/mojang/blaze3d/platform/InputConstants;grabMouse(Lcom/mojang/blaze3d/platform/Window;DD)V
+hstr onLockCursorAfter ,\s?,\s?,\s?) ,\s?,\s?)
+hstr onUnlockCursor Lcom/mojang/blaze3d/platform/InputConstants;grabOrReleaseMouse(Lcom/mojang/blaze3d/platform/Window;IDD)V Lcom/mojang/blaze3d/platform/InputConstants;releaseMouse(Lcom/mojang/blaze3d/platform/Window;DD)V
+hstr onUnlockCursor ,\s?,\s?,\s?) ,\s?,\s?)

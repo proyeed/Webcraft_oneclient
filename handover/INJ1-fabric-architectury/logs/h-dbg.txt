@@ -1,0 +1,143 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+/***************************************************************************************************************************************************************************/
+/*                                                             SpongePowered MIXIN (Verbose debugging enabled)                                                             */
+/***************************************************************************************************************************************************************************/
+/*                                         Code source : file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar */
+/*                                    Internal Version : 0.8.7                                                                                                             */
+/*                                        Java Version : 25.0 (supports compatibility 6-25)                                                                                */
+/*                         Default Compatibility Level : JAVA_8                                                                                                            */
+/*                   Max Effective Compatibility Level : JAVA_13                                                                                                           */
+/*                                Detected ASM Version : ASM 9.8 (ASM10_EXPERIMENTAL)                                                                                      */
+/*                          Detected ASM Supports Java : Up to Java 27 (class file version 71.0)                                                                           */
+/***************************************************************************************************************************************************************************/
+/*                                        Service Name : Knot/Fabric                                                                                                       */
+/*                                 Mixin Service Class : net.minecraft.client.web.mixin.WebMixinService                                                                    */
+/*                       Global Property Service Class : net.minecraft.client.web.mixin.WebMixinService$Properties                                                         */
+/*                                 Logger Adapter Type : Fabric Mixin Logger                                                                                               */
+/***************************************************************************************************************************************************************************/
+/*                                         mixin.debug : <false>                                                                                                           */
+/*                                  mixin.debug.export : - <false>                                                                                                         */
+/*                           mixin.debug.export.filter : - - <null>                                                                                                        */
+/*                        mixin.debug.export.decompile : - - <false>                                                                                                       */
+/*                  mixin.debug.export.decompile.async : - - - <false>                                                                                                     */
+/* mixin.debug.export.decompile.mergeGenericSignatures : - - - <false>                                                                                                     */
+/*                                  mixin.debug.verify : - <false>                                                                                                         */
+/*                                 mixin.debug.verbose : - <true>                                                                                                          */
+/*                         mixin.debug.countInjections : - <false>                                                                                                         */
+/*                                  mixin.debug.strict : - <false>                                                                                                         */
+/*                           mixin.debug.strict.unique : - - <false>                                                                                                       */
+/*                          mixin.debug.strict.targets : - - <false>                                                                                                       */
+/*                                mixin.debug.profiler : - <false>                                                                                                         */
+/*                           mixin.dumpTargetOnFailure : <false>                                                                                                           */
+/*                                        mixin.checks : <false>                                                                                                           */
+/*                             mixin.checks.interfaces : - <false>                                                                                                         */
+/*                      mixin.checks.interfaces.strict : - - <false>                                                                                                       */
+/*                             mixin.ignoreConstraints : <false>                                                                                                           */
+/*                                       mixin.hotSwap : <false>                                                                                                           */
+/*                                       mixin.env.obf : - <false>                                                                                                         */
+/*                             mixin.env.disableRefMap : - <false>                                                                                                         */
+/*                               mixin.env.remapRefMap : - <false>                                                                                                         */
+/*                       mixin.env.refMapRemappingFile : - <>                                                                                                              */
+/*                        mixin.env.refMapRemappingEnv : - <searge>                                                                                                        */
+/*                      mixin.env.allowPermissiveMatch : - <false>                                                                                                         */
+/*                            mixin.env.ignoreRequired : - <false>                                                                                                         */
+/*                               mixin.env.compatLevel : - <false>                                                                                                         */
+/*                          mixin.env.shiftByViolation : - <warn>                                                                                                          */
+/*                      mixin.initialiserInjectionMode : <default>                                                                                                         */
+/*               mixin.tunable.classReaderExpandFrames : - <false>                                                                                                         */
+/***************************************************************************************************************************************************************************/
+/*                                    UNSAFE_INJECTION : available=<true> enabled=<true>                                                                                   */
+/*                       INJECTORS_IN_INTERFACE_MIXINS : available=<true> enabled=<true>                                                                                   */
+/***************************************************************************************************************************************************************************/
+/*                                       Detected Side : CLIENT                                                                                                            */
+/***************************************************************************************************************************************************************************/
+[log 4] Initialising Mixin Platform Manager
+[log 4] Adding mixin platform agents for container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 2] Compatibility level JAVA_25 specified by fabric-mod-protocol-api-v1.client.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level set to JAVA_25
+[log 4] Mixin config fabric-mod-protocol-api-v1.client.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Preparing mixins for MixinEnvironment[DEFAULT]
+[log 3] Selecting config fabric-mod-protocol-api-v1.client.mixins.json
+[log 3] Preparing fabric-mod-protocol-api-v1.client.mixins.json (6)
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/screens/DisconnectedScreen to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ServerData to metadata cache
+[log 5] Added class metadata for net/minecraft/client/multiplayer/ServerStatusPinger$1 to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/screens/Screen to metadata cache
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[log 4] Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[log 4] Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[log 3] Mixing ServerSelectionListOnlineServerEntryMixin from fabric-mod-protocol-api-v1.client.mixins.json into net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry
+[log 5] Added class metadata for net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$Entry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/components/ObjectSelectionList$Entry to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/components/AbstractSelectionList$Entry to metadata cache
+[log 0] /********************************************************************************************************************************************************************/
+[log 0] /*                                                                          Invalid Mixin                                                                           */
+[log 0] /*------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[log 0] /*     Action : APPLY                                                                                                                                               */
+[log 0] /*      Mixin : net.fabricmc.fabric.mixin.modprotocol.client.ServerSelectionListOnlineServerEntryMixin                                                              */
+[log 0] /*     Config : fabric-mod-protocol-api-v1.client.mixins.json                                                                                                       */
+[log 0] /*      ModId : fabric-mod-protocol-api-v1                                                                                                                          */
+[log 0] /*      Phase : DEFAULT                                                                                                                                             */
+[log 0] /*------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[log 0] /*     org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException                                                                                   */
+[log 0] /*------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[log 0] /*     Critical injection failure: @ModifyArg annotation on markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in       */
+[log 0] /*     net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase ->                    */
+[log 0] /*     fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections ->         */
+[log 0] /*     modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multipla */
+[log 0] /*     er/ServerData$State; -> Parse ->  -> Validate Targets]                                                                                                       */
+[log 0] /*------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[log 0] /*     org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @ModifyArg annotation on                             */
+[log 0] /*     markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in                                                            */
+[log 0] /*     net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase ->                    */
+[log 0] /*     fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections ->         */
+[log 0] /*     modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multipla */
+[log 0] /*     er/ServerData$State; -> Parse ->  -> Validate Targets]                                                                                                       */
+[log 0] /*         org.spongepowered.asm.mixin.injection.selectors.TargetSelectors.validate(TargetSelectors.java:423)                                                       */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.readAnnotation(InjectionInfo.java:364)                                                        */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:340)                                                                */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:331)                                                                */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo.<init>(ModifyArgInjectionInfo.java:47)                                               */
+[log 0] /*         java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)                                      */
+[log 0] /*         java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)                                                                      */
+[log 0] /*         java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)                                                                                */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo$InjectorEntry.create(InjectionInfo.java:196)                                                  */
+[log 0] /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.parse(InjectionInfo.java:659)                                                                 */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinTargetContext.prepareInjections(MixinTargetContext.java:1391)                                               */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.prepareInjections(MixinApplicatorStandard.java:811)                                      */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.lambda$runApplicatorPass$1(MixinApplicatorStandard.java:303)                             */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.processMixins(MixinApplicatorStandard.java:381)                                          */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.runApplicatorPass(MixinApplicatorStandard.java:300)                                      */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:240)                                                  */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437)                                                            */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418)                                                      */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351)                                                              */
+[log 0] /*         org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:253)                                                       */
+[log 0] /*         net.minecraft.client.web.mixin.WebMixin.apply(WebMixin.java:164)                                                                                         */
+[log 0] /*         net.minecraft.client.web.mixin.WebMixin.transform(WebMixin.java:122)                                                                                     */
+[log 0] /*         Harness.main(Harness.java:122)                                                                                                                           */
+[log 0] /********************************************************************************************************************************************************************/
+[log 3] Instancing error handler class net.minecraft.client.web.mixin.WebMixin$Errors
+[log 0] Mixin apply for mod fabric-mod-protocol-api-v1 failed fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @ModifyArg annotation on markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase -> fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections -> modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multiplayer/ServerData$State; -> Parse ->  -> Validate Targets] :: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @ModifyArg annotation on markAsIncompatibleIfModsAreWrong could not find any targets matching 'lambda$extractContent$2' in net/minecraft/client/gui/screens/multiplayer/ServerSelectionList$OnlineServerEntry. No refMap loaded. [INJECT_PREPARE Applicator Phase -> fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1 -> Prepare Injections -> modify$zzd000$fabric-mod-protocol-api-v1$markAsIncompatibleIfModsAreWrong(Lnet/minecraft/client/multiplayer/ServerData$State;)Lnet/minecraft/client/multiplayer/ServerData$State; -> Parse ->  -> Validate Targets]
+[log 3] Mixing ServerSelectionListOnlineServerEntryMixin from fabric-mod-protocol-api-v1.client.mixins.json into net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-mod-protocol-api-v1.client.mixins.json:ServerSelectionListOnlineServerEntryMixin from mod fabric-mod-protocol-api-v1->@Inject::replaceIncompatibilityText(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=0 restored=[extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$0()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$1()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V, lambda$extractContent$2()V extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V]

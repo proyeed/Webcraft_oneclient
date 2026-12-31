@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "dev.tr7zw.skinlayers.mixin",
+ "refmap": "skinlayers3d.refmap.mixins.json",
+ "mixins": [],
+ "client": [
+  "ModelPartMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

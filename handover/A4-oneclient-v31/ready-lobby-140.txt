@@ -1,0 +1,25 @@
+﻿A4 ready: the PolyPlus (OneClient) lobby stays up with all 140 jars, with no fallback to the vanilla title (2026-12-26 03:25 PST).
+
+Build: OUT\A2-all24.html (132680426 bytes, sha256 9D7BE68D83B3A5908D2EB2C3A42095898366D60AF3459CC9B528B3EF5B0DA4E9), made by C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\a4-build-c6.py all24:
+  the Polydium task's c6a set (handover\C6-polydium-scoped\ready-scoped-relocations.txt: C 010-v29-hooks-C, D 020, C2 040-042,
+  b3 zip, C3 047, D gpu-relocations.json, C6 scoped ports, C5 renderthreadstack, D v29 ports WITHOUT the 373 Polydium
+  "left out (" entries = C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\ports-d-nopolydium\000-v29-ports-nopolydium.json, the 65 others kept), plus
+  E 030 (pinned E4), E 032, A2 040/050/060/071/080, A3 092 and A4 093 (ready-093-field-inits.txt).
+  E 070 is NOT in all24: with it (all23) the whole UI was blank, because the kept-mesh capture runs without the kept-mesh
+  draw. Add it when E7's ready-kept-meshes.txt appears.
+
+The two causes of the 140-jar fallback (every run all9 ... a4d7):
+  1. lithium EntityMixin.vicinityCache null on early-defined Entity ("Cannot invoke updateCache(Entity) on null"): fixed by 093.
+  2. "Exception while adding particle" / IllegalStateException "cannot block on the JS main thread" while adding
+     minecraft:white_ash (crash report dumped in a4d4): gone once D's v29 Polydium switch-offs are out and Polydium runs in
+     full (c6a set). In all23 and all24 neither boot logs "adding particle", "updateCache" or "The lobby can't run".
+     a4d1-a4d7 (D's v29 ports with the switch-offs) all fell back. Which switched-off Polydium mixin left the blocked future
+     is not isolated (an 18-jar particle subset without Polydium did not reproduce it).
+
+Evidence (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs, shots):
+  all23 (C6 set + E 070): "Lobby reveal: Wave" in both boots, then probe screen PolyPlusLobbyScreen at every check (b0 and
+    b1), 0 fallback lines. The UI itself was blank (E 070, see above).
+  all24 (C6 set, no E 070): same, and the OneClient card is drawn ("Welcome to ONECLIENT", Decline/Agree, shots\all24-lobby.png).
+    The 3D lobby scene behind it is still grey (not drawn) with 140 jars.
+Not yet: onboarding past the card with 140 jars in this build (the card now sits at the 6-jar position, so Agree is (499,418),
+  not (666,373)); see HANDOVER.md for all25.

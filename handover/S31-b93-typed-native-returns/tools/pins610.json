@@ -1,0 +1,6 @@
+{
+ "java/util/LinkedHashMap.values()Ljava/util/Collection;": "function(){for(var e=Nr(this),t=[],r=0;r<e.length;r++)t.push(sp(e[r]));return _(t)}",
+ "java/util/ArrayList.iterator()Ljava/util/Iterator;": "function(){return U(this.__cls===$m+\"ArrayList\"&&this._arr?this._arr:o(this))}",
+ "java/util/Iterator.hasNext()Z": "function(){var e=arguments.length;return 0===e?t.call(this)?1:0:1===e?t.call(this,arguments[0])?1:0:2===e?t.call(this,arguments[0],arguments[1])?1:0:t.apply(this,arguments)?1:0}",
+ "java/util/Iterator.next()Ljava/lang/Object;": "next(){return r(this)[this._idx++]}"
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "id": "E-jso-null-functor",
+  "target": "js_all:runtime.js",
+  "anchor": "asFunction(e,t){let r=e[l],",
+  "replacement": "asFunction(e,t){if(null==e)return null;let r=e[l],"
+ }
+]

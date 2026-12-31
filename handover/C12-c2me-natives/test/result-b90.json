@@ -1,0 +1,16 @@
+{
+ "wasm": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\C12-c2me-natives\\natives\\wasm\\c2me-opts-natives-math-263.wasm",
+ "caseFile": "C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\C12-c2me-natives\\test\\cases-b90.bin",
+ "isa": 0,
+ "stackPoints": 1700000,
+ "stackPointMismatch": 0,
+ "volumes": 25500,
+ "volumeValues": 2077875,
+ "volumeMismatch": 0,
+ "endPoints": 15000,
+ "endNonTrivial": 10777,
+ "endMismatch": 0,
+ "cases": 175,
+ "mismatches": 0,
+ "firstMismatches": []
+}

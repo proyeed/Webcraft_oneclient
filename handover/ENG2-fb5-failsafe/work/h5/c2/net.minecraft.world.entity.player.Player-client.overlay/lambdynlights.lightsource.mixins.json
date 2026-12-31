@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "package": "dev.lambdaurora.lambdynlights.mixin.lightsource",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "PlayerEntityMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

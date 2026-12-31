@@ -1,0 +1,93 @@
+Compiled from "FabricSparkMixinPlugin.java"
+public class me.lucko.spark.fabric.plugin.FabricSparkMixinPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin,org.spongepowered.asm.mixin.transformer.ext.IExtension {
+  private static final org.apache.logging.log4j.Logger LOGGER;
+
+  public me.lucko.spark.fabric.plugin.FabricSparkMixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: invokestatic  #25                 // Method org/spongepowered/asm/mixin/MixinEnvironment.getCurrentEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+         3: invokevirtual #29                 // Method org/spongepowered/asm/mixin/MixinEnvironment.getActiveTransformer:()Ljava/lang/Object;
+         6: astore_2
+         7: aload_2
+         8: instanceof    #31                 // class org/spongepowered/asm/mixin/transformer/IMixinTransformer
+        11: ifeq          51
+        14: aload_2
+        15: checkcast     #31                 // class org/spongepowered/asm/mixin/transformer/IMixinTransformer
+        18: astore_3
+        19: aload_3
+        20: invokeinterface #35,  1           // InterfaceMethod org/spongepowered/asm/mixin/transformer/IMixinTransformer.getExtensions:()Lorg/spongepowered/asm/mixin/transformer/ext/IExtensionRegistry;
+        25: astore        5
+        27: aload         5
+        29: instanceof    #37                 // class org/spongepowered/asm/mixin/transformer/ext/Extensions
+        32: ifeq          51
+        35: aload         5
+        37: checkcast     #37                 // class org/spongepowered/asm/mixin/transformer/ext/Extensions
+        40: astore        4
+        42: aload         4
+        44: aload_0
+        45: invokevirtual #41                 // Method org/spongepowered/asm/mixin/transformer/ext/Extensions.add:(Lorg/spongepowered/asm/mixin/transformer/ext/IExtension;)V
+        48: goto          61
+        51: getstatic     #43                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        54: ldc           #45                 // String Failed to initialize SMAP parser for spark profiler. Mod information for mixin injected methods is now only available with the async-profiler engine.
+        56: invokeinterface #50,  2           // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+        61: return
+
+  public void export(org.spongepowered.asm.mixin.MixinEnvironment, java.lang.String, boolean, org.objectweb.asm.tree.ClassNode);
+    Code:
+         0: aload_2
+         1: aload         4
+         3: invokestatic  #66                 // Method me/lucko/spark/fabric/smap/SourceDebugCache.put:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;)V
+         6: return
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+  public boolean checkActive(org.spongepowered.asm.mixin.MixinEnvironment);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void preApply(org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext);
+    Code:
+         0: return
+
+  public void postApply(org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext);
+    Code:
+         0: return
+
+  static {};
+    Code:
+         0: ldc           #104                // String spark
+         2: invokestatic  #110                // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+         5: putstatic     #43                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+         8: return
+}

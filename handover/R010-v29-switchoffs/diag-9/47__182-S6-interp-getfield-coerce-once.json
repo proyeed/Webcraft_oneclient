@@ -1,0 +1,9 @@
+[
+ {
+  "id": "S6-182-interp-getfield-coerce-once",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(1===c.k){var v=s in e?e[s]:void 0;return void 0!==v?St(v,o.descriptor):Ro(o.descriptor)}if(!(e.__fields&&Mc.call(e.__fields,s))&&s in e&&\"function\"!=typeof e[s])return St(e[s],o.descriptor)}",
+  "replacement": "if(1===c.k){var v=s in e?e[s]:void 0;return void 0!==v?v:Ro(o.descriptor)}if(!(e.__fields&&Mc.call(e.__fields,s))&&s in e&&\"function\"!=typeof e[s])return e[s]}",
+  "count": 1
+ }
+]

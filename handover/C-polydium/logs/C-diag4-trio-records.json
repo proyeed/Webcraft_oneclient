@@ -1,0 +1,65 @@
+[
+{
+"id": "oneconfig",
+"filename": "OneConfig-26.2-fabric-1.9.5.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-language-kotlin",
+"filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "optigui",
+"filename": "optigui-2.3.0-beta.10+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "polycompose",
+"filename": "polycompose-26.2-fabric-3.0.10.jar",
+"status": "partial",
+"errors": 2,
+"first": "Mixin mixins.polycompose.json:org.polyfrost.compose.minecraft.mixin.blaze3d.GlDeviceAccessor left out: InvalidMixinException: @Mixin target com.mojang.blaze3d.opengl.GlDevice was not found mixins.polycompose.json:blaze3d.GlDeviceAccessor from mod polycompose"
+},
+{
+"id": "polydium",
+"filename": "polydium-1.4.25+26.2.jar",
+"status": "partial",
+"errors": 5,
+"first": "Mixin mixins.polydium.json:org.polyfrost.polydium.mixin.client.perf.MixinScissorRenderAreaY left out: InvalidMixinException: @Mixin target type mismatch: com.mojang.renderpearl.api.commands.RenderPass is an interface in org.spongepowered.asm.mixin.transformer.MixinInfo$SubType$Standard@5214e82f"
+},
+{
+"id": "sspb",
+"filename": "sodium-shadowy-path-blocks-fabric-7.0.0.jar",
+"status": "error",
+"errors": 1,
+"first": "Sodium Shadowy Path Blocks requires Sodium's native renderer and cannot run in Webcraft"
+},
+{
+"id": "webcraft_awt_standins",
+"filename": "webcraft-awt-standins.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

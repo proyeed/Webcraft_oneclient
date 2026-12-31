@@ -1,0 +1,75 @@
+--- fallback reload (woven)
++++ port web263Reload (woven, FB4)
+@@ -1,12 +1 @@
+-    // parameter final  currentReload
+-    // parameter final  taskExecutor
+-    // parameter final  preparationBarrier
+-    // parameter final  reloadExecutor
+-    ALOAD 0
+-    ALOAD 1
+-    ALOAD 2
+-    ALOAD 3
+-    ALOAD 4
+-    ACONST_NULL
+-    INVOKEVIRTUAL net/minecraft/client/resources/model/ModelManager.handler$ID$fabric-model-loading-api-v1$onHeadReload (Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+    L
+@@ -14,18 +3,5 @@
+     INVOKEVIRTUAL net/minecraft/server/packs/resources/PreparableReloadListener$SharedState.resourceManager ()Lnet/minecraft/server/packs/resources/ResourceManager;
+-    ASTORE 5
+-   L
+-    INVOKEDYNAMIC get()Ljava/util/function/Supplier; [
+-      // handle kind 0x6 : INVOKESTATIC
+-      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+-      // arguments:
+-      ()Ljava/lang/Object;, 
+-      // handle kind 0x6 : INVOKESTATIC
+-      net/minecraft/client/model/geom/EntityModelSet.vanilla()Lnet/minecraft/client/model/geom/EntityModelSet;, 
+-      ()Lnet/minecraft/client/model/geom/EntityModelSet;
+-    ]
+-    ALOAD 2
+-    INVOKESTATIC java/util/concurrent/CompletableFuture.supplyAsync (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+     ASTORE 6
+    L
+-    ALOAD 5
++    ALOAD 6
+     ALOAD 2
+@@ -37,3 +13,3 @@
+    L
+-    ALOAD 5
++    ALOAD 6
+     ALOAD 2
+@@ -59,3 +35,3 @@
+    L
+-    ALOAD 5
++    ALOAD 6
+     ALOAD 2
+@@ -143,3 +119,3 @@
+     ICONST_1
+-    ALOAD 6
++    ALOAD 3
+     AASTORE
+@@ -148,3 +124,3 @@
+     ALOAD 9
+-    ALOAD 6
++    ALOAD 3
+     INVOKEDYNAMIC apply(Lnet/minecraft/client/resources/model/ModelManager;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;)Ljava/util/function/Function; [
+@@ -189,3 +165,3 @@
+     BIPUSH 6
+-    ALOAD 6
++    ALOAD 3
+     AASTORE
+@@ -206,3 +182,3 @@
+     ALOAD 7
+-    ALOAD 6
++    ALOAD 3
+     ALOAD 8
+@@ -228,3 +204,3 @@
+     INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenComposeAsync (Ljava/util/function/Function;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+-    ALOAD 3
++    ALOAD 4
+     DUP
+@@ -252,3 +228,3 @@
+     ]
+-    ALOAD 4
++    ALOAD 5
+     INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenAcceptAsync (Ljava/util/function/Consumer;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;

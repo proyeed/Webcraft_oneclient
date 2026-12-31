@@ -1,0 +1,60 @@
+
+== left out / pruned / failed (Ixeris, RSLS, ImmediatelyFast), distinct
+warning [mod-loader] Mixin: Mixin apply for mod ixeris failed ixeris.core.mixins.json:sdl.SDLEventsMixin from mod ixeris -> org.lwjgl.sdl.SDLEvents: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on ixeris$SDL_PeepEvents$0 could not find any targets matching 'SDL_PeepEvents(Lorg/lwjgl/sdl/SDL_Event$Buffer;III)I' in org/lwjg
+warning [mod-loader] Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.SDLEventsMixin does not fit org.lwjgl.sdl.SDLEvents and is left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_PeepEvents$0 could not find any targets matching 'SDL_PeepEvents(Lorg/lwjgl/sdl/SDL_Event$Buffer;III)I' in org/lwjgl/sdl/SDLEvents. No refMap loaded.
+warning [mod-loader] Mixin: Mixin apply for mod ixeris failed ixeris.core.mixins.json:sdl.threading.SDLKeyboardMixin from mod ixeris -> org.lwjgl.sdl.SDLKeyboard: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on ixeris$SDL_GetTextInputArea$0 could not find any targets matching 'SDL_GetTextInputArea(JLorg/lwjgl/sdl/SDL_Rect
+warning [mod-loader] Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLKeyboardMixin does not fit org.lwjgl.sdl.SDLKeyboard and is left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_GetTextInputArea$0 could not find any targets matching 'SDL_GetTextInputArea(JLorg/lwjgl/sdl/SDL_Rect$Buffer;Ljava/nio/IntBuffer;)Z' in org/lwjgl/
+warning [mod-loader] Mixin: Mixin apply for mod ixeris failed ixeris.core.mixins.json:sdl.threading.SDLMessageBoxMixin from mod ixeris -> org.lwjgl.sdl.SDLMessageBox: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on ixeris$SDL_ShowSimpleMessageBox$0 could not find any targets matching 'SDL_ShowSimpleMessageBox(ILjava/nio/B
+warning [mod-loader] Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLMessageBoxMixin does not fit org.lwjgl.sdl.SDLMessageBox and is left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_ShowSimpleMessageBox$0 could not find any targets matching 'SDL_ShowSimpleMessageBox(ILjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;J)Z' in org/lw
+warning [mod-loader] Mixin: Mixin apply for mod ixeris failed ixeris.core.mixins.json:sdl.threading.SDLMouseMixin from mod ixeris -> org.lwjgl.sdl.SDLMouse: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on ixeris$SDL_SetRelativeMouseTransform$0 could not find any targets matching 'SDL_SetRelativeMouseTransform(Lorg/lwjgl/s
+warning [mod-loader] Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLMouseMixin does not fit org.lwjgl.sdl.SDLMouse and is left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_SetRelativeMouseTransform$0 could not find any targets matching 'SDL_SetRelativeMouseTransform(Lorg/lwjgl/sdl/SDL_MouseMotionTransformCallbackI;J)Z' in 
+warning [mod-loader] Mixin: Mixin apply for mod ixeris failed ixeris.core.mixins.json:sdl.threading.SDLVideoMixin from mod ixeris -> org.lwjgl.sdl.SDLVideo: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on ixeris$SDL_GetDisplayProperties could not find any targets matching 'SDL_GetDisplayProperties' in org/lwjgl/sdl/SDLVid
+warning [mod-loader] Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLVideoMixin does not fit org.lwjgl.sdl.SDLVideo and is left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_GetDisplayProperties could not find any targets matching 'SDL_GetDisplayProperties' in org/lwjgl/sdl/SDLVideo. No refMap loaded.
+error [mods] ixeris Applying Mixin: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.SDLEventsMixin into org.lwjgl.sdl.SDLEvents left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_PeepEvents$0 could not find any targets matching 'SDL_PeepEvents(Lorg/lwjgl/sdl/SDL_Event$Buffer;III)I' in org/lwjgl/sdl/SDLEvents. No refMap loaded.
+error [mods] ixeris Applying Mixin: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLKeyboardMixin into org.lwjgl.sdl.SDLKeyboard left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_GetTextInputArea$0 could not find any targets matching 'SDL_GetTextInputArea(JLorg/lwjgl/sdl/SDL_Rect$Buffer;Ljava/nio/IntBuffer;)Z' in org/lwjgl/
+error [mods] ixeris Applying Mixin: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLMessageBoxMixin into org.lwjgl.sdl.SDLMessageBox left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_ShowSimpleMessageBox$0 could not find any targets matching 'SDL_ShowSimpleMessageBox(ILjava/nio/ByteBuffer;Ljava/nio/ByteBuffer;J)Z' in org/lw
+error [mods] ixeris Applying Mixin: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLMouseMixin into org.lwjgl.sdl.SDLMouse left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_SetRelativeMouseTransform$0 could not find any targets matching 'SDL_SetRelativeMouseTransform(Lorg/lwjgl/sdl/SDL_MouseMotionTransformCallbackI;J)Z' in 
+error [mods] ixeris Applying Mixin: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.threading.SDLVideoMixin into org.lwjgl.sdl.SDLVideo left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_GetDisplayProperties could not find any targets matching 'SDL_GetDisplayProperties' in org/lwjgl/sdl/SDLVideo. No refMap loaded.
+warning [mods] ixeris: Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.SDLEventsMixin into org.lwjgl.sdl.SDLEvents left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_PeepEvents$0 could not find any targets matching 'SDL_PeepEvents(Lorg/lwjgl/sdl/SDL_Event$Buffer;III)I' in org/lwjgl/sdl/SDLEvents. No refMap loaded. | Mixin ixeris.core.mix
+log [webmods] Java mod translation error (Ixeris-4.6.11+26.2-fabric.jar): Mixin ixeris.core.mixins.json:me.decce.ixeris.core.mixins.sdl.SDLEventsMixin into org.lwjgl.sdl.SDLEvents left out: InvalidInjectionException: Critical injection failure: @Inject annotation on ixeris$SDL_PeepEvents$0 could not find any targets matching 'SDL_PeepEvents(Lorg/lwjgl/sdl/SDL_Event$Buffer;III)I' in org/lwjgl/sdl/S
+
+== filter lines (v29 style "in place of" / "disabled" / R010-DIAG)
+(none)
+
+== plugin mixin lists (E-070) for ixeris
+    9.2 info [E-070] ixeris.core.mixins.json: 9 mixin(s) from its plugin me.decce.ixeris.IxerisCoreMixinPlugin.getMixins(): sdl.threading.SDLErrorMixin, sdl.threading.SDLEventsMixin, sdl.threading.SDLInitMixin, sdl.threading.SDLKeyboardMixin, sdl.threading.SDLMessageBoxMixin, sdl.threading.SDLMouseMixin, sdl.threading.SDLVideoMixin, sdl.SDLInitMixin, sdl.SDLEventsMixin
+  245.8 info [E-070] ixeris.core.mixins.json: 9 mixin(s) from its plugin me.decce.ixeris.IxerisCoreMixinPlugin.getMixins(): sdl.threading.SDLErrorMixin, sdl.threading.SDLEventsMixin, sdl.threading.SDLInitMixin, sdl.threading.SDLKeyboardMixin, sdl.threading.SDLMessageBoxMixin, sdl.threading.SDLMouseMixin, sdl.threading.SDLVideoMixin, sdl.SDLInitMixin, sdl.SDLEventsMixin
+
+== R010 handler lines
+   74.9 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #1 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  154.5 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #100 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  302.3 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #1 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  380.2 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #100 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+
+== run steps
+    1.9 seeded 140 jars
+    4.0 opened r5.html 26.3.3-beta.90
+  195.2 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  195.2 STARTUP first first-screens(s)={"GenericMessageScreen": 73.4, "Screen": 129.9} peak_tree_MB=6248 peak_renderer_MB=5555
+  195.3 PROBE "ixeris:partial nbtac:partial iris:error polydium:partial sodium-extra:error sodium:error sspb:error"
+  195.4 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  201.9 clicked 499.0 418.0
+  210.6 clicked 142.0 547.0
+  219.3 clicked 574.0 646.0
+  224.4 key ShiftRight
+  230.4 PROBE {"screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "level": true, "connection": true, "lt": null}
+  230.5 key Escape
+  234.5 PROBE {"screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "level": true, "connection": true, "lt": null}
+  234.5 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  240.9 reloaded
+  425.4 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  425.4 STARTUP reload first-screens(s)={"GenericMessageScreen": 63.0, "Screen": 117.0} peak_tree_MB=6775 peak_renderer_MB=6190
+  431.4 clicked 590.0 547.0
+  436.5 key ShiftRight
+  442.5 PROBE {"screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "level": true, "connection": true, "lt": null}
+  442.6 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  442.6 RESULT last=Screen errors=2893 pruned=58 leftout=192 screens=["GenericMessageScreen", "Screen"]
+WATCHER: command exited rc=0
+
+== frame loop
+frame attempts failed: 404; FRAME LOOP STOPPED: 2

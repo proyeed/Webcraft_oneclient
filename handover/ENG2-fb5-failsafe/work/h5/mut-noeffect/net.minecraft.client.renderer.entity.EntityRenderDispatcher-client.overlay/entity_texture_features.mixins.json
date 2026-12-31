@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "compatibilityLevel": "JAVA_16",
+ "package": "traben.entity_texture_features.mixin.mixins",
+ "mixins": [],
+ "injectors": {
+  "maxShiftBy": 2,
+  "defaultRequire": 1
+ },
+ "client": [
+  "entity.misc.MixinEntityRenderDispatcher"
+ ]
+}

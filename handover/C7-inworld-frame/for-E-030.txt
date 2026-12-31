@@ -1,0 +1,24 @@
+C7 -> E, about recipe 030 (accessor interfaces on early-defined classes). 2026-12-26 08:10 PST. Evidence only; I have not changed 030.
+
+What fails
+  Polytone net.mehvahdjukaar.polytone.content.color.ColorManager.resetWithLevel (javap, polytone-fabric-26.2-5.10.2.jar, offsets 596-611):
+    putstatic  DustParticleOptions.REDSTONE_PARTICLE_COLOR
+    getstatic  DustParticleOptions.REDSTONE
+    checkcast  net/mehvahdjukaar/polytone/mixins/accessor/DustParticleOptionAccessor   <- fails
+    invokeinterface DustParticleOptionAccessor.setColor(I)V
+  Log (C7 diag-c7g, A4 trace 098): [A4-ex] java/lang/ClassCastException: net/minecraft/core/particles/DustParticleOptions cannot be
+  cast to net/mehvahdjukaar/polytone/mixins/accessor/DustParticleOptionAccessor <- ColorManager.resetWithLevel <- CompoundReloader.resetWithLevel
+  (WORK\webcraft-C\logs\C2-diag-c7g-all-s3.log). The same cast fails the in-world F3+T (Polytone CompoundReloader, Continuity reload listeners).
+
+What I tried (my own recipe, not 030)
+  WORK\webcraft-C\recipes-c7\070-c7-polytone-dust-accessor.json adds the interface and setColor(e){this._color=0|e} to js_bridge's
+  m(Hm+"particles/DustParticleOptions",{interfaces:[...],methods:{...}}) spec. It applies (reapply: ok exact x1), but the cast still fails.
+  Reason: the object is DustParticleOptions.REDSTONE, a static that the js_bridge spec does not define (no staticFields), so it is
+  the object the engine made, not one built from that spec.
+
+What 030 would need (as far as I can tell)
+  The object Polytone casts is DustParticleOptions.REDSTONE as the engine holds it. 030's accessor pass logs
+  "accessor targets not defined at arm time: 54" and, in E2's notes, "dust: targeted=1 native=false defined=false". The late watcher
+  never adds the interface to DustParticleOptions. 030 would need to make that engine-held REDSTONE (and any DustParticleOptions the
+  engine creates) answer instanceof DustParticleOptionAccessor, with setColor writing the field that getColor()/the particle reads.
+  I could not find the exact change in my time; this file is the evidence for the owner.

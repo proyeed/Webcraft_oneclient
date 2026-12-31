@@ -1,0 +1,10 @@
+[
+ {
+  "id": "A14-194-e095-keep-constructors",
+  "target": "jvm:js_translator.js",
+  "anchor": "let T=p[q],B=T.old&&T.old.code?T.old.code.bytes:null,",
+  "replacement": "let T=p[q];if(\"string\"==typeof T.k&&0===T.k.indexOf(\"<init>(\"))continue;let B=T.old&&T.old.code?T.old.code.bytes:null,",
+  "count": 1,
+  "note": "A14: E-095 (split callers of changed) no longer turns a constructor into a whole-body run. A constructor of an engine class that runs whole is the interpreted copy of the engine's own <init>; Better Screens is the one mod in the pack that builds its own GuiRenderer (GameRendererMixin.initNewRenderer, at GameRenderer.<init> TAIL), so it would be the first to hit such a constructor at start. Other methods keep E-095 as written. Anchor is E-095's own text, so it carries to beta.90 wherever 095 is ported."
+ }
+]

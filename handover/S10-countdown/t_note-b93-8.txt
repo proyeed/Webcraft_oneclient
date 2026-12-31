@@ -1,0 +1,6 @@
+PASS before any data: box shows "estimating", no number
+PASS after compile, no history: still estimating until a reference ratio is possible -> a number
+PASS S7 pass label on line 1, countdown on line 2
+PASS box set to pre-line so the two lines show
+  text: "Loading resources, pass 1 (started 58 s after page open)\nStart-up: about 4:11 left · now: Loading resources, pass 1"
+ALL PASS

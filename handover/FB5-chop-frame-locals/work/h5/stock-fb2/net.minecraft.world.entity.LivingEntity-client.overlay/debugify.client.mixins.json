@@ -1,0 +1,18 @@
+{
+ "required": true,
+ "package": "dev.isxander.debugify.client.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "client": [
+  "basic.mc105068.LivingEntityMixin",
+  "basic.mc93384.LivingEntityMixin"
+ ],
+ "mixins": [
+  "basic.mc259512.LivingEntityMixin"
+ ]
+}

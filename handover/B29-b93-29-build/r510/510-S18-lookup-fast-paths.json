@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S18-510a-replace-same-text",
+  "target": "jvm:js_translator.js",
+  "anchor": "ee=function(e,t){if(null==e||null==t)throw l();var a=S(this),e=I(e),n=I(t);if(0!==e.length)",
+  "replacement": "ee=function(e,t){if(null==e||null==t)throw l();var a=S(this),e=I(e),n=I(t);if(e===n)return a;if(0!==e.length)"
+ },
+ {
+  "id": "S18-510b-modjar-parse-last",
+  "target": "jvm:js_bridge.js",
+  "anchor": "function ae(e){var t,r;return e&&0===e.indexOf(\"/_modjar/\")&&(r=0<=(t=(e=e.slice(9)).indexOf(\"/\"))?e.slice(0,t):e,e=0<=t?e.slice(t+1):\"\",r)?{modId:r,rel:e.replace(/^\\/+|\\/+$/g,\"\")}:null}",
+  "replacement": "function ae(e){var v,k=e;if(\"string\"==typeof k&&k===ae.__k)return(v=ae.__v)&&\"object\"==typeof v?{modId:v.modId,rel:v.rel}:v;var t,r,o=e&&0===e.indexOf(\"/_modjar/\")&&(r=0<=(t=(e=e.slice(9)).indexOf(\"/\"))?e.slice(0,t):e,e=0<=t?e.slice(t+1):\"\",r)?{modId:r,rel:e.replace(/^\\/+|\\/+$/g,\"\")}:null;\"string\"==typeof k&&(ae.__k=k,ae.__v=o&&\"object\"==typeof o?{modId:o.modId,rel:o.rel}:o);return o}"
+ },
+ {
+  "id": "S18-510c1-jar-index-presence",
+  "target": "jvm:js_bridge.js",
+  "anchor": "function b(e){var t=ae(e);if(t&&C){if(!t.rel)return!0;if(C._modFiles){",
+  "replacement": "function __s18has(e){var t=ae(e);if(t&&t.rel&&C&&C._modFiles&&\"minecraft\"!==t.modId&&\"function\"==typeof C._modFiles.size){var z=C._modFiles.size(t.modId,t.rel);if(\"number\"==typeof z)return 0<=z}return!!S(e)}function b(e){var t=ae(e);if(t&&C){if(!t.rel)return!0;if(C._modFiles){"
+ },
+ {
+  "id": "S18-510c2-file-exists-uses-index",
+  "target": "jvm:js_bridge.js",
+  "anchor": "k.exists=tg(function(){return sg.exists(this._path)||!!S(this._path)||b(this._path)}),k.isFile=tg(function(){return sg.isFile(this._path)||!!S(this._path)}),",
+  "replacement": "k.exists=tg(function(){globalThis.__s18once||(globalThis.__s18once=1,console.info(\"[S18] resource lookups: String.replace same-text fast path, /_modjar/ path parse remembered, File.exists asks the jar index instead of reading the entry\"));return sg.exists(this._path)||__s18has(this._path)||b(this._path)}),k.isFile=tg(function(){return sg.isFile(this._path)||__s18has(this._path)}),"
+ }
+]

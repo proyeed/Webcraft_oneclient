@@ -1,0 +1,15 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=SERVER
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[FB1 culprit] net.minecraft.server.packs.repository.FolderRepositorySource <- respackopts.mixins.json:FolderRepositorySourceMixin :: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+    [FB1 cause] org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector createFilteredStream(Ljava/nio/file/Path;)Ljava/nio/file/DirectoryStream; in respackopts.mixins.json:FolderRepositorySourceMixin from mod respackopts failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
+[FB1 step] official=true with/without -> true now Mojang's: [discoverPacks(Ljava/nio/file/Path;Lnet/minecraft/world/level/validation/DirectoryValidator;Ljava/util/function/BiConsumer;)V]
+[log 1] Mixin frame metadata could not be rebuilt for net.minecraft.server.packs.repository.FolderRepositorySource (java.lang.IllegalAccessException: ENG2 mutant: final field write refused half way); 3 of 3 method(s) put back, and every class now keeps the frame metadata Mixin read first
+[result] transformed=true failures=0 restored=[discoverPacks(Ljava/nio/file/Path;Lnet/minecraft/world/level/validation/DirectoryValidator;Ljava/util/function/BiConsumer;)V]
+
+--- stderr ---

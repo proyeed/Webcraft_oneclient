@@ -1,0 +1,44 @@
+{
+ "stock-b93": [
+  "Ixeris (ixeris) [Ixeris-4.6.11+26.2-fabric.jar]: Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser",
+  "Windows Priority Boost (windows-priority-boost) [WindowsPriorityBoost-1.0.0.jar]: Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run",
+  "Cubes Without Borders (cwb) [cwb-5.0.0+26.2.jar]: Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser",
+  "Iris (iris) [iris-fabric-1.11.4+mc26.2.jar]: Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead",
+  "MacOS Input Fixes (Helper) (macos_input_fixes_helper) [macos-input-fixes-1.16.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "MacOS Input Fixes (macos_input_fixes) [macos-input-fixes-1.16+1.21.11.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "MacOS Input Fixes (macos_input_fixes) [macos-input-fixes-1.16+26.3.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "Polydium (polydium) [polydium-1.4.25+26.2.jar]: Polydium requires native desktop Vulkan or Sodium renderers and cannot run in Webcraft's browser renderer",
+  "PolyPlus (polyplus) [polyplus-2.4.1+26.2.jar]: PolyPlus bundles native desktop EOS, voice (RNNoise), and FFI cosmetic renderer binaries that cannot run in a browser",
+  "Slipstream (slipstream) [slipstream-26.3-fabric-0.1.0.jar]: Slipstream hooks native macOS Metal/OpenGL frame presentation, which cannot run in a browser",
+  "Sodium Extra (sodium-extra) [sodium-extra-fabric-0.9.5+mc26.2.jar]: Sodium Extra requires Sodium's native OpenGL renderer and cannot run in Webcraft",
+  "Sodium (sodium) [sodium-fabric-0.9.2+mc26.2.jar]: Sodium replaces Minecraft's native OpenGL renderer using raw memory access and cannot run in Webcraft's browser renderer",
+  "Sodium Shadowy Path Blocks (sspb) [sodium-shadowy-path-blocks-fabric-7.0.0.jar]: Sodium Shadowy Path Blocks requires Sodium's native renderer and cannot run in Webcraft",
+  "Simple Voice Chat (voicechat) [voicechat-fabric-2.6.27+26.2.jar]: Simple Voice Chat needs raw UDP networking and desktop audio libraries that browsers block"
+ ],
+ "b93-2L": [
+  "Windows Priority Boost (windows-priority-boost) [WindowsPriorityBoost-1.0.0.jar]: Windows Priority Boost calls native Windows MMCSS APIs that browsers cannot run",
+  "Cubes Without Borders (cwb) [cwb-5.0.0+26.2.jar]: Cubes Without Borders controls native desktop borderless windows, which do not exist in a browser",
+  "Iris (iris) [iris-fabric-1.11.4+mc26.2.jar]: Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead",
+  "MacOS Input Fixes (Helper) (macos_input_fixes_helper) [macos-input-fixes-1.16.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "MacOS Input Fixes (macos_input_fixes) [macos-input-fixes-1.16+1.21.11.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "MacOS Input Fixes (macos_input_fixes) [macos-input-fixes-1.16+26.3.jar]: MacOS Input Fixes bundles native macOS input libraries (.dylib) that browsers cannot run",
+  "Polydium (polydium) [polydium-1.4.25+26.2.jar]: Polydium requires native desktop Vulkan or Sodium renderers and cannot run in Webcraft's browser renderer",
+  "PolyPlus (polyplus) [polyplus-2.4.1+26.2.jar]: PolyPlus bundles native desktop EOS, voice (RNNoise), and FFI cosmetic renderer binaries that cannot run in a browser",
+  "Slipstream (slipstream) [slipstream-26.3-fabric-0.1.0.jar]: Slipstream hooks native macOS Metal/OpenGL frame presentation, which cannot run in a browser",
+  "Sodium Extra (sodium-extra) [sodium-extra-fabric-0.9.5+mc26.2.jar]: Sodium Extra requires Sodium's native OpenGL renderer and cannot run in Webcraft",
+  "Sodium (sodium) [sodium-fabric-0.9.2+mc26.2.jar]: Sodium replaces Minecraft's native OpenGL renderer using raw memory access and cannot run in Webcraft's browser renderer",
+  "Sodium Shadowy Path Blocks (sspb) [sodium-shadowy-path-blocks-fabric-7.0.0.jar]: Sodium Shadowy Path Blocks requires Sodium's native renderer and cannot run in Webcraft"
+ ],
+ "b93-3": [
+  "Iris (iris) [iris-fabric-1.11.4+mc26.2.jar]: Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead",
+  "Sodium Extra (sodium-extra) [sodium-extra-fabric-0.9.5+mc26.2.jar]: Sodium Extra requires Sodium's native OpenGL renderer and cannot run in Webcraft",
+  "Sodium (sodium) [sodium-fabric-0.9.2+mc26.2.jar]: Sodium replaces Minecraft's native OpenGL renderer using raw memory access and cannot run in Webcraft's browser renderer",
+  "Sodium Shadowy Path Blocks (sspb) [sodium-shadowy-path-blocks-fabric-7.0.0.jar]: Sodium Shadowy Path Blocks requires Sodium's native renderer and cannot run in Webcraft"
+ ],
+ "b93-3L": [
+  "Iris (iris) [iris-fabric-1.11.4+mc26.2.jar]: Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead",
+  "Sodium Extra (sodium-extra) [sodium-extra-fabric-0.9.5+mc26.2.jar]: Sodium Extra requires Sodium's native OpenGL renderer and cannot run in Webcraft",
+  "Sodium (sodium) [sodium-fabric-0.9.2+mc26.2.jar]: Sodium replaces Minecraft's native OpenGL renderer using raw memory access and cannot run in Webcraft's browser renderer",
+  "Sodium Shadowy Path Blocks (sspb) [sodium-shadowy-path-blocks-fabric-7.0.0.jar]: Sodium Shadowy Path Blocks requires Sodium's native renderer and cannot run in Webcraft"
+ ]
+}

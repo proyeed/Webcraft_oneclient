@@ -1,0 +1,23 @@
+[
+ {
+  "id": "S4-zip-getentry-sig",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"entries()Ljava/util/Enumeration;\"!==sig&&\"stream()Ljava/util/stream/Stream;\"!==sig&&\"size()I\"!==sig)return null;",
+  "replacement": "if(\"entries()Ljava/util/Enumeration;\"!==sig&&\"stream()Ljava/util/stream/Stream;\"!==sig&&\"size()I\"!==sig&&\"getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\"!==sig&&\"getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;\"!==sig)return null;",
+  "count": 1
+ },
+ {
+  "id": "S4-zip-keep-bytes",
+  "target": "jvm:js_translator.js",
+  "anchor": "size:r32(q+24)});q+=46+nl+xl+cl}}return z.__wcZipIdx=out}",
+  "replacement": "size:r32(q+24),lho:r32(q+42)});q+=46+nl+xl+cl}}return z.__wcZipBytes=u,z.__wcZipIdx=out}",
+  "count": 1
+ },
+ {
+  "id": "S4-zip-getentry-stream",
+  "target": "jvm:js_translator.js",
+  "anchor": "idx=cd(z);if(\"size()I\"===sig)return 0|idx.length;",
+  "replacement": "idx=cd(z);if(\"size()I\"===sig)return 0|idx.length;if(\"getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\"===sig||\"getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;\"===sig){var a0=arguments[0];if(null==a0)throw t.makeException(\"java/lang/NullPointerException\",null);var nm=\"string\"==typeof a0?a0:\"getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\"===sig?String(a0):(\"string\"==typeof a0._name?a0._name:t.invokeVirtual(a0,\"getName\",\"()Ljava/lang/String;\",[]));var mp=z.__wcZipByName;if(!mp){mp=new Map;for(var k=0;k<idx.length;k++)mp.has(idx[k].name)||mp.set(idx[k].name,idx[k]);z.__wcZipByName=mp}var d=mp.get(nm);if(!d&&\"getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\"===sig&&!nm.endsWith(\"/\"))d=mp.get(nm+\"/\");if(!d)return null;if(\"getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\"===sig){var dt=d.time>>>16,tm=65535&d.time;return{__cls:\"java/util/zip/ZipEntry\",_name:d.name,_size:BigInt(d.size),_csize:BigInt(d.csize),_crc:BigInt(d.crc>>>0),_method:d.method,_time:BigInt(new Date(1980+(dt>>9&127),(dt>>5&15)-1,31&dt,tm>>11&31,tm>>5&63,2*(31&tm)).getTime()),_comment:null}}var u=z.__wcZipBytes;if(!u){z.__wcZipIdx=null;cd(z);u=z.__wcZipBytes}var o=d.lho,st=o+30+(u[o+26]|u[o+27]<<8)+(u[o+28]|u[o+29]<<8),raw=u.subarray(st,st+d.csize),dat;if(0===d.method)dat=raw.slice();else if(8===d.method){var g=new Uint8Array(raw.length+18);g.set([31,139,8,0,0,0,0,0,0,255],0);g.set(raw,10);var q2=10+raw.length,c=d.crc>>>0,s=d.size>>>0;g[q2]=255&c,g[q2+1]=c>>>8&255,g[q2+2]=c>>>16&255,g[q2+3]=c>>>24&255,g[q2+4]=255&s,g[q2+5]=s>>>8&255,g[q2+6]=s>>>16&255,g[q2+7]=s>>>24&255;dat=t._inflateGzip(g)}else throw t.makeException(\"java/util/zip/ZipException\",\"invalid compression method \"+d.method+\" for \"+d.name);var b=new Int8Array(dat.buffer,dat.byteOffset,dat.byteLength);b.__cls=\"[B\",b.__elemType=\"B\";globalThis.__wcZipRead=(globalThis.__wcZipRead||0)+1;1===globalThis.__wcZipRead&&console.info(\"[S4-140] engine ZipFile.getInputStream for mod code: first entry \"+d.name+\" (\"+b.length+\" bytes)\");return t.newInstance(\"java/io/ByteArrayInputStream\",\"([B)V\",[b])}",
+  "count": 1
+ }
+]

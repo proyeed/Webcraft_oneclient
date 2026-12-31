@@ -1,0 +1,39 @@
+﻿A4 recipe 093: mixin field initializers and mixin statics on Webcraft's early-defined game classes (2026-12-26 02:08 PST).
+Owner: A4 (conductor ruling 00:40). The world-loading task uses this one and does not write its own.
+
+File: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\recipes\093-A4-early-class-mixin-field-inits.json
+  sha256 FB4CD75F0C628E7874B93B4BD5EA0AB2CA03B564C6B2B0496E7320EC3D250C94, written by C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\tools\make_093.py (instance initializers only; see UPDATE).
+Order: after E's 030 (it anchors on 030's "[mods] Mixin duck interfaces on early-defined classes" log line and uses 030's
+__ts / __dr / V / q), and with E's live 032 (webcraft-E\recipes\032-engine-mixin-field-inits.json, unchanged) in the build
+so engine-made objects run the initializers too.
+
+What it does, for every class mixin (not interface) that targets an early-defined class:
+  - Static fields: the mixin's static fields that the target does not already have are added (q.addField), then the
+    mixin's own <clinit> runs once, with its constant pool pointed at the target (as Mixin merges <clinit>).
+    Example: lithium ProfilerMixin.ACTIVE_PROFILER_COUNT on net/minecraft/util/profiling/Profiler.
+  - Instance field initializers: the mixin's own <init>()V, with its leading aload_0/invokespecial Object.<init> as
+    NOPs and the constant pool pointed at the target, goes into the target class's _mixinFieldInits. Webcraft's
+    allocator and E's 032 run that once per object (__mxInit_<mixin>).
+    Example: lithium block_caching EntityMixin.vicinityCache on net/minecraft/world/entity/Entity.
+  - The mixin class itself is never resolved (Mixin refuses that). An initializer that throws is logged once
+    ("[mods] A4: field initializer of <mixin> on <class> failed: ...") and the object stays as before.
+Log line: "[mods] A4: mixin field initializers on early-defined classes: N: ...; static fields N, static initializers run N: ...; not registered: ..."
+
+Evidence (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs):
+  all22 / a4d1-a4d4 (140 jars): client 222 initializers, server 103; the lithium "Cannot invoke updateCache(Entity) on null"
+    NPE that every 140-jar lobby showed since all9 is gone. Two initializers log failures (respackopts PathPackResourcesMixin,
+    debugify mc89146 ChunkAccessMixin: NullPointerException), contained.
+  a4l1 (6 jars + lithium, without statics): first start "Minecraft construction failed: NPE Cannot invoke get()I on null" =
+    lithium ProfilerMixin.ACTIVE_PROFILER_COUNT null (099 trace: AtomicInteger.get <- Profiler.wrapMethod...lithium
+    <- Profiler.get <- Minecraft.renderFrame).
+  a4l3 (same, with statics): no construction failure, lobby up. Known gap: PathNavigationRegionMixin <clinit> throws
+    ExceptionInInitializerError (logged; its statics stay default).
+Not covered: interface mixins' statics; mixins with no Object.<init> head (CreateWorldScreenMixin, TerrainParticleMixin,
+  TheEndBiomeSourceMixin are listed as "not registered").
+
+UPDATE 02:23: the statics part is OUT of 093 again. In a4d5 (140 jars) it added 14 static fields and ran 4 mixin
+<clinit>s (LoadingOverlay, CompoundTag, SimpleReloadInstance, ChunkStatusTasks), and the modded start then failed in the engine
+("[26.3-offline] modded game failed; recovering so game still loads"); Webcraft started without mods. The statics version is kept
+as C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\tools\make_093_statics.py and is not ready. The current 093 is the instance-initializer pass that all22 and a4d1-a4d4 ran
+with 140 jars (modded start, lithium vicinityCache fixed). Still open: mixin statics on early classes (lithium ProfilerMixin
+ACTIVE_PROFILER_COUNT; first-start NPE seen on 6 jars + lithium, which Webcraft's retry gets past).

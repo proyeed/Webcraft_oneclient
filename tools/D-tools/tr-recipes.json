@@ -1,0 +1,456 @@
+[
+ {
+  "n": 1,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "|GpuSampler|GpuTexture(?:\\$Usage)?|GpuTextureView|TextureFormat|GpuFormat)|buffers\\1(GpuBuffer(?:\\$Usage)?|GpuBufferSlice(?:\\$MappedView)?|TransientMemory)|vertex\\1(VertexFormat(?:\\$Builder)?|VertexFormatElement)|systems\\1(RenderPass(?:\\$(?:Draw|RenderArea|UniformUploader))?|CommandEncoder|GpuFence|GpuQuery|GpuQueryPool|GpuDevice))(?![A-Za-z0-9_$])/g,c=/net([/.])minecraft\\1(class_\\d+(?:\\$class_\\d+)*)(?![A-Za-z0-9_$])/g,h=/\\bmethod_(\\d+)\\b/g,f",
+  "replacement": "|GpuSampler|GpuTexture(?:\\$Usage)?|GpuTextureView|TextureFormat|GpuFormat)|buffers\\1(GpuBuffer(?:\\$Usage)?|GpuBufferSlice(?:\\$MappedView)?|TransientMemory)|vertex\\1(VertexFormat(?:\\$Builder)?|VertexFormatElement)|systems\\1(RenderPass(?:\\$(?:Draw|RenderArea|UniformUploader))?|CommandEncoder|GpuFence|GpuQuery|GpuQueryPool|GpuDevice|DeviceInfo|DeviceLimits|DeviceFeatures|DeviceType|HintsAndWorkarounds))(?![A-Za-z0-9_$])/g,c=/net([/.])minecraft\\1(class_\\d+(?:\\$class_\\d+)*)(?![A-Za-z0-9_$])/g,h=/\\bmethod_(\\d+)\\b/g,f",
+  "renamed": {},
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 2,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": ".set(e,t):4===n?Tt.set(e,t):5===n?y.set(e,t):6===n&&I.set(e,t)}}r=l+1}O=0<Mt.size||0<Tt.size}return O}function Et(e,t,a){let n=e;return 0<=n.indexOf(\"class_\")&&0<Mt.size&&(n=n.replace(c,function(e,t,a){a=Mt.get(a);return a?\".\"===t?a.replace(/\\",
+  "replacement": ".set(e,t):4===n?Tt.set(e,t):5===n?y.set(e,t):6===n&&I.set(e,t)}}r=l+1}O=0<Mt.size||0<Tt.size}return O}const webcraftLegacyInputMap={\"32\":[44],\"39\":[52],\"44\":[54],\"45\":[45],\"46\":[55],\"47\":[56],\"48\":[39],\"49\":[30],\"50\":[31],\"51\":[32],\"52\":[33],\"53\":[34],\"54\":[35],\"55\":[36],\"56\":[37],\"57\":[38],\"59\":[51],\"61\":[46],\"65\":[4],\"66\":[5],\"67\":[6],\"68\":[7],\"69\":[8],\"70\":[9],\"71\":[10],\"72\":[11],\"73\":[12],\"74\":[13],\"75\":[14],\"76\":[15],\"77\":[16],\"78\":[17],\"79\":[18],\"80\":[19],\"81\":[20],\"82\":[21],\"83\":[22],\"84\":[23],\"85\":[24],\"86\":[25],\"87\":[26],\"88\":[27],\"89\":[28],\"90\":[29],\"91\":[47],\"92\":[49],\"93\":[48],\"96\":[53],\"161\":[100],\"162\":[135,137],\"256\":[41],\"257\":[40],\"258\":[43],\"259\":[42],\"260\":[73],\"261\":[76],\"262\":[79],\"263\":[80],\"264\":[81],\"265\":[82],\"266\":[75],\"267\":[78],\"268\":[74],\"269\":[77],\"280\":[57],\"281\":[71],\"282\":[83],\"283\":[70],\"284\":[72],\"290\":[58],\"291\":[59],\"292\":[60],\"293\":[61],\"294\":[62],\"295\":[63],\"296\":[64],\"297\":[65],\"298\":[66],\"299\":[67],\"300\":[68],\"301\":[69],\"302\":[104],\"303\":[105],\"304\":[106],\"305\":[107],\"306\":[108],\"307\":[109],\"308\":[110],\"309\":[111],\"310\":[112],\"311\":[113],\"312\":[114],\"313\":[115],\"320\":[98],\"321\":[89],\"322\":[90],\"323\":[91],\"324\":[92],\"325\":[93],\"326\":[94],\"327\":[95],\"328\":[96],\"329\":[97],\"330\":[99],\"331\":[84],\"332\":[85],\"333\":[86],\"334\":[87],\"335\":[88],\"336\":[103],\"340\":[225],\"341\":[224],\"342\":[226],\"343\":[227],\"344\":[229],\"345\":[228],\"346\":[230],\"347\":[231],\"348\":[101]};function webcraftLegacyScancode(key){const codes=webcraftLegacyInputMap[key|0];return codes?codes[0]:0}function webcraftLegacyKeyDown(runtime,owner,key){const codes=webcraftLegacyInputMap[key|0];if(!codes)return 0;for(const code of codes)if(runtime.invokeStatic(owner,\"isKeyDown\",\"(I)Z\",[code]))return 1;return 0}function webcraftRenameRedstone(text){return text.replace(/net([/.])minecraft\\1world\\1level\\1block\\1RedStoneWireBlock(?=[$;.(\\s]|$)/g,(_,sep)=>[\"net\",\"minecraft\",\"world\",\"level\",\"block\",\"RedstoneWireBlock\"].join(sep))}function Et(e,t,a){let n=e;return 0<=n.indexOf(\"class_\")&&0<Mt.size&&(n=n.replace(c,function(e,t,a){a=Mt.get(a);return a?\".\"===t?a.replace(/\\",
+  "renamed": {},
+  "unmapped": [
+   "$",
+   "_",
+   "g",
+   "s"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 3,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "=n?Tt.set(e,t):5===n?y.set(e,t):6===n&&I.set(e,t)}}r=l+1}O=0<Mt.size||0<Tt.size}return O}function Et(e,t,a){let n=e;return 0<=n.indexOf(\"class_\")&&0<Mt.size&&(n=n.replace(c,function(e,t,a){a=Mt.get(a);return a?\".\"===t?a.replace(/\\//g,\".\"):a:e})),t&&",
+  "replacement": "=n?Tt.set(e,t):5===n?y.set(e,t):6===n&&I.set(e,t)}}r=l+1}O=0<Mt.size||0<Tt.size}return O}function Et(e,t,a){let n=webcraftRenameRedstone(e).replace(/net([/.])minecraft\\1client\\1renderer\\1DynamicUniforms(?=[$;.(\\s]|$)/g,(_,sep)=>[\"net\",\"minecraft\",\"client\",\"renderer\",\"DynamicGpuData\"].join(sep)).replace(/com([/.])mojang\\1authlib\\1yggdrasil\\1ProfileResult(?![A-Za-z0-9_$])/g,(_,sep)=>[\"com\",\"mojang\",\"authlib\",\"services\",\"ProfileResult\"].join(sep));return 0<=n.indexOf(\"class_\")&&0<Mt.size&&(n=n.replace(c,function(e,t,a){a=Mt.get(a);return a?\".\"===t?a.replace(/\\//g,\".\"):a:e})),t&&",
+  "renamed": {},
+  "unmapped": [
+   "$",
+   "A",
+   "Za",
+   "_",
+   "s",
+   "z0"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 4,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "\"RenderType\")||0<=n.indexOf(\"SimpleCraftingRecipeSerializer\")?n.replace(v,function(e,t,a,n,r,i,l,s,o,u,c,h,f){return a?a.startsWith(\"ResourceLocation\")?\"net\"+t+\"minecraft\"+t+\"resources\"+t+\"Identifier\"+a.slice(16):\"net\"+t+\"minecraft\"+t+\"core\"+t+\"registries\"+t+\"codec\"+t+\"HolderSetCodec\":n?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"gui\"+t+\"GuiGraphicsExtractor\":r?\"AbstractPackResources\"===r?\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"AbstractPackMetadataResources\":\"CompositePackResources\"===r?\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"OverlayedPackResources\":\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"metadata\"+t+\"MetadataSectionType\":i?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"resources\"+t+\"model\"+t+\"cuboid\"+t+i:l?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"renderer\"+t+\"rendertype\"+t+\"RenderType\":s?\"net\"+t+\"minecraft\"+t+\"util\"+t+\"LightCoordsUtil\":o?\"net\"+t+\"minecraft\"+t+\"util\"+t+\"ARGB\":u?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"renderer\"+t+\"block\"+t+\"BlockAndTintGetter\":c?c.startsWith(\"EntityPredicate\")?\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"predicates\"+t+\"entity\"+t+c:c.startsWith(\"SimpleCriterionTrigger\")?\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"triggers\"+t+c:\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"predicates\"+t+c:h?\"net\"+t+\"minecraft\"+t+\"core\"+",
+  "replacement": "\"RenderType\")||0<=n.indexOf(\"SimpleCraftingRecipeSerializer\")?n.replace(v,function(e,t,a,n,r,i,l,s,o,u,c,h,f){return a?a.startsWith(\"ResourceLocation\")?\"net\"+t+\"minecraft\"+t+\"resources\"+t+\"Identifier\"+a.slice(16):\"net\"+t+\"minecraft\"+t+\"core\"+t+\"registries\"+t+\"codec\"+t+\"HolderSetCodec\":n?(globalThis.__webcraftKeepGuiGraphics?e:\"net\"+t+\"minecraft\"+t+\"client\"+t+\"gui\"+t+\"GuiGraphicsExtractor\"):r?\"AbstractPackResources\"===r?\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"AbstractPackMetadataResources\":\"CompositePackResources\"===r?\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"OverlayedPackResources\":\"net\"+t+\"minecraft\"+t+\"server\"+t+\"packs\"+t+\"metadata\"+t+\"MetadataSectionType\":i?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"resources\"+t+\"model\"+t+\"cuboid\"+t+i:l?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"renderer\"+t+\"rendertype\"+t+\"RenderType\":s?\"net\"+t+\"minecraft\"+t+\"util\"+t+\"LightCoordsUtil\":o?\"net\"+t+\"minecraft\"+t+\"util\"+t+\"ARGB\":u?\"net\"+t+\"minecraft\"+t+\"client\"+t+\"renderer\"+t+\"block\"+t+\"BlockAndTintGetter\":c?c.startsWith(\"EntityPredicate\")?\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"predicates\"+t+\"entity\"+t+c:c.startsWith(\"SimpleCriterionTrigger\")?\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"triggers\"+t+c:\"net\"+t+\"minecraft\"+t+\"advancements\"+t+\"predicates\"+t+c:h?\"net\"+t+\"minecraft\"+t+\"core\"+",
+  "renamed": {
+   "o": "s",
+   "s": "o"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 5,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "\"ItemGroupEvents$ModifyEntries\"===a?\"net\"+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutput\":\"ItemGroupEvents$ModifyEntriesAll\"===a?\"net\"+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutputAll\":e}):n).indexOf(\"blaze3d\")?n.replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?",
+  "replacement": "\"ItemGroupEvents$ModifyEntries\"===a?\"net\"+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutput\":\"ItemGroupEvents$ModifyEntriesAll\"===a?\"net\"+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutputAll\":e}):n).indexOf(\"blaze3d\")?n.replace(/com([/.])mojang\\1blaze3d\\1(?:[A-Za-z0-9_$]+\\1)*[A-Z][A-Za-z0-9_$]*/g,function(name,sep){const mapped=webcraftGpuRelocations[name.replace(/\\./g,\"/\")];return mapped?(sep===\".\"?mapped.replace(/\\//g,\".\"):mapped):name}).replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?",
+  "renamed": {
+   "o": "s"
+  },
+  "unmapped": [
+   "$",
+   "A",
+   "Z",
+   "Za",
+   "g",
+   "z0"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 6,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutputAll\":e}):n).indexOf(\"blaze3d\")?n.replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?\"GpuDevice\"===l?s+\"device\"+t+\"GpuDevice\":s+\"commands\"+t+l:e}):n}function Ie(t,a,e){if(!t||t.length<12||202!==t[0]||254!==t[1]||186!==t[2]||190!==t[3])return t;var n=cr(t,\"com/mojang/blaze3d/\"",
+  "replacement": "+t+\"fabricmc\"+t+\"fabric\"+t+\"api\"+t+\"creativetab\"+t+\"v1\"+t+\"CreativeModeTabEvents$ModifyOutputAll\":e}):n).indexOf(\"blaze3d\")?n.replace(u,function(e,t,a,n,r,i,l){var s=\"com\"+t+\"mojang\"+t+\"renderpearl\"+t+\"api\"+t;return a?s+\"pipeline\"+t+a:n?\"TextureFormat\"===n||\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?[\"GpuDevice\",\"DeviceInfo\",\"DeviceLimits\",\"DeviceFeatures\",\"DeviceType\",\"HintsAndWorkarounds\"].includes(l)?s+\"device\"+t+l:s+\"commands\"+t+l:e}):n}function Ie(t,a,e){if(!t||t.length<12||202!==t[0]||254!==t[1]||186!==t[2]||190!==t[3])return t;var n=cr(t,\"com/mojang/blaze3d/\"",
+  "renamed": {
+   "o": "s",
+   "Se": "Ie",
+   "rr": "cr"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 8,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "|\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?\"GpuDevice\"===l?s+\"device\"+t+\"GpuDevice\":s+\"commands\"+t+l:e}):n}function Ie(t,a,e){if(!t||t.length<12||202!==t[0]||254!==t[1]||186!==t[2]||190!==t[3])return t;var n=cr(t,\"com/mojang/blaze3d/\")||cr(t,\"com.mojang.blaze3d.\"),r=!!e",
+  "replacement": "|\"GpuFormat\"===n?s+\"GpuFormat\":s+\"textures\"+t+n:r?s+\"buffers\"+t+r:i?s+\"vertex\"+t+i:l?\"GpuDevice\"===l?s+\"device\"+t+\"GpuDevice\":s+\"commands\"+t+l:e}):n}function Ie(t,a,e){t=webcraftSourcePort(t);globalThis.__webcraftKeepGuiGraphics=!!t&&(cr(t,\"com/wwaypoints/\")||cr(t,\"guiRenderStateField\"));if(!t||t.length<12||202!==t[0]||254!==t[1]||186!==t[2]||190!==t[3])return t;var n=cr(t,\"com/mojang/blaze3d/\")||cr(t,\"com.mojang.blaze3d.\"),r=!!e",
+  "renamed": {
+   "o": "s",
+   "Se": "Ie",
+   "rr": "cr"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 9,
+  "status": "OK",
+  "ctx": 10,
+  "anchor": "t,\"f_\")),e=cr(t,\"class_\")||cr(t,",
+  "replacement": "t,\"f_\")),e=cr(t,\"RedStoneWireBlock\")||cr(t,\"DynamicUniforms\")||cr(t,\"class_\")||cr(t,",
+  "renamed": {
+   "rr": "cr"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 10,
+  "status": "OK",
+  "ctx": 20,
+  "anchor": "t.subarray(l+3,h));(0<=g.indexOf(\"blaze3d\")||0<=g.indexOf(\"class_\")||0<=g.",
+  "replacement": "t.subarray(l+3,h));(0<=g.indexOf(\"RedStoneWireBlock\")||0<=g.indexOf(\"DynamicUniforms\")||0<=g.indexOf(\"blaze3d\")||0<=g.indexOf(\"class_\")||0<=g.",
+  "renamed": {},
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 11,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "=new Uint8Array(m),v=0;for(let e=0;e<o.length;e++)d.set(o[e],v),v+=o[e].length;return d}function xt(e){if(!e)return null;if(e instanceof Uint8Array)return e;if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);if((!0===e.remap263||!0===e.remap121||",
+  "replacement": "=new Uint8Array(m),v=0;for(let e=0;e<o.length;e++)d.set(o[e],v),v+=o[e].length;return d}function xt(e){if(!e)return null;if(e instanceof Uint8Array)return webcraftSourcePort(e);if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);if((!0===e.remap263||!0===e.remap121||",
+  "renamed": {
+   "s": "o",
+   "Ro": "Vo",
+   "Do": "ko"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 12,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "){if(!e)return null;if(e instanceof Uint8Array)return e;if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);if((!0===e.remap263||!0===e.remap121||!0===e.remapSrg)&&t){var a=Ie(t,!0===e.remap121,!0===e.remapSrg);if(a!==t)return e._remapped=a}",
+  "replacement": "){if(!e)return null;if(e instanceof Uint8Array)return e;if(e._remapped)return e._remapped;var t=e.classPack?Vo(e.classPack,e.meta,!1):0===e.method?e.comp:ko(e.comp,e.uncompSize);var ported=webcraftSourcePort(t);if(ported!==t){t=ported;e._remapped=ported}if((!0===e.remap263||!0===e.remap121||!0===e.remapSrg)&&t){var a=Ie(t,!0===e.remap121,!0===e.remapSrg);if(a!==t)return e._remapped=a}",
+  "renamed": {
+   "Ro": "Vo",
+   "Do": "ko",
+   "Se": "Ie"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 13,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 14,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 15,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "{e=r(zu+\"System\",\"getProperty\",\"(Ljava/lang/String;)Ljava/lang/String;\",[e]);return null!=e?e:t},\"setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\"(e,t){if(null==e)throw k(nc,\"key\");var e=b(e),a=mc.call(c,e)?c[e]:null;return c[e]=null==t?\"null\":b(t),a},\"clearProperty(Ljava/lang/String;)Ljava/lang/String;\"(e){if(null==e)throw k(nc,\"key\");var e=b(e),t=mc.call(c,e)?c[e]:null;return delete c[e],t},\"getSecurityManager()Ljava/lang/SecurityManager;\":Zc,\"getenv(Ljava/lang/String;)Ljava/lang/String;\":Zc,\"gc()V\":dc}})",
+  "replacement": "{e=r(zu+\"System\",\"getProperty\",\"(Ljava/lang/String;)Ljava/lang/String;\",[e]);return null!=e?e:t},\"setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\"(e,t){if(null==e)throw k(nc,\"key\");var e=b(e),a=mc.call(c,e)?c[e]:null;c[e]=null==t?\"null\":b(t),a},\"clearProperty(Ljava/lang/String;)Ljava/lang/String;\"(e){if(null==e)throw k(nc,\"key\");var e=b(e),t=mc.call(c,e)?c[e]:null;return delete c[e],t},\"getSecurityManager()Ljava/lang/SecurityManager;\":Zc,\"getenv(Ljava/lang/String;)Ljava/lang/String;\":Zc,\"gc()V\":dc}})",
+  "renamed": {
+   "Bu": "zu",
+   "qu": "nc",
+   "lc": "mc",
+   "Nc": "Zc",
+   "oc": "dc"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 16,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "return null!=e?e:t},\"setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\"(e,t){if(null==e)throw k(nc,\"key\");var e=b(e),a=mc.call(c,e)?c[e]:null;return c[e]=null==t?\"null\":b(t),a},\"clearProperty(Ljava/lang/String;)Ljava/lang/String;\"(e){if(null==e)throw k(nc,\"key\");var e=b(e),t=mc.call(c,e)?c[e]:null;return delete c[e],t},\"getSecurityManager()Ljava/lang/SecurityManager;\":Zc,\"getenv(Ljava/lang/String;)Ljava/lang/String;\":Zc,\"gc()V\":dc}}),!T.nativeClasses",
+  "replacement": "return null!=e?e:t},\"setProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\"(e,t){if(null==e)throw k(nc,\"key\");var e=b(e),a=mc.call(c,e)?c[e]:null;return c[e]=null==t?\"null\":b(t);if(e===\"webcraft.rsls.sources\"&&globalThis.WebcraftOpenAL)globalThis.WebcraftOpenAL.configureSources(Number(c[e]));return a},\"clearProperty(Ljava/lang/String;)Ljava/lang/String;\"(e){if(null==e)throw k(nc,\"key\");var e=b(e),t=mc.call(c,e)?c[e]:null;return delete c[e],t},\"getSecurityManager()Ljava/lang/SecurityManager;\":Zc,\"getenv(Ljava/lang/String;)Ljava/lang/String;\":Zc,\"gc()V\":dc}}),!T.nativeClasses",
+  "renamed": {
+   "qu": "nc",
+   "lc": "mc",
+   "Nc": "Zc",
+   "oc": "dc"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 17,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 18,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 19,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 20,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 21,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 22,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 23,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 24,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 25,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 26,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 27,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 28,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 29,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 30,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 31,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "a[e]=t[0][e];return a}),q.addMethod(w,\"resource\",\"(Ljava/lang/String;)[B\",function(e){var t,a=q.getResourceBytes(e);return(a=(a=a&&e&&ge.has(e)?((s,a,o)=>{try{let e=JSON.parse(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var",
+  "replacement": "a[e]=t[0][e];return a}),q.addMethod(w,\"resource\",\"(Ljava/lang/String;)[B\",function(e){var t,a=q.getResourceBytes(e);return(a=(a=a&&e&&ge.has(e)?((s,a,o)=>{try{let e=At(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var",
+  "renamed": {
+   "E": "w",
+   "me": "ge",
+   "o": "s",
+   "s": "o",
+   "Fc": "Hc",
+   "cu": "Pu"
+  },
+  "unmapped": [
+   "At"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 32,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": ",a=q.getResourceBytes(e);return(a=(a=a&&e&&ge.has(e)?((s,a,o)=>{try{let e=JSON.parse(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e],r=(i?i.endsWith(\"/\")?i:i+\"/\":\"\")+String(n).replace(/\\",
+  "replacement": ",a=q.getResourceBytes(e);return(a=(a=a&&e&&ge.has(e)?((s,a,o)=>{try{let e=JSON.parse(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1;if(s===\"ixeris.core.mixins.json\"&&i===\"me/decce/ixeris/core/mixins\"){delete e.plugin;e.client=[];e.mixins=[];console.info(\"[mods] Ixeris browser port uses SDL cursor-queue cleanup; desktop raw-input and OS polling threads are unavailable\");return be(JSON.stringify(e))}let t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e],r=(i?i.endsWith(\"/\")?i:i+\"/\":\"\")+String(n).replace(/\\",
+  "renamed": {
+   "me": "ge",
+   "o": "s",
+   "s": "o",
+   "Fc": "Hc",
+   "cu": "Pu"
+  },
+  "unmapped": [
+   "be"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 33,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e],r=(i?i.endsWith(\"/\")?i:i+\"/\":\"\")+String(n).replace(/\\./g,\"/\")+\".class\",r=q.getResourceBytes(r)||(o&&o.dir&&o.dir.entries.has(r)?Vo(o.dir,o.dir.entries.get(",
+  "replacement": "(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e];if(o===\"ixeris.mixins.json\"&&i===\"me/decce/ixeris/mixins\"&&n!==\"MouseHandlerMixin\"){l=!0;continue}if(o===\"mixins.polydium.json\"&&i===\"org/polyfrost/polydium/mixin\"&&(n===\"client.perf.MixinBufferBuilderElements\"||n===\"client.perf.MixinBufferBuilderElementsFormat\")){l=!0;console.info(\"[mods] Polydium uses Webcraft’s existing full vertex-format identity cache in place of \"+n);continue}if(o===\"mixins.polydium.json\"&&i===\"org/polyfrost/polydium/mixin\"&&(n===\"client.perf.MixinBlocksParallelCache\"||n===\"client.perf.MixinBootstrapParallelCache\")){l=!0;console.info(\"[mods] Polydium preserves Webcraft’s native split block cache bootstrap in place of \"+n);continue}if(o===\"rsls.mixins.json\"&&i===\"com/ishland/fabric/rsls/mixin\"&&(n===\"access.ISoundExecutor\"||n===\"MixinSoundExecutor\")){l=!0;console.info(\"[mods] RSLS uses Webcraft's cooperative sound executor in place of \"+n);continue}if(o===\"immediatelyfast-common.mixins.json\"&&i===\"net/raphimc/immediatelyfast/injection/mixins\"&&n===\"font_atlas_resizing.MixinFontTexture\"){l=!0;console.info(\"[mods] ImmediatelyFast font atlas resizing is disabled: Webcraft uses its own compatible font texture dimensions\");continue}var r=(i?i.endsWith(\"/\")?i:i+\"/\":\"\")+String(n).replace(/\\./g,\"/\")+\".class\",r=q.getResourceBytes(r)||(o&&o.dir&&o.dir.entries.has(r)?Vo(o.dir,o.dir.entries.get(",
+  "renamed": {
+   "Fc": "Hc",
+   "cu": "Pu",
+   "s": "o",
+   "Ro": "Vo"
+  },
+  "unmapped": [
+   "o"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 34,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": " of e.mods){var r=n&&n.json&&\"string\"==typeof n.json.accessWidener?n.json.accessWidener:null;if(r){var i,l=n.dir&&n.dir.entries?n.dir.entries.get(r):null;if(l)for(i of Hc(Vo(n.dir,l,!1)).split(/\\r?\\n/)){var u=i.split(\"#\")[0].trim();if(u&&!u.startsWith(\"accessWidener\")){var c=u.split(/\\s+/);if(3<=c.length",
+  "replacement": " of e.mods){var r=n&&n.json&&\"string\"==typeof n.json.accessWidener?n.json.accessWidener:null;if(r){var i,l=n.dir&&n.dir.entries?n.dir.entries.get(r):null;if(l)for(i of webcraftRenameRedstone(Hc(Vo(n.dir,l,!1)).split(/\\r?\\n/)){var u=i.split(\"#\")[0].trim();if(u&&!u.startsWith(\"accessWidener\")){var c=u.split(/\\s+/);if(3<=c.length",
+  "renamed": {
+   "i": "r",
+   "t": "n",
+   "l": "i",
+   "c": "l",
+   "Fc": "Hc",
+   "Ro": "Vo",
+   "h": "u",
+   "f": "c"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 35,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "json&&\"string\"==typeof n.json.accessWidener?n.json.accessWidener:null;if(r){var i,l=n.dir&&n.dir.entries?n.dir.entries.get(r):null;if(l)for(i of Hc(Vo(n.dir,l,!1)).split(/\\r?\\n/)){var u=i.split(\"#\")[0].trim();if(u&&!u.startsWith(\"accessWidener\")){var c=u.split(/\\s+/);if(3<=c.length&&c[2]){let e",
+  "replacement": "json&&\"string\"==typeof n.json.accessWidener?n.json.accessWidener:null;if(r){var i,l=n.dir&&n.dir.entries?n.dir.entries.get(r):null;if(l)for(i of Hc(Vo(n.dir,l,!1))).split(/\\r?\\n/)){var u=i.split(\"#\")[0].trim();if(u&&!u.startsWith(\"accessWidener\")){var c=u.split(/\\s+/);if(3<=c.length&&c[2]){let e",
+  "renamed": {
+   "t": "n",
+   "i": "r",
+   "l": "i",
+   "c": "l",
+   "Fc": "Hc",
+   "Ro": "Vo",
+   "h": "u",
+   "f": "c"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 36,
+  "status": "OK",
+  "ctx": 60,
+  "anchor": "[\"iris\",\"Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead\"],[\"oculus\",\"Oculus requires native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead\"],[\"indium\",\"Indium is a Sodium native-renderer bridge and cannot run in Webcraft's browser renderer\"],[\"vulkanmod\",\"VulkanMod replaces Minecraft's renderer with native desktop Vulkan and cannot run in a browser\"],[\"nvidium\",\"Nvidium requires native NVIDIA desktop OpenGL mesh-shader extensions and cannot run in a browser\"],[\"voxy\",\"Voxy requires native OpenGL 4.6 persistent buffers and native RocksDB binaries; use Distant Horizons or Bobby instead\"],[\"canvas\",\"Canvas Renderer replaces Minecraft's native OpenGL renderer and cannot run in Webcraft's browser renderer\"],[\"embeddium\",\"Embeddium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer\"],[\"rubidium\",\"Rubidium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer\"],[\"optifabric\",\"OptiFabric requires native desktop OptiFine and cannot run in Webcraft's browser renderer\"],[\"ixeris\",\"Ixeris requires native OS-thread GLFW polling hooks that cannot run inside a browser\"],[\"mcef\",\"MCEF embeds native desktop Chromium C++ binaries via JNI and cannot run in a browser\"],[\"webdisplays\",\"WebDisplays depends on native Chromium C++ binaries (MCEF) and cannot run in a browser\"],[\"physicsmod\",\"Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser\"],[\"physics-mod\",\"Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser\"],[\"axiom\",\"Axiom requires native desktop C++ ImGui binaries (JNI) that cannot run in a browser\"],[\"nochatreports\",\"No Chat Reports hooks Mojang's online chat-signing service (MinecraftServicesUserApiService), which is not present in Webcraft's browser runtime\"],[\"no-chat-reports\",\"No Chat Reports hooks Mojang's online chat-signing service (MinecraftServicesUserApiService), which is not present in Webcraft's browser runtime\"]]);function Pl(e){e=String(e||\"\")",
+  "replacement": "[\"iris\",\"Iris requires Sodium and native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead\"],[\"oculus\",\"Oculus requires native desktop OpenGL shaders; use Webcraft's built-in Shader Packs menu instead\"],[\"indium\",\"Indium is a Sodium native-renderer bridge and cannot run in Webcraft's browser renderer\"],[\"vulkanmod\",\"VulkanMod replaces Minecraft's renderer with native desktop Vulkan and cannot run in a browser\"],[\"nvidium\",\"Nvidium requires native NVIDIA desktop OpenGL mesh-shader extensions and cannot run in a browser\"],[\"voxy\",\"Voxy requires native OpenGL 4.6 persistent buffers and native RocksDB binaries; use Distant Horizons or Bobby instead\"],[\"canvas\",\"Canvas Renderer replaces Minecraft's native OpenGL renderer and cannot run in Webcraft's browser renderer\"],[\"embeddium\",\"Embeddium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer\"],[\"rubidium\",\"Rubidium replaces Minecraft's native OpenGL renderer (Sodium fork) and cannot run in Webcraft's browser renderer\"],[\"optifabric\",\"OptiFabric requires native desktop OptiFine and cannot run in Webcraft's browser renderer\"],[\"mcef\",\"MCEF embeds native desktop Chromium C++ binaries via JNI and cannot run in a browser\"],[\"webdisplays\",\"WebDisplays depends on native Chromium C++ binaries (MCEF) and cannot run in a browser\"],[\"physicsmod\",\"Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser\"],[\"physics-mod\",\"Physics Mod requires native desktop C++ physics binaries (JNI) that cannot run in a browser\"],[\"axiom\",\"Axiom requires native desktop C++ ImGui binaries (JNI) that cannot run in a browser\"],[\"nochatreports\",\"No Chat Reports hooks Mojang's online chat-signing service (MinecraftServicesUserApiService), which is not present in Webcraft's browser runtime\"],[\"no-chat-reports\",\"No Chat Reports hooks Mojang's online chat-signing service (MinecraftServicesUserApiService), which is not present in Webcraft's browser runtime\"]]);function Pl(e){e=String(e||\"\")",
+  "renamed": {
+   "Tl": "Pl"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 37,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "&&e.json.custom)||\"object\"!=typeof t||null==t[\"fabric-api:module-lifecycle\"])||(e=(t=String(e.id||\"\").trim().toLowerCase()).replace(/_/g,\"-\"),zl.has(t))||zl.has(e))}function Gl(a){if(a&&0!==a.length){let t=!1;for(let e=0;e<a.length;e++)if(a[e]&&!0!==a[e].bundled){t=!0;break}if(t){var",
+  "replacement": "&&e.json.custom)||\"object\"!=typeof t||null==t[\"fabric-api:module-lifecycle\"])||(e=(t=String(e.id||\"\").trim().toLowerCase()).replace(/_/g,\"-\"),zl.has(t))||zl.has(e))}const webcraftServerRoots=new WeakMap;function webcraftRememberServerRoots(jars,loader){const roots=new Set;for(const mod of loader.mods){if(!mod||mod.bundled)continue;let root=mod;while(root.parent)root=root.parent;roots.add(root.file)}webcraftServerRoots.set(jars,roots);return roots}function webcraftServerJars(all,base){let roots=webcraftServerRoots.get(all);if(!roots){const loader=Hl(null);loader.plan(all,{side:\"server\"});roots=webcraftRememberServerRoots(all,loader)}const selected=base.filter(jar=>roots.has(jar.filename));if(!selected.length)return base;console.info(\"[mods] server plan transfers \"+selected.length+\" of \"+base.length+\" original JARs\");return selected}function Gl(a){if(a&&0!==a.length){let t=!1;for(let e=0;e<a.length;e++)if(a[e]&&!0!==a[e].bundled){t=!0;break}if(t){var",
+  "renamed": {
+   "Dl": "zl",
+   "Vl": "Gl"
+  },
+  "unmapped": [
+   "Hl"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 38,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "{let t=!1;for(let e=0;e<a.length;e++)if(a[e]&&!0!==a[e].bundled){t=!0;break}if(t){var n=Xl(null);n.plan(a,{side:\"server\"});for(let e=0;e<n.mods.length;e++){var r=n.mods[e];if(r&&!0!==r.bundled){var i=String(r.json&&r.json.environment||\"*\").toLowerCase();if(\"server\"===i",
+  "replacement": "{let t=!1;for(let e=0;e<a.length;e++)if(a[e]&&!0!==a[e].bundled){t=!0;break}if(t){var n=Xl(null);n.plan(a,{side:\"server\"});webcraftRememberServerRoots(a,n);for(let e=0;e<n.mods.length;e++){var r=n.mods[e];if(r&&!0!==r.bundled){var i=String(r.json&&r.json.environment||\"*\").toLowerCase();if(\"server\"===i",
+  "renamed": {
+   "Hl": "Xl"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 39,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "(e,t)=>{let a=String(e.adapter||\"default\"),n=e.stored&&e.stored._adapter;if(\"default\"!==a&&void 0===(n=N.get(a)))throw d(\"Could not find adapter '\"+a+\"' (mod \"+e.modId+\"!)\");if(n&&\"net/fabricmc/loader/impl/util/DefaultLanguageAdapter\"!==n.__cls)return ee.invokeInterface(n,J+\"LanguageAdapter\",\"create\",\"(Lnet/fabricmc/loader/api/ModContainer;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\",[e.stored?e.stored._mod:z(e.modId),e.spec,ee.getClassObject(t)]);var r=String(e.spec).split(\"::\");if(2<r.",
+  "replacement": "(e,t)=>{let a=String(e.adapter||\"default\"),n=e.stored&&e.stored._adapter;if(\"default\"!==a&&void 0===(n=N.get(a)))throw d(\"Could not find adapter '\"+a+\"' (mod \"+e.modId+\"!)\");if((a===\"kotlin\"||a===\"kotlin_adapter\")&&String(e.spec).includes(\"::\")){const spec=String(e.spec).split(\"::\"),owner=spec.length===2?ee._resolveClassNoInit(spec[0].trim().replace(/\\./d,\"/\")):null,method=owner?.methodDefs?.[spec[1].trim()+\"()V\"];if(method&&(method.accessFlags&wo)!==0)n=null}if(n&&\"net/fabricmc/loader/impl/util/DefaultLanguageAdapter\"!==n.__cls)return ee.invokeInterface(n,J+\"LanguageAdapter\",\"create\",\"(Lnet/fabricmc/loader/api/ModContainer;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;\",[e.stored?e.stored._mod:z(e.modId),e.spec,ee.getClassObject(t)]);var r=String(e.spec).split(\"::\");if(2<r.",
+  "renamed": {
+   "g": "d"
+  },
+  "unmapped": [
+   "wo"
+  ],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 40,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "e=0;e<C.length;e++)if(\"string\"==typeof C[e]&&C[e].trim()){var $=C[e].trim().replace(/^\\/+/,\"\"),K=t.dir.entries.get($);if(K){let e=Hc(Vo(t.dir,K,!1));n||!s&&!f||(e=Et(e,s,f)),ee.loadAccessWidener(e),(e=>{var t=String(e).split(/\\r?\\n/);for(let e=0;e<t",
+  "replacement": "e=0;e<C.length;e++)if(\"string\"==typeof C[e]&&C[e].trim()){var $=C[e].trim().replace(/^\\/+/,\"\"),K=t.dir.entries.get($);if(K){let e=webcraftRenameRedstone(Hc(Vo(t.dir,K,!1));n||!s&&!f||(e=Et(e,s,f)),ee.loadAccessWidener(e),(e=>{var t=String(e).split(/\\r?\\n/);for(let e=0;e<t",
+  "renamed": {
+   "Fc": "Hc",
+   "Ro": "Vo",
+   "o": "s",
+   "g": "f"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 41,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "==typeof C[e]&&C[e].trim()){var $=C[e].trim().replace(/^\\/+/,\"\"),K=t.dir.entries.get($);if(K){let e=Hc(Vo(t.dir,K,!1));n||!s&&!f||(e=Et(e,s,f)),ee.loadAccessWidener(e),(e=>{var t=String(e).split(/\\r?\\n/);for(let e=0;e<t.length;e++){var a",
+  "replacement": "==typeof C[e]&&C[e].trim()){var $=C[e].trim().replace(/^\\/+/,\"\"),K=t.dir.entries.get($);if(K){let e=Hc(Vo(t.dir,K,!1)));n||!s&&!f||(e=Et(e,s,f)),ee.loadAccessWidener(e),(e=>{var t=String(e).split(/\\r?\\n/);for(let e=0;e<t.length;e++){var a",
+  "renamed": {
+   "Fc": "Hc",
+   "Ro": "Vo",
+   "o": "s",
+   "g": "f"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 42,
+  "status": "TOKALIGN"
+ },
+ {
+  "n": 43,
+  "status": "TOKALIGN"
+ }
+]

@@ -1,0 +1,12 @@
+## entity_texture_features (3)
+- traben.entity_texture_features.mixin.mixins.entity.renderer.MixinEnderDragonEntityRenderer | entity_texture_features.mixins.json | net.minecraft.client.renderer.entity.EnderDragonRenderer | InjectionError: Critical injection failure: Argument modifier method etf$returnAlteredTexture2(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lnet/minecraft/client/renderer/rendertype/RenderType; in entity_texture_features.mixins.json:entity.renderer.MixinEnderDragonEntityRenderer from mod entity_texture_features failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
+- traben.entity_texture_features.mixin.mixins.entity.renderer.feature.MixinShoulderParrotFeatureRenderer | entity_texture_features.mixins.json | net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer | InjectionError: Critical injection failure: Callback method etf$modifySubmit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lnet/minecraft
+- traben.entity_texture_features.mixin.mixins.submit.Mixin_GuiEntityRenderer | entity_texture_features.mixins.json | net.minecraft.client.gui.render.pip.PictureInPictureRenderer | InjectionError: Critical injection failure: Callback method emf$initRender2(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/state/gui/pip/PictureInPictureRenderState;)V in entity_texture_features.mixins.json:submit.Mixin_GuiEntityRenderer from mod entity_texture_features failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
+TOTAL 3
+RECORDS (not active):
+  oneconfig | OneConfig-26.2-fabric-1.9.5.jar | inactive
+  entity_texture_features | entity_texture_features-7.2.8-26.2-fabric.jar | partial
+  fabric-api | fabric-api-0.161.0+26.2.jar | inactive
+  overflowanimations | overflowanimations-5.1.13+26.2-fabric.jar | inactive
+  overlaytweaks | overlaytweaks-2.0.4+26.2-fabric.jar | inactive
+  polycompose | polycompose-26.2-fabric-3.0.10.jar | partial

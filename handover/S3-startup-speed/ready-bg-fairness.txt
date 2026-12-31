@@ -1,0 +1,45 @@
+READY: background-thread scheduling fix for the OneConfig save (S3, 2026-12-26 07:35 PST)
+
+Apply these three recipes, in this order, on top of A2-all24 (or any later set built on it):
+  1. C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\pinned\033-bg-threads-progress.json   (E's page timer stepper)
+  2. C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes3\130-S3-bg-fair-least-used-first.json
+  3. C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes3\131-S3-bg-idle-time-steps.json   (anchors inside 033, so 033 must come first)
+Command used:
+  python C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\D-beta70\tools\reapply.py OUT\A2-all24.html OUT\S1-f3.html
+         --recipes <033> --recipes <130> --recipes <131> --tag S3f3          (NODE=KiroCrew.exe, ELECTRON_RUN_AS_NODE=1)
+All three applied "exact x1", and the syntax check was ok. Built file: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\S1-f3.html
+
+Cause (details in HANDOVER.md, section "Background-thread fairness"):
+- With 140 jars, rt.stepBackgroundThreads was never called at the lobby or in OneConfig. A wrapper counted 0 calls in 70 s, and
+  rt._bgVirtualNowMs stayed 0 (run s3d1). The client stepper hangs on watchCall(Minecraft.runTick), and with 140 jars the runTick
+  compat-mixin replace owns that method. So a background fiber got only its first slice and then stopped.
+  This is why the save stalled in FancyJsonWriter.writeObject and why the kotlinx workers looked RUNNABLE: they had woken and
+  were never run again.
+- 033 makes sure background threads are stepped even when no Java hook does it.
+- 130 runs ready fibers in order of least recent CPU time (it halves every second), so a fiber that was waiting, such as a save
+  or an executor task, goes before busy ones. The round-robin index now moves by the number of fibers served.
+- 131 adds steps in the browser's idle time (requestIdleCallback, up to 10 ms a call, 100 ms timeout). It uses no time
+  that frames need.
+No mod code is changed, skipped or stubbed. Every fiber still runs, and park, sleep and wait keep their rules.
+
+140-jar check (run s3h1, unthrottled, A5's toggle steps; log C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\logs\s3h1.stdout):
+- Steps: S1-f3.html, 140 jars + AWT stand-ins, fresh profile; lobby > Right Shift > OneConfig > Screens > Settings Off->On > Escape x2.
+  Steps file: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\steps-s3h.json.
+- About 6 s after the close: save fiber pool-worker-82 is RUNNABLE at depth 17; IndexedDB /config/polyplus-screens.json still has
+  customSettings:false.
+- 5 s later: the save fiber is done; IndexedDB and the Java-side file both have "customSettings": true. It stayed true at every
+  later read (+20 s, +50 s, +110 s, +170 s, +230 s).
+  So the save lands about 10 s after OneConfig closes. Before the fix it had not landed after 5 minutes (A5 a5p3, my s3f2).
+- Thread states at the end: 36 PARKED (the kotlinx DefaultDispatcher workers park properly), 3 RUNNABLE, 1 WAITING, 1 SLEEPING.
+  Before the fix: 59 RUNNABLE.
+- [S3-131] log: 1000 idle-time steps had used 11.3 s, in all, of time the browser reported as idle.
+Control runs: s3f2 (all24 + 130 only) and s3g1 (all24 + 033 + 130) did not land the save within 120 to 180 s.
+s3g1 had stepping and fair shares, but 033's 4 ms per 50 ms was too little on its own.
+
+Not done / risks:
+- Three fibers stay RUNNABLE and take most of the background time: c2me-urgent (UrgentWorkerThread.run), c2me-worker-0
+  (BucketTaskPriorityQueue.dequeue) and one DefaultDispatcher worker. They look like polling loops that do not park in Webcraft.
+  Making them park would speed up every background task, and would likely bring the save under ~5 s. Not investigated yet.
+- Start-up timing with 033 + 130 + 131 is not measured. My 4x builds (S1-c2) do not carry 033 either. This fix should also
+  cut start-up time spent waiting on background work, but that is unproven.
+- One run only (s3h1). A6 should rerun its persist test (reload after the save) on its own base with these three recipes.

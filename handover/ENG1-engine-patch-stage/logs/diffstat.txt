@@ -1,0 +1,10 @@
+﻿ patches/manifest.json                              |   8 +-
+ .../renderer/entity/EntityRenderDispatcher.json    | 296 ++++++++++-----------
+ .../net/minecraft/server/level/ChunkMap.json       |   2 +-
+ .../net/minecraft/server/level/ServerLevel.json    |   2 +-
+ .../net/minecraft/world/entity/LivingEntity.json   |   2 +-
+ scripts/mod_engine/mixin/WebMixin.java             |  39 +++
+ .../java/net/minecraft/client/web/WebMain.java     |   3 +
+ .../minecraft/client/web/mods/ModJarInspector.java |  98 ++++++-
+ .../net/minecraft/client/web/mods/WebMods.java     | 102 +++++++
+ 9 files changed, 379 insertions(+), 173 deletions(-)

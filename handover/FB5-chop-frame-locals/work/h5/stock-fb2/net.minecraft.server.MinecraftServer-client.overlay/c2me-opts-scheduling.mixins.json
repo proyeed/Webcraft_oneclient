@@ -1,0 +1,10 @@
+{
+ "parent": "c2me.mixins.json",
+ "required": true,
+ "package": "com.ishland.c2me.opts.scheduling.mixin",
+ "mixins": [
+  "idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer",
+  "mid_tick_chunk_tasks.MixinMinecraftServer",
+  "shutdown.MixinMinecraftServer"
+ ]
+}

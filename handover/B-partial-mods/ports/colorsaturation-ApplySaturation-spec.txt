@@ -1,0 +1,2 @@
+str Lnet/minecraft/client/renderer/LevelRenderer;doEntityOutline()V Lnet/minecraft/client/renderer/LevelRenderer;blitEntityOutline()V
+args colorsaturation$applySaturation (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -,-,0

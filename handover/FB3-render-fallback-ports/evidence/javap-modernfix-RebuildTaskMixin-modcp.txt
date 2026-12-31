@@ -1,0 +1,164 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/modernfix-RebuildTaskMixin-modcp.class
+  Last modified Dec 28, 2026; size 2231 bytes
+  SHA-256 checksum f83e15fed39088a32a06b35fbb99c003b9f0508be1175e5baa9fa81c5fdd284e
+  Compiled from "RebuildTaskMixin.java"
+public class org.embeddedt.modernfix.common.mixin.perf.chunk_meshing.RebuildTaskMixin
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #16                         // org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 3, attributes: 5
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = InvokeDynamic      #0:#8          // #0:iterator:(Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+   #8 = NameAndType        #9:#10         // iterator:(Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+   #9 = Utf8               iterator
+  #10 = Utf8               (Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+  #11 = Class              #12            // org/embeddedt/modernfix/util/blockpos/SectionBlockPosIterator
+  #12 = Utf8               org/embeddedt/modernfix/util/blockpos/SectionBlockPosIterator
+  #13 = Methodref          #11.#14        // org/embeddedt/modernfix/util/blockpos/SectionBlockPosIterator."<init>":(Lnet/minecraft/core/BlockPos;)V
+  #14 = NameAndType        #5:#15         // "<init>":(Lnet/minecraft/core/BlockPos;)V
+  #15 = Utf8               (Lnet/minecraft/core/BlockPos;)V
+  #16 = Class              #17            // org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin
+  #17 = Utf8               org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin
+  #18 = Utf8               Code
+  #19 = Utf8               LineNumberTable
+  #20 = Utf8               LocalVariableTable
+  #21 = Utf8               this
+  #22 = Utf8               Lorg/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin;
+  #23 = Utf8               fastBetweenClosed
+  #24 = Utf8               (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+  #25 = Utf8               firstPos
+  #26 = Utf8               Lnet/minecraft/core/BlockPos;
+  #27 = Utf8               secondPos
+  #28 = Utf8               Signature
+  #29 = Utf8               (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable<Lnet/minecraft/core/BlockPos;>;
+  #30 = Utf8               RuntimeVisibleAnnotations
+  #31 = Utf8               Lorg/spongepowered/asm/mixin/injection/Redirect;
+  #32 = Utf8               method
+  #33 = Utf8               compile
+  #34 = Utf8               at
+  #35 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #36 = Utf8               value
+  #37 = Utf8               INVOKE
+  #38 = Utf8               target
+  #39 = Utf8               Lnet/minecraft/core/BlockPos;betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+  #40 = Utf8               require
+  #41 = Integer            0
+  #42 = Utf8               lambda$fastBetweenClosed$0
+  #43 = Utf8               (Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+  #44 = Utf8               SourceFile
+  #45 = Utf8               RebuildTaskMixin.java
+  #46 = Utf8               Lorg/embeddedt/modernfix/annotation/ClientOnlyMixin;
+  #47 = Utf8               Lorg/embeddedt/modernfix/annotation/RequiresMod;
+  #48 = Utf8               !fluidlogged
+  #49 = Utf8               RuntimeInvisibleAnnotations
+  #50 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #51 = Utf8               Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+  #52 = Utf8               priority
+  #53 = Integer            2000
+  #54 = Utf8               BootstrapMethods
+  #55 = MethodType         #56            //  ()Ljava/util/Iterator;
+  #56 = Utf8               ()Ljava/util/Iterator;
+  #57 = MethodHandle       6:#58          // REF_invokeStatic org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin.lambda$fastBetweenClosed$0:(Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+  #58 = Methodref          #16.#59        // org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin.lambda$fastBetweenClosed$0:(Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+  #59 = NameAndType        #42:#43        // lambda$fastBetweenClosed$0:(Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+  #60 = MethodHandle       6:#61          // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #61 = Methodref          #62.#63        // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #62 = Class              #64            // java/lang/invoke/LambdaMetafactory
+  #63 = NameAndType        #65:#66        // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #64 = Utf8               java/lang/invoke/LambdaMetafactory
+  #65 = Utf8               metafactory
+  #66 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #67 = Utf8               InnerClasses
+  #68 = Class              #69            // java/lang/invoke/MethodHandles$Lookup
+  #69 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #70 = Class              #71            // java/lang/invoke/MethodHandles
+  #71 = Utf8               java/lang/invoke/MethodHandles
+  #72 = Utf8               Lookup
+{
+  public org.embeddedt.modernfix.common.mixin.perf.chunk_meshing.RebuildTaskMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 15: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lorg/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin;
+
+  private java.lang.Iterable<net.minecraft.core.BlockPos> fastBetweenClosed(net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+    descriptor: (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=3, args_size=3
+         0: aload_1
+         1: invokedynamic #7,  0              // InvokeDynamic #0:iterator:(Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+         6: areturn
+      LineNumberTable:
+        line 22: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lorg/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin;
+            0       7     1 firstPos   Lnet/minecraft/core/BlockPos;
+            0       7     2 secondPos   Lnet/minecraft/core/BlockPos;
+    Signature: #29                          // (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable<Lnet/minecraft/core/BlockPos;>;
+    RuntimeVisibleAnnotations:
+      0: #31(#32=[s#33],#34=@#35(#36=s#37,#38=s#39),#40=I#41)
+        org.spongepowered.asm.mixin.injection.Redirect(
+          method=["compile"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/core/BlockPos;betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;"
+          )
+          require=0
+        )
+
+  private static java.util.Iterator lambda$fastBetweenClosed$0(net.minecraft.core.BlockPos);
+    descriptor: (Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: new           #11                 // class org/embeddedt/modernfix/util/blockpos/SectionBlockPosIterator
+         3: dup
+         4: aload_0
+         5: invokespecial #13                 // Method org/embeddedt/modernfix/util/blockpos/SectionBlockPosIterator."<init>":(Lnet/minecraft/core/BlockPos;)V
+         8: areturn
+      LineNumberTable:
+        line 22: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 firstPos   Lnet/minecraft/core/BlockPos;
+}
+SourceFile: "RebuildTaskMixin.java"
+RuntimeVisibleAnnotations:
+  0: #46()
+    org.embeddedt.modernfix.annotation.ClientOnlyMixin
+  1: #47(#36=s#48)
+    org.embeddedt.modernfix.annotation.RequiresMod(
+      value="!fluidlogged"
+    )
+RuntimeInvisibleAnnotations:
+  0: #50(#36=[c#51],#52=I#53)
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/chunk/SectionCompiler;]
+      priority=2000
+    )
+BootstrapMethods:
+  0: #60 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #55 ()Ljava/util/Iterator;
+      #57 REF_invokeStatic org/embeddedt/modernfix/common/mixin/perf/chunk_meshing/RebuildTaskMixin.lambda$fastBetweenClosed$0:(Lnet/minecraft/core/BlockPos;)Ljava/util/Iterator;
+      #55 ()Ljava/util/Iterator;
+InnerClasses:
+  public static final #72= #68 of #70;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

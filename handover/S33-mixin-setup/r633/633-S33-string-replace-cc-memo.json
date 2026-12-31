@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S33-633-string-replace-cc-memo",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"replace(CC)Ljava/lang/String;\":function(e){return function(e,t,a,n){a=String.fromCharCode(a);return t.indexOf(a)<0?t:t.split(a).join(String.fromCharCode(n))}}",
+  "replacement": "\"replace(CC)Ljava/lang/String;\":function(e){let S33m=(globalThis.__s33rc||(globalThis.__s33rc=1,console.info(\"[S33] String.replace(char,char): results are remembered per string and char pair (strings up to 256 chars, 32768 entries per page or worker)\")),globalThis.__s33rm||(globalThis.__s33rm=new Map));return function(e,t,a,n){var S33k=(65535&a)<<16|65535&n,S33s=\"string\"==typeof t&&t.length<=256,S33c=S33s?S33m.get(t):void 0;if(void 0!==S33c&&S33c.k===S33k)return S33c.v;a=String.fromCharCode(a);if(t.indexOf(a)<0)return t;var S33v=\"string\"==typeof t?t.replaceAll(a,String.fromCharCode(n)):t.split(a).join(String.fromCharCode(n));return S33s&&(32768<=S33m.size&&S33m.clear(),S33m.set(t,{k:S33k,v:S33v})),S33v}}"
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "W3-TEST-engine-alloc-mixin-field-inits",
+  "_note": "TEST ONLY, never shipped (bisect of the C2ME world stop). Webcraft's _getAllocFn returns the engine allocator (this._engine.allocFor) before the loop that collects each class's _mixinFieldInits, so objects of engine classes never get mixin instance-field initializers (zmatcomp W2 run c2: @Unique cache null). This wraps the engine allocator so the same inits the non-engine path runs (same filter, same error log) run after allocation. The real fix belongs to the world-loading task.",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(null!==this._engine){var e=this._engine.allocFor(i);if(null!==e)return i._allocFn=e,i._allocEpoch=z,e}",
+  "replacement": "if(null!==this._engine){var e=this._engine.allocFor(i);if(null!==e){let w3c=[],w3s=new Set,w3n=i;for(;w3n&&!w3s.has(w3n.name);){w3s.add(w3n.name);if(w3n._mixinFieldInits)for(let k=0;k<w3n._mixinFieldInits.length;k++){var w3f=w3n._mixinFieldInits[k];!w3f||w3f.__isNoopMixinInit||w3f._methodDef&&!Pt(w3f._methodDef)||w3c.push(w3f)}w3n=w3n.superName?this._resolveClassNoInit(w3n.superName):null}if(w3c.length){let w3e=e,w3o=this,w3L=i.name;w3c.reverse();e=function(){var t=w3e();for(let k=0;k<w3c.length;k++)try{w3c[k](w3o,t)}catch(x){var y=hu(x);w3o._logHookOnce(w3o.currentModId||\"mixin\",\"mixinInit:\"+w3L,x),w3o._recordHookSkip(w3o.currentModId||\"mixin\",\"mixinInit:\"+w3L,y)}return t};if(\"undefined\"!=typeof console&&console.info)console.info(\"[W3-TEST] engine alloc runs \"+w3c.length+\" mixin field init(s) for \"+w3L)}return i._allocFn=e,i._allocEpoch=z,e}}"
+ }
+]

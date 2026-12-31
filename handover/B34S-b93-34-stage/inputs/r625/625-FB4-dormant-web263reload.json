@@ -1,0 +1,10 @@
+[
+ {
+  "id": "FB4-625-dormant-rule-web263Reload",
+  "target": "jvm:js_translator.js",
+  "count": 1,
+  "note": "FB4: with FB4-ports.json the six reload-body hooks live in web263Reload and only onHeadReload stays in reload. The dormant rule moves with them: web263Reload is parked/woken with model_loading, reload (onHeadReload) is always woven, so eventDispatcherFuture is always set before any web263Reload runs (no NPE asleep or on a wake between the title-screen reload and the deferred bake).",
+  "anchor": "[\"net/minecraft/client/resources/model/ModelManager.reload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;\",{g:\"model_loading\",m:[\"fabric-model-loading-api-v1\"]}]",
+  "replacement": "[\"net/minecraft/client/resources/model/ModelManager.web263Reload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;\",{g:\"model_loading\",m:[\"fabric-model-loading-api-v1\"]}]"
+ }
+]

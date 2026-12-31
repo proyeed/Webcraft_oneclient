@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "ru.berdinskiybear.armorhud.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [],
+ "client": [
+  "MixinMinecraft"
+ ],
+ "server": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

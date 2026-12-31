@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.embeddedt.modernfix.common.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [
+  "perf.release_protochunks.ChunkMapMixin"
+ ],
+ "client": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

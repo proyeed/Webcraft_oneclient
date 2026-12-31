@@ -1,0 +1,15 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=SERVER
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[FB1 culprit] net.minecraft.util.SimpleBitStorage <- lithium.mixins.json:chunk.no_validation.SimpleBitStorageMixin :: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+    [FB1 cause] org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector skipValidation(JJJ)V in lithium.mixins.json:chunk.no_validation.SimpleBitStorageMixin from mod lithium failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
+[FB1 step] official=true with/without -> true now Mojang's: [getAndSet(II)I, set(II)V, get(I)I]
+[log 1] Mixin frame metadata could not be rebuilt for net.minecraft.util.SimpleBitStorage (java.lang.reflect.InaccessibleObjectException: ENG2 mutant: gatherFrames refused); 0 of 0 method(s) put back, and every class now keeps the frame metadata Mixin read first
+[result] transformed=true failures=0 restored=[getAndSet(II)I, set(II)V, get(I)I]
+
+--- stderr ---

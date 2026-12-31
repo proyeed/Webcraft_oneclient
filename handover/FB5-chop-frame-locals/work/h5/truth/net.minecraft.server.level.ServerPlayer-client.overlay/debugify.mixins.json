@@ -1,0 +1,16 @@
+{
+ "required": true,
+ "package": "dev.isxander.debugify.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "mixins": [
+  "basic.mc129909.ServerPlayerMixin",
+  "basic.mc133218.ServerPlayerMixin",
+  "basic.mc215530.ServerPlayerMixin"
+ ]
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S23-561a-fns",
+  "target": "jvm:js_translator.js",
+  "anchor": "function __s15st(){",
+  "replacement": "function __s23g(h,ms,ops){var g=globalThis,G=g.__s23G;if(!G){G=g.__s23G={m:new Map,t0:performance.now()};var W=\"undefined\"==typeof window?\"worker\":\"page\";setInterval(function(){var L=Array.from(G.m.entries()).sort(function(a,b){return b[1][0]-a[1][0]}).slice(0,5).map(function(x){return x[0]+\" \"+x[1][0].toFixed(0)+\" ms/\"+x[1][1]+\" ops\"}).join(\" ; \");console.info(\"[S23w] \"+W+\" \"+(performance.now()/1e3).toFixed(0)+\" s: \"+(L||\"none\"));G.m=new Map},5e3)}\nvar o=h&&h.threadObj,fr=h.frames||[],k=String(o&&o._name||\"thread\")+\"|\"+(fr.length?String(fr[0].cls&&fr[0].cls.name||\"?\").split(\"/\").pop():\"-\"),e=G.m.get(k);e||G.m.set(k,e=[0,0]);e[0]+=ms;e[1]+=ops}function __s23fr(f){try{return String(f.cls&&f.cls.name||\"?\").split(\"/\").pop()+\".\"+(f.method&&f.method.name||\"?\")}catch(x){return\"?\"}}\nfunction __s23acc(T,h,ms,ops){var M=T.th||(T.th=new Map),o=h&&h.threadObj,fr=h.frames||[],k=String(o&&o._name||\"thread\")+\" | \"+(fr.length?String(fr[0].cls&&fr[0].cls.name||\"?\"):\"(no frames)\");\nvar e=M.get(k);if(!e){e={ms:0,n:0,ops:0,st:new Map,top:new Map};M.set(k,e)}e.ms+=ms;e.n++;e.ops+=ops;var s=(h.done?\"done\":h.state);e.st.set(s,(e.st.get(s)||0)+1);\nvar p=[];for(var i=fr.length-1;i>=0&&p.length<3;i--)p.push(__s23fr(fr[i]));var q=p.join(\"<\");e.top.set(q,(e.top.get(q)||0)+1)}\nglobalThis.__s23p=function(T,d){try{var M=T.th;if(!M)return;var L=Array.from(M.entries()).sort(function(a,b){return b[1].ms-a[1].ms}).slice(0,10);\nfor(var j=0;j<L.length;j++){var k=L[j][0],e=L[j][1],st=Array.from(e.st.entries()).map(function(x){return x[0]+\":\"+x[1]}).join(\",\"),\ntp=Array.from(e.top.entries()).sort(function(a,b){return b[1]-a[1]}).slice(0,4).map(function(x){return x[0]+\" x\"+x[1]}).join(\" ; \");\nconsole.info(\"[S23] task from \"+(T.t0/1e3).toFixed(1)+\" s (\"+(d/1e3).toFixed(1)+\" s, \"+T.trips+\" checks): thread \"+k+\" | \"+e.ms.toFixed(0)+\" ms | \"+e.n+\" slices | \"+e.ops+\" ops | end \"+st+\" | top \"+tp)}}catch(x){console.info(\"[S23] print failed \"+x)}};\nfunction __s15st(){"
+ },
+ {
+  "id": "S23-561b-acc",
+  "target": "jvm:js_translator.js",
+  "anchor": "f=Math.min(u,o-s),s+=Sa(this,h,f,l),d++,",
+  "replacement": "f=Math.min(u,o-s);var __s23o=Sa(this,h,f,l);s+=__s23o,d++,this._bgSteppingInSpin&&globalThis.__s15&&globalThis.__s15.T&&__s23acc(globalThis.__s15.T,h,Sn()-g0,__s23o),__s23g(h,Sn()-g0,__s23o),"
+ },
+ {
+  "id": "S23-561c-print",
+  "target": "jvm:js_translator.js",
+  "anchor": "S.n++;console.info(\"[S15]\"+W+\" long browser task: at least \"",
+  "replacement": "globalThis.__s23p&&globalThis.__s23p(T,d);S.n++;console.info(\"[S15]\"+W+\" long browser task: at least \""
+ }
+]

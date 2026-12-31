@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ota-boot-override-off",
+  "target": "inline:webcraft.ota.pendingBoot",
+  "anchor": "\"file:\"!==location.protocol||/[?&]noota=1(?:[&]|$)/.test(location.search||\"\")||",
+  "replacement": "!0||\"file:\"!==location.protocol||/[?&]noota=1(?:[&]|$)/.test(location.search||\"\")||"
+ },
+ {
+  "id": "updater-no-inplace",
+  "target": "js_all:js_updater.js",
+  "anchor": "function D(){try{return!!(A()&&S(\"webcraft-ota-pubkey\")",
+  "replacement": "function D(){return!1;try{return!!(A()&&S(\"webcraft-ota-pubkey\")"
+ },
+ {
+  "id": "updater-no-check",
+  "target": "js_all:js_updater.js",
+  "anchor": "function z(e){if(m.checking)",
+  "replacement": "function z(e){return m.checked=!0,m.available=!1,Promise.resolve(!1);if(m.checking)"
+ }
+]

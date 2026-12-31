@@ -1,0 +1,114 @@
+[
+ {
+  "id": "NET4-740-a-helper",
+  "why": "NET4 (replaces 730-a): net3/net4 helpers (URLConnection reachability, gate that admits Webcraft lambda proxies, fiber submit, future settle, CompletableFuture async gate) before ja().",
+  "target": "jvm:js_translator.js",
+  "anchor": "function ja(a,n,r,i,e,l){if(l&&\"object\"==typeof l&&(l._shutdown||l._shut))throw a.makeException(uc+\"RejectedExecutionException\",\"Executor has been shut down\");",
+  "replacement": "/* NET4 (recipe 740, replaces NET3's 730): a task that a PC runs on a pool thread and that opens an http(s)\n   URLConnection must not run inline on the CALLER's thread, because there it reaches recipe 700's synchronous\n   XMLHttpRequest and freezes the whole page. Two dispatch points use this gate:\n   - ExecutorService.submit() (ja), as in 730 (OneConfig Multithreading.submit: sounds, CrashData, VanillaHUD);\n   - CompletableFuture.supplyAsync/runAsync/completeAsync (C() in the CompletableFuture natives), new in 740\n     (Resourcify, ChatTweaks image preview, OneConfig postAsync), with no executor (PC: ForkJoinPool common pool)\n     or with one of Webcraft's own pools (PC: that pool's thread).\n   730 refused every object with a __jsCallable, and every Webcraft lambda proxy has one ({__jsCallable,\n   __lambdaSite}); compiled code's Supplier/Callable proxies also carry no __lambdaTarget. 740 lets lambda proxies\n   through (JS-closure wrappers, which have no __lambdaSite, are still refused) and reads the target that\n   740's indy entries record as __net4Lt. Tasks that cannot reach the network keep the old inline path.\n   Uses only names from this scope: uc, yn, Wt, __s3V; every new name starts with net3 or net4. */\nvar net3Sinks=(function(){var o={\"java/net/URL.openStream\":1},k=[\"java/net/URLConnection\",\"java/net/HttpURLConnection\",\"javax/net/ssl/HttpsURLConnection\"],m=[\"getInputStream\",\"getResponseCode\",\"getResponseMessage\",\"getContentLength\",\"getContentLengthLong\",\"getContentType\",\"getHeaderField\"];for(var i=0;i<k.length;i++)for(var j=0;j<m.length;j++)o[k[i]+\".\"+m[j]]=1;return o})(),net3Logged=new Set,net4MainWait=0;\nfunction net3Reach(l,c,m,d,st){\n if(!m||!m.code||!c||!c.cp)return!1;\n if(m.__net3v===st.v)return 1===m.__net3r;\n if(8<d||600<++st.n){st.cut=!0;return!1}\n if(st.on.has(m))return!1;st.on.add(m);\n var hit=!1,cut0=st.cut;st.cut=!1;\n try{\n  var I=Wt(m.code,c.cp).insns,P=c.cp;\n  for(var i=0;i<I.length&&!hit;i++){\n   var u=I[i].op;if(182!==u&&183!==u&&184!==u&&185!==u)continue;\n   var e=P[I[i].idx];if(!e||!e.owner)continue;\n   if(1===net3Sinks[e.owner+\".\"+e.name]){hit=!0;break}\n   var C=l._resolveClassNoInit(e.owner);if(!C||C.isStub||C.isNative)continue;\n   var f=l._lookupMethodHierarchy(C,e.name,e.descriptor,184!==u),F=f&&f.fn;\n   F&&F.__isCompiled&&F.__methodDef&&F.__clsObj&&(hit=net3Reach(l,F.__clsObj,F.__methodDef,d+1,st));\n  }\n }catch(x){hit=!1}\n st.on.delete(m);\n (hit||!st.cut)&&(m.__net3v=st.v,m.__net3r=hit?1:0);/* a miss found under the depth/size cap is not remembered */\n st.cut=st.cut||cut0;\n return hit}\n/* r: false = Runnable, true = Callable, 2 = Supplier */\nfunction net3Entry(a,n,r){\n if(!n||\"object\"!=typeof n||\"function\"==typeof n.__jsCallable&&!n.__lambdaSite||\"function\"!=typeof a._resolveBgEntryFrame||\"function\"!=typeof a._runBgRunnable)return null;\n if(a.isInstanceOf(n,uc+\"FutureTask\")||a.isInstanceOf(n,uc+\"ForkJoinTask\"))return null;\n var fr=null,lt=n.__lambdaTarget||n.__net4Lt;\n if(lt)fr=a._resolveBgEntryFrame(n.__lambdaTarget?n:{__lambdaTarget:lt,__lambdaSite:n.__lambdaSite});\n else if(!r)fr=a._resolveBgEntryFrame(n);\n else{var C=a._resolveClassNoInit(a._getClassName(n)),f=C&&a._lookupMethodHierarchy(C,2===r?\"get\":\"call\",\"()Ljava/lang/Object;\",!0),F=f&&f.fn;\n  F&&F.__isCompiled&&F.__methodDef&&F.__methodDef.code&&!(F.__methodDef._weaves&&F.__methodDef._weaves.length)&&(fr=yn(F.__clsObj,F.__methodDef,[n]))}\n if(!fr||!fr.method||!fr.cls)return null;\n if(r&&!/^[L\\[]/.test(fr.retDesc||\"\"))return null;/* a primitive lambda body is boxed by the proxy, not by the fiber */\n return net3Reach(a,fr.cls,fr.method,0,{v:\"function\"==typeof __s3V?__s3V(a):0,n:0,on:new Set,cut:!1})?fr:null}\nfunction net3Submit(a,n,r,i,e,l){\n if(e!==uc+\"Future\"||16<=(0|a._execDepth))return null;\n var fr=net3Entry(a,n,r);if(!fr)return null;\n var fut=a.newInstance(uc+\"CompletableFuture\");fut._val=null;fut._err=null;fut._done=!1;fut._deps=null;\n var key=fr.cls.name+\".\"+fr.method.name+fr.method.descriptor;\n if(!net3Logged.has(key)&&net3Logged.size<64){net3Logged.add(key);try{console.info(\"[net] NET3 ExecutorService.submit -> background fiber (task reaches URLConnection): \"+key)}catch(x){}}\n var prev=a._net3Next;a._net3Next={fut:fut,callable:!!r,res:void 0!==i?i:null};\n try{a._runBgRunnable(n,fr,l)}finally{a._net3Next=prev}\n return fut}\nfunction net3Settle(e,t){\n var x=t._net3Fut,err=t._net3Err||null,v=x.callable?(void 0===t._net3Ret?null:t._net3Ret):x.res;\n t._net3Fut=null;t._net3Err=null;t._net3Ret=void 0;\n if(x.net4){/* the dependents run as they do today (inline, no fiber active), not on the ended fiber */\n  var B=e._bgActiveFiber;e._bgActiveFiber=null;try{x.net4(err?null:v,err)}finally{e._bgActiveFiber=B}return}\n e._settleFuture(x.fut,err?null:v,err)}\n/* CompletableFuture.supplyAsync/runAsync/completeAsync: fut = the CompletableFuture, k = the task closure from\n   w()/X() (carries net4Obj, net4Sup), x = the executor or null, done(v,err) completes fut as AsyncSupply/AsyncRun do.\n   Returns true when the task now runs on a background fiber. */\nfunction net4Async(a,fut,k,x,done){\n var o=k&&k.net4Obj;if(!o||16<=(0|a._execDepth))return!1;\n if(null!=x){/* only Webcraft's own pools (execute = native pa); a mod's or Minecraft's executor decides the thread itself */\n  if(\"object\"!=typeof x||x._shutdown||x._shut||!(a.isInstanceOf(x,uc+\"ThreadPoolExecutor\")||a.isInstanceOf(x,uc+\"ForkJoinPool\")))return!1;\n  var C=a._resolveClassNoInit(a._getClassName(x)),f=C&&a._lookupMethodHierarchy(C,\"execute\",\"(Ljava/lang/Runnable;)V\",!0);\n  if(f&&f.fn&&f.fn.__isCompiled)return!1;\n  if(0<x._maxWorkers&&x._bgFibers&&x._bgFibers.length>=x._maxWorkers)return!1}\n var fr=net3Entry(a,o,k.net4Sup?2:!1);if(!fr)return!1;\n var key=fr.cls.name+\".\"+fr.method.name+fr.method.descriptor;\n if(!net3Logged.has(key)&&net3Logged.size<64){net3Logged.add(key);try{console.info(\"[net] NET4 CompletableFuture.\"+(k.net4Sup?\"supplyAsync\":\"runAsync\")+\" -> background fiber (task reaches URLConnection): \"+key)}catch(e){}}\n /* net4Defer: the fiber is queued, not stepped here, so a render-thread join() right after supplyAsync steps it\n    inside its own wait (net4MainWait > 0), where recipe 700 uses the blocking request the waiting PC thread sees */\n var prev=a._net3Next;a._net3Next={fut:fut,callable:!!k.net4Sup,res:null,net4:done,net4Defer:!0};\n try{a._runBgRunnable(o,fr,null!=x?x:null)}finally{a._net3Next=prev}\n return!0}\nfunction ja(a,n,r,i,e,l){if(l&&\"object\"==typeof l&&(l._shutdown||l._shut))throw a.makeException(uc+\"RejectedExecutionException\",\"Executor has been shut down\");"
+ },
+ {
+  "id": "NET4-740-b-submit-fiber",
+  "why": "NET4 (=730-b): ExecutorService.submit of a task that reaches URL/URLConnection network calls runs on a background fiber (PC: pool thread); other tasks unchanged.",
+  "target": "jvm:js_translator.js",
+  "anchor": "return ha(a,l,s),t}let t=r||void 0===i?null:i,o=null,u=0|a._execDepth;",
+  "replacement": "return ha(a,l,s),t}var net3J=net3Submit(a,n,r,i,e,l);if(net3J)return net3J;let t=r||void 0===i?null:i,o=null,u=0|a._execDepth;"
+ },
+ {
+  "id": "NET4-740-c-fiber-future",
+  "why": "NET4 (=730-c): the pool-worker fiber made for a gated task carries its Future (taken once).",
+  "target": "jvm:js_translator.js",
+  "anchor": "_isPoolWorker:!0,_interruptibleWait:!1,_pendingInterrupt:!1,frames:[t],state:\"RUNNABLE\",wakeAtMs:0,waitObj:null,waitQueue:null,unparkPermit:!1,_retryInvoke:!1,done:!1}",
+  "replacement": "_isPoolWorker:!0,_interruptibleWait:!1,_pendingInterrupt:!1,frames:[t],state:\"RUNNABLE\",wakeAtMs:0,waitObj:null,waitQueue:null,unparkPermit:!1,_retryInvoke:!1,done:!1,_net3Fut:this._net3Next?[this._net3Next,this._net3Next=null][0]:null}"
+ },
+ {
+  "id": "NET4-740-d-settle-on-end",
+  "why": "NET4 (=730-d): when the fiber ends, its Future settles (value or exception).",
+  "target": "jvm:js_translator.js",
+  "anchor": "i._pendingQueue&&0<i._pendingQueue.length&&fa(e,i,4,Sn()+2)}function Mn(",
+  "replacement": "i._pendingQueue&&0<i._pendingQueue.length&&fa(e,i,4,Sn()+2);t&&t._net3Fut&&net3Settle(e,t)}function Mn("
+ },
+ {
+  "id": "NET4-740-e-callable-result",
+  "why": "NET4 (=730-e): a gated Callable/Supplier fiber keeps its entry frame's return value for the Future.",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(t.frames.pop(),!(0<t.frames.length))return An(l,t),a;On(t.frames[t.frames.length-1].stack,Ea,Ma)",
+  "replacement": "if(t.frames.pop(),!(0<t.frames.length))return t._net3Fut&&(t._net3Ret=Ma),An(l,t),a;On(t.frames[t.frames.length-1].stack,Ea,Ma)"
+ },
+ {
+  "id": "NET4-740-f-task-exception",
+  "why": "NET4 (=730-f): an exception that ends a gated fiber goes into its Future (PC FutureTask/AsyncSupply), not to the uncaught handler.",
+  "target": "jvm:js_translator.js",
+  "anchor": "ga(t,e.threadObj,e._execObj||null,n,e.entryClsName),An(t,e)}",
+  "replacement": "e._net3Fut?e._net3Err=n:ga(t,e.threadObj,e._execObj||null,n,e.entryClsName),An(t,e)}"
+ },
+ {
+  "id": "NET4-740-g-timeout-plan",
+  "why": "NET4 (=730-g): keep the mod's connect and read timeouts apart (Java semantics).",
+  "target": "jvm:js_translator.js",
+  "anchor": "limit:(0|conn._connectTimeout)+(0|conn._readTimeout)};",
+  "replacement": "limit:(0|conn._connectTimeout)+(0|conn._readTimeout),net3C:0|conn._connectTimeout,net3R:0|conn._readTimeout};"
+ },
+ {
+  "id": "NET4-740-h-header-deadline",
+  "why": "NET4 (=730-h): until the response headers arrive the deadline is connect+read, and only when the mod set both (a 0 timeout is infinite on a PC).",
+  "target": "jvm:js_translator.js",
+  "anchor": "rec.abort=ctl;if(0<plan.limit)rec.deadline=Date.now()+plan.limit;",
+  "replacement": "rec.abort=ctl;if(0<plan.net3C&&0<plan.net3R)rec.deadline=Date.now()+plan.net3C+plan.net3R;"
+ },
+ {
+  "id": "NET4-740-i-read-timeout-per-read",
+  "why": "NET4 (=730-i): the read timeout restarts at every body chunk, as SO_TIMEOUT does per read on a PC.",
+  "target": "jvm:js_translator.js",
+  "anchor": ".then(function(resp){return resp.arrayBuffer().then(function(buf){var pairs=[];resp.headers.forEach(function(value,name){pairs.push([name,value])});0===rec.state&&net2Done(rec,resp.status,resp.statusText,pairs,new Uint8Array(buf))})})",
+  "replacement": ".then(function(resp){rec.deadline=0<plan.net3R?Date.now()+plan.net3R:0;var pairs=[],parts=[],size=0;resp.headers.forEach(function(value,name){pairs.push([name,value])});function net3Fin(){var bytes=new Uint8Array(size),at=0;for(var k=0;k<parts.length;k++){bytes.set(parts[k],at);at+=parts[k].length}0===rec.state&&net2Done(rec,resp.status,resp.statusText,pairs,bytes)}if(!resp.body||\"function\"!=typeof resp.body.getReader)return resp.arrayBuffer().then(function(buf){parts.push(new Uint8Array(buf));size=buf.byteLength;net3Fin()});var rd=resp.body.getReader();function net3Pump(){return rd.read().then(function(x){if(0!==rec.state){try{rd.cancel()}catch(err){}return}if(x.done)return net3Fin();parts.push(x.value);size+=x.value.length;0<plan.net3R&&(rec.deadline=Date.now()+plan.net3R);return net3Pump()})}return net3Pump()})"
+ },
+ {
+  "id": "NET4-740-j-defer-async-fiber",
+  "why": "NET4: a CompletableFuture async fiber is queued for the background scheduler instead of being stepped inside supplyAsync, so a render-thread join() right after it steps the task inside its own wait.",
+  "target": "jvm:js_translator.js",
+  "anchor": "Sa(this,t,n?12e3:25e3,Sn()+(n?1.5:2.5)),t.done&&",
+  "replacement": "t._net3Fut&&t._net3Fut.net4Defer||Sa(this,t,n?12e3:25e3,Sn()+(n?1.5:2.5)),t.done&&"
+ },
+ {
+  "id": "NET4-740-k-record-make-target",
+  "why": "NET4: a compiled-code Supplier/Callable lambda proxy (fast make path) records its impl method and captured values as __net4Lt (read only by the network-task gate; interpreter dispatch unchanged).",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(T.make)return r=T.make(...c),0===h&&(x.cachedTarget=r),r;",
+  "replacement": "if(T.make)return r=T.make(...c),(T.samIface===\"java/util/function/Supplier\"||T.samIface===\"java/util/concurrent/Callable\")&&r&&\"object\"==typeof r&&void 0===r.__lambdaTarget&&(r.__net4Lt={mh:T.implMh,captured:c.slice(),direct:T.canFast}),0===h&&(x.cachedTarget=r),r;"
+ },
+ {
+  "id": "NET4-740-l-record-proxy-target",
+  "why": "NET4: the same record for Supplier/Callable proxies made by makeProxy (Runnable proxies already carry __lambdaTarget).",
+  "target": "jvm:js_translator.js",
+  "anchor": "return T.samIface===lc+\"Runnable\"&&(t.__lambdaTarget={mh:e,captured:u,direct:T.canFast,bgRunnable:T.canBg}),0===h&&(x.cachedTarget=t),t}",
+  "replacement": "return T.samIface===lc+\"Runnable\"&&(t.__lambdaTarget={mh:e,captured:u,direct:T.canFast,bgRunnable:T.canBg}),(T.samIface===\"java/util/function/Supplier\"||T.samIface===\"java/util/concurrent/Callable\")&&(t.__net4Lt={mh:e,captured:u,direct:T.canFast}),0===h&&(x.cachedTarget=t),t}"
+ },
+ {
+  "id": "NET4-740-m-task-object",
+  "why": "NET4: the supplyAsync/runAsync task closures keep the Java Supplier/Runnable, so the gate can look at its code.",
+  "target": "jvm:js_translator.js",
+  "anchor": "function w(e){return g(e),function(){return _(e,v,\"get\",wc,xc)}}function X(e){return g(e),function(){return _(e,m,\"run\",\"()V\",xc),null}}",
+  "replacement": "function w(e){g(e);var f=function(){return _(e,v,\"get\",wc,xc)};return f.net4Obj=e,f.net4Sup=!0,f}function X(e){g(e);var f=function(){return _(e,m,\"run\",\"()V\",xc),null};return f.net4Obj=e,f}"
+ },
+ {
+  "id": "NET4-740-n-async-gate",
+  "why": "NET4: supplyAsync/runAsync/completeAsync of a task that reaches URL/URLConnection network calls runs on a background fiber (PC: common pool or the given Webcraft pool); the fiber end completes the future as AsyncSupply/AsyncRun do (CompletionException-wrapped error, dependents fired). Other tasks and other executors unchanged.",
+  "target": "jvm:js_translator.js",
+  "anchor": "function C(t,e,a){function n(){if(!L(t))try{S(t,e(),null)}catch(e){S(t,null,b(p(e)))}I(t)}return null===a?Q(n)",
+  "replacement": "function C(t,e,a){function n(){if(!L(t))try{S(t,e(),null)}catch(e){S(t,null,b(p(e)))}I(t)}if(net4Async(l,t,e,a,function(v,x){x?S(t,null,b(p(x))):S(t,v,null),I(t)}))return t;return null===a?Q(n)"
+ },
+ {
+  "id": "NET4-740-o-main-wait-flag",
+  "why": "NET4: while a thread that is not a yielding fiber waits in get/join, net4MainWait > 0 (that thread is blocked, as on a PC).",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(null!==l._engine&&l._engine.drain(e))return 1;if(t<0)return z(function(){return L(e)},2e4);let n=E()+t;return z(function(){return L(e)||E()>=n},Math.min(t,2e4)),L(e)}",
+  "replacement": "net4MainWait++;try{if(null!==l._engine&&l._engine.drain(e))return 1;if(t<0)return z(function(){return L(e)},2e4);let n=E()+t;return z(function(){return L(e)||E()>=n},Math.min(t,2e4)),L(e)}finally{net4MainWait--}}"
+ },
+ {
+  "id": "NET4-740-p-blocked-waiter-request",
+  "why": "NET4: a request that starts while a get/join waiter blocks the page uses 700's blocking request (the PC waiter is blocked too); a fetch would never settle inside that synchronous wait.",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(net2CanWait()&&\"function\"==typeof globalThis.fetch){",
+  "replacement": "if(net2CanWait()&&!(0<net4MainWait)&&\"function\"==typeof globalThis.fetch){"
+ }
+]

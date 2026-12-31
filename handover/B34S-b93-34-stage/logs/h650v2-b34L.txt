@@ -1,0 +1,41 @@
+sha256: 54 buffers, 0 differ from Node crypto
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | match: rule ON
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | one byte flipped in org/polyfrost/polydium/mixin/PolydiumMixinPlugin: rule off
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | missing org/polyfrost/polydium/mixin/PolydiumMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | match: rule ON
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/core/ModernFixMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/core/ModernFixMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/ModernFixPlatformHooks: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/ModernFixPlatformHooks: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/PlatformHookLoader: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/PlatformHookLoader: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/fabric/ModernFixPlatformHooksImpl: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/fabric/ModernFixPlatformHooksImpl: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | present org/embeddedt/modernfix/platform/neoforge/ModernFixPlatformHooksImpl: rule off
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | match: rule ON
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | one byte flipped in me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin: rule off
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | missing me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin: rule off
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | match: rule ON
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | one byte flipped in org/polyfrost/crashpatch/plugin/MixinPlugin: rule off
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | missing org/polyfrost/crashpatch/plugin/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | match: rule ON
+identity com/ishland/c2me/opts/allocs/MixinPlugin | match, Polydium ported-only bytes: rule ON
+identity com/ishland/c2me/opts/allocs/MixinPlugin | one byte flipped in com/ishland/c2me/opts/allocs/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | missing com/ishland/c2me/opts/allocs/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | one byte flipped in com/ishland/c2me/base/common/ModuleMixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | missing com/ishland/c2me/base/common/ModuleMixinPlugin: rule off
+shipped rule flag=false: names 806, rule inert 643, walker inert 723, agree 683, UNSAFE (rule inert where walker found an effect) 0
+shipped rule flag=true: names 807, rule inert 643, walker inert 643, agree 763, UNSAFE (rule inert where walker found an effect) 0
+shipped rule flag=throws: names 807, rule inert 643, walker inert 643, agree 763, UNSAFE (rule inert where walker found an effect) 0
+MUTANT rule (dropped .MixinEtfSubmitDataPool) flag=false: names 806, rule inert 644, walker inert 723, agree 682, UNSAFE (rule inert where walker found an effect) 2 e.g. org.polyfrost.polydium.mixin.client.perf.MixinEtfSubmitDataPool, synthetic .MixinEtfSubmitDataPool
+MUTANT rule (dropped .MixinEtfSubmitDataPool) flag=true: names 807, rule inert 644, walker inert 643, agree 762, UNSAFE (rule inert where walker found an effect) 2 e.g. org.polyfrost.polydium.mixin.client.perf.MixinEtfSubmitDataPool, synthetic .MixinEtfSubmitDataPool
+result: shipped unsafe 0; mutant unsafe 4 (caught)
+console lines from the rule: 59; first: [CMP2] org/polyfrost/polydium/mixin/PolydiumMixinPlugin: analyzed plugin matched (SODIUM_PREFIXED_WRITER=false; CMP3: mixins under its prefix stay live for either value); mixins whose preApply/postApply do nothing no longer force a live re-weave of their targets
+v2 shipped rule cross-flag (saved f1 in {false,true,throws}, served at any f2): checks 2289, UNSAFE 0
+MUTANT = CMP2's 650 rule (flag read live, not keyed) cross-flag (saved f1 in {false,true,throws}, served at any f2): checks 2289, UNSAFE 81 e.g. org.polyfrost.polydium.mixin.client.perf.sodium.MixinModernFixModelCacheReset (saved flag false, acts at flag true); org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksAnimationState (saved flag false, acts at flag true); org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksManager (saved flag false, acts at flag true); synthetic prefix at saved flag false
+MUTANT (prefix test dropped, flag ignored) cross-flag (saved f1 in {false,true,throws}, served at any f2): checks 2289, UNSAFE 243 e.g. org.polyfrost.polydium.mixin.client.perf.sodium.MixinModernFixModelCacheReset (saved flag false, acts at flag true); org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksAnimationState (saved flag false, acts at flag true); org.polyfrost.polydium.mixin.client.perf.sodium.MixinAnimatedSpriteMarksManager (saved flag false, acts at flag true); synthetic prefix at saved flag false; synthetic prefix at saved flag true; synthetic prefix at saved flag throws
+result cross-flag: v2 unsafe 0; 650-live-flag mutant caught (81); no-prefix mutant caught (243)

@@ -1,0 +1,120 @@
+{
+ "org/polyfrost/polydium/mixin/PolydiumMixinPlugin": {
+  "cls": {
+   "org/polyfrost/polydium/mixin/PolydiumMixinPlugin": [
+    "f31140e0c7d47636c33f375487bf4a77cb79ff2f9828b9511b11fb6704c02e89",
+    "f535ef9828d350cfc82a3436e255c145e2290f7ff145d164ec7aca7d7ebbfbb5"
+   ]
+  },
+  "absent": [],
+  "flag": [
+   "org/polyfrost/polydium/mixin/PolydiumMixinPlugin",
+   "SODIUM_PREFIXED_WRITER",
+   "org.polyfrost.polydium.mixin.client.perf.sodium."
+  ],
+  "ends": [
+   ".skyboxify.MixinSkyFeatureRenderer",
+   ".MixinModelPartCallbackPool",
+   ".MixinEtfSubmitDataPool",
+   ".MixinGammaOptionGate",
+   ".MixinBlockModelHookPrecheck",
+   ".MixinLightSourceSetRemove",
+   ".MixinParticleTickOverlap",
+   ".MixinParticleLightDrain",
+   ".MixinParticleCoreFinalizeDead",
+   ".MixinParticleCoreAsyncThreshold",
+   ".MixinChunkLoadDirtyOnce",
+   ".MixinExpandedCylindricalGate",
+   ".MixinClientLightBudget",
+   ".MixinTextDisplaySplitter",
+   ".MixinBlockRendererLambdaCache",
+   ".MixinTransitionRefShare",
+   ".MixinFaceCullCacheFix",
+   "MixinVulkanBackendListAsyncParticles",
+   "MixinVulkanBackendListDistantHorizons",
+   "MixinVulkanDhLightmap",
+   "MixinVulkanOwoBlur",
+   "MixinVulkanOwoBraid",
+   "MixinVulkanStella",
+   "MixinVulkanOdin",
+   "MixinVulkanShine",
+   "MixinVulkanReflex",
+   "MixinVulkanBackendListImGui",
+   "MixinVulkanImGui",
+   "MixinVulkanJourneyMap",
+   "MixinVulkanXaeroWorldMap",
+   "MixinVulkanEssential",
+   "MixinVulkanUniversalCraft",
+   "MixinVulkanRenderAhead",
+   "MixinVulkanSodiumGuard",
+   ".cirrus.MixinCirrusVertexBuffer",
+   ".cirrus.MixinCirrusSkyRenderer",
+   ".nuit.MixinNuitRenderBackend",
+   ".nuit.MixinNuitSkyDisc",
+   ".dh.MixinDhBlazeMetaRenderer",
+   ".dh.MixinDhGlMetaRenderer",
+   ".dh.MixinDhGlShader"
+  ],
+  "eq": []
+ },
+ "org/embeddedt/modernfix/core/ModernFixMixinPlugin": {
+  "cls": {
+   "org/embeddedt/modernfix/core/ModernFixMixinPlugin": [
+    "06001ab49517d67716a3c6815475fb01c2b20bd48f0cc9dcf538096181f8cf12"
+   ],
+   "org/embeddedt/modernfix/platform/ModernFixPlatformHooks": [
+    "36d906c36bb18541d78be8edf91e888fe8a65dd678aee7506e3be993db5e7eec"
+   ],
+   "org/embeddedt/modernfix/platform/PlatformHookLoader": [
+    "5eba522e5c0f3f95af4e70a51202f28a5610576fd293f8024062c129500c8a9e"
+   ],
+   "org/embeddedt/modernfix/platform/fabric/ModernFixPlatformHooksImpl": [
+    "4f1549a5d597c552ee1f9add097ed90bf8f220f81fb224d4b5e212b254656275"
+   ]
+  },
+  "absent": [
+   "org/embeddedt/modernfix/platform/neoforge/ModernFixPlatformHooksImpl"
+  ],
+  "flag": null,
+  "ends": [],
+  "eq": [
+   "org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin"
+  ]
+ },
+ "me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin": {
+  "cls": {
+   "me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin": [
+    "5e68abfbff941dc2b1533cc077805b8855b8fa40d953346022b7f66625327990"
+   ]
+  },
+  "absent": [],
+  "flag": null,
+  "ends": [],
+  "eq": []
+ },
+ "org/polyfrost/crashpatch/plugin/MixinPlugin": {
+  "cls": {
+   "org/polyfrost/crashpatch/plugin/MixinPlugin": [
+    "5be905a364b21218c98d8c67a6c24db455f3f01934c2ce3f3f908823548f9a24"
+   ]
+  },
+  "absent": [],
+  "flag": null,
+  "ends": [],
+  "eq": []
+ },
+ "com/ishland/c2me/opts/allocs/MixinPlugin": {
+  "cls": {
+   "com/ishland/c2me/opts/allocs/MixinPlugin": [
+    "8f87c3a05dbe39d051b81cc1ee69079b008c4847e486471e787b9c3366a3c280"
+   ],
+   "com/ishland/c2me/base/common/ModuleMixinPlugin": [
+    "d4c8f31d4fba90a52962fb0e570e0eb585eebd4cc6ad1da5d2913943d687b585"
+   ]
+  },
+  "absent": [],
+  "flag": null,
+  "ends": [],
+  "eq": []
+ }
+}

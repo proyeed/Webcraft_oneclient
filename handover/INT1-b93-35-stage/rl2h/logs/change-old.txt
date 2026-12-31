@@ -1,0 +1,6 @@
+unwatched: same object false
+write between scans, same length: result equals inspect(new bytes) true
+no write to the folder: reused false, equals inspect true
+other name: equals inspect true
+write, back to old bytes: equals inspect true
+RESULT PASS

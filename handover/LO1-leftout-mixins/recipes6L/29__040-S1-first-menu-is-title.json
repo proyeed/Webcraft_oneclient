@@ -1,0 +1,11 @@
+[
+ {
+  "id": "S1-040-first-menu-is-title",
+  "target": "boot:4",
+  "anchor": "!E.titleSeen&&P.test(e)&&(E.titleSeen=!0,E.mark(\"title\"))",
+  "replacement": "!E.titleSeen&&(P.test(e)||!z.test(e)&&/ screen=(?!-[ ]|WebModErrorsScreen[ ])\\S+ overlay=- /.test(e))&&(E.titleSeen=!0,E.mark(\"title\"))",
+  "binds": {
+   "z": "_=z.test(e),E.inWorld=I.test(e)"
+  }
+ }
+]

@@ -1,0 +1,5 @@
+# command: KiroCrew.exe --check <file> (ELECTRON_RUN_AS_NODE=1)
+b33P jvm_js_translator.js node --check exit 0
+b33P jvm_js_bridge.js node --check exit 0
+b33P js_all_js_simd_kernels.js node --check exit 0
+b33P inline_auth_vault.js node --check exit 0

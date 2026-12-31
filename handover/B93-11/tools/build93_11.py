@@ -12,6 +12,7 @@ cmd = [sys.executable, str(T / 'reapply.py'), str(H / 'B8-b93' / 'build' / 'stoc
 for x in sorted(rdir.glob('*.json')): cmd += ['--recipes', str(x)]
 for extra in sys.argv[3:]:
     for x in sorted(Path(extra).glob('*.json')): cmd += ['--recipes', str(x)]
+for d in [x for x in os.environ.get('B93_FIRST_PORTS', '').split(';') if x]: cmd += ['--ports', d]
 for d in sorted(p for p in (B6 / 'ports').iterdir() if p.is_dir() and any(p.glob('*.json'))): cmd += ['--ports', str(d)]
 for d in sorted(p for p in (B90 / 'p1' / 'ports').iterdir() if p.is_dir()): cmd += ['--ports', str(d)]
 for d in [x for x in os.environ.get('B93_EXTRA_PORTS', '').split(';') if x]: cmd += ['--ports', d]

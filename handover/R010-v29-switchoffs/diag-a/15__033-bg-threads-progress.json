@@ -1,0 +1,8 @@
+[
+ {
+  "id": "E-bg-threads-progress",
+  "target": "jvm:js_translator.js",
+  "anchor": "(V=Nl(ee,{configs:te,side:re,say:ie,mixinCache:B.mixinCache})).arm()",
+  "replacement": "(V=Nl(ee,{configs:te,side:re,say:ie,mixinCache:B.mixinCache})).arm(),((V,q)=>{try{if(!q||typeof q.stepBackgroundThreads!==\"function\"||q.__e033)return;q.__e033=1;const os=q.stepBackgroundThreads;let last=Date.now(),n=0,logged=0;q.stepBackgroundThreads=function(...a){last=Date.now();return os.apply(this,a)};const side=(()=>{try{return typeof document===\"undefined\"?\"server/worker\":\"client/page\"}catch(x){return\"?\"}})();const tick=()=>{try{if(Date.now()-last>=50&&!q._bgSteppingFromMain&&!q._bgActiveFiber&&!(q._bgNativeDepth>0)&&!(q._execDepth>0)&&q.hasBackgroundWork()){q._bgSteppingFromMain=!0;try{os.call(q,4)}finally{q._bgSteppingFromMain=!1}last=Date.now();n++;if(n===1||n===100||n===1000||n%10000===0){logged++;console.info(\"[E-033] \"+side+\": background threads stepped from the timer \"+n+\" time(s) while the main thread did not step them\")}}}catch(x){console.warn(\"[E-033] background step failed: \"+x)}setTimeout(tick,25)};setTimeout(tick,25);}catch(__x){console.warn(\"[E-033] install failed: \"+__x)}})(V,ee)"
+ }
+]

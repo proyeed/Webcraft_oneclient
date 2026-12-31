@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S17-D1-expose-fn-map",
+  "target": "jvm:js_translator.js",
+  "anchor": "Ln=new Map,kt=\"bg__fiber\";",
+  "replacement": "Ln=globalThis.__s17Ln=new Map,kt=\"bg__fiber\";"
+ }
+]

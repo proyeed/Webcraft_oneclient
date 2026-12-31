@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "package": "net.fabricmc.fabric.mixin.client.particle",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "ParticleEngineAccessor",
+  "ParticleEngineMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

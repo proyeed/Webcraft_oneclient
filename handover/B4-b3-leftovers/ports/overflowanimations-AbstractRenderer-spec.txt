@@ -1,0 +1,2 @@
+insn com/mojang/blaze3d/pipeline/BindGroupLayout flattenSamplers (Ljava/util/List;)Ljava/util/List; org/polyfrost/overflowanimations/handler/rendering/pipeline/RenderPipelineExtenstionKt flattenSamplers (Ljava/util/List;)Ljava/util/List;
+require 2

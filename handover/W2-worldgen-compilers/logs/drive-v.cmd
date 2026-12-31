@@ -1,0 +1,17 @@
+wait:TitleScreen:400
+sleep:5
+click:500,285
+wait:SelectWorldScreen:30
+sleep:10
+shot:v-select
+click:450,135
+sleep:1
+click:342,595
+wait:LevelLoadingScreen:120
+wait:-:600
+sleep:20
+shot:v-world
+key:Escape
+sleep:5
+dumpsave:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\W2-worldgen-compilers\saves\v-vanilla-reopen-b
+quit

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "c2-ctor-wrapop-1",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(182===S||Y){var S=C[j-1],S=182===O[S]?u.cp[Ll(O,S+1)]:null,Q=\"Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;\";if(S&&S.owner===u.name&&S.descriptor.endsWith(Q+\")V\")){var I=h.oldCp[Ll(f,g[o]+1)],X=0<=b&&h.callee?h.callee(I):null,Q=(Y?\"(\":\"(L\"+I.owner+\";\")+I.descriptor.slice(1,-2)+Q+\")V\";if(null!==X&&1===m[e+1][1]&&I.descriptor.endsWith(\")V\")&&",
+  "replacement": "if(182===S||Y||185===S){var S=C[j-1],S=182===O[S]||183===O[S]?u.cp[Ll(O,S+1)]:null,Q=\"Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;\";var I=S?h.oldCp[Ll(f,g[o]+1)]:null,__c2r=I?I.descriptor.slice(I.descriptor.indexOf(\")\")+1):\"V\";if(S&&I&&S.owner===u.name&&S.descriptor.endsWith(Q+\")\"+__c2r)){var X=0<=b&&h.callee?h.callee(I):null,Q=(Y?\"(\":\"(L\"+I.owner+\";\")+I.descriptor.slice(1,I.descriptor.indexOf(\")\"))+Q+\")\"+__c2r;if(null!==X&&1===m[e+1][1]&&",
+  "_note_b90": "merged into #154 37be6ff ctor @WrapOperation check: adds interface calls (185), a private handler call (183) and non-void returns"
+ },
+ {
+  "id": "c2-ctor-wrapop-4",
+  "target": "jvm:js_translator.js",
+  "anchor": "c.push(u?176:177),{name:e,descriptor:t,accessFlags:4098",
+  "replacement": "c.push(u?176:(function(R){return\"V\"===R?177:\"J\"===R?173:\"F\"===R?174:\"D\"===R?175:1<R.length?176:172})(t.slice(t.indexOf(\")\")+1))),{name:e,descriptor:t,accessFlags:4098"
+ }
+]

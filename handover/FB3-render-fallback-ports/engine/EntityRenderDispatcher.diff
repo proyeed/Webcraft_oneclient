@@ -1,0 +1,28 @@
+--- port263/java/net/minecraft/client/renderer/entity/EntityRenderDispatcher.java (b93)
++++ FB3 engine/EntityRenderDispatcher.java
+@@ -109,7 +109,10 @@
+    private @Nullable EntityRenderer<?, ?> web263GetOrRefreshRenderer(final net.minecraft.world.entity.EntityType<?> type) {
+       EntityRenderer<?, ?> r = this.renderers.get(type);
+       if (r == null && webDynamicEntityRenderersHook != null && this.web263LastContext != null) {
+-         Map<net.minecraft.world.entity.EntityType<?>, EntityRenderer<?, ?>> mutable = new java.util.HashMap<>(this.renderers);
++         Map<net.minecraft.world.entity.EntityType<?>, EntityRenderer<?, ?>> mutable = this.renderers;
++         if (mutable instanceof ImmutableMap) {
++            mutable = new java.util.HashMap<>(mutable);
++         }
+          webDynamicEntityRenderersHook.accept(this.web263LastContext, mutable);
+          this.renderers = mutable;
+          r = this.renderers.get(type);
+@@ -267,7 +270,12 @@
+          this.palettedTextures
+       );
+       this.web263LastContext = context;
+-      Map<net.minecraft.world.entity.EntityType<?>, EntityRenderer<?, ?>> loaded = new java.util.HashMap<>(EntityRenderers.createEntityRenderers(context));
++      // FB3: keep the map createEntityRenderers returns (e.g. ModernFix's lazy EntityRendererMap, which its setRendererField
++      // redirect stores); only Mojang's ImmutableMap is copied so webDynamicEntityRenderersHook can add to it.
++      Map<net.minecraft.world.entity.EntityType<?>, EntityRenderer<?, ?>> loaded = EntityRenderers.createEntityRenderers(context);
++      if (loaded instanceof ImmutableMap) {
++         loaded = new java.util.HashMap<>(loaded);
++      }
+       if (webDynamicEntityRenderersHook != null) {
+          webDynamicEntityRenderersHook.accept(context, loaded);
+       }

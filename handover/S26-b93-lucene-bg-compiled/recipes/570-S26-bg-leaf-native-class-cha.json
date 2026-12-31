@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S26-570a-fns",
+  "target": "jvm:js_translator.js",
+  "anchor": "function __s3Safe(l,c,m){",
+  "replacement": "function __s26Nat(l,C,name,desc,f){if(!f||!f.fn||f.fn.__isCompiled||!C.isNative||void 0!==C._eng||C.isInterface||C.isStub||C.fallbackOnly||\"java/lang/Object\"===C.name)return null;var N=l.nativeClasses,z=l.__s26n;if(!z||z.n!==N.size){var ok=!0;for(var K of N.values())if(K&&!K.isInterface&&!K.superName&&\"java/lang/Object\"!==K.name){ok=!1;break}z=l.__s26n={n:N.size,ok:ok}}if(!z.ok)return null;var x=__s3Idx(l),t=[f],seen=new Set([f]),got=new Set;var q=(x.sub.get(C.name)||[]).slice();for(var k=0;k<q.length;k++){if(k>=4096)return null;var S=q[k];if(got.has(S))continue;got.add(S);if(S.isStub||S.fallbackOnly||void 0!==S._eng)return null;var g=l._lookupMethodHierarchy(S,name,desc,!0);g&&!seen.has(g)&&(seen.add(g),t.push(g));var u=x.sub.get(S.name);if(u)for(var j=0;j<u.length;j++)q.push(u[j])}globalThis.__s26l||(globalThis.__s26l=1,console.info(\"[S26] background compiled leaves: native-class calls are checked through their subclasses, string-concat invokedynamic is allowed\"));return t}function __s26Cat(c,e){if(!e||void 0===e.bootstrapMethodAttrIndex||!c||!c.bootstrapMethods)return!1;var b=c.bootstrapMethods[e.bootstrapMethodAttrIndex],r=b&&b.methodRef;if(!r||\"java/lang/invoke/StringConcatFactory\"!==r.owner)return!1;var A=b.args||[];if(\"makeConcat\"===r.name){if(0!==A.length)return!1}else{if(\"makeConcatWithConstants\"!==r.name||1!==A.length||!A[0]||\"string\"!=typeof A[0].value||A[0].value.indexOf(\"\\u0002\")>=0)return!1}var p=ih(e.descriptor).params;for(var i=0;i<p.length;i++){var q=p[i];if(!(1===q.length&&\"IJZBSC\".indexOf(q)>=0||\"Ljava/lang/String;\"===q))return!1}return!0}function __s3Safe(l,c,m){"
+ },
+ {
+  "id": "S26-570b-native-class-targets",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(C.isNative||void 0!==C._eng){var f=l._lookupMethodHierarchy(C,name,desc,!0);t=f&&(\"java/lang/String\"===C.name||C.parsed&&16&C.parsed.accessFlags||16&(f.accessFlags|0))?[f]:null}",
+  "replacement": "if(C.isNative||void 0!==C._eng){var f=l._lookupMethodHierarchy(C,name,desc,!0);t=f&&(\"java/lang/String\"===C.name||C.parsed&&16&C.parsed.accessFlags||16&(f.accessFlags|0))?[f]:__s26Nat(l,C,name,desc,f)/*S26a*/}"
+ },
+ {
+  "id": "S26-570c-concat-indy",
+  "target": "jvm:js_translator.js",
+  "anchor": "var o=I[i],u=o.op,e;if(186===u){ok=!1;break}if(178===u||179===u||187===u){e=P[o.idx];var k=e&&l._resolveClassNoInit(178===u||179===u?e.owner:e.name);ok=!!k&&2===k.initState&&!k.isStub;continue}if(183===u||184===u){e=P[o.idx];if(!e||void 0!==e.strInit){ok=!1;break}var C=l._resolveClassNoInit(e.owner);if(!C||C.isStub||184===u&&2!==C.initState){ok=!1;break}var w=l.resolveMemberAlias(e.owner,e.name),f=184===u?l._lookupMethodHierarchy(C,w,e.descriptor,!1):\"<init>\"===w?l._getCompiledOrNativeMethod(C,\"<init>\",e.descriptor,null,null):l._lookupMethodHierarchy(C,w,e.descriptor,!0,null,null,!0);if(!f){ok=!1;break}ok=__s3Fn(",
+  "replacement": "var o=I[i],u=o.op,e;if(186===u){if(!__s26Cat(c,P[o.idx])){ok=!1;break}continue/*S26b*/}if(178===u||179===u||187===u){e=P[o.idx];var k=e&&l._resolveClassNoInit(178===u||179===u?e.owner:e.name);ok=!!k&&2===k.initState&&!k.isStub;continue}if(183===u||184===u){e=P[o.idx];if(!e||void 0!==e.strInit){ok=!1;break}var C=l._resolveClassNoInit(e.owner);if(!C||C.isStub||184===u&&2!==C.initState){ok=!1;break}var w=l.resolveMemberAlias(e.owner,e.name),f=184===u?l._lookupMethodHierarchy(C,w,e.descriptor,!1):\"<init>\"===w?l._getCompiledOrNativeMethod(C,\"<init>\",e.descriptor,null,null):l._lookupMethodHierarchy(C,w,e.descriptor,!0,null,null,!0);if(!f){ok=!1;break}ok=__s3Fn("
+ }
+]

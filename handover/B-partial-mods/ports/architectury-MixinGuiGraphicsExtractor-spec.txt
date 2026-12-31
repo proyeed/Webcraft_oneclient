@@ -1,0 +1,2 @@
+args postRenderTooltipItem (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V 0,1,2,3,4,5,7
+args renderTooltip (Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V 0,1,2,3,4,5,7

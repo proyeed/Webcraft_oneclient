@@ -1,0 +1,23 @@
+[
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "inactive",
+"errors": 0,
+"first": null
+},
+{
+"id": "modernfix",
+"filename": "modernfix-5.27.19-build.2.jar",
+"status": "partial",
+"errors": 1,
+"first": "Mixin modernfix-common.mixins.json:org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation.NoiseChunkMixin into net.minecraft.world.level.levelgen.NoiseChunk left out: InvalidMixinException: @Shadow method wrapNew(Lnet/minecraft/world/level/levelgen/DensityFunction;)Lnet/minecraft/world/level/levelgen/DensityFunction; in modernfix-common.mixins.json:perf.worldgen_allocation.NoiseChunkMixin from mod modernfix was not located in the target class net.minecraft.world.level.levelgen.NoiseChunk. No refMap loaded."
+},
+{
+"id": "quick-pack",
+"filename": "quick-pack-fabric-1.5.2+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_8",
+ "minVersion": "0.7",
+ "package": "org.polyfrost.polytime.mixin",
+ "refmap": "mixins.polytime.refmap.json",
+ "verbose": true,
+ "client": [
+  "Mixin_ClientLevel"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

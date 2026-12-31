@@ -1,0 +1,7 @@
+﻿sleep:10
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T24-b93-24-test\tools\probe-ready.js:300
+shot:x0
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T24-b93-24-test\tools\probe-screen.js
+stay:60:lobby
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T24-b93-24-test\tools\probe-screen.js
+end

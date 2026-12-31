@@ -1,0 +1,1 @@
+  977.5 info [FRZ2-diag] {"n":0,"fails":[],"ok":0}

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S22-550a-site-ok-fn",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Sa(l,t,F,V){",
+  "replacement": "function __s22ok(sc,se,e,k1,k2,two,n){if(!sc||se!==e)return!1;var m=sc[k1];return m===n||null===m&&two&&sc[k2]===n}function Sa(l,t,F,V){"
+ },
+ {
+  "id": "S22-550b-static-site",
+  "target": "jvm:js_translator.js",
+  "anchor": "else if(S){var C=l.loadClass(L.owner),w=l.resolveMemberAlias(L.owner,L.name);if(!(n=(n=l._lookupMethodHierarchy(C,w,L.descriptor,!1)||(w!==L.name?l._lookupMethodHierarchy(C,L.name,L.descriptor,!1):null))||!C.isNative||C.isStub?n:l._shadowStaticMethod(C,w,L.descriptor))){",
+  "replacement": "else if(S){var C,w,__z=L.__s22s,__ze=l._cacheEpoch;if(void 0!==__z&&__z.e===__ze&&!l._deferInvalidate&&2===__z.C.initState&&__z.C._scache===__z.sc)C=__z.C,w=__z.w,n=__z.n/*S22H1*/;else{C=l.loadClass(L.owner),w=l.resolveMemberAlias(L.owner,L.name);n=(n=l._lookupMethodHierarchy(C,w,L.descriptor,!1)||(w!==L.name?l._lookupMethodHierarchy(C,L.name,L.descriptor,!1):null))||!C.isNative||C.isStub?n:l._shadowStaticMethod(C,w,L.descriptor);n&&2===C.initState&&!l._deferInvalidate&&__ze===l._cacheEpoch&&__s22ok(C._scache,C._scacheEpoch,__ze,w+L.descriptor,L.name+L.descriptor,w!==L.name,n)&&(globalThis.__s22l||(globalThis.__s22l=1,console.info(\"[S22] background interpreter: invokestatic/invokespecial reuse the resolved target per call site while the cache epoch and the class memo are unchanged\")),L.__s22s={e:__ze,C:C,w:w,n:n,sc:C._scache})/*S22M1*/}if(!n){"
+ },
+ {
+  "id": "S22-550c-special-site-hit",
+  "target": "jvm:js_translator.js",
+  "anchor": "else if(183===u){let e=l._resolveClassNoInit(L.owner),t,a=l.resolveMemberAlias(L.owner,L.name);if(\"<init>\"===a?",
+  "replacement": "else if(183===u){let e,t,a,__z=L.__s22p,__ze=l._cacheEpoch;if(void 0!==__z&&__z.e===__ze&&__z.k===s.cls&&!l._deferInvalidate&&__z.E._vcache===__z.vc)e=__z.E,a=__z.a,n=__z.n/*S22H2*/;else if(e=l._resolveClassNoInit(L.owner),a=l.resolveMemberAlias(L.owner,L.name),\"<init>\"===a?"
+ },
+ {
+  "id": "S22-550d-special-site-store",
+  "target": "jvm:js_translator.js",
+  "anchor": "n=l._lookupMethodHierarchy(e,a,L.descriptor,!0,null,null,!0)||(a!==L.name?l._lookupMethodHierarchy(e,L.name,L.descriptor,!0,null,null,!0):null)),!n&&!i){",
+  "replacement": "n=l._lookupMethodHierarchy(e,a,L.descriptor,!0,null,null,!0)||(a!==L.name?l._lookupMethodHierarchy(e,L.name,L.descriptor,!0,null,null,!0):null),n&&!l._deferInvalidate&&__ze===l._cacheEpoch&&__s22ok(e._vcache,e._vcacheEpoch,__ze,a+L.descriptor,L.name+L.descriptor,a!==L.name,n)&&(L.__s22p={e:__ze,k:s.cls,E:e,a:a,n:n,vc:e._vcache})/*S22M2*/),!n&&!i){"
+ }
+]

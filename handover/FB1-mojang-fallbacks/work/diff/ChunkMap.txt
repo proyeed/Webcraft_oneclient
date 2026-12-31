@@ -1,0 +1,743 @@
+class net/minecraft/server/level/ChunkMap
+browser restored: ['lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V', 'lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V', 'saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z', 'scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V']
+harness restored: ['lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V', 'lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V', 'saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z', 'scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V']
+same set: True
+
+====================================================================================================
+### lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V
+--- diff Mojang -> port (79 vs 138 lines)
+--- mojang
++++ port
+@@ -11,10 +11,40 @@
+     ALOAD 1
+     INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.scheduleUnload (JLnet/minecraft/server/level/ChunkHolder;)V
+-    RETURN
++    GOTO L3
+    L2
+     ALOAD 1
+     INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getLatestChunk ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+     ASTORE 6
+-   L3
++   L4
++    ALOAD 0
++    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
++    LLOAD 3
++    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.get (J)Ljava/lang/Object;
++    ALOAD 1
++    IF_ACMPNE L3
++    ALOAD 6
++    IFNULL L5
++    ALOAD 0
++    GETFIELD net/minecraft/server/level/ChunkMap.activeUnloadHaveTime : Ljava/util/function/BooleanSupplier;
++    ASTORE 7
++   L6
++    ALOAD 0
++    ALOAD 6
++    ALOAD 7
++    ICONST_1
++    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.saveIfTime (Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/util/function/BooleanSupplier;Z)I
++    ISTORE 8
++   L7
++    ILOAD 8
++    IFGE L8
++    ALOAD 0
++    ICONST_1
++    PUTFIELD net/minecraft/server/level/ChunkMap.unloadTaskDeferred : Z
++    ALOAD 0
++    LLOAD 3
++    ALOAD 1
++    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.scheduleUnload (JLnet/minecraft/server/level/ChunkHolder;)V
++    RETURN
++   L8
+     ALOAD 0
+     GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+@@ -22,34 +52,43 @@
+     ALOAD 1
+     INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.remove (JLjava/lang/Object;)Z
+-    IFEQ L4
+-    ALOAD 6
+-    IFNULL L4
++    IFNE L9
++    RETURN
++   L9
+     ALOAD 6
+     INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+-    IFEQ L5
++    IFEQ L10
+     ALOAD 6
+     CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+-    ASTORE 7
+-   L6
+-    ALOAD 7
++    ASTORE 9
++   L11
++    ALOAD 9
+     ICONST_0
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.setLoaded (Z)V
+-   L5
++   L10
++    ILOAD 8
++    IFLE L12
++    GETSTATIC net/minecraft/server/Web263ServerLoad.savesUnload : I
++    ICONST_1
++    IADD
++    PUTSTATIC net/minecraft/server/Web263ServerLoad.savesUnload : I
+     ALOAD 0
+-    ALOAD 6
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.save (Lnet/minecraft/world/level/chunk/ChunkAccess;)Z
+-    POP
++    DUP
++    GETFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
++    ICONST_1
++    IADD
++    PUTFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
++   L12
+     ALOAD 6
+     INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+-    IFEQ L7
++    IFEQ L13
+     ALOAD 6
+     CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+-    ASTORE 7
+-   L8
++    ASTORE 9
++   L14
+     ALOAD 0
+     GETFIELD net/minecraft/server/level/ChunkMap.level : Lnet/minecraft/server/level/ServerLevel;
+-    ALOAD 7
++    ALOAD 9
+     INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.unload (Lnet/minecraft/world/level/chunk/LevelChunk;)V
+-   L7
++   L13
+     ALOAD 0
+     GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+@@ -60,20 +99,40 @@
+     GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+     INVOKEVIRTUAL net/minecraft/server/level/ThreadedLevelLightEngine.tryScheduleUpdate ()V
+-    ALOAD 0
+-    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+     ALOAD 6
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+     INVOKEVIRTUAL net/minecraft/world/level/ChunkPos.pack ()J
++    LSTORE 9
++   L15
++    ALOAD 0
++    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
++    LLOAD 9
+     INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.remove (J)J (itf)
+     POP2
+-   L4
++    ALOAD 0
++    GETFIELD net/minecraft/server/level/ChunkMap.featureTouchedChunks : Lit/unimi/dsi/fastutil/longs/LongOpenHashSet;
++    LLOAD 9
++    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/LongOpenHashSet.remove (J)Z
++    POP
++   L16
++    GOTO L3
++   L5
++    ALOAD 0
++    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
++    LLOAD 3
++    ALOAD 1
++    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.remove (JLjava/lang/Object;)Z
++    POP
++   L3
+     RETURN
+-   L9
+-    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L6 L5 7
+-    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L8 L7 7
+-    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L9 0
+-    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L9 1
+-    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L0 L9 2
+-    LOCALVARIABLE pos J L0 L9 3
+-    LOCALVARIABLE currentFuture Ljava/util/concurrent/CompletableFuture; L1 L9 5
+-    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L3 L9 6
++   L17
++    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L11 L10 9
++    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L14 L13 9
++    LOCALVARIABLE haveTime Ljava/util/function/BooleanSupplier; L6 L16 7
++    LOCALVARIABLE saveStatus I L7 L16 8
++    LOCALVARIABLE packedPos J L15 L16 9
++    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L4 L3 6
++    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L17 0
++    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L17 1
++    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L0 L17 2
++    LOCALVARIABLE pos J L0 L17 3
++    LOCALVARIABLE currentFuture Ljava/util/concurrent/CompletableFuture; L1 L17 5
+====================================================================================================
+### lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V
+--- diff Mojang -> port (15 vs 15 lines)
+====================================================================================================
+### saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z
+--- diff Mojang -> port (80 vs 11 lines)
+--- mojang
++++ port
+@@ -1,80 +1,11 @@
+-    // parameter final  chunk
+-    // parameter final  now
+    L0
++    ALOAD 0
+     ALOAD 1
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.wasAccessibleSinceLastSave ()Z
+-    IFEQ L1
+-    ALOAD 1
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.isReadyForSaving ()Z
+-    IFNE L2
++    LLOAD 2
++    ACONST_NULL
++    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.saveChunkIfNeeded (Lnet/minecraft/server/level/ChunkHolder;JLjava/util/function/BooleanSupplier;)Z
++    IRETURN
+    L1
+-    ICONST_0
+-    IRETURN
+-   L2
+-    ALOAD 1
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getLatestChunk ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+-    ASTORE 4
+-   L3
+-    ALOAD 4
+-    INSTANCEOF net/minecraft/world/level/chunk/ImposterProtoChunk
+-    IFNE L4
+-    ALOAD 4
+-    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+-    IFEQ L5
+-   L4
+-    ALOAD 4
+-    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.isUnsaved ()Z
+-    IFNE L6
+-    ICONST_0
+-    IRETURN
+-   L6
+-    ALOAD 4
+-    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+-    INVOKEVIRTUAL net/minecraft/world/level/ChunkPos.pack ()J
+-    LSTORE 5
+-   L7
+-    ALOAD 0
+-    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+-    LLOAD 5
+-    LDC -1L
+-    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.getOrDefault (JJ)J (itf)
+-    LSTORE 7
+-   L8
+-    LLOAD 2
+-    LLOAD 7
+-    LCMP
+-    IFGE L9
+-    ICONST_0
+-    IRETURN
+-   L9
+-    ALOAD 0
+-    ALOAD 4
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.save (Lnet/minecraft/world/level/chunk/ChunkAccess;)Z
+-    ISTORE 9
+-   L10
+-    ALOAD 1
+-    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.refreshAccessibility ()V
+-    ILOAD 9
+-    IFEQ L11
+-    ALOAD 0
+-    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+-    LLOAD 5
+-    LLOAD 2
+-    LDC 10000L
+-    LADD
+-    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.put (JJ)J (itf)
+-    POP2
+-   L11
+-    ILOAD 9
+-    IRETURN
+-   L5
+-    ICONST_0
+-    IRETURN
+-   L12
+-    LOCALVARIABLE chunkPos J L7 L5 5
+-    LOCALVARIABLE nextSaveTime J L8 L5 7
+-    LOCALVARIABLE saved Z L10 L5 9
+-    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L12 0
+-    LOCALVARIABLE chunk Lnet/minecraft/server/level/ChunkHolder; L0 L12 1
+-    LOCALVARIABLE now J L0 L12 2
+-    LOCALVARIABLE chunkAccess Lnet/minecraft/world/level/chunk/ChunkAccess; L3 L12 4
++    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L1 0
++    LOCALVARIABLE chunk Lnet/minecraft/server/level/ChunkHolder; L0 L1 1
++    LOCALVARIABLE now J L0 L1 2
+====================================================================================================
+### scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V
+--- diff Mojang -> port (54 vs 52 lines)
+--- mojang
++++ port
+@@ -1,4 +1,2 @@
+-    // parameter final  pos
+-    // parameter final  chunkHolder
+    L0
+     ALOAD 3
+====================================================================================================
+### PORT lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V
+   L0
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getSaveSyncFuture ()Ljava/util/concurrent/CompletableFuture;
+    ASTORE 5
+   L1
+    ALOAD 5
+    ALOAD 2
+    IF_ACMPEQ L2
+    ALOAD 0
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.scheduleUnload (JLnet/minecraft/server/level/ChunkHolder;)V
+    GOTO L3
+   L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getLatestChunk ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+    ASTORE 6
+   L4
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+    LLOAD 3
+    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.get (J)Ljava/lang/Object;
+    ALOAD 1
+    IF_ACMPNE L3
+    ALOAD 6
+    IFNULL L5
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.activeUnloadHaveTime : Ljava/util/function/BooleanSupplier;
+    ASTORE 7
+   L6
+    ALOAD 0
+    ALOAD 6
+    ALOAD 7
+    ICONST_1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.saveIfTime (Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/util/function/BooleanSupplier;Z)I
+    ISTORE 8
+   L7
+    ILOAD 8
+    IFGE L8
+    ALOAD 0
+    ICONST_1
+    PUTFIELD net/minecraft/server/level/ChunkMap.unloadTaskDeferred : Z
+    ALOAD 0
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.scheduleUnload (JLnet/minecraft/server/level/ChunkHolder;)V
+    RETURN
+   L8
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.remove (JLjava/lang/Object;)Z
+    IFNE L9
+    RETURN
+   L9
+    ALOAD 6
+    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+    IFEQ L10
+    ALOAD 6
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+    ASTORE 9
+   L11
+    ALOAD 9
+    ICONST_0
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.setLoaded (Z)V
+   L10
+    ILOAD 8
+    IFLE L12
+    GETSTATIC net/minecraft/server/Web263ServerLoad.savesUnload : I
+    ICONST_1
+    IADD
+    PUTSTATIC net/minecraft/server/Web263ServerLoad.savesUnload : I
+    ALOAD 0
+    DUP
+    GETFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
+    ICONST_1
+    IADD
+    PUTFIELD net/minecraft/server/level/ChunkMap.unloadSavesThisTick : I
+   L12
+    ALOAD 6
+    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+    IFEQ L13
+    ALOAD 6
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+    ASTORE 9
+   L14
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.level : Lnet/minecraft/server/level/ServerLevel;
+    ALOAD 9
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.unload (Lnet/minecraft/world/level/chunk/LevelChunk;)V
+   L13
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKEVIRTUAL net/minecraft/server/level/ThreadedLevelLightEngine.updateChunkStatus (Lnet/minecraft/world/level/ChunkPos;)V
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+    INVOKEVIRTUAL net/minecraft/server/level/ThreadedLevelLightEngine.tryScheduleUpdate ()V
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKEVIRTUAL net/minecraft/world/level/ChunkPos.pack ()J
+    LSTORE 9
+   L15
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+    LLOAD 9
+    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.remove (J)J (itf)
+    POP2
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.featureTouchedChunks : Lit/unimi/dsi/fastutil/longs/LongOpenHashSet;
+    LLOAD 9
+    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/LongOpenHashSet.remove (J)Z
+    POP
+   L16
+    GOTO L3
+   L5
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.remove (JLjava/lang/Object;)Z
+    POP
+   L3
+    RETURN
+   L17
+    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L11 L10 9
+    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L14 L13 9
+    LOCALVARIABLE haveTime Ljava/util/function/BooleanSupplier; L6 L16 7
+    LOCALVARIABLE saveStatus I L7 L16 8
+    LOCALVARIABLE packedPos J L15 L16 9
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L4 L3 6
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L17 0
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L17 1
+    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L0 L17 2
+    LOCALVARIABLE pos J L0 L17 3
+    LOCALVARIABLE currentFuture Ljava/util/concurrent/CompletableFuture; L1 L17 5
+====================================================================================================
+### PORT lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V
+   L0
+    ALOAD 2
+    IFNULL L1
+    GETSTATIC net/minecraft/server/level/ChunkMap.LOGGER : Lorg/slf4j/Logger;
+    LDC "Failed to save chunk {}"
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    ALOAD 2
+    INVOKEINTERFACE org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V (itf)
+   L1
+    RETURN
+   L2
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L2 0
+    LOCALVARIABLE ignored Ljava/lang/Void; L0 L2 1
+    LOCALVARIABLE throwable Ljava/lang/Throwable; L0 L2 2
+====================================================================================================
+### PORT saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z
+   L0
+    ALOAD 0
+    ALOAD 1
+    LLOAD 2
+    ACONST_NULL
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.saveChunkIfNeeded (Lnet/minecraft/server/level/ChunkHolder;JLjava/util/function/BooleanSupplier;)Z
+    IRETURN
+   L1
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L1 0
+    LOCALVARIABLE chunk Lnet/minecraft/server/level/ChunkHolder; L0 L1 1
+    LOCALVARIABLE now J L0 L1 2
+====================================================================================================
+### PORT scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V
+   L0
+    ALOAD 3
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getSaveSyncFuture ()Ljava/util/concurrent/CompletableFuture;
+    ASTORE 4
+   L1
+    ALOAD 4
+    ALOAD 0
+    ALOAD 3
+    ALOAD 4
+    LLOAD 1
+    INVOKEDYNAMIC run(Lnet/minecraft/server/level/ChunkMap;Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/server/level/ChunkMap.lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V, 
+      ()V
+    ]
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.unloadQueue : Ljava/util/Queue;
+    DUP
+    INVOKESTATIC java/util/Objects.requireNonNull (Ljava/lang/Object;)Ljava/lang/Object;
+    POP
+    INVOKEDYNAMIC execute(Ljava/util/Queue;)Ljava/util/concurrent/Executor; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Runnable;)V, 
+      // handle kind 0x9 : INVOKEINTERFACE
+      java/util/Queue.add(Ljava/lang/Object;)Z itf, 
+      (Ljava/lang/Runnable;)V
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenRunAsync (Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 3
+    INVOKEDYNAMIC accept(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/function/BiConsumer; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;Ljava/lang/Object;)V, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/server/level/ChunkMap.lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V, 
+      (Ljava/lang/Void;Ljava/lang/Throwable;)V
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.whenComplete (Ljava/util/function/BiConsumer;)Ljava/util/concurrent/CompletableFuture;
+    POP
+    RETURN
+   L2
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L2 0
+    LOCALVARIABLE pos J L0 L2 1
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L2 3
+    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L1 L2 4
+====================================================================================================
+### WOVEN (harness out) lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V
+   L0
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getSaveSyncFuture ()Ljava/util/concurrent/CompletableFuture;
+    ASTORE 5
+   L1
+    ALOAD 5
+    ALOAD 2
+    IF_ACMPEQ L2
+    ALOAD 0
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.scheduleUnload (JLnet/minecraft/server/level/ChunkHolder;)V
+    RETURN
+   L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getLatestChunk ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+    ASTORE 6
+   L3
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.pendingUnloads : Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+    LLOAD 3
+    ALOAD 1
+    INVOKEVIRTUAL it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.remove (JLjava/lang/Object;)Z
+    IFEQ L4
+    ALOAD 6
+    IFNULL L4
+    ALOAD 6
+    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+    IFEQ L5
+    ALOAD 6
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+    ASTORE 7
+   L6
+    ALOAD 7
+    ICONST_0
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.setLoaded (Z)V
+   L5
+    ALOAD 0
+    ALOAD 6
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    LLOAD 3
+    ACONST_NULL
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.handler$zza000$fabric-lifecycle-events-v1$onChunkUnload (Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/chunk/ChunkAccess;)V
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.save (Lnet/minecraft/world/level/chunk/ChunkAccess;)Z
+    POP
+    ALOAD 6
+    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+    IFEQ L7
+    ALOAD 6
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunk
+    ASTORE 7
+   L8
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.level : Lnet/minecraft/server/level/ServerLevel;
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.unload (Lnet/minecraft/world/level/chunk/LevelChunk;)V
+   L7
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKEVIRTUAL net/minecraft/server/level/ThreadedLevelLightEngine.updateChunkStatus (Lnet/minecraft/world/level/ChunkPos;)V
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.lightEngine : Lnet/minecraft/server/level/ThreadedLevelLightEngine;
+    INVOKEVIRTUAL net/minecraft/server/level/ThreadedLevelLightEngine.tryScheduleUpdate ()V
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKEVIRTUAL net/minecraft/world/level/ChunkPos.pack ()J
+    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.remove (J)J (itf)
+    POP2
+   L4
+    RETURN
+   L9
+    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L6 L5 7
+    LOCALVARIABLE levelChunk Lnet/minecraft/world/level/chunk/LevelChunk; L8 L7 7
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L9 0
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L9 1
+    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L0 L9 2
+    LOCALVARIABLE pos J L0 L9 3
+    LOCALVARIABLE currentFuture Ljava/util/concurrent/CompletableFuture; L1 L9 5
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L3 L9 6
+====================================================================================================
+### WOVEN (harness out) lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V
+   L0
+    ALOAD 2
+    IFNULL L1
+    GETSTATIC net/minecraft/server/level/ChunkMap.LOGGER : Lorg/slf4j/Logger;
+    LDC "Failed to save chunk {}"
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    ALOAD 2
+    INVOKEINTERFACE org/slf4j/Logger.error (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V (itf)
+   L1
+    RETURN
+   L2
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L2 0
+    LOCALVARIABLE ignored Ljava/lang/Void; L0 L2 1
+    LOCALVARIABLE throwable Ljava/lang/Throwable; L0 L2 2
+====================================================================================================
+### WOVEN (harness out) saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z
+    // parameter final  chunk
+    // parameter final  now
+   L0
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.wasAccessibleSinceLastSave ()Z
+    ALOAD 0
+    SWAP
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.modifyExpressionValue$zzj000$debugify$alwaysAccessibleChunkSave (Z)Z
+    IFEQ L1
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.isReadyForSaving ()Z
+    IFNE L2
+   L1
+    ICONST_0
+    IRETURN
+   L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getLatestChunk ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+    ASTORE 4
+   L3
+    ALOAD 4
+    INSTANCEOF net/minecraft/world/level/chunk/ImposterProtoChunk
+    IFNE L4
+    ALOAD 4
+    INSTANCEOF net/minecraft/world/level/chunk/LevelChunk
+    IFEQ L5
+   L4
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.isUnsaved ()Z
+    IFNE L6
+    ICONST_0
+    IRETURN
+   L6
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKEVIRTUAL net/minecraft/world/level/ChunkPos.pack ()J
+    LSTORE 5
+   L7
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+    LLOAD 5
+    LDC -1L
+    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.getOrDefault (JJ)J (itf)
+    LSTORE 7
+   L8
+    LLOAD 2
+    LLOAD 7
+    LCMP
+    IFGE L9
+    ICONST_0
+    IRETURN
+   L9
+    ALOAD 0
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkMap.save (Lnet/minecraft/world/level/chunk/ChunkAccess;)Z
+    ISTORE 9
+   L10
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.refreshAccessibility ()V
+    ILOAD 9
+    IFEQ L11
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.nextChunkSaveTime : Lit/unimi/dsi/fastutil/longs/Long2LongMap;
+    LLOAD 5
+    LLOAD 2
+    LDC 10000L
+    LADD
+    INVOKEINTERFACE it/unimi/dsi/fastutil/longs/Long2LongMap.put (JJ)J (itf)
+    POP2
+   L11
+    ILOAD 9
+    IRETURN
+   L5
+    ICONST_0
+    IRETURN
+   L12
+    LOCALVARIABLE chunkPos J L7 L5 5
+    LOCALVARIABLE nextSaveTime J L8 L5 7
+    LOCALVARIABLE saved Z L10 L5 9
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L12 0
+    LOCALVARIABLE chunk Lnet/minecraft/server/level/ChunkHolder; L0 L12 1
+    LOCALVARIABLE now J L0 L12 2
+    LOCALVARIABLE chunkAccess Lnet/minecraft/world/level/chunk/ChunkAccess; L3 L12 4
+====================================================================================================
+### WOVEN (harness out) scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V
+    // parameter final  pos
+    // parameter final  chunkHolder
+   L0
+    ALOAD 3
+    INVOKEVIRTUAL net/minecraft/server/level/ChunkHolder.getSaveSyncFuture ()Ljava/util/concurrent/CompletableFuture;
+    ASTORE 4
+   L1
+    ALOAD 4
+    ALOAD 0
+    ALOAD 3
+    ALOAD 4
+    LLOAD 1
+    INVOKEDYNAMIC run(Lnet/minecraft/server/level/ChunkMap;Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/server/level/ChunkMap.lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V, 
+      ()V
+    ]
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ChunkMap.unloadQueue : Ljava/util/Queue;
+    DUP
+    INVOKESTATIC java/util/Objects.requireNonNull (Ljava/lang/Object;)Ljava/lang/Object;
+    POP
+    INVOKEDYNAMIC execute(Ljava/util/Queue;)Ljava/util/concurrent/Executor; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Runnable;)V, 
+      // handle kind 0x9 : INVOKEINTERFACE
+      java/util/Queue.add(Ljava/lang/Object;)Z itf, 
+      (Ljava/lang/Runnable;)V
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenRunAsync (Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 3
+    INVOKEDYNAMIC accept(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/function/BiConsumer; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;Ljava/lang/Object;)V, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/server/level/ChunkMap.lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V, 
+      (Ljava/lang/Void;Ljava/lang/Throwable;)V
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.whenComplete (Ljava/util/function/BiConsumer;)Ljava/util/concurrent/CompletableFuture;
+    POP
+    RETURN
+   L2
+    LOCALVARIABLE this Lnet/minecraft/server/level/ChunkMap; L0 L2 0
+    LOCALVARIABLE pos J L0 L2 1
+    LOCALVARIABLE chunkHolder Lnet/minecraft/server/level/ChunkHolder; L0 L2 3
+    LOCALVARIABLE saveSyncFuture Ljava/util/concurrent/CompletableFuture; L1 L2 4

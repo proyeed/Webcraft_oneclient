@@ -1,0 +1,61 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Initialising Mixin Platform Manager
+[log 4] Adding mixin platform agents for container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Compatibility level JAVA_25 specified by lambdynlights.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level set to JAVA_25
+[log 4] Mixin config lambdynlights.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Compatibility level JAVA_16 specified by particle_core.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Mixin config particle_core.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Compatibility level JAVA_21 specified by mixins.polydium.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level JAVA_21 specified by polytone-common.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 4] Preparing mixins for MixinEnvironment[DEFAULT]
+[log 4] Selecting config lambdynlights.mixins.json
+[log 4] Selecting config particle_core.mixins.json
+[log 4] Selecting config mixins.polydium.json
+[log 4] Selecting config polytone-common.mixins.json
+[log 4] Preparing lambdynlights.mixins.json (1)
+[log 5] Added class metadata for net/minecraft/client/particle/ParticleGroup to metadata cache
+[log 4] Preparing particle_core.mixins.json (4)
+[log 4] Preparing mixins.polydium.json (2)
+[log 4] Preparing polytone-common.mixins.json (1)
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[log 4] Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[log 4] Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[log 4] Mixing ParticleGroupMixin from lambdynlights.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] Mixing ParticleGroupAccessor from particle_core.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] particle_core.mixins.json:ParticleGroupAccessor from mod particle_core: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_16 supports class version 60)
+[log 4] Mixing ParticleGroupBrightnessTickMixin from particle_core.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] particle_core.mixins.json:ParticleGroupBrightnessTickMixin from mod particle_core: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_16 supports class version 60)
+[log 4] Mixing ParticleGroupCachedPosMixin from particle_core.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] particle_core.mixins.json:ParticleGroupCachedPosMixin from mod particle_core: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_16 supports class version 60)
+[log 4] Mixing client.perf.MixinParticleTickCycle from mixins.polydium.json into net.minecraft.client.particle.ParticleGroup
+[log 4] mixins.polydium.json:client.perf.MixinParticleTickCycle from mod polydium: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[log 4] Mixing client.perf.particle_core.MixinParticleGroupVanillaOnly from mixins.polydium.json into net.minecraft.client.particle.ParticleGroup
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[log 5] Added class metadata for org/polyfrost/polydium/client/perf/ParticleTickOverlap$VanillaOnly to metadata cache
+[log 4] Mixing ParticleGroupMixin from polytone-common.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] Mixing ParticleGroupCountMixin from particle_core.mixins.json into net.minecraft.client.particle.ParticleGroup
+[log 4] particle_core.mixins.json:ParticleGroupCountMixin from mod particle_core: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_16 supports class version 60)
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

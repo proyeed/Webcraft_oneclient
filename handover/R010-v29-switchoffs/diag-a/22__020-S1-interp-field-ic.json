@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S1-020-interp-field-ic-method",
+  "target": "jvm:js_translator.js",
+  "anchor": "getField(e,t,a,n){if(null==e)throw this.makeException(nc,\"Cannot read field \"+a+\" on null\");",
+  "replacement": "_s1GetFieldIC(o,e){var c=o.__s1f;if(void 0!==c&&null!=e&&\"object\"==typeof e&&e.__cls===c.c&&c.ce===this._cacheEpoch&&c.fe===this._fieldLayoutEpoch&&!this._deferInvalidate){var s=c.s;if(1===c.k){var v=s in e?e[s]:void 0;return void 0!==v?St(v,o.descriptor):Ro(o.descriptor)}if(!(e.__fields&&mc.call(e.__fields,s))&&s in e&&\"function\"!=typeof e[s])return St(e[s],o.descriptor)}if(null!=e&&\"object\"==typeof e&&\"string\"==typeof e.__cls&&!this._deferInvalidate){var ce=this._cacheEpoch,fe=this._fieldLayoutEpoch,t=o.owner,a=o.name,n=o.descriptor,r=this._getClassName(e),i=this.resolveMemberAliasInHierarchy(t||r,a,n),l=this._resolveFieldSlot(t||r,i,n,r);if(l!==i)o.__s1f={c:e.__cls,ce:ce,fe:fe,k:1,s:l};else if(i===a&&!en(i)&&!this._hasFieldTraps(this._resolveClassNoInit(r)))o.__s1f={c:e.__cls,ce:ce,fe:fe,k:2,s:i};else o.__s1f=void 0}return this.getField(e,o.owner,o.name,o.descriptor)},getField(e,t,a,n){if(null==e)throw this.makeException(nc,\"Cannot read field \"+a+\" on null\");",
+  "binds": {
+   "St": "void 0!==(l=\"object\"==typeof e&&l in e?e[l]:void 0)?St(l,n):Ro(n)",
+   "Ro": "void 0!==(l=\"object\"==typeof e&&l in e?e[l]:void 0)?St(l,n):Ro(n)",
+   "mc": "if(e.__fields&&mc.call(e.__fields,i))return St(e.__fields[i],n);",
+   "en": "if(!en(i)&&\"object\"==typeof e&&i in e&&\"function\"!=typeof e[i])return St(e[i],n);"
+  }
+ },
+ {
+  "id": "S1-020-interp-field-ic-use",
+  "target": "jvm:js_translator.js",
+  "anchor": "case 180:var j=h[o.idx],Na=c.pop(),Da=l.getField(Na,j.owner,j.name,j.descriptor);",
+  "replacement": "case 180:var j=h[o.idx],Na=c.pop(),Da=l._s1GetFieldIC(j,Na);"
+ }
+]

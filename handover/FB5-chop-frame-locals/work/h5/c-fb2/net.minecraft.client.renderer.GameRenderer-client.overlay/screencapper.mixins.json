@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "package": "dev.deftu.screencapper.mixin",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "client": [
+  "capture.HideHandMixin",
+  "highres.HighResGameRendererMixin",
+  "panorama.PanoramaGameRendererMixin"
+ ]
+}

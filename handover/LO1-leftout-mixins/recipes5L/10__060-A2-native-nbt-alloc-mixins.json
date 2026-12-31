@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A2-native-nbt-alloc-mixins",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(s===\"rsls.mixins.json\"&&i===\"com/ishland/fabric/rsls/mixin\"&&",
+  "replacement": "if(s===\"lithium.mixins.json\"&&i===\"net/caffeinemc/mods/lithium/mixin\"&&(n===\"alloc.nbt.CompoundTagMixin\"||n===\"alloc.nbt.CompoundTagMixin$Type\")){l=!0;console.info(\"[mods] Lithium keeps Webcraft's native NBT tag storage in place of \"+n+\" (the browser's CompoundTag has no HashMap to replace)\");continue}if(s===\"c2me-opts-allocs.mixins.json\"&&i===\"com/ishland/c2me/opts/allocs/mixin\"&&(n===\"MixinNbtCompound\"||n===\"MixinNbtCompound1\"||n===\"MixinNbtList\")){l=!0;console.info(\"[mods] C2ME keeps Webcraft's native NBT tag storage in place of \"+n+\" (the browser's CompoundTag/ListTag have no HashMap/ArrayList to replace)\");continue}if(s===\"rsls.mixins.json\"&&i===\"com/ishland/fabric/rsls/mixin\"&&",
+  "binds": {}
+ }
+]

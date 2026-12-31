@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "dev_jfronny_muscript_muscript-all",
+  "version": "2.1.0",
+  "name": "muscript-all",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

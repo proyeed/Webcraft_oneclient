@@ -1,0 +1,1 @@
+str grabOrReleaseMouse(Lcom/mojang/blaze3d/platform/Window;IDD)V releaseMouse(Lcom/mojang/blaze3d/platform/Window;DD)V

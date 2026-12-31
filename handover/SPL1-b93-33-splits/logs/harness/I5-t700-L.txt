@@ -1,0 +1,43 @@
+# command: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\NET2-polyplus-online\tools\t700.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\jvm_js_translator.js
+# sha256 input: F04197C6E38D3CD3FD0695AC8C39EC24ADE3B15517D3697A09443A8A61E16A0D
+ok   fiber: first call starts fetch and yields on the request record
+ok   fiber: fetch gets URL, GET, credentials omit, no body
+ok   fiber: User-Agent dropped, Accept kept
+ok   yield sets _retryInvoke
+ok   fiber: stream bytes equal the response body
+ok   fiber: _bgNotifyObject called once when fetch settles
+ok   fiber: headers lower-case, content-encoding/length dropped
+ok   header(): case-insensitive, null when missing
+ok   one Console line: [net] NET2 URLConnection GET https://raw.githubusercontent.com/Polyfrost/OneConfig/v1/sounds/ambient/lullaby.ogg -> HTTP 200 (4 bytes)
+ok   getOutputStream returns the same stream each time
+ok   yield sets _retryInvoke
+ok   GET + output -> POST with the written bytes
+ok   yield sets _retryInvoke
+ok   404 -> FileNotFoundException
+ok   404 with empty body -> getErrorStream null
+ok   yield sets _retryInvoke
+ok   500 -> IOException with the JDK text
+ok   getResponseCode/Message give 500 / the real text
+ok   500 -> getErrorStream has the body
+ok   getErrorStream before any request -> null (does not connect)
+ok   yield sets _retryInvoke
+ok   fetch TypeError -> IOException with the browser reason
+ok   failed request: getHeaderField null, getContentLength -1
+ok   failure logged once: [net] NET2 URLConnection GET https://data-v2.polyfrost.org/oneconfig/third-party-mod-categories.json failed: TypeError: Failed to fetch
+ok   render thread: synchronous XHR with x-user-defined
+ok   sync XHR bytes = low byte of each char
+ok   sync XHR headers parsed, content-encoding dropped
+ok   sync request logged as [sync XHR]
+ok   sync XHR status 0 -> IOException NetworkError
+ok   fiber at native depth 1 (not __waits caller) -> sync XHR, no yield
+ok   protected auth domain refused by ia() before any request
+ok   non-http URL refused
+ok   past connect+read timeout -> SocketTimeoutException, fetch aborted
+ok   openStream: pending request kept on the URL across the retry
+ok   yield sets _retryInvoke
+ok   openStream: one fetch, holder cleared after the answer
+ok   yield sets _retryInvoke
+ok   a second openStream on the same URL sends a new request
+ok   waits() marks the native __waits
+t700: 39 ok, 0 FAIL, ALL PASS
+# exit: 0

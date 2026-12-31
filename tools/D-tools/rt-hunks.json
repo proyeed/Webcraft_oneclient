@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "tag": "insert",
+  "pos": 53,
+  "old": "",
+  "new": "function repairOfflineAssetBody(body){\nif(typeof body!==\"string\")return body;\nconst snapshot=\"globalThis.__minecraftModAssetSnapshot\";\nconst save='if(!globalThis.__minecraftModAssetSnapshot&&globalThis.__minecraftEngineSite?.mode===\"engine\"&&globalThis.__minecraftAssetsIndex&&globalThis.__minecraftAssetsBinRaw?.byteLength){globalThis.__minecraftModAssetSnapshot={index:globalThis.__minecraftAssetsIndex,parsed:globalThis.__minecraftParsedAssetsIndex,raw:globalThis.__minecraftAssetsBinRaw,extraIndex:globalThis.__minecraftExtraAssetsIndex,extraRaw:globalThis.__minecraftExtraAssetsRaw};}';\nif(body.startsWith(\"return typeof __minecraftAssetsIndex!==\"))return save+\"if(\"+snapshot+\"?.index&&\"+snapshot+\"?.raw?.byteLength)return true;\"+body;\nif(body.startsWith(\"{var pre=globalThis.__minecraftParsedAssetsIndex;\"))return body.replace(\"var pre=globalThis.__minecraftParsedAssetsIndex;\",\"var pre=globalThis.__minecraftParsedAssetsIndex||(!globalThis.__minecraftAssetsIndex?\"+snapshot+\"?.parsed:null);\").replace(\"var o=__minecraftAssetsIndex;\",\"var o=globalThis.__minecraftAssetsIndex??\"+snapshot+\"?.index;\");\nif(body.startsWith(\"{if(typeof __minecraftAssetsBinRaw!==\"))return \"var saved=\"+snapshot+\"?.raw;if(!globalThis.__minecraftAssetsBinRaw&&saved?.byteLength)return new Int8Array(saved.buffer,saved.byteOffset,saved.byteLength);\"+body;\nif(body.startsWith(\"return typeof globalThis.__minecraftExtraAssetsIndex!==\"))return \"if(\"+snapshot+\"?.extraIndex&&\"+snapshot+\"?.extraRaw?.byteLength)return true;\"+body;\nif(body.startsWith(\"{var o=globalThis.__minecraftExtraAssetsIndex;\"))return body.replace(\"var o=globalThis.__minecraftExtraAssetsIndex;\",\"var o=globalThis.__minecraftExtraAssetsIndex??\"+snapshot+\"?.extraIndex;\");\nif(body.startsWith(\"{var r=globalThis.__minecraftExtraAssetsRaw;\"))return body.replace(\"var r=globalThis.__minecraftExtraAssetsRaw;\",\"var r=globalThis.__minecraftExtraAssetsRaw??\"+snapshot+\"?.extraRaw;\");\nreturn body;\n}",
+  "pre": "var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{",
+  "post": "function A(e){let t=r.get(e);return void 0===t&&(t=new Function(\"return \"+e+\";\"),r.set(e,t)),t()}let r=new Map,u=/.+:wasm-function\\[[0-9]+]:0x([0-9a-f]+).*/;function m(e,t,s,r){let n={exports:null,userExports:t,stackDeobfuscator:null};return M()||(()=>{e[\"wasm:js-string\"]={fromCharCode:e=>String.fromCharCode(e),fromCharCodeArray:()=>{throw new Error(\"Not supported\")},intoCharCodeArray:()=>{throw n"
+ },
+ {
+  "n": 2,
+  "tag": "insert",
+  "pos": 7697,
+  "old": "",
+  "new": "\"repairOfflineAssetBody\",",
+  "pre": "f[\"wrapByte\",\"wrapShort\",\"wrapChar\",\"wrapInt\",\"wrapLong\",\"wrapFloat\",\"wrapDouble\",\"unwrapByte\",\"unwrapShort\",\"unwrapChar\",\"unwrapInt\",\"unwrapLong\",\"unwrapFloat\",\"unwrapDouble\"])t.teavmJso[v]=e;function g(e){try{return e()}catch(e){h(e)}}var x=[];for(let e=0;e<32;++e){var j=0===x.length?\"\":x.join(\", \"),J=[...x,\"body\"].join(\", \"),J=(t.teavmJso[\"createFunction\"+e]=new Function(\"wrapCallFromJavaToJs\",",
+  "post": "...x,\"body\",`return new Function('wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);`).bind(null,g),t.teavmJso[\"bindFunction\"+e]=(e,...t)=>e.bind(null,...t),t.teavmJso[\"callFunction\"+e]=new Function(\"rethrowJsAsJava\",\"fn\",...x,`try {\n`+`    return fn(${j});\n`+`} catch (e) {\n`+`    rethrowJsAsJava(e);\n`+\"}\").bind(null,h),t.teavmJso[\"callMethod\"+e]=new Function(\"rethrowJsAsJava\",\"getGlob"
+ },
+ {
+  "n": 3,
+  "tag": "replace",
+  "pos": 7709,
+  "old": "`return new Function(",
+  "new": "`body=repairOfflineAssetBody(body);return new Function(",
+  "pre": ",\"wrapShort\",\"wrapChar\",\"wrapInt\",\"wrapLong\",\"wrapFloat\",\"wrapDouble\",\"unwrapByte\",\"unwrapShort\",\"unwrapChar\",\"unwrapInt\",\"unwrapLong\",\"unwrapFloat\",\"unwrapDouble\"])t.teavmJso[v]=e;function g(e){try{return e()}catch(e){h(e)}}var x=[];for(let e=0;e<32;++e){var j=0===x.length?\"\":x.join(\", \"),J=[...x,\"body\"].join(\", \"),J=(t.teavmJso[\"createFunction\"+e]=new Function(\"wrapCallFromJavaToJs\",...x,\"body\",",
+  "post": "'wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);`).bind(null,g),t.teavmJso[\"bindFunction\"+e]=(e,...t)=>e.bind(null,...t),t.teavmJso[\"callFunction\"+e]=new Function(\"rethrowJsAsJava\",\"fn\",...x,`try {\n`+`    return fn(${j});\n`+`} catch (e) {\n`+`    rethrowJsAsJava(e);\n`+\"}\").bind(null,h),t.teavmJso[\"callMethod\"+e]=new Function(\"rethrowJsAsJava\",\"getGlobalName\",\"instance\",\"method\",...x,"
+ },
+ {
+  "n": 4,
+  "tag": "replace",
+  "pos": 7806,
+  "old": "g)",
+  "new": "g,repairOfflineAssetBody)",
+  "pre": "\"unwrapChar\",\"unwrapInt\",\"unwrapLong\",\"unwrapFloat\",\"unwrapDouble\"])t.teavmJso[v]=e;function g(e){try{return e()}catch(e){h(e)}}var x=[];for(let e=0;e<32;++e){var j=0===x.length?\"\":x.join(\", \"),J=[...x,\"body\"].join(\", \"),J=(t.teavmJso[\"createFunction\"+e]=new Function(\"wrapCallFromJavaToJs\",...x,\"body\",`return new Function('wrapCallFromJavaToJs', ${J}).bind(this, wrapCallFromJavaToJs);`).bind(null,",
+  "post": ",t.teavmJso[\"bindFunction\"+e]=(e,...t)=>e.bind(null,...t),t.teavmJso[\"callFunction\"+e]=new Function(\"rethrowJsAsJava\",\"fn\",...x,`try {\n`+`    return fn(${j});\n`+`} catch (e) {\n`+`    rethrowJsAsJava(e);\n`+\"}\").bind(null,h),t.teavmJso[\"callMethod\"+e]=new Function(\"rethrowJsAsJava\",\"getGlobalName\",\"instance\",\"method\",...x,\"try {\\n    return instance !== null\\n\"+`        ? instance[method](${j})\n`+` "
+ }
+]

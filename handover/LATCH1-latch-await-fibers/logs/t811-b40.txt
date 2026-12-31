@@ -1,0 +1,42 @@
+=== b40L-translator
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\b40L-translator.js (17097377 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): FAIL (entry.engine=undefined)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=184 | countDown at count=1)
+RESULT FAIL
+=== b40L-v3-translator
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\b40L-v3-translator.js (17097451 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): ok (entry.engine=true)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=186 | countDown at count=1)
+RESULT PASS
+=== b40P-translator
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\b40P-translator.js (17097377 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): FAIL (entry.engine=undefined)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=191 | countDown at count=1)
+RESULT FAIL
+=== b40P-v3-translator
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\b40P-v3-translator.js (17097451 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): ok (entry.engine=true)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=190 | countDown at count=1)
+RESULT PASS
+=== v3L-page-translator (built b93-40-latch1v3 page)
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\v3L-page-translator.js (17097451 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): ok (entry.engine=true)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=189 | countDown at count=1)
+RESULT PASS
+=== v3P-page-translator (built b93-40-latch1v3 page)
+translator C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\LATCH1-latch-await-fibers\work\t2\v3P-page-translator.js (17097451 chars)
+attach filter text in this translator: 1 time(s)
+CHECK native registered with __waits awaits: ok (entry present)
+CHECK survives engine attach (entry.engine === true): ok (entry.engine=true)
+CHECK await() waits for countDown(): ok (await returned count=0 waitedMs=186 | countDown at count=1)
+RESULT PASS

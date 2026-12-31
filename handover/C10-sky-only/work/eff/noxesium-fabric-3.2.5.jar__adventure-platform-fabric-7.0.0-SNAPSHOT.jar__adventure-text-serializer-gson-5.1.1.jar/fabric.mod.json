@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "net_kyori_adventure-text-serializer-gson",
+  "version": "5.1.1",
+  "name": "adventure-text-serializer-gson",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

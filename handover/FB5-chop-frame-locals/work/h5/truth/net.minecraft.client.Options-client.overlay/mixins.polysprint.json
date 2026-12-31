@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "package": "org.polyfrost.polysprint.mixins",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "client": [
+  "Mixin_Options"
+ ]
+}

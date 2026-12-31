@@ -1,0 +1,306 @@
+[
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-blaze3d-device-classes",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "REMAP_262_TO_263_RE: systems group gains DeviceInfo|DeviceLimits|DeviceFeatures|DeviceType|HintsAndWorkarounds"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-legacy-input-and-renames",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "new webcraftLegacyInputMap/webcraftLegacyScancode/webcraftLegacyKeyDown/webcraftRenameRedstone before remapCompatUtf8; remapCompatUtf8 starts with the RedStoneWireBlock, DynamicUniforms and authlib ProfileResult renames"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-guigraphics-guard",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "remapCompatUtf8 REMAP_121_MOJ_RE callback: gui branch returns m when globalThis.__webcraftKeepGuiGraphics"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-gpu-ports-classload",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "remapCompatUtf8 blaze3d branch: webcraftGpuRelocations pass first, device-class list for GpuDevice; @@PORT_BLOCK@@ written out before remap262ClassBytes (56 gpu relocations copied from dump-all, PORT_FUNCS verbatim); remap262ClassBytes starts with webcraftSourcePort + __webcraftKeepGuiGraphics. Limit: webcraftSourcePorts is an empty array; the ~12 MB base64 port table is build data (--ports), not source"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-remap-trigger-1",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "remap262ClassBytes has121: adds RedStoneWireBlock, DynamicUniforms"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-remap-trigger-2",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "remap262ClassBytes constant-pool UTF8 filter: adds RedStoneWireBlock, DynamicUniforms"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-sourceport-jar-entry",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "materializeLazyBuffer: webcraftSourcePort on Uint8Array entries and on extracted bytes (cached in entry._remapped)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-arraylength-message",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "compileJvmMethod case 0xBE (both emit paths): NPE message \"arraylength on null at cls.name.method.name pc N\""
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-rsls-sources-property",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "System setProperty shim: webcraft.rsls.sources calls globalThis.WebcraftOpenAL.configureSources"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-peer-not-interface-1",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "peerClassOf: peerClass(c) only when !c.isNative && !c.isInterface"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-peer-not-interface-2",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "peerRef: copyOut/onlyRef path also requires !c.isInterface"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-bootstrap-redirect-log",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "redirect(name,keys): console.info \"[mods] bootstrap redirect\" for Blocks*, Bootstrap, BlockBehaviour*, FireBlock"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-bindgroup-window-shims",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "both legacy-shim copies, before the InputConstants block: BindGroupLayout$Builder.withSampler(String) and Window.isFullscreen()Z shims"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-legacy-getkey",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "both InputConstants.getKey(II) shims: KeyEvent built from webcraftLegacyScancode(keyCode),0,0 (KeyMapping.matches(II)Z copy untouched, as in the recipe)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-legacy-iskeydown",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "both InputConstants.isKeyDown(JI)Z shims use webcraftLegacyKeyDown; adds isKeyDown(Window,I)Z shim"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-legacy-keyevent-ctor",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "KeyMapping <init>(String,Type,I,String) shim: KEYBOARD codes go through webcraftLegacyScancode"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-mixin-config-filter",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "filterMixinConfigJson: parseLenientJson; ixeris.core config emptied; ixeris/Polydium/RSLS/ImmediatelyFast mixins skipped with the recipe log strings"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-aw-rename-1",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "mixin cache access-widener scan (awTxt) wrapped in webcraftRenameRedstone"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-aw-rename-2",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "mod access widener load (let text=...) wrapped in webcraftRenameRedstone"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-ixeris-allowed",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "ixeris entry removed from the impossible-mods list"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-server-roots-def",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "webcraftServerRoots/webcraftRememberServerRoots/webcraftServerJars added before engineJarsNeedServer"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-server-roots-remember",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "engineJarsNeedServer: webcraftRememberServerRoots(jars,ldr) after the server plan"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-server-jars",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "__minecraftWorkerEngineData.jars = webcraftServerJars(jars,baseJars)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-kotlin-static-entry",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "fabric entrypoint create(): kotlin adapter with static Owner::method()V falls back to the default adapter"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "tr-mixin-cache-keys",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "prepareMixinCache keys become \"u1-v15:\"/\"u1-v16:\". Limit: fixed tag; the recipe build used a hash of ports+recipes (@@CACHE_TAG@@), bump by hand when those change"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "boot-stage-server-and-repair",
+  "target": "js_all:js_boot_main.js",
+  "source_file": "scripts/make_offline.py",
+  "status": "source-patch",
+  "note": "BOOT_MAIN string: Worker.postMessage staging + repairAssetRecovery inserted at the top of __minecraftBootMain"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "boot-asset-snapshot",
+  "target": "js_all:js_boot_main.js",
+  "source_file": "scripts/make_offline.py",
+  "status": "source-patch",
+  "note": "BOOT_MAIN asset publish block: window.__minecraftModAssetSnapshot when engineMods, before assets are cleared"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "runtime-asset-body-repair-fn",
+  "target": "js_all:runtime.js",
+  "source_file": "gradle/web263/wasm-runtime-patch.gradle.kts",
+  "status": "source-patch",
+  "note": "runtime.js is TeaVM wasm-gc-runtime.js copied by copyWasmGCRuntime; patchRuntimeFiles() now inserts repairOfflineAssetBody0/repairOfflineAssetBody after \"TeaVM.wasmGC = TeaVM.wasmGC || (() => {\" (checked against the readable runtime in the main checkout build/teavm, node --check ok)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "runtime-asset-body-repair-call",
+  "target": "js_all:runtime.js",
+  "source_file": "gradle/web263/wasm-runtime-patch.gradle.kts",
+  "status": "source-patch",
+  "note": "same patchRuntimeFiles() step: createFunction gets a repairOfflineAssetBody parameter and runs body=repairOfflineAssetBody(body); throws if TeaVM changes that code"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "modrinth-size-limits",
+  "target": "js_all:js_modrinth.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-modrinth.js",
+  "status": "source-patch",
+  "note": "MAX_API_BYTES, MAX_DOWNLOAD_BYTES, MAX_MRPACK_DOWNLOAD_BYTES = 1 GiB"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "modrinth-ixeris-allowed",
+  "target": "js_all:js_modrinth.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-modrinth.js",
+  "status": "source-patch",
+  "note": "ixeris removed from IMPOSSIBLE_MODS_BY_SLUG (its project-id entry now maps to undefined, same as the patched build)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "openal-mono-sources-attr",
+  "target": "boot:5",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-openal.js",
+  "status": "source-patch",
+  "note": "attributes(): mono = sourceCapacity ? sourceCapacity - STEREO : MONO (12 / 96)"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "openal-mono-sources-query",
+  "target": "boot:5",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-openal.js",
+  "status": "source-patch",
+  "note": "ALC_MONO_SOURCES query: same formula"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "openal-source-cap",
+  "target": "boot:5",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-openal.js",
+  "status": "source-patch",
+  "note": "createDevice gen(): Source past sourceCapacity -> fail(AL_OUT_OF_MEMORY), returns 0"
+ },
+ {
+  "recipe_file": "010-D-v29-hooks.json",
+  "id": "openal-configure-sources",
+  "target": "boot:5",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-openal.js",
+  "status": "source-patch",
+  "note": "root.WebcraftOpenAL: sourceCapacity:0 and configureSources(value) (integer 32..65536)"
+ },
+ {
+  "recipe_file": "020-D-updater-off.json",
+  "id": "ota-boot-override-off",
+  "target": "inline:webcraft.ota.pendingBoot",
+  "source_file": "scripts/make_offline.py",
+  "status": "source-patch",
+  "note": "P_BOOT_BOOTSTRAP string: loadActive() condition prefixed with false &&"
+ },
+ {
+  "recipe_file": "020-D-updater-off.json",
+  "id": "updater-no-inplace",
+  "target": "js_all:js_updater.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-updater.js",
+  "status": "source-patch",
+  "note": "canUpdateInPlace() returns false first"
+ },
+ {
+  "recipe_file": "020-D-updater-off.json",
+  "id": "updater-no-check",
+  "target": "js_all:js_updater.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-updater.js",
+  "status": "source-patch",
+  "note": "checkNow(): sets state.checked=true, state.available=false, returns Promise.resolve(false)"
+ }
+]

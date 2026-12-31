@@ -1,0 +1,19 @@
+{
+ "required": true,
+ "package": "org.polyfrost.overflowanimations.mixins",
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "client": [
+  "v1.general.server_features.MixinMinecraft_MissPenalty",
+  "v1.general.server_features.MixinMinecraft_MiningItemUsage",
+  "v1.gui.MixinMinecraft_DisconnectToTitleScreen",
+  "v1.gui.loading_screen.MixinMinecraft_LoadOverlayTextures",
+  "v1.rendering.sky.MixinMinecraft_LoadLegacyClouds",
+  "v1.rendering.items.usage.MixinMinecraft_EquipUseLogic"
+ ]
+}

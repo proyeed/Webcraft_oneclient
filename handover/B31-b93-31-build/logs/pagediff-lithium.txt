@@ -1,0 +1,9 @@
+chunks old 15 new 15 same ids True
+chunks whose body differs: ['p-jvm']
+inline scripts 3 3 differ: []
+ota-hash keys that differ: ['p-jvm']
+jvm members 2 2 differ: ['js_bridge', 'js_translator']
+js_all members 12 12 differ: []
+recipe entries applied to old (x1 each): 36
+js_translator.js old+recipes == new: False | equal after cache-tag normalisation: True | tags differing: ['wc-316e20ee7b', 'wc-a5a2ec2dce']
+js_bridge.js old+recipes == new: True | equal after cache-tag normalisation: True | tags differing: []

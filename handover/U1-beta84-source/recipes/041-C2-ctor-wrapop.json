@@ -1,0 +1,32 @@
+[
+ {
+  "id": "c2-ctor-wrapop-1",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(_&&h.partial&&v[e+1]&&\"-\"===v[e+1][0]&&182===m[d[b]]){var O=g[S-1],O=182===f[O]?u.cp[jl(f,O+1)]:null,Y=\"Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;\";if(O&&O.owner===u.name&&O.descriptor.endsWith(Y+\")V\")){var C=h.oldCp[jl(m,d[b]+1)],Q=0<=y&&h.callee?h.callee(C):null;if(null!==Q&&1===v[e+1][1]&&C.descriptor.endsWith(\")V\")&&s+1+Jc(C.descriptor).paramSlots<=255&&O.descriptor===\"(L\"+C.owner+\";\"+C.descriptor.slice(1,-2)+Y+\")V\"){H.push([y,I,{call:C,id:Q}]),b++,e++;continue}o(I);continue}}",
+  "replacement": "if(_&&h.partial&&v[e+1]&&\"-\"===v[e+1][0]&&(182===m[d[b]]||184===m[d[b]]||185===m[d[b]])){var O=g[S-1],O=(182===f[O]||183===f[O])?u.cp[jl(f,O+1)]:null,Y=\"Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;\";var C=O?h.oldCp[jl(m,d[b]+1)]:null,webcraftSt=184===m[d[b]],webcraftRet=C?C.descriptor.slice(C.descriptor.indexOf(\")\")+1):\"V\";if(O&&C&&O.owner===u.name&&O.descriptor.endsWith(Y+\")\"+webcraftRet)){var Q=0<=y&&h.callee?h.callee(C):null;if(null!==Q&&1===v[e+1][1]&&s+1+Jc(C.descriptor).paramSlots<=255&&O.descriptor===\"(\"+(webcraftSt?\"\":\"L\"+C.owner+\";\")+C.descriptor.slice(1,C.descriptor.indexOf(\")\"))+Y+\")\"+webcraftRet){H.push([y,I,{call:C,id:Q,webcraftStatic:webcraftSt}]),b++,e++;continue}o(I);continue}}"
+ },
+ {
+  "id": "c2-ctor-wrapop-2",
+  "target": "jvm:js_translator.js",
+  "anchor": "ue&&({id:he,call:fe}=ue,ge=c.descriptor.slice(0,-2)+\"L\"+fe.owner+\";\"+fe.descriptor.slice(1),me.wrapper={id:he,method:Ml(\"web$call\"+oe,ge,s,fe,f,g,M,l)})",
+  "replacement": "ue&&({id:he,call:fe}=ue,ge=c.descriptor.slice(0,-2)+(ue.webcraftStatic?\"\":\"L\"+fe.owner+\";\")+fe.descriptor.slice(1),me.wrapper={id:he,method:Ml(\"web$call\"+oe,ge,s,ue.webcraftStatic?Object.assign({},fe,{webcraftStatic:!0}):fe,f,g,M,l),webcraftStatic:!!ue.webcraftStatic})"
+ },
+ {
+  "id": "c2-ctor-wrapop-3",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Ml(e,t,a,n,r,i,l,s){var o,u=\"<init>\"===n.name,c=u?[1,89]:[25,a],h=[];let f=u?a:a+1;",
+  "replacement": "function Ml(e,t,a,n,r,i,l,s){var o,u=\"<init>\"===n.name,webcraftSt=!0===n.webcraftStatic,c=u?[1,89]:webcraftSt?[]:[25,a],h=[];let f=u||webcraftSt?a:a+1;"
+ },
+ {
+  "id": "c2-ctor-wrapop-4",
+  "target": "jvm:js_translator.js",
+  "anchor": "c.push(u?176:177),{name:e,descriptor:t,accessFlags:4098",
+  "replacement": "c.push(u?176:(function(R){return\"V\"===R?177:\"J\"===R?173:\"F\"===R?174:\"D\"===R?175:1<R.length?176:172})(t.slice(t.indexOf(\")\")+1))),{name:e,descriptor:t,accessFlags:4098"
+ },
+ {
+  "id": "c2-ctor-wrapop-5",
+  "target": "jvm:js_translator.js",
+  "anchor": "Ma(t,e,function(e,t,...a){return r(),s.fn(e,[i,...l,t,...a])})",
+  "replacement": "Ma(t,e,function(e,t,...a){return r(),s.fn(e,s.webcraftStatic?[i,...l,...a]:[i,...l,t,...a])})"
+ }
+]

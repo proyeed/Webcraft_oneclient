@@ -1,0 +1,16 @@
+READY for the integrator (S6, 2026-12-26): three beta.88 recipes plus their source patch. Static checks only (no browser).
+
+Recipes (add after the p3 set; suggested names 43__180, 44__181, 45__182):
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes6\180-S6-one-stack-capture-per-exception.json   (js_all:runtime.js, 3 parts; needs S2 070 first)
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes6\181-S6-b88-semaphore-timed-tryacquire.json   (= S4 150; needs S2 080 first)
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes6\182-S6-interp-getfield-coerce-once.json      (needs S1 020 first)
+Checked: reapply.py on B88\build\stock-b88-ota.html with all 50 p3 recipe files plus these: every part exact x1, syntax ok on
+  9 scripts (dry run). Also exact x1 on top of the finished webcraft-v31-preview-b88-2.html.
+Source (beta.88): C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S6-startup-speed\source\S6-180-181-182.on-B88-source-13d9d33.patch
+  Apply after B88\source\B88-source-13d9d33.patch (git apply --check 0). Files: gradle/web263/wasm-runtime-patch.gradle.kts and
+  target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js.
+Tests (KiroCrew.exe as Node, ELECTRON_RUN_AS_NODE=1), all ALL PASS:
+  S1W\tools\t180.js (recipe form), S1W\tools\check180-kts.cjs (kts form on TeaVM's generated runtime), S1W\tools\t150.js and
+  t181-src.js (181), S1W\tools\t182.js (182, real beta.88 coercers); beta.88 translator tests 251/4 before and after (same failures).
+Expected savings and what JJ should notice: HANDOVER.md section 2 (180: about 3 s per start at full speed; 182: 1-3 s; 181: none at start-up).
+No mod code is changed, skipped or stubbed; no value is forced.

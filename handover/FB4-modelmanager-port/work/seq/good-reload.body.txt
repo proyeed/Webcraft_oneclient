@@ -1,0 +1,134 @@
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 4
+    ACONST_NULL
+    INVOKEVIRTUAL net/minecraft/client/resources/model/ModelManager.handler$ID$fabric-model-loading-api-v1$onHeadReload (Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+   L0
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.blockStateModelSet : Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+    IFNULL L1
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.web263Pending : Ljava/util/concurrent/CompletableFuture;
+    IFNONNULL L1
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    INVOKEDYNAMIC get()Ljava/util/function/Supplier; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()Ljava/lang/Object;, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/client/model/geom/EntityModelSet.vanilla()Lnet/minecraft/client/model/geom/EntityModelSet;, 
+      ()Lnet/minecraft/client/model/geom/EntityModelSet;
+    ]
+    ALOAD 2
+    INVOKESTATIC java/util/concurrent/CompletableFuture.supplyAsync (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 3
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/client/resources/model/ModelManager.web263Reload (Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ARETURN
+   L1
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.web263Pending : Ljava/util/concurrent/CompletableFuture;
+    IFNULL L2
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.web263Pending : Ljava/util/concurrent/CompletableFuture;
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.isDone ()Z
+    IFEQ L3
+   L2
+    ALOAD 0
+    NEW java/util/concurrent/CompletableFuture
+    DUP
+    INVOKESPECIAL java/util/concurrent/CompletableFuture.<init> ()V
+    PUTFIELD net/minecraft/client/resources/model/ModelManager.web263Pending : Ljava/util/concurrent/CompletableFuture;
+   L3
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.web263Pending : Ljava/util/concurrent/CompletableFuture;
+    ASTORE 5
+   L4
+    ALOAD 0
+    ACONST_NULL
+    PUTFIELD net/minecraft/client/resources/model/ModelManager.web263Starting : Ljava/lang/Thread;
+    ALOAD 0
+    ACONST_NULL
+    PUTFIELD net/minecraft/client/resources/model/ModelManager.web263Deferred : Ljava/util/function/Supplier;
+    GETSTATIC net/minecraft/client/resources/model/ModelManager.WEB263_LAZY : Z
+    IFEQ L5
+    ALOAD 0
+    GETFIELD net/minecraft/client/resources/model/ModelManager.web263Requested : Z
+    IFNE L5
+    ACONST_NULL
+    INVOKESTATIC java/util/concurrent/CompletableFuture.completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 3
+    DUP
+    INVOKESTATIC java/util/Objects.requireNonNull (Ljava/lang/Object;)Ljava/lang/Object;
+    POP
+    INVOKEDYNAMIC apply(Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;)Ljava/util/function/Function; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;)Ljava/lang/Object;, 
+      // handle kind 0x9 : INVOKEINTERFACE
+      net/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier.wait(Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture; itf, 
+      (Ljava/lang/Object;)Ljava/util/concurrent/CompletionStage;
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenCompose (Ljava/util/function/Function;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 0
+    ALOAD 5
+    ALOAD 1
+    ALOAD 2
+    INVOKEDYNAMIC run(Lnet/minecraft/client/resources/model/ModelManager;Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;)Ljava/lang/Runnable; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()V, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/client/resources/model/ModelManager.lambda$BODY$0$port(Ljava/util/concurrent/CompletableFuture;Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;)V, 
+      ()V
+    ]
+    ALOAD 4
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.thenRunAsync (Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ALOAD 5
+    INVOKEDYNAMIC accept(Ljava/util/concurrent/CompletableFuture;)Ljava/util/function/BiConsumer; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;Ljava/lang/Object;)V, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/client/resources/model/ModelManager.lambda$BODY$2$port(Ljava/util/concurrent/CompletableFuture;Ljava/lang/Void;Ljava/lang/Throwable;)V, 
+      (Ljava/lang/Void;Ljava/lang/Throwable;)V
+    ]
+    INVOKEVIRTUAL java/util/concurrent/CompletableFuture.whenComplete (Ljava/util/function/BiConsumer;)Ljava/util/concurrent/CompletableFuture;
+    ARETURN
+   L5
+    ALOAD 0
+    ALOAD 5
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 4
+    INVOKEDYNAMIC get(Lnet/minecraft/client/resources/model/ModelManager;Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/function/Supplier; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()Ljava/lang/Object;, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/client/resources/model/ModelManager.lambda$BODY$3$port(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;, 
+      ()Ljava/util/concurrent/CompletableFuture;
+    ]
+    INVOKEVIRTUAL net/minecraft/client/resources/model/ModelManager.web263Load (Ljava/util/concurrent/CompletableFuture;Ljava/util/function/Supplier;)V
+    ALOAD 5
+    ARETURN
+   L6
+    LOCALVARIABLE this Lnet/minecraft/client/resources/model/ModelManager; L0 L6 0
+    LOCALVARIABLE currentReload Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState; L0 L6 1
+    LOCALVARIABLE taskExecutor Ljava/util/concurrent/Executor; L0 L6 2
+    LOCALVARIABLE preparationBarrier Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier; L0 L6 3
+    LOCALVARIABLE reloadExecutor Ljava/util/concurrent/Executor; L0 L6 4
+    LOCALVARIABLE ready Ljava/util/concurrent/CompletableFuture; L4 L6 5
+    MAXSTACK = 7
+    MAXLOCALS = 6

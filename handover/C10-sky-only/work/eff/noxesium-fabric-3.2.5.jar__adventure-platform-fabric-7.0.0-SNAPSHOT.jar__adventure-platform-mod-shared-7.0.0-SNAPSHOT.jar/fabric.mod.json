@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "net_kyori_adventure-platform-mod-shared",
+  "version": "7.0.0-SNAPSHOT",
+  "name": "adventure-platform-mod-shared",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

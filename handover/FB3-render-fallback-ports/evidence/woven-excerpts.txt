@@ -1,0 +1,100 @@
+SC web263Compile 193: invokevirtual #317                // Method "handler$zza000$fabric-renderer-api-v1$beforeLoopCompile":(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/Map;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+SC web263Compile 205: invokevirtual #321                // Method redirect$zzb000$modernfix$fastBetweenClosed:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+SC web263Compile 279: invokevirtual #361                // Method net/minecraft/client/renderer/chunk/RenderSectionRegion.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+SC web263Compile 286: invokevirtual #365                // Method modifyExpressionValue$zzc000$obe$getBlockEntity:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+SC web263Compile 318: getstatic     #117                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+SC web263Compile 329: invokestatic  #384                // Method net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor:(Lnet/minecraft/world/level/block/state/BlockState;)I
+SC web263Compile 332: putstatic     #125                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+SC web263Compile 373: invokevirtual #388                // Method wrapWithCondition$zzd000$polydium$skipEnclosedFluid:(Lnet/minecraft/client/renderer/block/FluidRenderer;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Z
+SC web263Compile 428: invokevirtual #408                // Method wrapOperation$zzc000$obe$getRenderShape$mixinextras$bridge$23:(Lnet/minecraft/world/level/block/state/BlockState;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/world/level/block/RenderShape;
+SC web263Compile 446: getstatic     #117                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+SC web263Compile 454: invokestatic  #384                // Method net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor:(Lnet/minecraft/world/level/block/state/BlockState;)I
+SC web263Compile 457: putstatic     #125                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+SC web263Compile 632: invokevirtual #455                // Method wrapOperation$zzc000$obe$wrapRenderModel:(Lnet/minecraft/client/renderer/block/ModelBlockRenderer;Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+SC web263Compile 773: invokestatic  #86                 // Method web263SortTranslucent:(Lcom/mojang/blaze3d/vertex/MeshData;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/VertexSorting;
+SC web263Compile 799: invokestatic  #514                // Method net/minecraft/client/renderer/block/BlockModelLighter.clearCache:()V
+SC web263Compile 807: invokestatic  #514                // Method net/minecraft/client/renderer/block/BlockModelLighter.clearCache:()V
+SC compile Code:
+SC compile 0: new           #11                 // class net/minecraft/client/renderer/chunk/SectionCompiler$Results
+SC compile 3: dup
+SC compile 4: invokespecial #109                // Method net/minecraft/client/renderer/chunk/SectionCompiler$Results."<init>":()V
+SC compile 7: astore        5
+SC compile 9: getstatic     #114                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.active:Z
+SC compile 12: putstatic     #117                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+SC compile 15: aload_0
+SC compile 16: aload         5
+SC compile 18: aload_1
+SC compile 19: aload_2
+SC compile 20: aload_3
+SC compile 21: aload         4
+SC compile 23: invokevirtual #121                // Method web263Compile:(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+SC compile 26: astore        6
+SC compile 28: iconst_0
+SC compile 29: putstatic     #117                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+SC compile 32: iconst_0
+SC compile 33: putstatic     #125                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+SC compile 36: aload         6
+SC compile 38: areturn
+SC compile 39: astore        7
+SC compile 41: iconst_0
+SC compile 42: putstatic     #117                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+SC compile 45: iconst_0
+SC compile 46: putstatic     #125                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+SC compile 49: aload         7
+SC compile 51: athrow
+SC compile Exception table:
+SC compile from    to  target type
+SC compile 15    28    39   any
+SC compile 39    41    39   any
+SC compile 
+CL doAnimateTick 84: invokevirtual #1799               // Method isOutsideBuildHeight:(I)Z
+CL doAnimateTick 159: getfield      #1825               // Field web263AmbientBase:Ljava/util/List;
+CL doAnimateTick 228: invokevirtual #1853               // Method web263AmbientParticlesFromSection:(Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+CL doAnimateTick 379: invokevirtual #1872               // Method net/minecraft/world/level/chunk/LevelChunkSection.getBlockState:(III)Lnet/minecraft/world/level/block/state/BlockState;
+CL doAnimateTick 459: invokevirtual #1890               // Method wrapOperation$zbi000$polytone$extraParticles:(Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+CL doAnimateTick 492: invokevirtual #1907               // Method wrapOperation$zbb000$polydium$fluidFromState$mixinextras$bridge$222:(Lnet/minecraft/world/level/block/state/BlockState;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/world/level/material/FluidState;
+CL doAnimateTick 660: invokevirtual #1945               // Method redirect$zzi000$lithium$evaluateChanceEarly:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+CL doAnimateTick 671: invokevirtual #1853               // Method web263AmbientParticlesFromSection:(Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+CL handler private net.minecraft.world.level.material.FluidState wrapOperation$zbb000$polydium$fluidFromState(net.minecraft.world.level.block.state.BlockState, com.llamalad7.mixinextras.injector.wrapoperation.Operation, net.minecraft.world.level.block.state.BlockState);
+CL handler Code:
+CL handler 0: aload_0
+CL handler 1: invokevirtual #3694               // Method isDebug:()Z
+CL handler 4: ifeq          25
+CL handler 7: aload_2
+CL handler 8: iconst_1
+CL handler 9: anewarray     #2081               // class java/lang/Object
+CL handler 12: dup
+CL handler 13: iconst_0
+CL handler 14: aload_1
+CL handler 15: aastore
+CL handler 16: invokeinterface #3629,  2         // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+CL handler 21: checkcast     #1100               // class net/minecraft/world/level/material/FluidState
+CL handler 24: areturn
+CL handler 25: aload_3
+CL handler 26: invokevirtual #1965               // Method net/minecraft/world/level/block/state/BlockState.getFluidState:()Lnet/minecraft/world/level/material/FluidState;
+CL handler 29: areturn
+CL handler 
+PG init Code:
+PG init 0: aload_0
+PG init 1: invokespecial #58                 // Method java/lang/Object."<init>":()V
+PG init 4: aload_0
+PG init 5: new           #60                 // class java/util/ArrayDeque
+PG init 8: dup
+PG init 9: getstatic     #62                 // Field WEB263_LOW_MEM:Z
+PG init 12: ifeq          21
+PG init 15: sipush        256
+PG init 18: goto          28
+PG init 21: aload_0
+PG init 22: sipush        1024
+PG init 25: invokevirtual #68                 // Method constant$zzd000$particle_core$modifyParticleMaxCount:(I)I
+PG init 28: istore_2
+PG init 29: aload_0
+PG init 30: iload_2
+PG init 31: invokevirtual #71                 // Method modify$zzg000$polytone$increaseEvictingQueueSize:(I)I
+PG init 34: invokespecial #74                 // Method java/util/ArrayDeque."<init>":(I)V
+PG init 37: putfield      #76                 // Field particles:Ljava/util/Queue;
+PG init 40: aload_0
+PG init 41: aload_1
+PG init 42: putfield      #78                 // Field engine:Lnet/minecraft/client/particle/ParticleEngine;
+PG init 45: return
+PG init 

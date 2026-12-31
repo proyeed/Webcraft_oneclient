@@ -1,0 +1,4 @@
+[
+ "if(s===\"mixins.polydium.json\"&&i===\"org/polyfrost/polydium/mixin\"&&(n===\"client.perf.MixinBufferBuilderElements\"||n===\"client.perf.MixinBufferBuilderElementsFormat\")){l=!0;console.info(\"[mods] Polydium uses Webcraft’s existing full vertex-format identity cache in place of \"+n);continue}",
+ "if(s===\"mixins.polydium.json\"&&i===\"org/polyfrost/polydium/mixin\"&&(n===\"client.perf.MixinBlocksParallelCache\"||n===\"client.perf.MixinBootstrapParallelCache\")){l=!0;console.info(\"[mods] Polydium preserves Webcraft’s native split block cache bootstrap in place of \"+n);continue}"
+]

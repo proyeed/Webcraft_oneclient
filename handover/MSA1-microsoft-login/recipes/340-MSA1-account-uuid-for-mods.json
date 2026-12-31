@@ -1,0 +1,34 @@
+[
+ {
+  "id": "MSA1-340-user",
+  "why": "Recipe 340 (MSA1): mods see the signed-in Microsoft account's real UUID.",
+  "target": "jvm:js_bridge.js",
+  "anchor": "getProfileId(){return ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+(ot.getGameState(!1).username||\"Player\")))}",
+  "replacement": "getProfileId(){var msa1Name=ot.getGameState(!1).username||\"Player\";return ((msa1S,msa1N)=>{try{var msa1V=globalThis.__webcraftAuthVault,msa1P=msa1V&&\"function\"==typeof msa1V.getPublicProfile?msa1V.getPublicProfile():null;if(!(msa1P&&msa1P.linked&&msa1P.uuid&&msa1P.username===msa1N&&\"function\"==typeof msa1S.fromString))return null;var msa1U=msa1S.fromString(String(msa1P.uuid));globalThis.__msa1UuidLogged||(globalThis.__msa1UuidLogged=1,console.info(\"[MSA1] mods see the signed-in account \"+msa1N+\" (\"+msa1P.uuid+\", \"+msa1P.authMode+\")\"));return msa1U}catch(msa1E){return null}})(ht[$m+\"UUID\"].staticMethods,msa1Name)||ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+msa1Name))}",
+  "count": 1
+ },
+ {
+  "id": "MSA1-340-engine-user",
+  "why": "MSA1 340: real account UUID at engine-user",
+  "target": "jvm:js_bridge.js",
+  "anchor": "getProfileId(){return(e=>l[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+e)))(e())}",
+  "replacement": "getProfileId(){return(e=>((msa1S,msa1N)=>{try{var msa1V=globalThis.__webcraftAuthVault,msa1P=msa1V&&\"function\"==typeof msa1V.getPublicProfile?msa1V.getPublicProfile():null;if(!(msa1P&&msa1P.linked&&msa1P.uuid&&msa1P.username===msa1N&&\"function\"==typeof msa1S.fromString))return null;var msa1U=msa1S.fromString(String(msa1P.uuid));globalThis.__msa1UuidLogged||(globalThis.__msa1UuidLogged=1,console.info(\"[MSA1] mods see the signed-in account \"+msa1N+\" (\"+msa1P.uuid+\", \"+msa1P.authMode+\")\"));return msa1U}catch(msa1E){return null}})(l[$m+\"UUID\"].staticMethods,e)||l[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+e)))(e())}",
+  "count": 1
+ },
+ {
+  "id": "MSA1-340-local-player",
+  "why": "MSA1 340: real account UUID at local-player",
+  "target": "jvm:js_bridge.js",
+  "anchor": "(t=ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+e)),ot._cachedUuidName=e",
+  "replacement": "(t=((msa1S,msa1N)=>{try{var msa1V=globalThis.__webcraftAuthVault,msa1P=msa1V&&\"function\"==typeof msa1V.getPublicProfile?msa1V.getPublicProfile():null;if(!(msa1P&&msa1P.linked&&msa1P.uuid&&msa1P.username===msa1N&&\"function\"==typeof msa1S.fromString))return null;var msa1U=msa1S.fromString(String(msa1P.uuid));globalThis.__msa1UuidLogged||(globalThis.__msa1UuidLogged=1,console.info(\"[MSA1] mods see the signed-in account \"+msa1N+\" (\"+msa1P.uuid+\", \"+msa1P.authMode+\")\"));return msa1U}catch(msa1E){return null}})(ht[$m+\"UUID\"].staticMethods,e)||ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+e)),ot._cachedUuidName=e",
+  "count": 1
+ },
+ {
+  "id": "MSA1-340-game-profile",
+  "why": "MSA1 340: real account UUID at game-profile",
+  "target": "jvm:js_bridge.js",
+  "anchor": "(e=ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+t)),ot._mcGameProfile=",
+  "replacement": "(e=((msa1S,msa1N)=>{try{var msa1V=globalThis.__webcraftAuthVault,msa1P=msa1V&&\"function\"==typeof msa1V.getPublicProfile?msa1V.getPublicProfile():null;if(!(msa1P&&msa1P.linked&&msa1P.uuid&&msa1P.username===msa1N&&\"function\"==typeof msa1S.fromString))return null;var msa1U=msa1S.fromString(String(msa1P.uuid));globalThis.__msa1UuidLogged||(globalThis.__msa1UuidLogged=1,console.info(\"[MSA1] mods see the signed-in account \"+msa1N+\" (\"+msa1P.uuid+\", \"+msa1P.authMode+\")\"));return msa1U}catch(msa1E){return null}})(ht[$m+\"UUID\"].staticMethods,t)||ht[$m+\"UUID\"].staticMethods.nameUUIDFromBytes(sg.encodeUtf8(\"OfflinePlayer:\"+t)),ot._mcGameProfile=",
+  "count": 1
+ }
+]

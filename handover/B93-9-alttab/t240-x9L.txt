@@ -1,0 +1,21 @@
+﻿FAIL B93-7-retry-auto-disabled-on-new-build: replacement present x0 in the built translator
+ok   B93-7-mark-auto-disabled-with-build: replacement present x1 in the built translator
+ok   B93-7-lobby-check-log: replacement present x1 in the built translator
+ok   1 first b93-7 start: both earlier lines are loaded again (off set now [])
+ok   1 state.txt rewritten without them: ""
+ok   1 marker cleared after the write: {}
+ok   1 log: [B93-7] state.txt turns off 2 jar(s): polyplus-2.4.1+26.2.jar, OneConfig-26.2-fabric-1.9.5.jar | loaded again on this build (K7), because Webcraft turned them off itself after a failed start on an earlier build: polyplus-2.4.1+26.2.jar (off since before-b93-7), OneConfig-26.2-fabric-1.9.5.jar (off since before-b93-7)
+ok   1 log: [B93-7] state.txt: switched polyplus-2.4.1+26.2.jar, OneConfig-26.2-fabric-1.9.5.jar back on (mod list shows them on again)
+ok   1b same page, second read: still loaded
+ok   2 a jar turned off in the mod list after b93-7 stays off
+ok   2 log: [B93-7] state.txt turns off 1 jar(s): zoomify.jar | still off (turned off in the mod list, or by a failed start on this same build): zoomify.jar
+ok   3 writer marks the jar with this build (K7)
+ok   3 writer log
+ok   3 same build K7: the failed jar stays off (no retry loop)
+ok   3 new build K8: the failed jar gets one more start, the user's jar stays off
+ok   3 K8 state.txt keeps only the user line: "disabled=zoomify.jar\n"
+ok   4 worker: no change, no log
+ok   5 title hook arms its timers once (got 3)
+ok   5 [B93-7] lobby check: screen=net/minecraft/client/gui/screens/TitleScreen | polyplus=active oneconfig=active | MainMenuReplacement replacesTitleScreen=true enabled=false lobbyFailed=true mainMenu=VANILLA | not active: sodium:error (Sodium replaces ...) | state.txt off: zoomify.jar
+ok   5 screen change line
+1 FAILED

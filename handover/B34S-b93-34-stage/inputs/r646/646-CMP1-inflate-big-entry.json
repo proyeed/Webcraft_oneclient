@@ -1,0 +1,14 @@
+[
+ {
+  "id": "CMP1-646a-inflate-big-entry-own-memory",
+  "target": "js_all:js_simd_kernels.js",
+  "anchor": "i.inflateJs=function(A,I,B,g,Q){var C=o();if(!C)return null;",
+  "replacement": "i.inflateJs=function(A,I,B,g,Q){var C=o();if(!C)return null;if(\"number\"==typeof Q&&0<Q&&0<=B&&(33488896<B||33554432-(16463+B&-16)<Q)&&(16463+B&-16)+Q<=268435456)return(function(C,A,I,B,g,Q){var w=16448+B+15&-16,M,X,f;try{M=new WebAssembly.Memory({initial:w+Q+65535>>>16});X=new WebAssembly.Instance(C,{env:{memory:M}}).exports}catch(e){return null}if(!X||\"function\"!=typeof X.wasm_inflate)return null;N.__cmp1b||(N.__cmp1b=1,console.info(\"[CMP1] wasm inflate: an entry too big for the shared 32 MB space (\"+Q+\" bytes) is inflated in its own wasm memory, released right after\"));new Uint8Array(M.buffer).set(0===I&&B===A.length?A:A.subarray(I,I+B),16448);f=0|X.wasm_inflate(16448,0|B,w,0|Q,0|g,64);return f<0?null:0==f?new Int8Array(0):new Int8Array(M.buffer.slice(w,w+f))})(C,A,I,B,g,Q);"
+ },
+ {
+  "id": "CMP1-646b-inflate-big-entry-route",
+  "target": "jvm:js_translator.js",
+  "anchor": "function u(e,t){if(0<t&&e.length<=33488896&&t<=33554432-(16463+e.length&-16)){",
+  "replacement": "function u(e,t){if(0<t&&t<=268435456-(16463+e.length&-16)){"
+ }
+]

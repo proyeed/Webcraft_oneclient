@@ -1,0 +1,26 @@
+[
+ {
+  "id": "A12-191-zip-entries-js-enum-list",
+  "target": "jvm:js_translator.js",
+  "anchor": "var l=t.newInstance(\"java/util/ArrayList\",\"()V\",[]);for(var k=0;k<idx.length;k++){var d=idx[k],en=null;",
+  "replacement": "var l=t.newInstance(\"java/util/ArrayList\",\"()V\",[]),ea=[];for(var k=0;k<idx.length;k++){var d=idx[k],en=null;",
+  "count": 1,
+  "note": "A12 (b88-2 blank after F5): the zip view keeps the ZipEntry objects it builds for ZipFile.entries() in a plain JS array as well as the list."
+ },
+ {
+  "id": "A12-191-zip-entries-js-enum",
+  "target": "jvm:js_translator.js",
+  "anchor": "t.invokeVirtual(l,\"add\",\"(Ljava/lang/Object;)Z\",[en])}return\"stream()Ljava/util/stream/Stream;\"===sig?",
+  "replacement": "ea.push(en),t.invokeVirtual(l,\"add\",\"(Ljava/lang/Object;)Z\",[en])}if(\"entries()Ljava/util/Enumeration;\"===sig){var ei=0,nx=function(){if(ei>=ea.length)throw t.makeException(\"java/util/NoSuchElementException\",null);return ea[ei++]},hm=function(){return ei<ea.length?1:0};return{__cls:\"java/util/Enumeration\",__interfaces:[\"java/util/Enumeration\"],hasMoreElements:hm,\"hasMoreElements()Z\":hm,nextElement:nx,\"nextElement()Ljava/lang/Object;\":nx,asIterator(){return{__cls:\"java/util/Iterator\",hasNext(){return ei<ea.length?1:0},\"hasNext()Z\"(){return ei<ea.length?1:0},next:nx,\"next()Ljava/lang/Object;\":nx}},\"asIterator()Ljava/util/Iterator;\"(){return this.asIterator()}}}return\"stream()Ljava/util/stream/Stream;\"===sig?",
+  "count": 1,
+  "note": "A12: ZipFile.entries() on an engine ZipFile (zip view, recipe 12 b3-zip-view-methods) hands mod code a translator Enumeration over that JS array, the same shape the translator already uses for its own Enumerations, instead of Collections.enumeration(engine ArrayList). Suspected (static only): the view's synthesized JS ZipEntry objects do not survive the engine ArrayList/Collections.enumeration round trip, so the enumeration hands back null and Quick Pack's initializeFileTrees (ZipEntry.isDirectory on each element, newly reached through U1's FileResourcesSupplierMixin port) threw 'Cannot invoke isDirectory()Z on null' inside the first resource reload. stream() and size() are unchanged."
+ },
+ {
+  "id": "A12-191-npe-names-owner",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"Cannot invoke \"+a.n+a.d+\" on null\")",
+  "replacement": "\"Cannot invoke \"+(a.o?a.o+\".\":\"\")+a.n+a.d+\" on null\")",
+  "count": 1,
+  "note": "A12: a virtual call on null names the class it was made on (java/util/zip/ZipEntry.isDirectory()Z rather than isDirectory()Z), so the next Console line says which object was null. Message text only."
+ }
+]

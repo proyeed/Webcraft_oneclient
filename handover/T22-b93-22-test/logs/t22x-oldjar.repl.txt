@@ -1,0 +1,19 @@
+click:499,418
+sleep:8
+shot:a1
+click:142,547
+sleep:8
+shot:a2
+click:574,646
+sleep:5
+shot:lobby
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T22-b93-22-test\tools\probe-screen.js
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T22-b93-22-test\tools\probe-options.js
+eval:(()=>{const v=localStorage.getItem('mc:/options.txt')||'';return {len:v.length,fov:(v.match(/^fov:.*$/m)||[])[0],gui:(v.match(/^guiScale:.*$/m)||[])[0],rd:(v.match(/^renderDistance:.*$/m)||[])[0]}})()
+click:800,20
+sleep:6
+shot:set1
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T22-b93-22-test\tools\probe-screen.js
+eval:(()=>{try{__cr1.save();return 'saved'}catch(e){return String(e)}})()
+sleep:8
+end

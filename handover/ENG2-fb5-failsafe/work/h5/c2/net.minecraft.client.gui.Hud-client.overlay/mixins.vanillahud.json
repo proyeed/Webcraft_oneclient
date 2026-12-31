@@ -1,0 +1,31 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.polyfrost.vanillahud.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1,
+  "maxShiftBy": 5
+ },
+ "client": [
+  "GuiFrameMixin",
+  "access.IGui",
+  "editor.GuiEditorMixin",
+  "elements.GuiMixinActionBar",
+  "elements.GuiMixinAir",
+  "elements.GuiMixinArmor",
+  "elements.GuiMixinExperienceBar",
+  "elements.GuiMixinExperienceLevel",
+  "elements.GuiMixinStatBars",
+  "elements.GuiMixinHealth",
+  "elements.GuiMixinHeldItemTooltip",
+  "elements.GuiMixinHotbar",
+  "elements.GuiMixinHunger",
+  "elements.GuiMixinLocatorBar",
+  "elements.GuiMixinMountHealth",
+  "elements.GuiMixinScoreboard",
+  "elements.GuiMixinStatusEffects",
+  "elements.GuiMixinTabList",
+  "elements.GuiMixinTitle"
+ ]
+}

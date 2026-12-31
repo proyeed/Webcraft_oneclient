@@ -1,0 +1,605 @@
+class net/minecraft/server/level/ServerLevel
+browser restored: ['explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V']
+harness restored: ['explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V']
+same set: True
+
+====================================================================================================
+### explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V
+--- diff Mojang -> port (180 vs 181 lines)
+--- mojang
++++ port
+@@ -1,15 +1,2 @@
+-    // parameter final  source
+-    // parameter final  damageSource
+-    // parameter final  damageCalculator
+-    // parameter final  x
+-    // parameter final  y
+-    // parameter final  z
+-    // parameter final  r
+-    // parameter final  fire
+-    // parameter final  interactionType
+-    // parameter final  smallExplosionParticles
+-    // parameter final  largeExplosionParticles
+-    // parameter final  blockParticles
+-    // parameter final  explosionSound
+   @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 0, null
+   @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 1, null
+@@ -67,4 +54,18 @@
+     ASTORE 17
+    L9
++    GETSTATIC net/minecraft/server/level/ServerLevel.webExplosionHook : Lnet/minecraft/server/level/ServerLevel$WebExplosionHook;
++    IFNULL L10
++    GETSTATIC net/minecraft/server/level/ServerLevel.webExplosionHook : Lnet/minecraft/server/level/ServerLevel$WebExplosionHook;
++    ALOAD 0
++    ALOAD 1
++    DLOAD 4
++    DLOAD 6
++    DLOAD 8
++    FLOAD 10
++    ILOAD 11
++    INVOKEINTERFACE net/minecraft/server/level/ServerLevel$WebExplosionHook.onExplosion (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;DDDFZ)Z (itf)
++    IFEQ L10
++    RETURN
++   L10
+     NEW net/minecraft/world/phys/Vec3
+     DUP
+@@ -74,5 +75,5 @@
+     INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+     ASTORE 18
+-   L10
++   L11
+     NEW net/minecraft/world/level/ServerExplosion
+     DUP
+@@ -87,32 +88,32 @@
+     INVOKESPECIAL net/minecraft/world/level/ServerExplosion.<init> (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;Lnet/minecraft/world/phys/Vec3;FZLnet/minecraft/world/level/Explosion$BlockInteraction;)V
+     ASTORE 19
+-   L11
++   L12
+     ALOAD 19
+     INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.explode ()I
+     ISTORE 20
+-   L12
++   L13
+     ALOAD 19
+     INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.isSmall ()Z
+-    IFEQ L13
++    IFEQ L14
+     ALOAD 13
+-    GOTO L14
+-   L13
++    GOTO L15
++   L14
+     ALOAD 14
+-   L14
++   L15
+     ASTORE 21
+-   L15
++   L16
+     ALOAD 0
+     GETFIELD net/minecraft/server/level/ServerLevel.players : Ljava/util/List;
+     INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+     ASTORE 22
+-   L16
++   L17
+     ALOAD 22
+     INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+-    IFEQ L17
++    IFEQ L18
+     ALOAD 22
+     INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+     CHECKCAST net/minecraft/server/level/ServerPlayer
+     ASTORE 23
+-   L18
++   L19
+     ALOAD 23
+     ALOAD 18
+@@ -120,5 +121,5 @@
+     LDC 4096.0D
+     DCMPG
+-    IFGE L19
++    IFGE L20
+     ALOAD 19
+     INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.getHitPlayers ()Ljava/util/Map;
+@@ -128,5 +129,5 @@
+     INVOKESTATIC java/util/Optional.ofNullable (Ljava/lang/Object;)Ljava/util/Optional;
+     ASTORE 24
+-   L20
++   L21
+     ALOAD 23
+     GETFIELD net/minecraft/server/level/ServerPlayer.connection : Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+@@ -141,40 +142,40 @@
+     ALOAD 15
+     ALOAD 1
+-    IFNULL L21
++    IFNULL L22
+     ALOAD 1
+     INVOKEVIRTUAL net/minecraft/world/entity/Entity.isSilent ()Z
+-    IFNE L22
+-   L21
++    IFNE L23
++   L22
+     ICONST_1
+-    GOTO L23
+-   L22
++    GOTO L24
++   L23
+     ICONST_0
+-   L23
++   L24
+     INVOKESPECIAL net/minecraft/network/protocol/game/ClientboundExplodePacket.<init> (Lnet/minecraft/world/phys/Vec3;FILjava/util/Optional;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/Holder;Lnet/minecraft/util/random/WeightedList;Z)V
+     INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.send (Lnet/minecraft/network/protocol/Packet;)V
+-   L19
+-    GOTO L16
+-   L17
++   L20
++    GOTO L17
++   L18
+     RETURN
+-   L24
+-    LOCALVARIABLE playerKnockback Ljava/util/Optional; L20 L19 24
+-    LOCALVARIABLE player Lnet/minecraft/server/level/ServerPlayer; L18 L19 23
+-    LOCALVARIABLE this Lnet/minecraft/server/level/ServerLevel; L0 L24 0
+-    LOCALVARIABLE source Lnet/minecraft/world/entity/Entity; L0 L24 1
+-    LOCALVARIABLE damageSource Lnet/minecraft/world/damagesource/DamageSource; L0 L24 2
+-    LOCALVARIABLE damageCalculator Lnet/minecraft/world/level/ExplosionDamageCalculator; L0 L24 3
+-    LOCALVARIABLE x D L0 L24 4
+-    LOCALVARIABLE y D L0 L24 6
+-    LOCALVARIABLE z D L0 L24 8
+-    LOCALVARIABLE r F L0 L24 10
+-    LOCALVARIABLE fire Z L0 L24 11
+-    LOCALVARIABLE interactionType Lnet/minecraft/world/level/Level$ExplosionInteraction; L0 L24 12
+-    LOCALVARIABLE smallExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L24 13
+-    LOCALVARIABLE largeExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L24 14
+-    LOCALVARIABLE blockParticles Lnet/minecraft/util/random/WeightedList; L0 L24 15
+-    LOCALVARIABLE explosionSound Lnet/minecraft/core/Holder; L0 L24 16
+-    LOCALVARIABLE blockInteraction Lnet/minecraft/world/level/Explosion$BlockInteraction; L9 L24 17
+-    LOCALVARIABLE center Lnet/minecraft/world/phys/Vec3; L10 L24 18
+-    LOCALVARIABLE explosion Lnet/minecraft/world/level/ServerExplosion; L11 L24 19
+-    LOCALVARIABLE blockCount I L12 L24 20
+-    LOCALVARIABLE explosionParticle Lnet/minecraft/core/particles/ParticleOptions; L15 L24 21
++   L25
++    LOCALVARIABLE playerKnockback Ljava/util/Optional; L21 L20 24
++    LOCALVARIABLE player Lnet/minecraft/server/level/ServerPlayer; L19 L20 23
++    LOCALVARIABLE this Lnet/minecraft/server/level/ServerLevel; L0 L25 0
++    LOCALVARIABLE source Lnet/minecraft/world/entity/Entity; L0 L25 1
++    LOCALVARIABLE damageSource Lnet/minecraft/world/damagesource/DamageSource; L0 L25 2
++    LOCALVARIABLE damageCalculator Lnet/minecraft/world/level/ExplosionDamageCalculator; L0 L25 3
++    LOCALVARIABLE x D L0 L25 4
++    LOCALVARIABLE y D L0 L25 6
++    LOCALVARIABLE z D L0 L25 8
++    LOCALVARIABLE r F L0 L25 10
++    LOCALVARIABLE fire Z L0 L25 11
++    LOCALVARIABLE interactionType Lnet/minecraft/world/level/Level$ExplosionInteraction; L0 L25 12
++    LOCALVARIABLE smallExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 13
++    LOCALVARIABLE largeExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 14
++    LOCALVARIABLE blockParticles Lnet/minecraft/util/random/WeightedList; L0 L25 15
++    LOCALVARIABLE explosionSound Lnet/minecraft/core/Holder; L0 L25 16
++    LOCALVARIABLE blockInteraction Lnet/minecraft/world/level/Explosion$BlockInteraction; L9 L25 17
++    LOCALVARIABLE center Lnet/minecraft/world/phys/Vec3; L11 L25 18
++    LOCALVARIABLE explosion Lnet/minecraft/world/level/ServerExplosion; L12 L25 19
++    LOCALVARIABLE blockCount I L13 L25 20
++    LOCALVARIABLE explosionParticle Lnet/minecraft/core/particles/ParticleOptions; L16 L25 21
+====================================================================================================
+### PORT explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 0, null
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 1, null
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 2, null
+   L0
+    GETSTATIC net/minecraft/server/level/ServerLevel$1.$SwitchMap$net$minecraft$world$level$Level$ExplosionInteraction : [I
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/Level$ExplosionInteraction.ordinal ()I
+    IALOAD
+    TABLESWITCH
+      1: L1
+      2: L2
+      3: L3
+      4: L4
+      5: L5
+      default: L6
+   L6
+    NEW java/lang/MatchException
+    DUP
+    ACONST_NULL
+    ACONST_NULL
+    INVOKESPECIAL java/lang/MatchException.<init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+    ATHROW
+   L1
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.KEEP : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L2
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.BLOCK_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L3
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getGameRules ()Lnet/minecraft/world/level/gamerules/GameRules;
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.MOB_GRIEFING : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/world/level/gamerules/GameRules.get (Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;
+    CHECKCAST java/lang/Boolean
+    INVOKEVIRTUAL java/lang/Boolean.booleanValue ()Z
+    IFEQ L8
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.MOB_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L8
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.KEEP : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L4
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.TNT_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L5
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.TRIGGER_BLOCK : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+   L7
+    ASTORE 17
+   L9
+    GETSTATIC net/minecraft/server/level/ServerLevel.webExplosionHook : Lnet/minecraft/server/level/ServerLevel$WebExplosionHook;
+    IFNULL L10
+    GETSTATIC net/minecraft/server/level/ServerLevel.webExplosionHook : Lnet/minecraft/server/level/ServerLevel$WebExplosionHook;
+    ALOAD 0
+    ALOAD 1
+    DLOAD 4
+    DLOAD 6
+    DLOAD 8
+    FLOAD 10
+    ILOAD 11
+    INVOKEINTERFACE net/minecraft/server/level/ServerLevel$WebExplosionHook.onExplosion (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;DDDFZ)Z (itf)
+    IFEQ L10
+    RETURN
+   L10
+    NEW net/minecraft/world/phys/Vec3
+    DUP
+    DLOAD 4
+    DLOAD 6
+    DLOAD 8
+    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+    ASTORE 18
+   L11
+    NEW net/minecraft/world/level/ServerExplosion
+    DUP
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 18
+    FLOAD 10
+    ILOAD 11
+    ALOAD 17
+    INVOKESPECIAL net/minecraft/world/level/ServerExplosion.<init> (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;Lnet/minecraft/world/phys/Vec3;FZLnet/minecraft/world/level/Explosion$BlockInteraction;)V
+    ASTORE 19
+   L12
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.explode ()I
+    ISTORE 20
+   L13
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.isSmall ()Z
+    IFEQ L14
+    ALOAD 13
+    GOTO L15
+   L14
+    ALOAD 14
+   L15
+    ASTORE 21
+   L16
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ServerLevel.players : Ljava/util/List;
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 22
+   L17
+    ALOAD 22
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L18
+    ALOAD 22
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 23
+   L19
+    ALOAD 23
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.distanceToSqr (Lnet/minecraft/world/phys/Vec3;)D
+    LDC 4096.0D
+    DCMPG
+    IFGE L20
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.getHitPlayers ()Ljava/util/Map;
+    ALOAD 23
+    INVOKEINTERFACE java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/phys/Vec3
+    INVOKESTATIC java/util/Optional.ofNullable (Ljava/lang/Object;)Ljava/util/Optional;
+    ASTORE 24
+   L21
+    ALOAD 23
+    GETFIELD net/minecraft/server/level/ServerPlayer.connection : Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+    NEW net/minecraft/network/protocol/game/ClientboundExplodePacket
+    DUP
+    ALOAD 18
+    FLOAD 10
+    ILOAD 20
+    ALOAD 24
+    ALOAD 21
+    ALOAD 16
+    ALOAD 15
+    ALOAD 1
+    IFNULL L22
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.isSilent ()Z
+    IFNE L23
+   L22
+    ICONST_1
+    GOTO L24
+   L23
+    ICONST_0
+   L24
+    INVOKESPECIAL net/minecraft/network/protocol/game/ClientboundExplodePacket.<init> (Lnet/minecraft/world/phys/Vec3;FILjava/util/Optional;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/Holder;Lnet/minecraft/util/random/WeightedList;Z)V
+    INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.send (Lnet/minecraft/network/protocol/Packet;)V
+   L20
+    GOTO L17
+   L18
+    RETURN
+   L25
+    LOCALVARIABLE playerKnockback Ljava/util/Optional; L21 L20 24
+    LOCALVARIABLE player Lnet/minecraft/server/level/ServerPlayer; L19 L20 23
+    LOCALVARIABLE this Lnet/minecraft/server/level/ServerLevel; L0 L25 0
+    LOCALVARIABLE source Lnet/minecraft/world/entity/Entity; L0 L25 1
+    LOCALVARIABLE damageSource Lnet/minecraft/world/damagesource/DamageSource; L0 L25 2
+    LOCALVARIABLE damageCalculator Lnet/minecraft/world/level/ExplosionDamageCalculator; L0 L25 3
+    LOCALVARIABLE x D L0 L25 4
+    LOCALVARIABLE y D L0 L25 6
+    LOCALVARIABLE z D L0 L25 8
+    LOCALVARIABLE r F L0 L25 10
+    LOCALVARIABLE fire Z L0 L25 11
+    LOCALVARIABLE interactionType Lnet/minecraft/world/level/Level$ExplosionInteraction; L0 L25 12
+    LOCALVARIABLE smallExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 13
+    LOCALVARIABLE largeExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 14
+    LOCALVARIABLE blockParticles Lnet/minecraft/util/random/WeightedList; L0 L25 15
+    LOCALVARIABLE explosionSound Lnet/minecraft/core/Holder; L0 L25 16
+    LOCALVARIABLE blockInteraction Lnet/minecraft/world/level/Explosion$BlockInteraction; L9 L25 17
+    LOCALVARIABLE center Lnet/minecraft/world/phys/Vec3; L11 L25 18
+    LOCALVARIABLE explosion Lnet/minecraft/world/level/ServerExplosion; L12 L25 19
+    LOCALVARIABLE blockCount I L13 L25 20
+    LOCALVARIABLE explosionParticle Lnet/minecraft/core/particles/ParticleOptions; L16 L25 21
+====================================================================================================
+### WOVEN (harness out) explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V
+    // parameter final  source
+    // parameter final  damageSource
+    // parameter final  damageCalculator
+    // parameter final  x
+    // parameter final  y
+    // parameter final  z
+    // parameter final  r
+    // parameter final  fire
+    // parameter final  interactionType
+    // parameter final  smallExplosionParticles
+    // parameter final  largeExplosionParticles
+    // parameter final  blockParticles
+    // parameter final  explosionSound
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 0, null
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 1, null
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 2, null
+    NEW com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl
+    DUP
+    INVOKESPECIAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.<init> ()V
+    ASTORE 26
+    ALOAD 26
+    ACONST_NULL
+    INVOKEVIRTUAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.init (Ljava/lang/Object;)V
+   L0
+    GETSTATIC net/minecraft/server/level/ServerLevel$1.$SwitchMap$net$minecraft$world$level$Level$ExplosionInteraction : [I
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/Level$ExplosionInteraction.ordinal ()I
+    IALOAD
+    TABLESWITCH
+      1: L1
+      2: L2
+      3: L3
+      4: L4
+      5: L5
+      default: L6
+   L6
+    NEW java/lang/MatchException
+    DUP
+    ACONST_NULL
+    ACONST_NULL
+    INVOKESPECIAL java/lang/MatchException.<init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+    ATHROW
+   L1
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.KEEP : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L2
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.BLOCK_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L3
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getGameRules ()Lnet/minecraft/world/level/gamerules/GameRules;
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.MOB_GRIEFING : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/world/level/gamerules/GameRules.get (Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;
+    CHECKCAST java/lang/Boolean
+    INVOKEVIRTUAL java/lang/Boolean.booleanValue ()Z
+    IFEQ L8
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.MOB_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L8
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.KEEP : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L4
+    ALOAD 0
+    GETSTATIC net/minecraft/world/level/gamerules/GameRules.TNT_EXPLOSION_DROP_DECAY : Lnet/minecraft/world/level/gamerules/GameRule;
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getDestroyType (Lnet/minecraft/world/level/gamerules/GameRule;)Lnet/minecraft/world/level/Explosion$BlockInteraction;
+    GOTO L7
+   L5
+    GETSTATIC net/minecraft/world/level/Explosion$BlockInteraction.TRIGGER_BLOCK : Lnet/minecraft/world/level/Explosion$BlockInteraction;
+   L7
+    ASTORE 17
+   L9
+    NEW net/minecraft/world/phys/Vec3
+    DUP
+    DLOAD 4
+    DLOAD 6
+    DLOAD 8
+    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+    ASTORE 18
+   L10
+    NEW net/minecraft/world/level/ServerExplosion
+    DUP
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 18
+    FLOAD 10
+    ILOAD 11
+    ALOAD 17
+    INVOKESPECIAL net/minecraft/world/level/ServerExplosion.<init> (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;Lnet/minecraft/world/phys/Vec3;FZLnet/minecraft/world/level/Explosion$BlockInteraction;)V
+    ASTORE 19
+   L11
+    ALOAD 19
+    NEW org/spongepowered/asm/mixin/injection/callback/CallbackInfo
+    DUP
+    LDC "explode"
+    ICONST_1
+    INVOKESPECIAL org/spongepowered/asm/mixin/injection/callback/CallbackInfo.<init> (Ljava/lang/String;Z)V
+    ASTORE 25
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    DLOAD 4
+    DLOAD 6
+    DLOAD 8
+    FLOAD 10
+    ILOAD 11
+    ALOAD 12
+    ALOAD 13
+    ALOAD 14
+    ALOAD 15
+    ALOAD 16
+    ALOAD 25
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.handler$zzc000$architectury$explodePre (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/ServerExplosion;)V
+    ALOAD 25
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfo.isCancelled ()Z
+    IFEQ L12
+    RETURN
+   L12
+    ASTORE 27
+    ALOAD 0
+    ALOAD 27
+    INVOKEDYNAMIC call()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ([Ljava/lang/Object;)Ljava/lang/Object;, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/server/level/ServerLevel.mixinextras$bridge$explode$250([Ljava/lang/Object;)Ljava/lang/Integer;, 
+      ([Ljava/lang/Object;)Ljava/lang/Integer;
+    ]
+    ALOAD 26
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.wrapOperation$zzm000$lithium$delayExploding (Lnet/minecraft/world/level/ServerExplosion;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)I
+    ISTORE 20
+   L13
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.isSmall ()Z
+    IFEQ L14
+    ALOAD 13
+    GOTO L15
+   L14
+    ALOAD 14
+   L15
+    ASTORE 21
+   L16
+    ALOAD 0
+    GETFIELD net/minecraft/server/level/ServerLevel.players : Ljava/util/List;
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 22
+   L17
+    ALOAD 22
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L18
+    ALOAD 22
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 23
+   L19
+    ALOAD 23
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.distanceToSqr (Lnet/minecraft/world/phys/Vec3;)D
+    LDC 4096.0D
+    DCMPG
+    IFGE L20
+    ALOAD 19
+    ALOAD 0
+    ILOAD 20
+    ALOAD 19
+    ALOAD 26
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.localvar$zzm000$lithium$runDelayedExplosion (ILnet/minecraft/world/level/ServerExplosion;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)I
+    ISTORE 20
+    INVOKEVIRTUAL net/minecraft/world/level/ServerExplosion.getHitPlayers ()Ljava/util/Map;
+    ALOAD 23
+    INVOKEINTERFACE java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/phys/Vec3
+    INVOKESTATIC java/util/Optional.ofNullable (Ljava/lang/Object;)Ljava/util/Optional;
+    ASTORE 24
+   L21
+    ALOAD 23
+    GETFIELD net/minecraft/server/level/ServerPlayer.connection : Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+    NEW net/minecraft/network/protocol/game/ClientboundExplodePacket
+    DUP
+    ALOAD 18
+    FLOAD 10
+    ILOAD 20
+    ALOAD 24
+    ALOAD 21
+    ALOAD 16
+    ALOAD 15
+    ALOAD 1
+    IFNULL L22
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.isSilent ()Z
+    IFNE L23
+   L22
+    ICONST_1
+    GOTO L24
+   L23
+    ICONST_0
+   L24
+    INVOKESPECIAL net/minecraft/network/protocol/game/ClientboundExplodePacket.<init> (Lnet/minecraft/world/phys/Vec3;FILjava/util/Optional;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/Holder;Lnet/minecraft/util/random/WeightedList;Z)V
+    INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.send (Lnet/minecraft/network/protocol/Packet;)V
+   L20
+    GOTO L17
+   L18
+    ALOAD 0
+    ACONST_NULL
+    ALOAD 19
+    ALOAD 26
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.handler$zzm000$lithium$runDelayedExplosionWithoutCountingBlocks (Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/ServerExplosion;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+    RETURN
+   L25
+    LOCALVARIABLE playerKnockback Ljava/util/Optional; L21 L20 24
+    LOCALVARIABLE player Lnet/minecraft/server/level/ServerPlayer; L19 L20 23
+    LOCALVARIABLE this Lnet/minecraft/server/level/ServerLevel; L0 L25 0
+    LOCALVARIABLE source Lnet/minecraft/world/entity/Entity; L0 L25 1
+    LOCALVARIABLE damageSource Lnet/minecraft/world/damagesource/DamageSource; L0 L25 2
+    LOCALVARIABLE damageCalculator Lnet/minecraft/world/level/ExplosionDamageCalculator; L0 L25 3
+    LOCALVARIABLE x D L0 L25 4
+    LOCALVARIABLE y D L0 L25 6
+    LOCALVARIABLE z D L0 L25 8
+    LOCALVARIABLE r F L0 L25 10
+    LOCALVARIABLE fire Z L0 L25 11
+    LOCALVARIABLE interactionType Lnet/minecraft/world/level/Level$ExplosionInteraction; L0 L25 12
+    LOCALVARIABLE smallExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 13
+    LOCALVARIABLE largeExplosionParticles Lnet/minecraft/core/particles/ParticleOptions; L0 L25 14
+    LOCALVARIABLE blockParticles Lnet/minecraft/util/random/WeightedList; L0 L25 15
+    LOCALVARIABLE explosionSound Lnet/minecraft/core/Holder; L0 L25 16
+    LOCALVARIABLE blockInteraction Lnet/minecraft/world/level/Explosion$BlockInteraction; L9 L25 17
+    LOCALVARIABLE center Lnet/minecraft/world/phys/Vec3; L10 L25 18
+    LOCALVARIABLE explosion Lnet/minecraft/world/level/ServerExplosion; L11 L25 19
+    LOCALVARIABLE blockCount I L13 L25 20
+    LOCALVARIABLE explosionParticle Lnet/minecraft/core/particles/ParticleOptions; L16 L25 21

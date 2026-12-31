@@ -1,0 +1,25 @@
+Recipe 070 (owner: E), ready 2026-12-26 02:12 PST, for every build that used the OneClient task's 070-A2-plugin-mixins-targeting.json or my 070b.
+
+Recipe: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-E\recipes\070-plugin-mixins-config.json
+Built by: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\E-tools\mkrecipe-070.py (target jvm:js_translator.js, anchor = the mixin
+system's config parser Q(e), found once in beta.70). Use it INSTEAD of 070-A2-plugin-mixins-targeting.json / recipes-test\070b; never together.
+
+What it does: when a mixin config JSON names a "plugin", the plugin class is instantiated and its own getMixins() is called, as Mixin
+does on desktop (no names written in by hand). Every returned name that the config does not list yet is appended to the config's
+"mixins" list, and the config's resource bytes are served with that list.
+Log: "[E-070] <config>: N mixin(s) from its plugin <class>.getMixins(): ..."
+
+Checked on OUT\E-c14.html (E-c12 build list with this 070 instead of 070b, + 034), 140 jars, profile E-tools\prof-e6:
+- plugins answered for mixins.chatting (6), crashpatch (7), damagetint (2), ixeris.core (17), macos_input_fixes.client (6),
+  oneconfigv1 (127), polycompose (18), polycompose.optional (12), polynametag (2), slipstream (6). chatblock's plugin throws
+  NoSuchFileException for its own jar path (logged, config unchanged).
+- "The mixin is missing from mixins.polycompose.json which owns package ..." no longer appears (E-c12 had it).
+- PolyCompose's own APPLIED set now includes main-config plugin mixins: Mixin_HostReload, Mixin_HostTick, host.Mixin_HostKeyboard,
+  host.Mixin_HostMouse, render.Mixin_FramePresentHooks.
+- LoadingOverlay closes and the PolyPlus lobby is ready; summary "mixins left out 64" (E-c12: 59): the same 57 left-out mixin names, plus
+  "Illegal classload request for ...RenderPipelinesAccessor / GameRendererAccessor. Mixin is defined in mixins.polycompose.json and cannot
+  be referenced directly". These accessors failed before too, with the "missing from" message.
+
+NOT fixed by 070 alone: Mixin_GuiRendererKeptMeshes, Mixin_GuiRendererLegacyTarget and Mixin_GuiRenderStateStacking are still not applied.
+Even a fresh Mixin transform of GuiRenderer in the running game has no kept-meshes handlers (probe-kept3: hasBeginFrame false,
+hasDrawKept false; the optional config's Mixin_ItemAtlasScissor IS in it). See HANDOVER.md "Kept meshes: still open".

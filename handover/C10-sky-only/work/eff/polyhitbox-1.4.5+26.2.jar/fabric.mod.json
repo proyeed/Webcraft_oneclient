@@ -1,0 +1,45 @@
+{
+    "schemaVersion": 1,
+    "id": "polyhitbox",
+    "name": "PolyHitbox",
+    "version": "1.4.5",
+    "description": "Highly customizable entity hitbox visualization for PvP.",
+    "authors": [
+        "Polyfrost"
+    ],
+    "contact": {
+        "homepage": "https://polyfrost.org",
+        "sources": "https://github.com/Polyfrost/PolyHitbox",
+        "issues": "https://github.com/Polyfrost/PolyHitbox/issues"
+    },
+    "license": "LGPL-3.0-or-later",
+    "icon": "assets/polyhitbox/polyhitbox.svg",
+    "environment": "client",
+    "accessWidener": "polyhitbox.classtweaker",
+    "entrypoints": {
+        "client": [
+            {
+                "value": "org.polyfrost.polyhitbox.PolyHitboxClient",
+                "adapter": "kotlin"
+            }
+        ],
+        "modmenu": [
+            {
+                "value": "org.polyfrost.polyhitbox.integration.PolyHitboxModMenuIntegration",
+                "adapter": "kotlin"
+            }
+        ]
+    },
+    "mixins": [
+        "mixins.polyhitbox.json"
+    ],
+    "depends": {
+        "minecraft": "~26.2",
+        "fabricloader": ">=0.19.3",
+        "oneconfigv1": ">=1.8.0",
+        "fabric-language-kotlin": "*"
+    },
+    "breaks": {
+        "combat-hitboxes": "*"
+    }
+}

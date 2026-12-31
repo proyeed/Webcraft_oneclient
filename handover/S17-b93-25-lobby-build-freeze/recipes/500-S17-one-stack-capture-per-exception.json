@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S17-500a-lazy-js-error",
+  "target": "js_all:runtime.js",
+  "anchor": "decorateException(e){var __s=null!=e&&o.__s6p===e?o.__s6e:null;o.__s6p=o.__s6e=null,new F(o,e,__s)}",
+  "replacement": "decorateException(e){var __s=null!=e&&o.__s6p===e?o.__s6e:null;o.__s6p=o.__s6e=null;if(null!=__s)try{(o.__s17E||(o.__s17E=globalThis.__webcraftJavaThrowStack=new WeakMap)).set(e,__s);o.__s17n=(o.__s17n||0)+1;1===o.__s17n&&console.info(\"[S17] engine exceptions: one stack capture per exception (the throw-point stack is kept and the JS Error is built when JS first asks for it)\");return}catch(q){}new F(o,e,__s)}"
+ },
+ {
+  "id": "S17-500b-rethrow-uses-throw-stack",
+  "target": "js_all:runtime.js",
+  "anchor": "void 0===(r=n(t))?new F(a,t):r",
+  "replacement": "void 0===(r=n(t))?new F(a,t,a.__s17E&&a.__s17E.get(t)):r"
+ },
+ {
+  "id": "S17-500c-getjsexception-builds-lazy",
+  "target": "js_all:runtime.js",
+  "anchor": "getJSException:e=>(0,a.exports[\"teavm.getJsException\"])(e),",
+  "replacement": "getJSException:e=>{var r=(0,a.exports[\"teavm.getJsException\"])(e);return void 0===r&&null!=e&&a.__s17E&&a.__s17E.has(e)?new F(a,e,a.__s17E.get(e)):r},"
+ },
+ {
+  "id": "S17-500d-x-reuses-throw-stack",
+  "target": "jvm:js_translator.js",
+  "anchor": "function X(e){var t;return e instanceof WebAssembly.Exception&&e.is(s)?(m.onThrow&&m.onThrow(e),!(t=j.x_js(e.getArg(s,0)))||\"object\"!=typeof t||t.stack||t._jsError||(t._jsError=new Error),t)",
+  "replacement": "function X(e){var t;return e instanceof WebAssembly.Exception&&e.is(s)?(m.onThrow&&m.onThrow(e),!(t=j.x_js(e.getArg(s,0)))||\"object\"!=typeof t||t.stack||t._jsError||(t._jsError=(globalThis.__webcraftJavaThrowStack&&globalThis.__webcraftJavaThrowStack.get(e.getArg(s,0)))||new Error),t)"
+ }
+]

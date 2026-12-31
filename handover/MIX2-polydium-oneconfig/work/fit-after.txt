@@ -1,0 +1,5 @@
+### FitCheck fc-after.jar (eng93, gpu-relocations B90)
+OK       perf/MixinSkipFirstMainClear net/minecraft/client/renderer/GameRenderer [port] | 
+OK       perf/vulkan/MixinVulkanDeferral com/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder | 
+OK       perf/vulkan/MixinVulkanLegacyDevice com/mojang/renderpearl/backend/vulkan/VulkanDevice | 
+OK       perf/vulkan/MixinVulkanLegacyPipeline com/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline | 

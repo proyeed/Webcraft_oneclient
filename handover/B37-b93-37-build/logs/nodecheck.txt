@@ -1,0 +1,7 @@
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37L\inline_0.js
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37L\js_all_runtime.js
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37L\jvm_js_translator.js
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37P\inline_0.js
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37P\js_all_runtime.js
+exit 0  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\src\b37P\jvm_js_translator.js
+exit 1  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B37-b93-37-build\logs\bad.js

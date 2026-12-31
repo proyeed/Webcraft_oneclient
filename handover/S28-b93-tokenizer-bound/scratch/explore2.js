@@ -1,0 +1,13 @@
+﻿const fs=require('fs'),path=require('path');
+const S26='C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/S26-b93-lucene-bg-compiled';
+const T=require(path.resolve('scratch/tr-dbg.js'));const B=require(path.resolve('src/s26L/jvm_js_bridge.js'));
+const rt=T.createRuntime({});B.install(rt,{side:'client'});
+for(const j of ['lucene-core-10.5.0.jar','lucene-analysis-common-10.5.0.jar'])T.loadJar(j,new Uint8Array(fs.readFileSync(S26+'/scratch/'+j)),{runtime:rt});
+const C=rt._resolveClassNoInit('org/apache/lucene/analysis/standard/StandardTokenizerImpl');
+const ms=C.parsed.methods;
+const m=ms.find(x=>x.name==='yypushback'); console.log(JSON.stringify(m.code.exceptionTable));
+const g=ms.find(x=>x.name==='getNextToken'); const I=globalThis.__s28Wt(g.code,C.cp).insns; console.log(I.filter(o=>o.pc>=140&&o.pc<=150||o.op===170||o.op===171).map(o=>JSON.stringify(o).slice(0,300)).join('\n'));
+const z=ms.find(x=>x.name==='zzScanError'); console.log(JSON.stringify(z.code.exceptionTable), z.accessFlags);
+console.log('cp', JSON.stringify(C.cp[99]), JSON.stringify(C.cp[116]), JSON.stringify(C.cp[124]));
+const io=rt._resolveClassNoInit('java/io/IOException'); const f=rt._getCompiledOrNativeMethod(io,'<init>','(Ljava/lang/String;)V',null,null); console.log('ioinit', !!f, f&&Object.keys(f), f&&f.fn&&f.fn.__isCompiled, io.isNative, io.initState);
+console.log('hasTraps', rt._hasFieldTraps(C));

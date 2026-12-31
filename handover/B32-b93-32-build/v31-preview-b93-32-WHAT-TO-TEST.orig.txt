@@ -1,0 +1,59 @@
+Webcraft preview b93-32 - what to test
+=======================================
+
+Files (in C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B32-b93-32-build\build):
+  webcraft-v31-preview-b93-32-lithium.html   (try this one first)
+  webcraft-v31-preview-b93-32.html
+
+Load your 140 mods plus webcraft-awt-standins.jar as usual.
+b93-32 was built and checked offline only. Nobody has started it in a
+browser yet, so it has no start-up time of its own. Keep the Webcraft tab
+in front while it starts; a tab in the background starts much slower.
+
+What is new since b93-31 (one change only)
+- Faster search-index filter chain (recipe 600b): while the game starts,
+  SmartSearch (the OneConfig / mod settings search) builds its search index
+  on a background thread. More of the Lucene filter calls in that work now
+  run as compiled code instead of step-by-step: 17% fewer step-by-step
+  operations in our offline test (70.6 million -> 58.4 million) with every
+  search result byte-equal to b93-31 and to a PC. An earlier version (600)
+  could make this slower; 600b removes that slowdown (offline it was 1.7%
+  faster than b93-31). Whether it is faster in the browser is what we need
+  you to see.
+
+Please try
+1. Cold start: clear site data first (empty storage), then start the Lithium
+   file. Time it from opening the file to the OneClient lobby.
+   Write down the time. b93-31's time on your PC, if you have it, is the
+   one to compare with. It should reach the lobby on WebGPU, with no reload
+   into WebGL2 and no "Resource reload failed" error.
+2. Settings and OneConfig after F5:
+   - In the lobby click Settings; Options must open.
+   - Change FOV, GUI scale and render distance. Press F5. After the game is
+     back, check they stayed.
+   - Press Right Shift: OneConfig must open. (If the PolyPlus card "Where to
+     change this later" shows after F5, press "Got it" first.)
+3. Mod search box (SmartSearch): in OneConfig (Right Shift) type real words
+   into the search box, e.g. "fov", "chat", "zoom", "sound", "particles".
+   Results must show and match what you typed. There should be no text like
+   "Something@1a2b3c" in results or tooltips.
+4. Server: "All servers" -> "Direct connect" -> localhost:25599. Join and
+   stay 5 minutes. Note any disconnect, crash, "Ticking entity" error,
+   missing textures or sounds.
+5. Repeat step 1 with the plain file (webcraft-v31-preview-b93-32.html) if
+   you have time.
+
+Console lines to look for (F12 -> Console, type the tag in the filter box)
+- [S29] background compiled leaves: native-interface calls are checked ...
+                                     should show once (this is 600b's line)
+- [S26], [S27], [S28]                each should show once (as in b93-31)
+- [S3-leaf] SUSPEND                  should show 0 times
+  (if it shows, copy the whole line and what was on screen)
+
+Notes (same as b93-31)
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not
+  come back after F5.
+- SmartSearch may print "Failed to load native libraries ... OnnxRuntime:
+  Unsupported arch:wasm". That is the mod's own fallback.
+- Without a Microsoft sign-in, PolyPlus friends/chat say "not signed in";
+  that is normal.

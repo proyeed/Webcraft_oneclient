@@ -1,0 +1,61 @@
+﻿S34 JVM timing 2026-12-28T11:01:56, JDK 25.0.5 Temurin, -Xmx6g, 140 jars, 9 rounds per run (round 0-1 = warm-up)
+--- run 1 old
+round 0: inspect 849 ms, blockstates 727 ms, total 1576 ms
+round 1: inspect 724 ms, blockstates 769 ms, total 1494 ms
+round 2: inspect 811 ms, blockstates 812 ms, total 1624 ms
+round 3: inspect 839 ms, blockstates 744 ms, total 1584 ms
+round 4: inspect 840 ms, blockstates 805 ms, total 1646 ms
+round 5: inspect 862 ms, blockstates 789 ms, total 1652 ms
+round 6: inspect 884 ms, blockstates 792 ms, total 1677 ms
+round 7: inspect 850 ms, blockstates 816 ms, total 1666 ms
+round 8: inspect 864 ms, blockstates 773 ms, total 1638 ms
+--- run 1 new
+round 0: inspect 923 ms, blockstates 20 ms, total 944 ms
+round 1: inspect 745 ms, blockstates 17 ms, total 762 ms
+round 2: inspect 835 ms, blockstates 14 ms, total 849 ms
+round 3: inspect 874 ms, blockstates 17 ms, total 892 ms
+round 4: inspect 786 ms, blockstates 21 ms, total 808 ms
+round 5: inspect 948 ms, blockstates 14 ms, total 963 ms
+round 6: inspect 969 ms, blockstates 13 ms, total 983 ms
+round 7: inspect 703 ms, blockstates 14 ms, total 717 ms
+round 8: inspect 816 ms, blockstates 14 ms, total 831 ms
+--- run 2 old
+round 0: inspect 831 ms, blockstates 676 ms, total 1508 ms
+round 1: inspect 812 ms, blockstates 756 ms, total 1569 ms
+round 2: inspect 694 ms, blockstates 716 ms, total 1411 ms
+round 3: inspect 759 ms, blockstates 675 ms, total 1435 ms
+round 4: inspect 774 ms, blockstates 778 ms, total 1552 ms
+round 5: inspect 831 ms, blockstates 810 ms, total 1641 ms
+round 6: inspect 779 ms, blockstates 757 ms, total 1537 ms
+round 7: inspect 779 ms, blockstates 715 ms, total 1495 ms
+round 8: inspect 658 ms, blockstates 705 ms, total 1363 ms
+--- run 2 new
+round 0: inspect 820 ms, blockstates 22 ms, total 843 ms
+round 1: inspect 725 ms, blockstates 14 ms, total 740 ms
+round 2: inspect 745 ms, blockstates 28 ms, total 774 ms
+round 3: inspect 728 ms, blockstates 15 ms, total 744 ms
+round 4: inspect 744 ms, blockstates 16 ms, total 760 ms
+round 5: inspect 746 ms, blockstates 14 ms, total 760 ms
+round 6: inspect 746 ms, blockstates 15 ms, total 761 ms
+round 7: inspect 693 ms, blockstates 17 ms, total 711 ms
+round 8: inspect 728 ms, blockstates 17 ms, total 745 ms
+--- run 3 old
+round 0: inspect 794 ms, blockstates 627 ms, total 1421 ms
+round 1: inspect 775 ms, blockstates 729 ms, total 1504 ms
+round 2: inspect 700 ms, blockstates 660 ms, total 1360 ms
+round 3: inspect 761 ms, blockstates 754 ms, total 1515 ms
+round 4: inspect 814 ms, blockstates 766 ms, total 1581 ms
+round 5: inspect 714 ms, blockstates 652 ms, total 1366 ms
+round 6: inspect 660 ms, blockstates 806 ms, total 1466 ms
+round 7: inspect 660 ms, blockstates 729 ms, total 1389 ms
+round 8: inspect 745 ms, blockstates 841 ms, total 1586 ms
+--- run 3 new
+round 0: inspect 851 ms, blockstates 31 ms, total 883 ms
+round 1: inspect 768 ms, blockstates 10 ms, total 779 ms
+round 2: inspect 688 ms, blockstates 11 ms, total 699 ms
+round 3: inspect 697 ms, blockstates 14 ms, total 712 ms
+round 4: inspect 724 ms, blockstates 10 ms, total 735 ms
+round 5: inspect 686 ms, blockstates 12 ms, total 698 ms
+round 6: inspect 698 ms, blockstates 17 ms, total 716 ms
+round 7: inspect 673 ms, blockstates 10 ms, total 684 ms
+round 8: inspect 691 ms, blockstates 17 ms, total 708 ms

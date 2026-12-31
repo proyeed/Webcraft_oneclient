@@ -1,0 +1,2737 @@
+### c2me-fixes-worldgen-threading-issues.mixins.json :: com_ishland_c2me_base_common_ModuleMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### c2me-fixes-worldgen-threading-issues.mixins.json :: com_ishland_c2me_base_common_ModuleMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### c2me-fixes-worldgen-threading-issues.mixins.json :: com_ishland_c2me_fixes_worldgen_threading_issues_MixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_2
+         1: invokestatic  #73                 // Method com/ishland/c2me/fixes/worldgen/threading_issues/asm/ASMTransformerMakeVolatile.transform:(Lorg/objectweb/asm/tree/ClassNode;)V
+         4: return
+}
+
+### c2me-opts-allocs.mixins.json :: com_ishland_c2me_base_common_ModuleMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### c2me-opts-allocs.mixins.json :: com_ishland_c2me_base_common_ModuleMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### c2me-opts-allocs.mixins.json :: com_ishland_c2me_opts_allocs_MixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokespecial #55                 // Method com/ishland/c2me/base/common/ModuleMixinPlugin.preApply:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V
+         9: return
+}
+
+### mixins.crashpatch.json :: org_polyfrost_crashpatch_plugin_MixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_1
+         1: ldc           #48                 // String targetClassName
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #86                 // String targetClass
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: aload_3
+        13: ldc           #56                 // String mixinClassName
+        15: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        18: aload         4
+        20: ldc           #88                 // String mixinInfo
+        22: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        25: return
+
+### mixins.crashpatch.json :: org_polyfrost_crashpatch_plugin_MixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_1
+         1: ldc           #48                 // String targetClassName
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #86                 // String targetClass
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: aload_3
+        13: ldc           #56                 // String mixinClassName
+        15: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        18: aload         4
+        20: ldc           #88                 // String mixinInfo
+        22: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        25: return
+
+### mixins.polycompose.json :: org_polyfrost_compose_minecraft_PolyComposeMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### mixins.polycompose.json :: org_polyfrost_compose_minecraft_PolyComposeMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: getstatic     #137                // Field APPLIED:Ljava/util/Set;
+         3: aload_3
+         4: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+         9: pop
+        10: aload_0
+        11: invokevirtual #155                // Method isOptional:()Z
+        14: ifne          18
+        17: return
+        18: aload_1
+        19: aload_2
+        20: aload_3
+        21: aload         4
+        23: invokestatic  #158                // Method reportMissedInjections:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V
+        26: goto          45
+        29: astore        5
+        31: getstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        34: ldc           #166                // String Could not check optional hook {} on {}
+        36: aload_3
+        37: aload_1
+        38: aload         5
+        40: invokeinterface #168,  5          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        45: return
+      Exception table:
+         from    to  target type
+            18    26    29   Class java/lang/RuntimeException
+            18    26    29   Class java/lang/LinkageError
+
+### mixins.polycompose.optional.json :: org_polyfrost_compose_minecraft_PolyComposeMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### mixins.polycompose.optional.json :: org_polyfrost_compose_minecraft_PolyComposeMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: getstatic     #137                // Field APPLIED:Ljava/util/Set;
+         3: aload_3
+         4: invokeinterface #108,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+         9: pop
+        10: aload_0
+        11: invokevirtual #155                // Method isOptional:()Z
+        14: ifne          18
+        17: return
+        18: aload_1
+        19: aload_2
+        20: aload_3
+        21: aload         4
+        23: invokestatic  #158                // Method reportMissedInjections:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinInfo;)V
+        26: goto          45
+        29: astore        5
+        31: getstatic     #143                // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+        34: ldc           #166                // String Could not check optional hook {} on {}
+        36: aload_3
+        37: aload_1
+        38: aload         5
+        40: invokeinterface #168,  5          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        45: return
+      Exception table:
+         from    to  target type
+            18    26    29   Class java/lang/RuntimeException
+            18    26    29   Class java/lang/LinkageError
+
+### mixins.polydium.json :: org_polyfrost_polydium_mixin_PolydiumMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### mixins.polydium.json :: org_polyfrost_polydium_mixin_PolydiumMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: getstatic     #768                // Field SODIUM_PREFIXED_WRITER:Z
+         3: ifeq          20
+         6: aload_3
+         7: ldc_w         #683                // String org.polyfrost.polydium.mixin.client.perf.sodium.
+        10: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        13: ifeq          20
+        16: aload_2
+        17: invokestatic  #771                // Method prefixSodiumWriterCalls:(Lorg/objectweb/asm/tree/ClassNode;)V
+        20: aload_3
+        21: ldc_w         #775                // String .skyboxify.MixinSkyFeatureRenderer
+        24: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        27: ifeq          35
+        30: aload_2
+        31: putstatic     #29                 // Field skyboxifyRenderer:Lorg/objectweb/asm/tree/ClassNode;
+        34: return
+        35: getstatic     #777                // Field FAR_SKY_MIXINS:[Ljava/lang/String;
+        38: astore        5
+        40: aload         5
+        42: arraylength
+        43: istore        6
+        45: iconst_0
+        46: istore        7
+        48: iload         7
+        50: iload         6
+        52: if_icmpge     88
+        55: aload         5
+        57: iload         7
+        59: aaload
+        60: astore        8
+        62: aload_3
+        63: aload         8
+        65: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        68: ifeq          82
+        71: getstatic     #131                // Field FAR_SKY_TARGETS:Ljava/util/List;
+        74: aload_2
+        75: invokeinterface #780,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        80: pop
+        81: return
+        82: iinc          7, 1
+        85: goto          48
+        88: aload_3
+        89: ldc_w         #781                // String .MixinModelPartCallbackPool
+        92: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        95: ifeq          140
+        98: aload_2
+        99: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       102: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       107: astore        5
+       109: aload         5
+       111: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       116: ifeq          139
+       119: aload         5
+       121: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       126: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       129: astore        6
+       131: aload         6
+       133: invokestatic  #783                // Method poolCancellableCallbacks:(Lorg/objectweb/asm/tree/MethodNode;)V
+       136: goto          109
+       139: return
+       140: aload_3
+       141: ldc_w         #451                // String .MixinEtfSubmitDataPool
+       144: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       147: ifeq          206
+       150: aload_2
+       151: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       154: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       159: astore        5
+       161: aload         5
+       163: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       168: ifeq          205
+       171: aload         5
+       173: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       178: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       181: astore        6
+       183: aload         6
+       185: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       188: ldc_w         #787                // String <init>
+       191: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       194: ifeq          202
+       197: aload         6
+       199: invokestatic  #788                // Method poolEtfSubmitData:(Lorg/objectweb/asm/tree/MethodNode;)V
+       202: goto          161
+       205: return
+       206: aload_3
+       207: ldc_w         #470                // String .MixinGammaOptionGate
+       210: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       213: ifeq          269
+       216: aload_2
+       217: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       220: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       225: astore        5
+       227: aload         5
+       229: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       234: ifeq          268
+       237: aload         5
+       239: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       244: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       247: astore        6
+       249: aload_2
+       250: aload         6
+       252: iconst_1
+       253: anewarray     #66                 // class java/lang/String
+       256: dup
+       257: iconst_0
+       258: ldc_w         #791                // String gammautils$getModValue
+       261: aastore
+       262: invokestatic  #793                // Method precheckCallbacks:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;[Ljava/lang/String;)V
+       265: goto          227
+       268: return
+       269: aload_3
+       270: ldc_w         #603                // String .MixinBlockModelHookPrecheck
+       273: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       276: ifeq          338
+       279: aload_2
+       280: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       283: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       288: astore        5
+       290: aload         5
+       292: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       297: ifeq          337
+       300: aload         5
+       302: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       307: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       310: astore        6
+       312: aload_2
+       313: aload         6
+       315: iconst_2
+       316: anewarray     #66                 // class java/lang/String
+       319: dup
+       320: iconst_0
+       321: ldc_w         #797                // String obe$getBlockStateModel
+       324: aastore
+       325: dup
+       326: iconst_1
+       327: ldc_w         #799                // String overflowanimations$fastGrass
+       330: aastore
+       331: invokestatic  #793                // Method precheckCallbacks:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;[Ljava/lang/String;)V
+       334: goto          290
+       337: return
+       338: aload_3
+       339: ldc_w         #498                // String .MixinLightSourceSetRemove
+       342: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       345: ifeq          418
+       348: aload_2
+       349: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       352: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       357: astore        5
+       359: aload         5
+       361: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       366: ifeq          417
+       369: aload         5
+       371: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       376: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       379: astore        6
+       381: aload         6
+       383: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       386: ldc_w         #801                // String removeLightSource
+       389: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       392: ifeq          414
+       395: aload         6
+       397: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       400: ldc_w         #803                // String (Ldev/lambdaurora/lambdynlights/engine/source/EntityDynamicLightSourceBehavior;)V
+       403: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       406: ifeq          414
+       409: aload         6
+       411: invokestatic  #805                // Method setRemoveLightSource:(Lorg/objectweb/asm/tree/MethodNode;)V
+       414: goto          359
+       417: return
+       418: aload_3
+       419: ldc_w         #555                // String .MixinParticleTickOverlap
+       422: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       425: ifeq          498
+       428: aload_2
+       429: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       432: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       437: astore        5
+       439: aload         5
+       441: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       446: ifeq          497
+       449: aload         5
+       451: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       456: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       459: astore        6
+       461: aload         6
+       463: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       466: ldc_w         #808                // String asyncParticleTicking
+       469: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       472: ifeq          494
+       475: aload         6
+       477: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       480: ldc_w         #810                // String (Ljava/util/Map;Ljava/util/function/BiConsumer;
+       483: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       486: ifeq          494
+       489: aload         6
+       491: invokestatic  #812                // Method deferParticleCoreJoin:(Lorg/objectweb/asm/tree/MethodNode;)V
+       494: goto          439
+       497: return
+       498: aload_3
+       499: ldc_w         #577                // String .MixinParticleLightDrain
+       502: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       505: ifne          518
+       508: aload_3
+       509: ldc_w         #551                // String .MixinParticleCoreFinalizeDead
+       512: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       515: ifeq          588
+       518: aload_2
+       519: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       522: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       527: astore        5
+       529: aload         5
+       531: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       536: ifeq          587
+       539: aload         5
+       541: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       546: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       549: astore        6
+       551: aload         6
+       553: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       556: ldc_w         #808                // String asyncParticleTicking
+       559: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       562: ifeq          584
+       565: aload         6
+       567: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       570: ldc_w         #810                // String (Ljava/util/Map;Ljava/util/function/BiConsumer;
+       573: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       576: ifeq          584
+       579: aload         6
+       581: invokestatic  #815                // Method trackParticleCoreTasks:(Lorg/objectweb/asm/tree/MethodNode;)V
+       584: goto          529
+       587: return
+       588: aload_3
+       589: ldc_w         #559                // String .MixinParticleCoreAsyncThreshold
+       592: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       595: ifeq          673
+       598: aload_2
+       599: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       602: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       607: astore        5
+       609: aload         5
+       611: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       616: ifeq          672
+       619: aload         5
+       621: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       626: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       629: astore        6
+       631: aload         6
+       633: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       636: ldc_w         #808                // String asyncParticleTicking
+       639: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       642: ifeq          669
+       645: aload         6
+       647: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       650: ldc_w         #810                // String (Ljava/util/Map;Ljava/util/function/BiConsumer;
+       653: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       656: ifeq          669
+       659: aload         6
+       661: invokestatic  #818                // Method lowerParticleCoreAsyncThreshold:(Lorg/objectweb/asm/tree/MethodNode;)V
+       664: aload         6
+       666: invokestatic  #815                // Method trackParticleCoreTasks:(Lorg/objectweb/asm/tree/MethodNode;)V
+       669: goto          609
+       672: return
+       673: aload_3
+       674: ldc_w         #543                // String .MixinChunkLoadDirtyOnce
+       677: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       680: ifeq          740
+       683: aload_2
+       684: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       687: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       692: astore        5
+       694: aload         5
+       696: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       701: ifeq          739
+       704: aload         5
+       706: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       711: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       714: astore        6
+       716: aload         6
+       718: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       721: ldc_w         #821                // String $postChunkLoadHook
+       724: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       727: ifeq          736
+       730: aload_2
+       731: aload         6
+       733: invokestatic  #823                // Method chunkLoadDirtyOnce:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;)V
+       736: goto          694
+       739: return
+       740: aload_3
+       741: ldc_w         #515                // String .MixinExpandedCylindricalGate
+       744: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       747: ifeq          807
+       750: aload_2
+       751: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       754: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       759: astore        5
+       761: aload         5
+       763: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       768: ifeq          806
+       771: aload         5
+       773: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       778: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       781: astore        6
+       783: aload         6
+       785: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       788: ldc_w         #827                // String processQueue
+       791: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       794: ifeq          803
+       797: aload_2
+       798: aload         6
+       800: invokestatic  #829                // Method gateExpandedCylindricalTraversal:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;)V
+       803: goto          761
+       806: return
+       807: aload_3
+       808: ldc_w         #535                // String .MixinClientLightBudget
+       811: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       814: ifeq          888
+       817: aload_2
+       818: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       821: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       826: astore        5
+       828: aload         5
+       830: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       835: ifeq          887
+       838: aload         5
+       840: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       845: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       848: astore        6
+       850: aload         6
+       852: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       855: ldc_w         #832                // String propagateChanges
+       858: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       861: ifeq          884
+       864: aload         6
+       866: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+       869: ldc_w         #342                // String ()V
+       872: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       875: ifeq          884
+       878: aload_2
+       879: aload         6
+       881: invokestatic  #834                // Method budgetLightTasks:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;)V
+       884: goto          828
+       887: return
+       888: aload_3
+       889: ldc_w         #837                // String .MixinTextDisplaySplitter
+       892: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       895: ifeq          941
+       898: aload_2
+       899: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       902: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       907: astore        5
+       909: aload         5
+       911: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       916: ifeq          940
+       919: aload         5
+       921: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       926: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       929: astore        6
+       931: aload_2
+       932: aload         6
+       934: invokestatic  #839                // Method cacheThisLambdas:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;)V
+       937: goto          909
+       940: return
+       941: aload_3
+       942: ldc_w         #842                // String .MixinBlockRendererLambdaCache
+       945: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       948: ifeq          1008
+       951: aload_2
+       952: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       955: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       960: astore        5
+       962: aload         5
+       964: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       969: ifeq          1007
+       972: aload         5
+       974: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       979: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+       982: astore        6
+       984: aload         6
+       986: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       989: ldc_w         #844                // String renderModel
+       992: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       995: ifeq          1004
+       998: aload_2
+       999: aload         6
+      1001: invokestatic  #839                // Method cacheThisLambdas:(Lorg/objectweb/asm/tree/ClassNode;Lorg/objectweb/asm/tree/MethodNode;)V
+      1004: goto          962
+      1007: return
+      1008: aload_3
+      1009: ldc_w         #609                // String .MixinTransitionRefShare
+      1012: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1015: ifeq          1088
+      1018: aload_2
+      1019: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1022: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1027: astore        5
+      1029: aload         5
+      1031: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1036: ifeq          1087
+      1039: aload         5
+      1041: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1046: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      1049: astore        6
+      1051: aload         6
+      1053: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      1056: ldc_w         #846                // String setTransitionEntity
+      1059: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1062: ifeq          1084
+      1065: aload         6
+      1067: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      1070: ldc_w         #848                // String ;)V
+      1073: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1076: ifeq          1084
+      1079: aload         6
+      1081: invokestatic  #850                // Method shareTransitionRef:(Lorg/objectweb/asm/tree/MethodNode;)V
+      1084: goto          1029
+      1087: return
+      1088: aload_3
+      1089: ldc_w         #853                // String .MixinFaceCullCacheFix
+      1092: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1095: ifeq          1140
+      1098: aload_2
+      1099: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1102: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1107: astore        5
+      1109: aload         5
+      1111: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1116: ifeq          1139
+      1119: aload         5
+      1121: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1126: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      1129: astore        6
+      1131: aload         6
+      1133: invokestatic  #855                // Method fixBitMaskEqualsOne:(Lorg/objectweb/asm/tree/MethodNode;)V
+      1136: goto          1109
+      1139: return
+      1140: aload_3
+      1141: ldc_w         #858                // String MixinVulkanBackendListAsyncParticles
+      1144: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1147: ifeq          1199
+      1150: new           #37                 // class org/objectweb/asm/tree/ClassNode
+      1153: dup
+      1154: invokespecial #860                // Method org/objectweb/asm/tree/ClassNode."<init>":()V
+      1157: astore        5
+      1159: aload_2
+      1160: new           #861                // class org/objectweb/asm/commons/ClassRemapper
+      1163: dup
+      1164: aload         5
+      1166: new           #863                // class org/polyfrost/polydium/mixin/PolydiumMixinPlugin$1
+      1169: dup
+      1170: aload_0
+      1171: invokespecial #865                // Method org/polyfrost/polydium/mixin/PolydiumMixinPlugin$1."<init>":(Lorg/polyfrost/polydium/mixin/PolydiumMixinPlugin;)V
+      1174: invokespecial #868                // Method org/objectweb/asm/commons/ClassRemapper."<init>":(Lorg/objectweb/asm/ClassVisitor;Lorg/objectweb/asm/commons/Remapper;)V
+      1177: invokevirtual #871                // Method org/objectweb/asm/tree/ClassNode.accept:(Lorg/objectweb/asm/ClassVisitor;)V
+      1180: aload_2
+      1181: aload         5
+      1183: getfield      #297                // Field org/objectweb/asm/tree/ClassNode.fields:Ljava/util/List;
+      1186: putfield      #297                // Field org/objectweb/asm/tree/ClassNode.fields:Ljava/util/List;
+      1189: aload_2
+      1190: aload         5
+      1192: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1195: putfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1198: return
+      1199: aload_3
+      1200: ldc_w         #875                // String MixinVulkanBackendListDistantHorizons
+      1203: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1206: ifeq          1506
+      1209: aload_2
+      1210: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1213: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1218: astore        5
+      1220: aload         5
+      1222: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1227: ifeq          1505
+      1230: aload         5
+      1232: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1237: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      1240: astore        6
+      1242: aload         6
+      1244: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      1247: ldc_w         #877                // String setClipPlanes
+      1250: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1253: ifeq          1220
+      1256: aload         6
+      1258: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      1261: ldc_w         #879                // String (FF)V
+      1264: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1267: ifne          1273
+      1270: goto          1220
+      1273: new           #81                 // class org/objectweb/asm/tree/InsnList
+      1276: dup
+      1277: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      1280: astore        7
+      1282: new           #882                // class org/objectweb/asm/tree/LabelNode
+      1285: dup
+      1286: invokespecial #884                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+      1289: astore        8
+      1291: aload         7
+      1293: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      1296: dup
+      1297: sipush        178
+      1300: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      1303: ldc_w         #891                // String active
+      1306: ldc_w         #893                // String Z
+      1309: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      1312: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1315: aload         7
+      1317: new           #900                // class org/objectweb/asm/tree/JumpInsnNode
+      1320: dup
+      1321: sipush        153
+      1324: aload         8
+      1326: invokespecial #902                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+      1329: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1332: iconst_2
+      1333: anewarray     #66                 // class java/lang/String
+      1336: dup
+      1337: iconst_0
+      1338: ldc_w         #905                // String m22
+      1341: aastore
+      1342: dup
+      1343: iconst_1
+      1344: ldc_w         #907                // String m23
+      1347: aastore
+      1348: astore        9
+      1350: aload         9
+      1352: arraylength
+      1353: istore        10
+      1355: iconst_0
+      1356: istore        11
+      1358: iload         11
+      1360: iload         10
+      1362: if_icmpge     1470
+      1365: aload         9
+      1367: iload         11
+      1369: aaload
+      1370: astore        12
+      1372: aload         7
+      1374: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      1377: dup
+      1378: bipush        25
+      1380: iconst_0
+      1381: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      1384: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1387: aload         7
+      1389: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      1392: dup
+      1393: bipush        23
+      1395: iconst_1
+      1396: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      1399: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1402: aload         7
+      1404: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      1407: dup
+      1408: bipush        23
+      1410: iconst_2
+      1411: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      1414: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1417: aload         7
+      1419: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1422: dup
+      1423: sipush        184
+      1426: ldc_w         #914                // String org/polyfrost/polydium/vulkan/DistantHorizonsVulkan
+      1429: aload         12
+      1431: ldc_w         #916                // String (FF)F
+      1434: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      1437: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1440: aload         7
+      1442: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      1445: dup
+      1446: sipush        181
+      1449: aload_2
+      1450: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      1453: aload         12
+      1455: ldc_w         #919                // String F
+      1458: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      1461: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1464: iinc          11, 1
+      1467: goto          1358
+      1470: aload         7
+      1472: new           #921                // class org/objectweb/asm/tree/InsnNode
+      1475: dup
+      1476: sipush        177
+      1479: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      1482: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1485: aload         7
+      1487: aload         8
+      1489: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1492: aload         6
+      1494: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1497: aload         7
+      1499: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      1502: goto          1220
+      1505: return
+      1506: aload_3
+      1507: ldc_w         #930                // String MixinVulkanDhLightmap
+      1510: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1513: ifeq          1716
+      1516: aload_2
+      1517: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1520: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1525: astore        5
+      1527: aload         5
+      1529: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1534: ifeq          1715
+      1537: aload         5
+      1539: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1544: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      1547: astore        6
+      1549: aload         6
+      1551: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1554: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      1557: astore        7
+      1559: aload         7
+      1561: arraylength
+      1562: istore        8
+      1564: iconst_0
+      1565: istore        9
+      1567: iload         9
+      1569: iload         8
+      1571: if_icmpge     1712
+      1574: aload         7
+      1576: iload         9
+      1578: aaload
+      1579: astore        10
+      1581: aload         10
+      1583: instanceof    #936                // class org/objectweb/asm/tree/TypeInsnNode
+      1586: ifeq          1634
+      1589: aload         10
+      1591: checkcast     #936                // class org/objectweb/asm/tree/TypeInsnNode
+      1594: astore        11
+      1596: aload         11
+      1598: invokevirtual #938                // Method org/objectweb/asm/tree/TypeInsnNode.getOpcode:()I
+      1601: sipush        192
+      1604: if_icmpne     1634
+      1607: aload         11
+      1609: getfield      #941                // Field org/objectweb/asm/tree/TypeInsnNode.desc:Ljava/lang/String;
+      1612: ldc_w         #942                // String com/mojang/blaze3d/opengl/GlTexture
+      1615: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1618: ifeq          1634
+      1621: aload         6
+      1623: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1626: aload         11
+      1628: invokevirtual #944                // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1631: goto          1706
+      1634: aload         10
+      1636: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1639: ifeq          1706
+      1642: aload         10
+      1644: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1647: astore        12
+      1649: aload         12
+      1651: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      1654: ldc_w         #947                // String glId
+      1657: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1660: ifeq          1706
+      1663: aload         12
+      1665: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      1668: ldc_w         #942                // String com/mojang/blaze3d/opengl/GlTexture
+      1671: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1674: ifeq          1706
+      1677: aload         6
+      1679: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1682: aload         12
+      1684: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1687: dup
+      1688: sipush        184
+      1691: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      1694: ldc_w         #949                // String textureId
+      1697: ldc_w         #951                // String (Ljava/lang/Object;)I
+      1700: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      1703: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1706: iinc          9, 1
+      1709: goto          1567
+      1712: goto          1527
+      1715: return
+      1716: aload_3
+      1717: ldc_w         #617                // String MixinVulkanOwoBlur
+      1720: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1723: ifeq          2034
+      1726: aload_2
+      1727: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      1730: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      1735: astore        5
+      1737: aload         5
+      1739: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      1744: ifeq          2033
+      1747: aload         5
+      1749: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      1754: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      1757: astore        6
+      1759: aload         6
+      1761: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      1764: ldc_w         #957                // String drawBlur
+      1767: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      1770: ifne          1776
+      1773: goto          1737
+      1776: aload         6
+      1778: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1781: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      1784: astore        7
+      1786: aload         7
+      1788: arraylength
+      1789: istore        8
+      1791: iconst_0
+      1792: istore        9
+      1794: iload         9
+      1796: iload         8
+      1798: if_icmpge     2030
+      1801: aload         7
+      1803: iload         9
+      1805: aaload
+      1806: astore        10
+      1808: aload         10
+      1810: instanceof    #936                // class org/objectweb/asm/tree/TypeInsnNode
+      1813: ifeq          1861
+      1816: aload         10
+      1818: checkcast     #936                // class org/objectweb/asm/tree/TypeInsnNode
+      1821: astore        11
+      1823: aload         11
+      1825: invokevirtual #938                // Method org/objectweb/asm/tree/TypeInsnNode.getOpcode:()I
+      1828: sipush        192
+      1831: if_icmpne     1861
+      1834: aload         11
+      1836: getfield      #941                // Field org/objectweb/asm/tree/TypeInsnNode.desc:Ljava/lang/String;
+      1839: ldc_w         #959                // String io/wispforest/owo/mixin/ui/access/GlCommandEncoderAccessor
+      1842: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1845: ifeq          1861
+      1848: aload         6
+      1850: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1853: aload         11
+      1855: invokevirtual #944                // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1858: goto          2024
+      1861: aload         10
+      1863: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1866: ifeq          1936
+      1869: aload         10
+      1871: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1874: astore        12
+      1876: aload         12
+      1878: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      1881: ldc_w         #959                // String io/wispforest/owo/mixin/ui/access/GlCommandEncoderAccessor
+      1884: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1887: ifeq          1936
+      1890: aload         12
+      1892: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      1895: ldc_w         #961                // String owo$setInRenderPass
+      1898: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1901: ifeq          1936
+      1904: aload         6
+      1906: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1909: aload         12
+      1911: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1914: dup
+      1915: sipush        184
+      1918: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      1921: ldc_w         #965                // String setInRenderPass
+      1924: ldc_w         #967                // String (Ljava/lang/Object;Z)V
+      1927: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      1930: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      1933: goto          2024
+      1936: aload         10
+      1938: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1941: ifeq          2024
+      1944: aload         10
+      1946: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1949: astore        13
+      1951: aload         13
+      1953: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      1956: ldc_w         #968                // String copyTextureToTexture
+      1959: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1962: ifeq          2024
+      1965: aload         13
+      1967: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      1970: ldc_w         #970                // String com/mojang/blaze3d/systems/CommandEncoder
+      1973: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      1976: ifeq          2024
+      1979: aload         6
+      1981: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      1984: aload         13
+      1986: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      1989: dup
+      1990: sipush        184
+      1993: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      1996: ldc_w         #968                // String copyTextureToTexture
+      1999: aload         13
+      2001: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      2004: aload         13
+      2006: getfield      #408                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+      2009: iconst_1
+      2010: invokevirtual #669                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      2013: invokedynamic #972,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      2018: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2021: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2024: iinc          9, 1
+      2027: goto          1794
+      2030: goto          1737
+      2033: return
+      2034: aload_3
+      2035: ldc_w         #974                // String MixinVulkanOwoBraid
+      2038: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      2041: ifeq          2613
+      2044: aload_2
+      2045: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      2048: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2053: astore        5
+      2055: aload         5
+      2057: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2062: ifeq          2612
+      2065: aload         5
+      2067: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2072: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      2075: astore        6
+      2077: aload         6
+      2079: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      2082: invokevirtual #80                 // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+      2085: astore        7
+      2087: aload         7
+      2089: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2094: ifeq          2163
+      2097: aload         7
+      2099: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2104: checkcast     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      2107: astore        8
+      2109: aload         8
+      2111: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2114: ifeq          2160
+      2117: aload         8
+      2119: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2122: astore        9
+      2124: aload         9
+      2126: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      2129: ldc_w         #976                // String org/lwjgl/glfw/GLFW
+      2132: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2135: ifeq          2160
+      2138: aload         9
+      2140: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      2143: ldc_w         #978                // String glfwDestroyWindow
+      2146: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2149: ifeq          2160
+      2152: aload         9
+      2154: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      2157: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      2160: goto          2087
+      2163: new           #81                 // class org/objectweb/asm/tree/InsnList
+      2166: dup
+      2167: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      2170: astore        7
+      2172: aload         6
+      2174: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      2177: ldc_w         #980                // String withContext
+      2180: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2183: ifeq          2243
+      2186: aload         6
+      2188: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      2191: ldc_w         #982                // String (JLjava/lang/Runnable;)V
+      2194: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2197: ifeq          2243
+      2200: aload         7
+      2202: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2205: dup
+      2206: bipush        25
+      2208: iconst_2
+      2209: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2212: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2215: aload         7
+      2217: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2220: dup
+      2221: sipush        185
+      2224: ldc_w         #984                // String java/lang/Runnable
+      2227: ldc_w         #986                // String run
+      2230: ldc_w         #342                // String ()V
+      2233: iconst_1
+      2234: invokespecial #988                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+      2237: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2240: goto          2567
+      2243: aload         6
+      2245: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      2248: ldc_w         #991                // String lambda$create$
+      2251: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      2254: ifeq          2368
+      2257: aload         7
+      2259: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2262: dup
+      2263: bipush        25
+      2265: iconst_3
+      2266: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2269: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2272: aload         7
+      2274: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2277: dup
+      2278: bipush        21
+      2280: iconst_0
+      2281: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2284: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2287: aload         7
+      2289: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2292: dup
+      2293: bipush        21
+      2295: iconst_1
+      2296: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2299: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2302: aload         7
+      2304: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2307: dup
+      2308: bipush        25
+      2310: iconst_2
+      2311: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2314: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2317: aload         7
+      2319: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2322: dup
+      2323: sipush        184
+      2326: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      2329: ldc_w         #993                // String braidCreateWindow
+      2332: ldc_w         #995                // String (IILjava/lang/String;)J
+      2335: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2338: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2341: aload         7
+      2343: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2346: dup
+      2347: sipush        182
+      2350: ldc_w         #997                // String org/apache/commons/lang3/mutable/MutableLong
+      2353: ldc_w         #999                // String setValue
+      2356: ldc_w         #1001               // String (J)V
+      2359: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2362: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2365: goto          2567
+      2368: aload         6
+      2370: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      2373: ldc_w         #1003               // String lambda$recreateLocalFbo$
+      2376: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      2379: ifeq          2449
+      2382: aload         7
+      2384: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2387: dup
+      2388: bipush        25
+      2390: iconst_0
+      2391: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2394: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2397: aload         7
+      2399: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      2402: dup
+      2403: sipush        180
+      2406: aload_2
+      2407: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      2410: ldc_w         #1005               // String handle
+      2413: ldc_w         #1007               // String J
+      2416: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2419: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2422: aload         7
+      2424: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2427: dup
+      2428: sipush        184
+      2431: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      2434: ldc_w         #1009               // String braidResize
+      2437: ldc_w         #1001               // String (J)V
+      2440: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2443: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2446: goto          2567
+      2449: aload         6
+      2451: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      2454: ldc_w         #1011               // String lambda$endRendering$
+      2457: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      2460: ifeq          2055
+      2463: aload         7
+      2465: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2468: dup
+      2469: bipush        25
+      2471: iconst_0
+      2472: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2475: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2478: aload         7
+      2480: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      2483: dup
+      2484: sipush        180
+      2487: aload_2
+      2488: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      2491: ldc_w         #1005               // String handle
+      2494: ldc_w         #1007               // String J
+      2497: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2500: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2503: aload         7
+      2505: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2508: dup
+      2509: bipush        25
+      2511: iconst_0
+      2512: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2515: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2518: aload         7
+      2520: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      2523: dup
+      2524: sipush        180
+      2527: aload_2
+      2528: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      2531: ldc_w         #1013               // String remoteTarget
+      2534: ldc_w         #1015               // String Lcom/mojang/blaze3d/pipeline/TextureTarget;
+      2537: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2540: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2543: aload         7
+      2545: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2548: dup
+      2549: sipush        184
+      2552: ldc_w         #963                // String org/polyfrost/polydium/vulkan/OwoVulkan
+      2555: ldc_w         #1017               // String braidPresent
+      2558: ldc_w         #1019               // String (JLcom/mojang/blaze3d/pipeline/RenderTarget;)V
+      2561: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2564: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2567: aload         7
+      2569: new           #921                // class org/objectweb/asm/tree/InsnNode
+      2572: dup
+      2573: sipush        177
+      2576: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      2579: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2582: aload         6
+      2584: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      2587: aload         7
+      2589: invokestatic  #1021               // Method vulkanReturn:(Lorg/objectweb/asm/tree/InsnList;)Lorg/objectweb/asm/tree/InsnList;
+      2592: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      2595: aload         6
+      2597: aload         6
+      2599: getfield      #1025               // Field org/objectweb/asm/tree/MethodNode.maxStack:I
+      2602: iconst_4
+      2603: invokestatic  #1029               // Method java/lang/Math.max:(II)I
+      2606: putfield      #1025               // Field org/objectweb/asm/tree/MethodNode.maxStack:I
+      2609: goto          2055
+      2612: return
+      2613: aload_3
+      2614: ldc_w         #1035               // String MixinVulkanStella
+      2617: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      2620: ifeq          2893
+      2623: aload_2
+      2624: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      2627: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2632: astore        5
+      2634: aload         5
+      2636: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2641: ifeq          2892
+      2644: aload         5
+      2646: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2651: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      2654: astore        6
+      2656: aload         6
+      2658: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      2661: invokevirtual #80                 // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+      2664: astore        7
+      2666: aload         7
+      2668: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2673: ifeq          2728
+      2676: aload         7
+      2678: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2683: checkcast     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      2686: astore        8
+      2688: aload         8
+      2690: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2693: ifeq          2725
+      2696: aload         8
+      2698: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2701: astore        9
+      2703: aload         9
+      2705: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      2708: ldc_w         #1037               // String org/lwjgl/opengl/GL33C
+      2711: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2714: ifeq          2725
+      2717: aload         9
+      2719: ldc_w         #1039               // String org/polyfrost/polydium/vulkan/StellaVulkan
+      2722: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      2725: goto          2666
+      2728: aload         6
+      2730: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      2733: ldc_w         #1041               // String renderToTexture
+      2736: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      2739: ifeq          2634
+      2742: aload         6
+      2744: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      2747: ldc_w         #1043               // String (Lco/stellarskys/stella/api/lumina/LuminaPIPRenderer$LuminaRenderState;
+      2750: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      2753: ifne          2759
+      2756: goto          2634
+      2759: new           #81                 // class org/objectweb/asm/tree/InsnList
+      2762: dup
+      2763: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      2766: astore        7
+      2768: new           #882                // class org/objectweb/asm/tree/LabelNode
+      2771: dup
+      2772: invokespecial #884                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+      2775: astore        8
+      2777: aload         7
+      2779: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      2782: dup
+      2783: sipush        178
+      2786: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      2789: ldc_w         #891                // String active
+      2792: ldc_w         #893                // String Z
+      2795: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2798: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2801: aload         7
+      2803: new           #900                // class org/objectweb/asm/tree/JumpInsnNode
+      2806: dup
+      2807: sipush        153
+      2810: aload         8
+      2812: invokespecial #902                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+      2815: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2818: aload         7
+      2820: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      2823: dup
+      2824: bipush        25
+      2826: iconst_1
+      2827: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      2830: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2833: aload         7
+      2835: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2838: dup
+      2839: sipush        184
+      2842: ldc_w         #1039               // String org/polyfrost/polydium/vulkan/StellaVulkan
+      2845: ldc_w         #1041               // String renderToTexture
+      2848: ldc_w         #1045               // String (Ljava/lang/Object;)V
+      2851: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      2854: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2857: aload         7
+      2859: new           #921                // class org/objectweb/asm/tree/InsnNode
+      2862: dup
+      2863: sipush        177
+      2866: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      2869: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2872: aload         7
+      2874: aload         8
+      2876: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      2879: aload         6
+      2881: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      2884: aload         7
+      2886: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      2889: goto          2634
+      2892: return
+      2893: aload_3
+      2894: ldc_w         #1047               // String MixinVulkanOdin
+      2897: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      2900: ifeq          3162
+      2903: aload_2
+      2904: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      2907: ldc_w         #1049               // String $Companion
+      2910: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      2913: istore        5
+      2915: aload_2
+      2916: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      2919: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      2924: astore        6
+      2926: aload         6
+      2928: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2933: ifeq          3161
+      2936: aload         6
+      2938: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2943: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      2946: astore        7
+      2948: aload         7
+      2950: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      2953: invokevirtual #80                 // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+      2956: astore        8
+      2958: aload         8
+      2960: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      2965: ifeq          3046
+      2968: aload         8
+      2970: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      2975: checkcast     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      2978: astore        9
+      2980: aload         9
+      2982: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2985: ifeq          3043
+      2988: aload         9
+      2990: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      2993: astore        10
+      2995: aload         10
+      2997: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3000: ldc_w         #1051               // String org/lwjgl/nanovg/NanoVG
+      3003: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      3006: ifeq          3043
+      3009: getstatic     #1053               // Field ODIN_NVG:Ljava/util/Set;
+      3012: aload         10
+      3014: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3017: aload         10
+      3019: getfield      #408                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+      3022: invokedynamic #1057,  0           // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      3027: invokeinterface #1058,  2         // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      3032: ifeq          3043
+      3035: aload         10
+      3037: ldc_w         #1059               // String org/polyfrost/polydium/vulkan/OdinVulkan
+      3040: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3043: goto          2958
+      3046: aload         7
+      3048: getfield      #1061               // Field org/objectweb/asm/tree/MethodNode.access:I
+      3051: bipush        9
+      3053: iand
+      3054: iconst_1
+      3055: if_icmpne     2926
+      3058: aload         7
+      3060: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3063: ldc_w         #787                // String <init>
+      3066: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3069: ifne          2926
+      3072: iload         5
+      3074: ifeq          3094
+      3077: aload         7
+      3079: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3082: ldc_w         #1064               // String draw
+      3085: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3088: ifne          3113
+      3091: goto          2926
+      3094: getstatic     #1066               // Field ODIN_KEEP:Ljava/util/Set;
+      3097: aload         7
+      3099: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3102: invokeinterface #1058,  2         // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      3107: ifeq          3113
+      3110: goto          2926
+      3113: aload         7
+      3115: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3118: aload_2
+      3119: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      3122: aload         7
+      3124: invokestatic  #1069               // Method odinVulkan:(Ljava/lang/String;Lorg/objectweb/asm/tree/MethodNode;)Lorg/objectweb/asm/tree/InsnList;
+      3127: invokestatic  #1021               // Method vulkanReturn:(Lorg/objectweb/asm/tree/InsnList;)Lorg/objectweb/asm/tree/InsnList;
+      3130: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      3133: aload         7
+      3135: aload         7
+      3137: getfield      #1025               // Field org/objectweb/asm/tree/MethodNode.maxStack:I
+      3140: aload         7
+      3142: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      3145: invokestatic  #1073               // Method org/objectweb/asm/Type.getArgumentsAndReturnSizes:(Ljava/lang/String;)I
+      3148: iconst_2
+      3149: ishr
+      3150: iconst_1
+      3151: iadd
+      3152: invokestatic  #1029               // Method java/lang/Math.max:(II)I
+      3155: putfield      #1025               // Field org/objectweb/asm/tree/MethodNode.maxStack:I
+      3158: goto          2926
+      3161: return
+      3162: aload_3
+      3163: ldc_w         #1077               // String MixinVulkanShine
+      3166: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      3169: ifeq          3370
+      3172: aload_2
+      3173: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      3176: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3181: astore        6
+      3183: aload         6
+      3185: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3190: ifeq          3369
+      3193: aload         6
+      3195: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3200: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      3203: astore        7
+      3205: aload         7
+      3207: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3210: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      3213: astore        8
+      3215: aload         8
+      3217: arraylength
+      3218: istore        9
+      3220: iconst_0
+      3221: istore        10
+      3223: iload         10
+      3225: iload         9
+      3227: if_icmpge     3366
+      3230: aload         8
+      3232: iload         10
+      3234: aaload
+      3235: astore        11
+      3237: aload         11
+      3239: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3242: ifeq          3360
+      3245: aload         11
+      3247: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3250: astore        5
+      3252: aload         5
+      3254: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3257: ldc_w         #1079               // String resolveDirectStateAccess
+      3260: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3263: ifeq          3312
+      3266: aload         7
+      3268: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3271: ldc_w         #1081               // String ensureAttachment
+      3274: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3277: ifeq          3312
+      3280: aload         7
+      3282: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3285: aload         5
+      3287: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3290: dup
+      3291: sipush        184
+      3294: ldc_w         #1083               // String org/polyfrost/polydium/vulkan/ShineVulkan
+      3297: ldc_w         #1085               // String attachmentGate
+      3300: ldc_w         #1087               // String (Ljava/lang/Object;)Ljava/lang/Object;
+      3303: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      3306: invokevirtual #1088               // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      3309: goto          3360
+      3312: aload         5
+      3314: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3317: ldc_w         #1090               // String org/lwjgl/opengl/GL20
+      3320: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3323: ifeq          3360
+      3326: getstatic     #1092               // Field SHINE_GL:Ljava/util/Set;
+      3329: aload         5
+      3331: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3334: aload         5
+      3336: getfield      #408                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+      3339: invokedynamic #1057,  0           // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      3344: invokeinterface #1058,  2         // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      3349: ifeq          3360
+      3352: aload         5
+      3354: ldc_w         #1083               // String org/polyfrost/polydium/vulkan/ShineVulkan
+      3357: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3360: iinc          10, 1
+      3363: goto          3223
+      3366: goto          3183
+      3369: return
+      3370: aload_3
+      3371: ldc_w         #1095               // String MixinVulkanReflex
+      3374: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      3377: ifeq          3515
+      3380: aload_2
+      3381: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      3384: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3389: astore        5
+      3391: aload         5
+      3393: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3398: ifeq          3514
+      3401: aload         5
+      3403: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3408: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      3411: astore        6
+      3413: aload         6
+      3415: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3418: invokevirtual #80                 // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+      3421: astore        7
+      3423: aload         7
+      3425: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3430: ifeq          3511
+      3433: aload         7
+      3435: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3440: checkcast     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      3443: astore        8
+      3445: aload         8
+      3447: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3450: ifeq          3508
+      3453: aload         8
+      3455: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3458: astore        9
+      3460: aload         9
+      3462: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3465: ldc_w         #1097               // String org/lwjgl/opengl/GL3
+      3468: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      3471: ifeq          3508
+      3474: getstatic     #1099               // Field REFLEX_GL:Ljava/util/Set;
+      3477: aload         9
+      3479: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3482: aload         9
+      3484: getfield      #408                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+      3487: invokedynamic #1057,  0           // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      3492: invokeinterface #1058,  2         // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      3497: ifeq          3508
+      3500: aload         9
+      3502: ldc_w         #1102               // String org/polyfrost/polydium/vulkan/ReflexVulkan
+      3505: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3508: goto          3423
+      3511: goto          3391
+      3514: return
+      3515: aload_3
+      3516: ldc_w         #649                // String MixinVulkanBackendListImGui
+      3519: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      3522: ifeq          3704
+      3525: aload_2
+      3526: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      3529: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3534: astore        5
+      3536: aload         5
+      3538: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3543: ifeq          3703
+      3546: aload         5
+      3548: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3553: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      3556: astore        6
+      3558: aload         6
+      3560: invokestatic  #1104               // Method mergedFrom:(Lorg/objectweb/asm/tree/MethodNode;)Ljava/lang/String;
+      3563: ldc_w         #1108               // String com.moulberry.
+      3566: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      3569: ifne          3575
+      3572: goto          3536
+      3575: aload         6
+      3577: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3580: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      3583: astore        7
+      3585: aload         7
+      3587: arraylength
+      3588: istore        8
+      3590: iconst_0
+      3591: istore        9
+      3593: iload         9
+      3595: iload         8
+      3597: if_icmpge     3644
+      3600: aload         7
+      3602: iload         9
+      3604: aaload
+      3605: astore        10
+      3607: aload         10
+      3609: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3612: ifeq          3638
+      3615: aload         10
+      3617: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3620: astore        11
+      3622: aload         11
+      3624: invokestatic  #1110               // Method isMoulberryGl:(Lorg/objectweb/asm/tree/MethodInsnNode;)Z
+      3627: ifeq          3638
+      3630: aload         11
+      3632: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      3635: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3638: iinc          9, 1
+      3641: goto          3593
+      3644: aload         6
+      3646: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3649: ldc_w         #1116               // String afterMainBlit
+      3652: invokevirtual #65                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      3655: ifeq          3700
+      3658: aload         6
+      3660: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      3663: ldc_w         #1118               // String )V
+      3666: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      3669: ifeq          3700
+      3672: aload         6
+      3674: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3677: iconst_1
+      3678: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      3681: dup
+      3682: iconst_0
+      3683: new           #921                // class org/objectweb/asm/tree/InsnNode
+      3686: dup
+      3687: sipush        177
+      3690: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      3693: aastore
+      3694: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      3697: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      3700: goto          3536
+      3703: return
+      3704: aload_3
+      3705: ldc_w         #1123               // String MixinVulkanImGui
+      3708: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      3711: ifeq          4731
+      3714: aload_2
+      3715: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      3718: ldc_w         #1125               // String com/moulberry/flashback/
+      3721: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      3724: ifeq          3733
+      3727: ldc_w         #589                // String flashback
+      3730: goto          3736
+      3733: ldc_w         #651                // String axiom
+      3736: astore        5
+      3738: aload_2
+      3739: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      3742: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      3747: astore        6
+      3749: aload         6
+      3751: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      3756: ifeq          4730
+      3759: aload         6
+      3761: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      3766: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      3769: astore        7
+      3771: aload         7
+      3773: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3776: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      3779: astore        9
+      3781: aload         9
+      3783: arraylength
+      3784: istore        10
+      3786: iconst_0
+      3787: istore        11
+      3789: iload         11
+      3791: iload         10
+      3793: if_icmpge     4068
+      3796: aload         9
+      3798: iload         11
+      3800: aaload
+      3801: astore        12
+      3803: aload         12
+      3805: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3808: ifeq          4062
+      3811: aload         12
+      3813: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3816: astore        8
+      3818: aload         8
+      3820: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3823: ldc_w         #947                // String glId
+      3826: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3829: ifeq          3921
+      3832: aload         8
+      3834: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3837: ldc_w         #942                // String com/mojang/blaze3d/opengl/GlTexture
+      3840: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3843: ifeq          3921
+      3846: aload         8
+      3848: invokevirtual #1127               // Method org/objectweb/asm/tree/MethodInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      3851: astore        14
+      3853: aload         14
+      3855: instanceof    #936                // class org/objectweb/asm/tree/TypeInsnNode
+      3858: ifeq          3889
+      3861: aload         14
+      3863: checkcast     #936                // class org/objectweb/asm/tree/TypeInsnNode
+      3866: astore        13
+      3868: aload         13
+      3870: invokevirtual #938                // Method org/objectweb/asm/tree/TypeInsnNode.getOpcode:()I
+      3873: sipush        192
+      3876: if_icmpne     3889
+      3879: aload         7
+      3881: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3884: aload         13
+      3886: invokevirtual #944                // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      3889: aload         7
+      3891: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3894: aload         8
+      3896: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      3899: dup
+      3900: sipush        184
+      3903: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      3906: ldc_w         #949                // String textureId
+      3909: ldc_w         #951                // String (Ljava/lang/Object;)I
+      3912: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      3915: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      3918: goto          4062
+      3921: aload         8
+      3923: invokestatic  #1110               // Method isMoulberryGl:(Lorg/objectweb/asm/tree/MethodInsnNode;)Z
+      3926: ifeq          4062
+      3929: aload         8
+      3931: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      3934: putfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      3937: aload         8
+      3939: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      3942: ldc_w         #1131               // String glCullFace
+      3945: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3948: ifeq          4062
+      3951: aload         7
+      3953: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      3956: ldc_w         #1133               // String setupPipeline
+      3959: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      3962: ifeq          4062
+      3965: aload         7
+      3967: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      3970: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      3973: astore        13
+      3975: aload         13
+      3977: arraylength
+      3978: istore        14
+      3980: iconst_0
+      3981: istore        15
+      3983: iload         15
+      3985: iload         14
+      3987: if_icmpge     4062
+      3990: aload         13
+      3992: iload         15
+      3994: aaload
+      3995: astore        16
+      3997: aload         16
+      3999: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      4002: sipush        176
+      4005: if_icmpne     4056
+      4008: aload         7
+      4010: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4013: aload         16
+      4015: new           #921                // class org/objectweb/asm/tree/InsnNode
+      4018: dup
+      4019: bipush        89
+      4021: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      4024: invokevirtual #1136               // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      4027: aload         7
+      4029: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4032: aload         16
+      4034: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4037: dup
+      4038: sipush        184
+      4041: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4044: ldc_w         #1139               // String tagCullFace
+      4047: ldc_w         #1141               // String (Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V
+      4050: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4053: invokevirtual #1136               // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      4056: iinc          15, 1
+      4059: goto          3983
+      4062: iinc          11, 1
+      4065: goto          3789
+      4068: aload         7
+      4070: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      4073: ldc_w         #1143               // String bindDepth
+      4076: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4079: ifeq          4159
+      4082: aload         7
+      4084: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4087: ldc_w         #1145               // String (Lcom/mojang/blaze3d/pipeline/RenderTarget;)V
+      4090: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4093: ifeq          4159
+      4096: aload         7
+      4098: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4101: iconst_3
+      4102: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      4105: dup
+      4106: iconst_0
+      4107: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4110: dup
+      4111: bipush        25
+      4113: iconst_0
+      4114: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4117: aastore
+      4118: dup
+      4119: iconst_1
+      4120: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4123: dup
+      4124: sipush        184
+      4127: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4130: ldc_w         #1143               // String bindDepth
+      4133: ldc_w         #1045               // String (Ljava/lang/Object;)V
+      4136: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4139: aastore
+      4140: dup
+      4141: iconst_2
+      4142: new           #921                // class org/objectweb/asm/tree/InsnNode
+      4145: dup
+      4146: sipush        177
+      4149: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      4152: aastore
+      4153: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      4156: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4159: aload         7
+      4161: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      4164: ldc_w         #1147               // String readDepth
+      4167: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4170: ifeq          4304
+      4173: aload         7
+      4175: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4178: ldc_w         #1149               // String (Lcom/mojang/blaze3d/pipeline/RenderTarget;IIII)Ljava/util/concurrent/CompletableFuture;
+      4181: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4184: ifeq          4304
+      4187: aload         7
+      4189: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4192: bipush        7
+      4194: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      4197: dup
+      4198: iconst_0
+      4199: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4202: dup
+      4203: bipush        25
+      4205: iconst_0
+      4206: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4209: aastore
+      4210: dup
+      4211: iconst_1
+      4212: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4215: dup
+      4216: bipush        21
+      4218: iconst_1
+      4219: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4222: aastore
+      4223: dup
+      4224: iconst_2
+      4225: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4228: dup
+      4229: bipush        21
+      4231: iconst_2
+      4232: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4235: aastore
+      4236: dup
+      4237: iconst_3
+      4238: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4241: dup
+      4242: bipush        21
+      4244: iconst_3
+      4245: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4248: aastore
+      4249: dup
+      4250: iconst_4
+      4251: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4254: dup
+      4255: bipush        21
+      4257: iconst_4
+      4258: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4261: aastore
+      4262: dup
+      4263: iconst_5
+      4264: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4267: dup
+      4268: sipush        184
+      4271: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4274: ldc_w         #1147               // String readDepth
+      4277: ldc_w         #1151               // String (Ljava/lang/Object;IIII)Ljava/util/concurrent/CompletableFuture;
+      4280: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4283: aastore
+      4284: dup
+      4285: bipush        6
+      4287: new           #921                // class org/objectweb/asm/tree/InsnNode
+      4290: dup
+      4291: sipush        176
+      4294: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      4297: aastore
+      4298: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      4301: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4304: aload_2
+      4305: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      4308: ldc_w         #1153               // String /exporting/SaveableFramebuffer
+      4311: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      4314: ifeq          4687
+      4317: ldc_w         #1155               // String Lcom/mojang/blaze3d/textures/GpuTexture;
+      4320: astore        9
+      4322: aload         7
+      4324: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      4327: ldc_w         #1157               // String startDownload
+      4330: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4333: ifeq          4464
+      4336: aload         7
+      4338: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4341: aload         9
+      4343: invokedynamic #1159,  0           // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      4348: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4351: ifeq          4464
+      4354: aload         7
+      4356: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4359: bipush        6
+      4361: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      4364: dup
+      4365: iconst_0
+      4366: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4369: dup
+      4370: bipush        25
+      4372: iconst_0
+      4373: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4376: aastore
+      4377: dup
+      4378: iconst_1
+      4379: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4382: dup
+      4383: bipush        25
+      4385: iconst_1
+      4386: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4389: aastore
+      4390: dup
+      4391: iconst_2
+      4392: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4395: dup
+      4396: bipush        21
+      4398: iconst_2
+      4399: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4402: aastore
+      4403: dup
+      4404: iconst_3
+      4405: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4408: dup
+      4409: bipush        21
+      4411: iconst_3
+      4412: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4415: aastore
+      4416: dup
+      4417: iconst_4
+      4418: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4421: dup
+      4422: sipush        184
+      4425: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4428: ldc_w         #1157               // String startDownload
+      4431: aload         9
+      4433: invokedynamic #1160,  0           // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      4438: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4441: aastore
+      4442: dup
+      4443: iconst_5
+      4444: new           #921                // class org/objectweb/asm/tree/InsnNode
+      4447: dup
+      4448: sipush        177
+      4451: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      4454: aastore
+      4455: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      4458: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4461: goto          4687
+      4464: aload         7
+      4466: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      4469: ldc_w         #1161               // String finishDownload
+      4472: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4475: ifeq          4609
+      4478: aload         7
+      4480: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4483: ldc_w         #1163               // String (II)L
+      4486: invokevirtual #187                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      4489: ifeq          4609
+      4492: aload         7
+      4494: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4497: bipush        6
+      4499: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      4502: dup
+      4503: iconst_0
+      4504: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4507: dup
+      4508: bipush        25
+      4510: iconst_0
+      4511: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4514: aastore
+      4515: dup
+      4516: iconst_1
+      4517: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4520: dup
+      4521: bipush        21
+      4523: iconst_1
+      4524: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4527: aastore
+      4528: dup
+      4529: iconst_2
+      4530: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4533: dup
+      4534: bipush        21
+      4536: iconst_2
+      4537: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4540: aastore
+      4541: dup
+      4542: iconst_3
+      4543: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4546: dup
+      4547: sipush        184
+      4550: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4553: ldc_w         #1161               // String finishDownload
+      4556: ldc_w         #1165               // String (Ljava/lang/Object;II)Ljava/lang/Object;
+      4559: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4562: aastore
+      4563: dup
+      4564: iconst_4
+      4565: new           #936                // class org/objectweb/asm/tree/TypeInsnNode
+      4568: dup
+      4569: sipush        192
+      4572: aload         7
+      4574: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4577: invokestatic  #1167               // Method org/objectweb/asm/Type.getReturnType:(Ljava/lang/String;)Lorg/objectweb/asm/Type;
+      4580: invokevirtual #1171               // Method org/objectweb/asm/Type.getInternalName:()Ljava/lang/String;
+      4583: invokespecial #1175               // Method org/objectweb/asm/tree/TypeInsnNode."<init>":(ILjava/lang/String;)V
+      4586: aastore
+      4587: dup
+      4588: iconst_5
+      4589: new           #921                // class org/objectweb/asm/tree/InsnNode
+      4592: dup
+      4593: sipush        176
+      4596: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      4599: aastore
+      4600: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      4603: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4606: goto          4687
+      4609: aload         7
+      4611: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      4614: ldc_w         #1178               // String close
+      4617: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4620: ifeq          4687
+      4623: aload         7
+      4625: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      4628: ldc_w         #342                // String ()V
+      4631: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4634: ifeq          4687
+      4637: aload         7
+      4639: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4642: iconst_2
+      4643: anewarray     #85                 // class org/objectweb/asm/tree/AbstractInsnNode
+      4646: dup
+      4647: iconst_0
+      4648: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      4651: dup
+      4652: bipush        25
+      4654: iconst_0
+      4655: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      4658: aastore
+      4659: dup
+      4660: iconst_1
+      4661: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4664: dup
+      4665: sipush        184
+      4668: ldc_w         #1114               // String org/polyfrost/polydium/vulkan/MoulberryVulkan
+      4671: ldc_w         #1180               // String closeDownload
+      4674: ldc_w         #1045               // String (Ljava/lang/Object;)V
+      4677: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4680: aastore
+      4681: invokestatic  #1120               // Method vulkanReturn:([Lorg/objectweb/asm/tree/AbstractInsnNode;)Lorg/objectweb/asm/tree/InsnList;
+      4684: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4687: aload_2
+      4688: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      4691: ldc_w         #1182               // String /CustomImGuiImplGl3
+      4694: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      4697: ifeq          4727
+      4700: aload         5
+      4702: aload         7
+      4704: invokestatic  #1184               // Method moulberryRenderer:(Ljava/lang/String;Lorg/objectweb/asm/tree/MethodNode;)Lorg/objectweb/asm/tree/InsnList;
+      4707: astore        9
+      4709: aload         9
+      4711: ifnull        4727
+      4714: aload         7
+      4716: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4719: aload         9
+      4721: invokestatic  #1021               // Method vulkanReturn:(Lorg/objectweb/asm/tree/InsnList;)Lorg/objectweb/asm/tree/InsnList;
+      4724: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      4727: goto          3749
+      4730: return
+      4731: aload_3
+      4732: ldc_w         #1187               // String MixinVulkanJourneyMap
+      4735: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      4738: ifeq          4931
+      4741: aload_2
+      4742: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      4745: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      4750: astore        5
+      4752: aload         5
+      4754: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4759: ifeq          4930
+      4762: aload         5
+      4764: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4769: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      4772: astore        6
+      4774: aload         6
+      4776: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4779: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      4782: astore        7
+      4784: aload         7
+      4786: arraylength
+      4787: istore        8
+      4789: iconst_0
+      4790: istore        9
+      4792: iload         9
+      4794: iload         8
+      4796: if_icmpge     4927
+      4799: aload         7
+      4801: iload         9
+      4803: aaload
+      4804: astore        10
+      4806: aload         10
+      4808: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4811: ifeq          4921
+      4814: aload         10
+      4816: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4819: astore        11
+      4821: aload         11
+      4823: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      4826: ldc_w         #947                // String glId
+      4829: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4832: ifeq          4921
+      4835: aload         11
+      4837: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      4840: ldc_w         #942                // String com/mojang/blaze3d/opengl/GlTexture
+      4843: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      4846: ifeq          4921
+      4849: aload         11
+      4851: invokevirtual #1127               // Method org/objectweb/asm/tree/MethodInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      4854: astore        13
+      4856: aload         13
+      4858: instanceof    #936                // class org/objectweb/asm/tree/TypeInsnNode
+      4861: ifeq          4921
+      4864: aload         13
+      4866: checkcast     #936                // class org/objectweb/asm/tree/TypeInsnNode
+      4869: astore        12
+      4871: aload         12
+      4873: invokevirtual #938                // Method org/objectweb/asm/tree/TypeInsnNode.getOpcode:()I
+      4876: sipush        192
+      4879: if_icmpne     4921
+      4882: aload         6
+      4884: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4887: aload         12
+      4889: invokevirtual #944                // Method org/objectweb/asm/tree/InsnList.remove:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      4892: aload         6
+      4894: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4897: aload         11
+      4899: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      4902: dup
+      4903: sipush        184
+      4906: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      4909: ldc_w         #949                // String textureId
+      4912: ldc_w         #951                // String (Ljava/lang/Object;)I
+      4915: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      4918: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      4921: iinc          9, 1
+      4924: goto          4792
+      4927: goto          4752
+      4930: return
+      4931: aload_3
+      4932: ldc_w         #1189               // String MixinVulkanXaeroWorldMap
+      4935: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      4938: ifeq          5435
+      4941: aload_2
+      4942: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      4945: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      4950: astore        5
+      4952: aload         5
+      4954: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      4959: ifeq          5434
+      4962: aload         5
+      4964: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      4969: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      4972: astore        6
+      4974: aload         6
+      4976: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      4979: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      4982: astore        7
+      4984: aload         7
+      4986: arraylength
+      4987: istore        8
+      4989: iconst_0
+      4990: istore        9
+      4992: iload         9
+      4994: iload         8
+      4996: if_icmpge     5431
+      4999: aload         7
+      5001: iload         9
+      5003: aaload
+      5004: astore        10
+      5006: aload         10
+      5008: instanceof    #1191               // class org/objectweb/asm/tree/LdcInsnNode
+      5011: ifeq          5070
+      5014: aload         10
+      5016: checkcast     #1191               // class org/objectweb/asm/tree/LdcInsnNode
+      5019: astore        11
+      5021: ldc_w         #1193               // int 131096
+      5024: invokestatic  #1194               // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      5027: aload         11
+      5029: getfield      #1199               // Field org/objectweb/asm/tree/LdcInsnNode.cst:Ljava/lang/Object;
+      5032: invokevirtual #1203               // Method java/lang/Integer.equals:(Ljava/lang/Object;)Z
+      5035: ifeq          5070
+      5038: aload         6
+      5040: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5043: aload         10
+      5045: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5048: dup
+      5049: sipush        184
+      5052: ldc_w         #1204               // String org/polyfrost/polydium/vulkan/XaeroVulkan
+      5055: ldc_w         #1206               // String cacheVersion
+      5058: ldc_w         #1208               // String ()I
+      5061: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5064: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5067: goto          5425
+      5070: aload         10
+      5072: instanceof    #1209               // class org/objectweb/asm/tree/IntInsnNode
+      5075: ifeq          5238
+      5078: aload         10
+      5080: checkcast     #1209               // class org/objectweb/asm/tree/IntInsnNode
+      5083: astore        12
+      5085: aload         12
+      5087: invokevirtual #1211               // Method org/objectweb/asm/tree/IntInsnNode.getOpcode:()I
+      5090: bipush        16
+      5092: if_icmpne     5238
+      5095: aload         12
+      5097: getfield      #1212               // Field org/objectweb/asm/tree/IntInsnNode.operand:I
+      5100: bipush        24
+      5102: if_icmpne     5238
+      5105: aload         6
+      5107: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      5110: ldc_w         #1215               // String loadCacheTextures
+      5113: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5116: ifeq          5238
+      5119: aload         12
+      5121: invokevirtual #1217               // Method org/objectweb/asm/tree/IntInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5124: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      5127: sipush        163
+      5130: if_icmpne     5238
+      5133: aload         12
+      5135: invokevirtual #1220               // Method org/objectweb/asm/tree/IntInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5138: invokevirtual #1221               // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5141: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      5144: sipush        163
+      5147: if_icmpne     5238
+      5150: aload         12
+      5152: invokevirtual #1220               // Method org/objectweb/asm/tree/IntInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5155: invokevirtual #1221               // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5158: invokevirtual #1221               // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5161: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      5164: iconst_5
+      5165: if_icmpne     5238
+      5168: aload         6
+      5170: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5173: aload         12
+      5175: invokevirtual #1220               // Method org/objectweb/asm/tree/IntInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5178: invokevirtual #1221               // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5181: invokevirtual #1221               // Method org/objectweb/asm/tree/AbstractInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5184: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5187: dup
+      5188: sipush        184
+      5191: ldc_w         #1204               // String org/polyfrost/polydium/vulkan/XaeroVulkan
+      5194: ldc_w         #1222               // String cacheMajor
+      5197: ldc_w         #1208               // String ()I
+      5200: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5203: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5206: aload         6
+      5208: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5211: aload         12
+      5213: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5216: dup
+      5217: sipush        184
+      5220: ldc_w         #1204               // String org/polyfrost/polydium/vulkan/XaeroVulkan
+      5223: ldc_w         #1224               // String cacheMinor
+      5226: ldc_w         #1208               // String ()I
+      5229: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5232: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5235: goto          5425
+      5238: aload         10
+      5240: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5243: ifeq          5425
+      5246: aload         10
+      5248: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5251: astore        13
+      5253: aload         13
+      5255: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      5258: ldc_w         #1226               // String getLevel
+      5261: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5264: ifeq          5425
+      5267: aload         6
+      5269: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      5272: ldc_w         #1228               // String readCacheData
+      5275: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5278: ifeq          5425
+      5281: aload         13
+      5283: invokevirtual #1230               // Method org/objectweb/asm/tree/MethodInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5286: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      5289: sipush        154
+      5292: if_icmpne     5425
+      5295: aload         13
+      5297: invokevirtual #1230               // Method org/objectweb/asm/tree/MethodInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5300: invokevirtual #1231               // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5303: invokevirtual #1231               // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5306: invokevirtual #1135               // Method org/objectweb/asm/tree/AbstractInsnNode.getOpcode:()I
+      5309: sipush        153
+      5312: if_icmpne     5425
+      5315: new           #882                // class org/objectweb/asm/tree/LabelNode
+      5318: dup
+      5319: invokespecial #884                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+      5322: astore        14
+      5324: aload         6
+      5326: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5329: aload         13
+      5331: invokevirtual #1230               // Method org/objectweb/asm/tree/MethodInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5334: invokevirtual #1231               // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5337: invokevirtual #1231               // Method org/objectweb/asm/tree/AbstractInsnNode.getNext:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5340: aload         14
+      5342: invokevirtual #1088               // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5345: new           #81                 // class org/objectweb/asm/tree/InsnList
+      5348: dup
+      5349: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      5352: astore        15
+      5354: aload         15
+      5356: new           #909                // class org/objectweb/asm/tree/VarInsnNode
+      5359: dup
+      5360: bipush        21
+      5362: iconst_2
+      5363: invokespecial #911                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+      5366: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5369: aload         15
+      5371: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5374: dup
+      5375: sipush        184
+      5378: ldc_w         #1204               // String org/polyfrost/polydium/vulkan/XaeroVulkan
+      5381: ldc_w         #1232               // String ignoreCache
+      5384: ldc_w         #1234               // String (I)Z
+      5387: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5390: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5393: aload         15
+      5395: new           #900                // class org/objectweb/asm/tree/JumpInsnNode
+      5398: dup
+      5399: sipush        154
+      5402: aload         14
+      5404: invokespecial #902                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+      5407: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5410: aload         6
+      5412: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5415: aload         13
+      5417: invokevirtual #1127               // Method org/objectweb/asm/tree/MethodInsnNode.getPrevious:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5420: aload         15
+      5422: invokevirtual #1236               // Method org/objectweb/asm/tree/InsnList.insertBefore:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/InsnList;)V
+      5425: iinc          9, 1
+      5428: goto          4992
+      5431: goto          4952
+      5434: return
+      5435: aload_3
+      5436: ldc_w         #1239               // String MixinVulkanEssential
+      5439: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      5442: ifne          5455
+      5445: aload_3
+      5446: ldc_w         #1241               // String MixinVulkanUniversalCraft
+      5449: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      5452: ifeq          5829
+      5455: aload_2
+      5456: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      5459: ldc_w         #1243               // String /universal/render/
+      5462: invokevirtual #65                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      5465: istore        5
+      5467: aload_2
+      5468: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      5471: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      5476: astore        6
+      5478: aload         6
+      5480: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      5485: ifeq          5828
+      5488: aload         6
+      5490: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      5495: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      5498: astore        7
+      5500: aload_2
+      5501: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      5504: ldc_w         #1245               // String gg/essential/util/GuiRenderSetupKt
+      5507: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5510: istore        8
+      5512: aload         7
+      5514: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5517: invokevirtual #932                // Method org/objectweb/asm/tree/InsnList.toArray:()[Lorg/objectweb/asm/tree/AbstractInsnNode;
+      5520: astore        10
+      5522: aload         10
+      5524: arraylength
+      5525: istore        11
+      5527: iconst_0
+      5528: istore        12
+      5530: iload         12
+      5532: iload         11
+      5534: if_icmpge     5706
+      5537: aload         10
+      5539: iload         12
+      5541: aaload
+      5542: astore        13
+      5544: aload         13
+      5546: instanceof    #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5549: ifeq          5700
+      5552: aload         13
+      5554: checkcast     #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5557: astore        9
+      5559: iload         8
+      5561: ifne          5624
+      5564: aload         9
+      5566: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      5569: ldc_w         #1247               // String isZZeroToOne
+      5572: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5575: ifeq          5624
+      5578: aload         9
+      5580: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      5583: ldc_w         #1249               // String gg/essential/util/GuiEssentialPlatform
+      5586: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5589: ifeq          5624
+      5592: aload         7
+      5594: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5597: aload         9
+      5599: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5602: dup
+      5603: sipush        184
+      5606: ldc_w         #1251               // String org/polyfrost/polydium/vulkan/EssentialVulkan
+      5609: ldc_w         #1247               // String isZZeroToOne
+      5612: ldc_w         #1253               // String (Z)Z
+      5615: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5618: invokevirtual #1088               // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5621: goto          5700
+      5624: iload         8
+      5626: ifeq          5700
+      5629: aload         9
+      5631: getfield      #89                 // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+      5634: ldc_w         #1255               // String org/joml/Matrix4f
+      5637: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5640: ifeq          5700
+      5643: aload         9
+      5645: getfield      #96                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+      5648: ldc_w         #290                // String get
+      5651: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5654: ifeq          5700
+      5657: aload         9
+      5659: getfield      #408                // Field org/objectweb/asm/tree/MethodInsnNode.desc:Ljava/lang/String;
+      5662: ldc_w         #1257               // String (Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer;
+      5665: invokevirtual #93                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      5668: ifeq          5700
+      5671: aload         7
+      5673: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5676: aload         9
+      5678: new           #87                 // class org/objectweb/asm/tree/MethodInsnNode
+      5681: dup
+      5682: sipush        184
+      5685: ldc_w         #1251               // String org/polyfrost/polydium/vulkan/EssentialVulkan
+      5688: ldc_w         #1259               // String guiProjection
+      5691: ldc_w         #1261               // String (Lorg/joml/Matrix4f;Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer;
+      5694: invokespecial #918                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5697: invokevirtual #953                // Method org/objectweb/asm/tree/InsnList.set:(Lorg/objectweb/asm/tree/AbstractInsnNode;Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5700: iinc          12, 1
+      5703: goto          5530
+      5706: iload         5
+      5708: ifeq          5723
+      5711: aload_2
+      5712: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      5715: aload         7
+      5717: invokestatic  #1263               // Method universalCraftVulkan:(Ljava/lang/String;Lorg/objectweb/asm/tree/MethodNode;)Lorg/objectweb/asm/tree/InsnList;
+      5720: goto          5732
+      5723: aload_2
+      5724: getfield      #92                 // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+      5727: aload         7
+      5729: invokestatic  #1266               // Method essentialVulkan:(Ljava/lang/String;Lorg/objectweb/asm/tree/MethodNode;)Lorg/objectweb/asm/tree/InsnList;
+      5732: astore        10
+      5734: aload         10
+      5736: ifnonnull     5742
+      5739: goto          5478
+      5742: new           #81                 // class org/objectweb/asm/tree/InsnList
+      5745: dup
+      5746: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      5749: astore        11
+      5751: new           #882                // class org/objectweb/asm/tree/LabelNode
+      5754: dup
+      5755: invokespecial #884                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+      5758: astore        12
+      5760: aload         11
+      5762: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      5765: dup
+      5766: sipush        178
+      5769: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      5772: ldc_w         #891                // String active
+      5775: ldc_w         #893                // String Z
+      5778: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5781: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5784: aload         11
+      5786: new           #900                // class org/objectweb/asm/tree/JumpInsnNode
+      5789: dup
+      5790: sipush        153
+      5793: aload         12
+      5795: invokespecial #902                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+      5798: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5801: aload         11
+      5803: aload         10
+      5805: invokevirtual #1269               // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/InsnList;)V
+      5808: aload         11
+      5810: aload         12
+      5812: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5815: aload         7
+      5817: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      5820: aload         11
+      5822: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      5825: goto          5478
+      5828: return
+      5829: aload_3
+      5830: ldc_w         #1271               // String MixinVulkanRenderAhead
+      5833: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      5836: ifne          5850
+      5839: aload_3
+      5840: ldc_w         #1273               // String MixinVulkanSodiumGuard
+      5843: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      5846: ifne          5850
+      5849: return
+      5850: aload_2
+      5851: getfield      #36                 // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+      5854: invokeinterface #42,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      5859: astore        5
+      5861: aload         5
+      5863: invokeinterface #48,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      5868: ifeq          6023
+      5871: aload         5
+      5873: invokeinterface #53,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      5878: checkcast     #57                 // class org/objectweb/asm/tree/MethodNode
+      5881: astore        6
+      5883: aload         6
+      5885: getfield      #398                // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+      5888: ldc_w         #1118               // String )V
+      5891: invokevirtual #232                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+      5894: ifeq          5861
+      5897: getstatic     #1275               // Field SODIUM_GL_HANDLERS:[Ljava/lang/String;
+      5900: invokestatic  #1278               // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+      5903: aload         6
+      5905: getfield      #59                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+      5908: dup
+      5909: invokestatic  #1281               // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      5912: pop
+      5913: invokedynamic #1286,  0           // InvokeDynamic #11:test:(Ljava/lang/String;)Ljava/util/function/Predicate;
+      5918: invokeinterface #1287,  2         // InterfaceMethod java/util/stream/Stream.noneMatch:(Ljava/util/function/Predicate;)Z
+      5923: ifeq          5929
+      5926: goto          5861
+      5929: new           #81                 // class org/objectweb/asm/tree/InsnList
+      5932: dup
+      5933: invokespecial #881                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+      5936: astore        7
+      5938: new           #882                // class org/objectweb/asm/tree/LabelNode
+      5941: dup
+      5942: invokespecial #884                // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+      5945: astore        8
+      5947: aload         7
+      5949: new           #885                // class org/objectweb/asm/tree/FieldInsnNode
+      5952: dup
+      5953: sipush        178
+      5956: ldc_w         #889                // String org/polyfrost/polydium/vulkan/VulkanActive
+      5959: ldc_w         #891                // String active
+      5962: ldc_w         #893                // String Z
+      5965: invokespecial #894                // Method org/objectweb/asm/tree/FieldInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      5968: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5971: aload         7
+      5973: new           #900                // class org/objectweb/asm/tree/JumpInsnNode
+      5976: dup
+      5977: sipush        153
+      5980: aload         8
+      5982: invokespecial #902                // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+      5985: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      5988: aload         7
+      5990: new           #921                // class org/objectweb/asm/tree/InsnNode
+      5993: dup
+      5994: sipush        177
+      5997: invokespecial #923                // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+      6000: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      6003: aload         7
+      6005: aload         8
+      6007: invokevirtual #897                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+      6010: aload         6
+      6012: getfield      #76                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+      6015: aload         7
+      6017: invokevirtual #926                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+      6020: goto          5861
+      6023: return
+
+### modernfix-common.mixins.json :: org_embeddedt_modernfix_core_ModernFixMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### modernfix-common.mixins.json :: org_embeddedt_modernfix_core_ModernFixMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_3
+         1: ldc_w         #333                // String org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin
+         4: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         7: ifeq          36
+        10: aload_0
+        11: aload_2
+        12: invokevirtual #339                // Method applyBlockStateCacheScan:(Lorg/objectweb/asm/tree/ClassNode;)V
+        15: goto          36
+        18: astore        5
+        20: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        23: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        26: ldc_w         #343                // String Applying blockstate cache ASM patch failed
+        29: aload         5
+        31: invokeinterface #345,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        36: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        39: aload_3
+        40: aload_2
+        41: invokeinterface #347,  3          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.applyASMTransformers:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;)V
+        46: return
+      Exception table:
+         from    to  target type
+            10    15    18   Class java/lang/RuntimeException
+
+### modernfix-fabric.mixins.json :: org_embeddedt_modernfix_core_ModernFixMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### modernfix-fabric.mixins.json :: org_embeddedt_modernfix_core_ModernFixMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_3
+         1: ldc_w         #333                // String org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin
+         4: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         7: ifeq          36
+        10: aload_0
+        11: aload_2
+        12: invokevirtual #339                // Method applyBlockStateCacheScan:(Lorg/objectweb/asm/tree/ClassNode;)V
+        15: goto          36
+        18: astore        5
+        20: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        23: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        26: ldc_w         #343                // String Applying blockstate cache ASM patch failed
+        29: aload         5
+        31: invokeinterface #345,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        36: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        39: aload_3
+        40: aload_2
+        41: invokeinterface #347,  3          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.applyASMTransformers:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;)V
+        46: return
+      Exception table:
+         from    to  target type
+            10    15    18   Class java/lang/RuntimeException
+
+### particle_core.mixins.json :: me_fallenbreath_conditionalmixin_api_mixin_RestrictiveMixinConfigPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+         4: aload_2
+         5: invokeinterface #83,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner.onPreApply:(Lorg/objectweb/asm/tree/ClassNode;)V
+        10: return
+
+### particle_core.mixins.json :: me_fallenbreath_conditionalmixin_api_mixin_RestrictiveMixinConfigPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+         4: aload_2
+         5: invokeinterface #89,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner.onPostApply:(Lorg/objectweb/asm/tree/ClassNode;)V
+        10: return
+
+### polycrosshair.mixins.json :: org_polyfrost_crosshair_CompatPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_2
+         1: getfield      #7                  // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+         4: invokeinterface #13,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore        5
+        11: aload         5
+        13: invokeinterface #19,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          195
+        21: aload         5
+        23: invokeinterface #25,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #29                 // class org/objectweb/asm/tree/MethodNode
+        31: astore        6
+        33: aload         6
+        35: getfield      #31                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+        38: ldc           #35                 // String $entitycrosshair$
+        40: invokevirtual #37                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        43: ifeq          11
+        46: aload         6
+        48: getfield      #43                 // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+        51: ldc           #46                 // String )V
+        53: invokevirtual #48                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        56: ifne          62
+        59: goto          11
+        62: aload         6
+        64: getfield      #52                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+        67: invokevirtual #56                 // Method org/objectweb/asm/tree/InsnList.getFirst:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+        70: astore        8
+        72: aload         8
+        74: instanceof    #62                 // class org/objectweb/asm/tree/MethodInsnNode
+        77: ifeq          103
+        80: aload         8
+        82: checkcast     #62                 // class org/objectweb/asm/tree/MethodInsnNode
+        85: astore        7
+        87: aload         7
+        89: getfield      #64                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+        92: ldc           #65                 // String overriding
+        94: invokevirtual #67                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        97: ifeq          103
+       100: goto          11
+       103: new           #57                 // class org/objectweb/asm/tree/InsnList
+       106: dup
+       107: invokespecial #71                 // Method org/objectweb/asm/tree/InsnList."<init>":()V
+       110: astore        7
+       112: new           #72                 // class org/objectweb/asm/tree/LabelNode
+       115: dup
+       116: invokespecial #74                 // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+       119: astore        8
+       121: aload         7
+       123: new           #62                 // class org/objectweb/asm/tree/MethodInsnNode
+       126: dup
+       127: sipush        184
+       130: ldc           #77                 // String org/polyfrost/crosshair/Compat
+       132: ldc           #65                 // String overriding
+       134: ldc           #79                 // String ()Z
+       136: iconst_0
+       137: invokespecial #80                 // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       140: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       143: aload         7
+       145: new           #87                 // class org/objectweb/asm/tree/JumpInsnNode
+       148: dup
+       149: sipush        153
+       152: aload         8
+       154: invokespecial #89                 // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+       157: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       160: aload         7
+       162: new           #92                 // class org/objectweb/asm/tree/InsnNode
+       165: dup
+       166: sipush        177
+       169: invokespecial #94                 // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+       172: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       175: aload         7
+       177: aload         8
+       179: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       182: aload         6
+       184: getfield      #52                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       187: aload         7
+       189: invokevirtual #97                 // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+       192: goto          11
+       195: return
+
+### polycrosshair.mixins.json :: org_polyfrost_crosshair_CompatPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+}
+
+### spark.mixins.json :: me_lucko_spark_fabric_plugin_FabricSparkMixinPlugin.javap.txt
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### spark.mixins.json :: me_lucko_spark_fabric_plugin_FabricSparkMixinPlugin.javap.txt
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+### spark.mixins.json :: me_lucko_spark_fabric_plugin_FabricSparkMixinPlugin.javap.txt
+  public void preApply(org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext);
+    Code:
+         0: return
+
+### spark.mixins.json :: me_lucko_spark_fabric_plugin_FabricSparkMixinPlugin.javap.txt
+  public void postApply(org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext);
+    Code:
+         0: return

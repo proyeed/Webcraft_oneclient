@@ -1,0 +1,14 @@
+== B93-3L + L1 220 as built: call is (D,ee,cn); third argument handed in: the translator's parseClass
+  real parser, Lithium handler annotation: type=Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation; values.method=["<init>"]
+  Mixin transform calls: 1; redirect calls: [["net/minecraft/world/level/pathfinder/PathfindingContext",["<init>(Lnet/minecraft/world/level/CollisionGetter;Lnet/minecraft/world/entity/Mob;)V"]]]
+  added: ["wrapOperation$zzz000$lithium$getWorldIfNonNull(Lnet/minecraft/world/entity/Mob;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/world/level/Level;","wrapOperation$zzz000$lithium$getBlockPosIfNonNull(Lnet/minecraft/world/entity/Mob;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/core/BlockPos;","lambda$l1$level([Ljava/lang/Object;)Ljava/lang/Object;","lambda$l1$blockPosition([Ljava/lang/Object;)Ljava/lang/Object;"]
+  info: ["[E-010] net/minecraft/world/level/pathfinder/PathfindingContext: Mixin's constructor <init>(Lnet/minecraft/world/level/CollisionGetter;Lnet/minecraft/world/entity/Mob;)V run here (4 added method(s); engine hook taken); the class was made before Mixin armed"]
+  warn: []
+PASS Mixin's transform is asked for PathfindingContext once
+PASS engine hook handed over: redirect(PathfindingContext, [<init>(Lnet/minecraft/world/level/CollisionGetter;Lnet/minecraft/world/entity/Mob;)V])
+PASS PathfindingContext's constructor def is now the woven body (85 code bytes, Mojang's has 65)
+PASS both Lithium handlers added to the class
+PASS stale engine stub for the constructor dropped from the method table
+PASS the [E-010] line is printed
+PASS a second install pass finds the constructor already woven and does nothing
+ALL PASS

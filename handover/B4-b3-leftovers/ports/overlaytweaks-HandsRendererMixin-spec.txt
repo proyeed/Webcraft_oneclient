@@ -1,0 +1,3 @@
+type net/minecraft/client/renderer/ItemInHandRenderer net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer
+str Lnet/minecraft/client/player/AbstractClientPlayer;isInvisible()Z Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isInvisible:Z
+atvalue AvatarRenderState;isInvisible FIELD

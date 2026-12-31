@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "package": "me.decce.gnetum.mixins",
+ "compatibilityLevel": "JAVA_17",
+ "minVersion": "0.8",
+ "client": [
+  "Gui_Graphics_Accessor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

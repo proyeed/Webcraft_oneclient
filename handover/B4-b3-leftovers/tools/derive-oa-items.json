@@ -1,0 +1,53 @@
+{
+    "flat/MixinItemStackRenderLayerState":  {
+                                                "header":  "// Task B4 port to 26.3: SubmitNodeCollector.submitItem\u0027s quad argument (index 6) is an ItemQuads (all/solid/translucent)\n// instead of a List\u003cBakedQuad\u003e; the same SOUTH-face filter is applied to each of the three lists. Glint (index 7) unchanged.",
+                                                "pairs":  [
+                                                              [
+                                                                  "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILjava/util/List;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V",
+                                                                  "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitItem(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/item/ItemDisplayContext;III[ILnet/minecraft/client/resources/model/geometry/ItemQuads;Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V"
+                                                              ],
+                                                              [
+                                                                  "   private List\u003cBakedQuad\u003e overflowanimations$itemDrops2D(List\u003cBakedQuad\u003e quads) {\n      return OverflowAnimations.isEnabled() \u0026\u0026 this.overflowanimations$isTransformationModeValid() \u0026\u0026 !this.usesBlockLight\n         ? quads.stream().filter(baked -\u003e baked.direction() == Direction.SOUTH).collect(Collectors.toList())\n         : quads;\n   }",
+                                                                  "   private net.minecraft.client.resources.model.geometry.ItemQuads overflowanimations$itemDrops2D(net.minecraft.client.resources.model.geometry.ItemQuads quads) {\n      return OverflowAnimations.isEnabled() \u0026\u0026 this.overflowanimations$isTransformationModeValid() \u0026\u0026 !this.usesBlockLight\n         ? new net.minecraft.client.resources.model.geometry.ItemQuads(overflowanimations$south(quads.all()), overflowanimations$south(quads.solid()), overflowanimations$south(quads.translucent()))\n         : quads;\n   }\n\n   @Unique\n   private static List\u003cBakedQuad\u003e overflowanimations$south(List\u003cBakedQuad\u003e quads) {\n      return quads.stream().filter(baked -\u003e baked.direction() == Direction.SOUTH).collect(Collectors.toList());\n   }"
+                                                              ],
+                                                              [
+                                                                  "this.itemStackRenderState.overflowanimations$getItemStack()",
+                                                                  "((org.polyfrost.overflowanimations.util.states.ItemUtilityRenderState)this.itemStackRenderState).overflowanimations$getItemStack()"
+                                                              ]
+                                                          ]
+                                            },
+    "flat/MixinItemEntityRenderer":  {
+                                         "header":  "// Task B4 port to 26.3: the spin rotation after getSpin is PoseStack.rotate(Axis, float) (26.2: mulPose(Quaternionfc)).\n// Same injection right after it.",
+                                         "pairs":  [
+                                                       [
+                                                           "target = \"Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionfc;)V\", shift = Shift.AFTER",
+                                                           "target = \"Lcom/mojang/blaze3d/vertex/PoseStack;rotate(Lcom/mojang/math/Axis;F)V\", shift = Shift.AFTER"
+                                                       ],
+                                                       [
+                                                           "camera.overflowanimations$",
+                                                           "((org.polyfrost.overflowanimations.util.states.CameraUtilityRenderState)camera).overflowanimations$"
+                                                       ],
+                                                       [
+                                                           "poseStack.mulPose(",
+                                                           "poseStack.rotate("
+                                                       ]
+                                                   ]
+                                     },
+    "MixinItemInHandLayer_ThirdPersonItemPositions":  {
+                                                          "header":  "// Task B4 port to 26.3: the two hand rotations in submitArmWithItem are PoseStack.rotateDegrees(Axis, float)\n// (26.2: mulPose(Axis.rotationDegrees(...))). The same condition removes both; translate and the item positions as before.\n// mulPose(Quaternionfc) is PoseStack.rotate(Quaternionfc) in 26.3; the render-state ducks are cast explicitly (loom\u0027s injected interfaces are compile-time only).",
+                                                          "pairs":  [
+                                                                        [
+                                                                            "at = @At(value = \"INVOKE\", target = \"Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionfc;)V\")\n   )\n   private boolean overflowanimations$removeTransformMultiply(\n      PoseStack instance,\n      Quaternionfc by,",
+                                                                            "at = @At(value = \"INVOKE\", target = \"Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V\")\n   )\n   private boolean overflowanimations$removeTransformMultiply(\n      PoseStack instance,\n      Axis axis,\n      float degrees,"
+                                                                        ],
+                                                                        [
+                                                                            "state.overflowanimations$",
+                                                                            "((org.polyfrost.overflowanimations.util.states.UtilityRenderState)state).overflowanimations$"
+                                                                        ],
+                                                                        [
+                                                                            "poseStack.mulPose(",
+                                                                            "poseStack.rotate("
+                                                                        ]
+                                                                    ]
+                                                      }
+}

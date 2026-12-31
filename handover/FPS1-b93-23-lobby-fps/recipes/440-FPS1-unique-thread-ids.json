@@ -1,0 +1,16 @@
+[
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-440a-thread-unique-id-at-start",
+        "anchor":  "a._bgStarted=!0,a._id\u0026\u00261n!==a._id||(a._id=BigInt(this._bgNextId++));",
+        "replacement":  "a._bgStarted=!0,a._id\u0026\u00261n!==a._id\u0026\u00262n!==a._id||(a._id=BigInt(this._bgNextId++));"
+    },
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-440b-thread-ids-from-3",
+        "anchor":  "_bgThreads:[],_bgNextId:2,_bgActiveFiber:null",
+        "replacement":  "_bgThreads:[],_bgNextId:3,_bgActiveFiber:null"
+    }
+]

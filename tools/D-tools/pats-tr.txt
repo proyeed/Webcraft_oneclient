@@ -1,0 +1,31 @@
+DeviceInfo
+DeviceLimits
+HintsAndWorkarounds
+DynamicGpuData
+DynamicUniforms
+authlib
+GuiGraphicsExtractor
+BindGroupLayout$Builder
+withSampler
+isKeyDown
+ixeris
+kotlin_adapter
+server plan
+arraylength on null
+setProperty(Ljava/lang/String;Ljava/lang/String;)
+isInterface
+RedStoneWire
+"v11:"
+"v12:"
+function Se(
+renderpearl
+InputConstants$Type
+accessWidener
+mixins.polydium
+rsls
+bootstrap redirect
+fabric-api:module-lifecycle
+_remapped
+webcraft
+CreativeModeTabEvents$ModifyOutputAll
+.indexOf("blaze3d")

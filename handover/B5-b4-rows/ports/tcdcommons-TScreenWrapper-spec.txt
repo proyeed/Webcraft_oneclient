@@ -1,0 +1,1 @@
+insn net/minecraft/client/input/KeyEvent scancode ()I net/minecraft/client/input/KeyEvent key ()I

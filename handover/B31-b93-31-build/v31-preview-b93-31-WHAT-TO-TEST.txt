@@ -1,0 +1,69 @@
+Webcraft preview b93-31 - what to test
+=======================================
+
+Files:
+  webcraft-v31-preview-b93-31-lithium.html   (try this one first)
+  webcraft-v31-preview-b93-31.html
+
+Load your 140 mods plus webcraft-awt-standins.jar as usual.
+b93-31 was built and checked offline only, not started on our PC (you are
+testing), so it has no start-up time of its own yet. b93-29's first start
+took about 1 min 45 s to 1 min 55 s on our test PC with DevTools closed.
+Keep the Webcraft tab in front while it starts; a tab in the background
+starts much slower.
+
+What is new since b93-30
+- Faster search-index work on background threads (recipes 570 and 590):
+  SmartSearch (the OneConfig / mod settings search) builds a search index
+  while the game starts. More of that work now runs as fast compiled code
+  instead of step-by-step. In our offline test with real mod text this cut
+  the step-by-step work by about half (142 million steps -> 71 million), and
+  every word, position and hash came out exactly the same as on a PC.
+- Correct text from mod text objects (recipe 580): when a mod passed its own
+  kind of text object (not a plain string) to Java's text tools, Webcraft
+  used to write something like "org.apache.lucene.util.CharsRef@1d58596c"
+  instead of the actual letters. This affects SmartSearch and PolyCompose
+  (the menus PolyPlus and OneConfig draw), and possibly other mods. Now the
+  actual letters are used. 716 offline checks match a PC exactly (b93-30 got
+  284 of them wrong).
+
+Please try
+1. Clear site data first (empty storage), then start the Lithium file.
+   How long until the OneClient lobby? Is it faster than b93-30?
+   It should reach the lobby with WebGPU, no reload into WebGL2, and no
+   "Resource reload failed" error.
+2. Mod search: press Right Shift (OneConfig) and use its search box. Type
+   real words, e.g. "fov", "chat", "zoom", "sound", "particles". Do the
+   results show, and do they match what you typed? Look for any text like
+   "Something@1a2b3c" in results or tooltips: there should be none.
+3. PolyPlus menus: click around the lobby (Settings, Servers, Wardrobe,
+   friends). Does every label, button and tooltip show normal words? Type,
+   select and paste in a text box (for example the server address box): does
+   the text look right?
+4. Change FOV, GUI scale and render distance, press F5, check they stayed.
+   Try the mod search again after F5.
+5. Join your server ("All servers" -> "Direct connect") and play 5 minutes.
+   Any missing textures or sounds, disconnect, crash or "Ticking entity"
+   error?
+6. Optional: second start with storage kept (close the tab, open the same
+   file again without clearing site data). How long until the lobby?
+
+Console lines to look for (F12 -> Console, type the tag in the filter box)
+- [S26] background compiled leaves: ...      should show once
+- [S27] CharSequence arguments are read ...  should show once
+- [S28] background compiled getNextToken: ... bound to its runtime class
+  org/apache/lucene/analysis/ReusableStringReader   should show once
+- [S3-leaf] SUSPEND                          should show 0 times
+  (if it shows, please copy the whole line and what was on screen)
+If a line shows more than once, that is fine only if the game started a
+second copy of itself (for example a singleplayer world); note it anyway.
+
+Notes (same as b93-30)
+- After F5 a PolyPlus help card ("Where to change this later") can show.
+  Press "Got it" first, then Right Shift works.
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not
+  come back after F5.
+- SmartSearch may print "Failed to load native libraries ... OnnxRuntime:
+  Unsupported arch:wasm" in the Console. That is the mod's own fallback.
+- Without a Microsoft sign-in, PolyPlus friends/chat say "not signed in";
+  that is normal.

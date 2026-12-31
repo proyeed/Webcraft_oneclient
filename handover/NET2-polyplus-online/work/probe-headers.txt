@@ -1,0 +1,419 @@
+probe run 2026-12-28T10:36:01.7853801-08:00 from this PC with curl.exe (no browser, no credentials)
+
+===== GET Origin:null https://data-v2.polyfrost.org/oneclient/tos.json
+> curl -H Origin: null https://data-v2.polyfrost.org/oneclient/tos.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 67295
+Connection: keep-alive
+Cache-Control: max-age=600
+ETag: "9b955adb8e1c98f4f9ac9bc68c842ebb"
+Last-Modified: Mon, 28 Dec 2026 08:01:48 GMT
+Accept-Ranges: bytes
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: MISS
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xCr8mxq8RIUU%2BrMWnLlPsZIr4IdOqp3Lq06bUGKliLRweRsU7xS%2B8Xsuj1MbIAQfRvTRSDbZOlIqU0hvHeYZEFV%2B8nHmKQY%2BYOCImQc1gkyvVgotfF8XtaDn%2Bz9ABzQhCj4KBBvxApo%3D"}]}
+CF-RAY: a712ab118e77de0b-LAX
+
+
+
+===== GET Origin:null https://data-v2.polyfrost.org/oneclient/bad-mods.json
+> curl -H Origin: null https://data-v2.polyfrost.org/oneclient/bad-mods.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 12687
+Connection: keep-alive
+Cache-Control: max-age=600
+ETag: "83f457e254dd2818ad24d855a639bdba"
+Last-Modified: Mon, 28 Dec 2026 08:01:45 GMT
+Accept-Ranges: bytes
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: MISS
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4K6yBfld5QF4kjQivdPcjeRrV5IUuhh2eEAosIkc1yg0cvTt2ZwnGPtyIbQm3Zy7yhYzUSEPcXa9N5iXl46IRChRwTD9lOSAikO76%2Fot0Et1VJVEz3hNzPTdm%2FD1SiX8dXKcr4zx4BY%3D"}]}
+CF-RAY: a712ab14881cd3c3-SJC
+
+
+
+===== GET Origin:null https://data-v2.polyfrost.org/oneclient/servers.json
+> curl -H Origin: null https://data-v2.polyfrost.org/oneclient/servers.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:03 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 457
+Connection: keep-alive
+Cache-Control: max-age=600
+ETag: "98002483868a43cdc04be29b93963653"
+Last-Modified: Mon, 28 Dec 2026 08:01:47 GMT
+Accept-Ranges: bytes
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: MISS
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BAeXA1juxvdJ7zbdqf8ftYCBClbAZWCphdPbDrFLErNhXZe9g7dyN83fqwjtYm4BnJUfOP3W7O1iteFK%2Bq4YYMAxhAhpgfLusogpCgKdzmhHqhCBSresxy%2FIyVJc7tXuWonKyYtuWbI%3D"}]}
+CF-RAY: a712ab17cac6fc54-SJC
+
+
+
+===== GET Origin:null https://data-v2.polyfrost.org/oneconfig/third-party-mod-categories.json
+> curl -H Origin: null https://data-v2.polyfrost.org/oneconfig/third-party-mod-categories.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:03 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 5902
+Connection: keep-alive
+Cache-Control: max-age=600
+ETag: "9db3585adb7f7b97cba5074c699244ca"
+Last-Modified: Mon, 28 Dec 2026 08:01:48 GMT
+Accept-Ranges: bytes
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: MISS
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0x6FB%2FanVUZBssi0jG%2FIGAurvZcuP2KODvDIVGNHFg3juXFF%2BljIzvstFUx9Y9IUaAFK25T%2Fk%2FpGQAv9wspGppB0jIwnVoQCmAGe9bR0a1aTvlAR0r1JRtGi4sdHVHoEiTkvwRzBWls%3D"}]}
+CF-RAY: a712ab1acbc45e56-SJC
+
+
+
+===== GET Origin:null https://plus.polyfrost.org/cosmetics
+> curl -H Origin: null https://plus.polyfrost.org/cosmetics
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:04 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+Cache-Control: public, max-age=300
+vary: accept-encoding
+vary: origin, access-control-request-method, access-control-request-headers
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=DMd0W%2FbFqVeuEBpBw1VgVL4xn2gF0k%2BMapVjytPyr%2Fvle1dQrrfRw1zrNJYKi48yh8Hir9LPZPd73R9AmQ3E%2Bn9scLBwrcsvxK0OHKQFoqQhOV9q8L9gH1JChXZFYAqkOrbSq1U%3D"}]}
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a712ab1e2e2217d1-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== GET Origin:null https://polyfrost.org/rss.xml
+> curl -H Origin: null https://polyfrost.org/rss.xml
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:05 GMT
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+vary: Accept-Encoding
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=nB2TZ0YALWPAWRNCqaHy4T1CuicQG0lwuckeigdaKxi5L9ZTpXObuyD2CKpGp9rv3FJjur52gP6noVXN0Deiy9gnt90ID%2B4LNs678NVecbCy%2BdyYmM1uC3CnS1x4kP2a"}]}
+cf-cache-status: DYNAMIC
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a712ab219e918e6a-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== GET Origin:null https://status.polyfrost.org/index.json
+> curl -H Origin: null https://status.polyfrost.org/index.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:05 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=*, usb=()
+access-control-allow-origin: *
+cache-control: max-age=0, public, s-maxage=3, stale-while-revalidate=60
+content-security-policy: base-uri *; frame-ancestors *; connect-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; child-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; frame-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; media-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; font-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; form-action *; style-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; script-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; worker-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; img-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'; default-src * 'unsafe-inline' 'unsafe-eval' data: blob: 'unsafe-hashes'
+feature-policy: accelerometer 'none'; autoplay 'self' https://www.youtube.com; camera 'none'; encrypted-media 'none'; fullscreen 'self' https://www.youtube.com; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; midi 'none'; payment 'none'; picture-in-picture *; usb 'none'
+x-request-id: d82a12c0-2df4-4fa6-8327-aa056fdd9af7
+x-runtime: 0.008457
+strict-transport-security: max-age=63113904; includeSubDomains; preload
+X-Cache: HIT
+
+
+
+===== GET Origin:null https://raw.githubusercontent.com/Polyfrost/OneConfig/v1/sounds/ambient/lullaby.ogg
+> curl -H Origin: null https://raw.githubusercontent.com/Polyfrost/OneConfig/v1/sounds/ambient/lullaby.ogg
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 3341758
+Cache-Control: max-age=300
+content-disposition: attachment; filename=sounds/ambient/lullaby.ogg
+Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+Content-Type: audio/ogg
+ETag: "fb214a9ce54fea566a5d9b986b74c0e6652d9186e6ccf9838f5b8f08cfc218bf"
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-XSS-Protection: 1; mode=block
+X-GitHub-Request-Id: 1F9E:27A36:3034FC2:3601239:6B32AC16
+x-github-edge-region: westus3
+Accept-Ranges: bytes
+Date: Mon, 28 Dec 2026 18:36:06 GMT
+Via: 1.1 varnish
+X-Served-By: cache-pao-kpao1770025-PAO
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1798482966.284590,VS0,VE261
+Vary: Authorization,Accept-Encoding
+Access-Control-Allow-Origin: *
+Cross-Origin-Resource-Policy: cross-origin
+X-Fastly-Request-ID: 766389ba7f94b43b6f42ddfff3408c6f5d8725fb
+Expires: Mon, 28 Dec 2026 18:41:06 GMT
+Source-Age: 0
+
+
+
+===== GET Origin:null https://api.modrinth.com/v2/project/oneclient-modpack
+> curl -H Origin: null https://api.modrinth.com/v2/project/oneclient-modpack
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:07 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Allow: *
+Vary: Accept-Encoding
+Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+Vary: accept-encoding
+X-Ratelimit-Limit: 300
+X-Ratelimit-Remaining: 299
+X-Ratelimit-Reset: 0
+X-Frame-Options: DENY
+last-modified: Mon, 28 Dec 2026 18:36:07 GMT
+cf-cache-status: MISS
+Strict-Transport-Security: max-age=15552000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Access-Control-Allow-Headers: *
+Access-Control-Max-Age: 86400
+Server: cloudflare
+CF-RAY: a712ab315f99ebf1-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== OPTIONS preflight Origin:null https://data-v2.polyfrost.org/oneclient/tos.json
+> curl -X OPTIONS -H Origin: null -H Access-Control-Request-Method: POST -H Access-Control-Request-Headers: authorization,content-type https://data-v2.polyfrost.org/oneclient/tos.json
+HTTP/1.1 403 Forbidden
+Date: Mon, 28 Dec 2026 18:36:07 GMT
+Content-Type: text/html
+Content-Length: 16791
+Connection: keep-alive
+Vary: Origin
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fD%2FLOZZuBXKImxLdfA%2B7I8P3cwJMNC0h%2B71hrJdqCvI06alfimL8q5ZNPSz7HoTHCsC7%2B12fYHuXdvcw2YDHDujJzkKnPnTrpXH8uuN65BUKkfsGTRn9qKHAvYnO9Y7Yr6d4iNW6G4U%3D"}]}
+CF-RAY: a712ab347af498ce-SJC
+
+
+
+===== OPTIONS preflight Origin:null https://plus.polyfrost.org/cosmetics
+> curl -X OPTIONS -H Origin: null -H Access-Control-Request-Method: POST -H Access-Control-Request-Headers: authorization,content-type https://plus.polyfrost.org/cosmetics
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:08 GMT
+Content-Length: 0
+Connection: keep-alive
+Server: cloudflare
+access-control-allow-credentials: true
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-methods: GET,POST,PUT,PATCH,DELETE
+access-control-allow-headers: authorization,content-type,x-polyplus-act-as,x-support-client
+allow: GET,HEAD
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=IpdlRsK7ZyG3ajc8q%2BIOXmTTwivK6IB%2BcGmiaJFNhDVOjUIaVNACY0z%2FRrqNOlYhb9C8NHjqvYDERnCSW8WUI36nU5th0uhhv8SIwV4fkWn1iWYeGKccIHrbFcVQ19poP3Hf1kI%3D"}]}
+CF-RAY: a712ab36fb586e62-LAX
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== OPTIONS preflight Origin:null https://plus.polyfrost.org/account/login
+> curl -X OPTIONS -H Origin: null -H Access-Control-Request-Method: POST -H Access-Control-Request-Headers: authorization,content-type https://plus.polyfrost.org/account/login
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:08 GMT
+Content-Length: 0
+Connection: keep-alive
+Server: cloudflare
+access-control-allow-credentials: true
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-methods: GET,POST,PUT,PATCH,DELETE
+access-control-allow-headers: authorization,content-type,x-polyplus-act-as,x-support-client
+allow: POST
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=tqa%2FZoAIl2n3lDPB1BLdIORAVdCzdKh1tiERduABIznfwXFoba%2F6Dvp0583Brb2l35TGIsRLE8J6OM7M4nz%2BMDnAJ2Ae%2FVOU1m1stKCGYes7Aq0jaPOBlBQ%2FCE%2BAtt9xyjmyFPM%3D"}]}
+CF-RAY: a712ab395f758b3c-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== OPTIONS preflight Origin:https://polyfrost.org plus/account/login
+> curl -X OPTIONS -H Origin: https://polyfrost.org -H Access-Control-Request-Method: POST -H Access-Control-Request-Headers: authorization,content-type https://plus.polyfrost.org/account/login
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:09 GMT
+Content-Length: 0
+Connection: keep-alive
+Server: cloudflare
+access-control-allow-credentials: true
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-methods: GET,POST,PUT,PATCH,DELETE
+access-control-allow-headers: authorization,content-type,x-polyplus-act-as,x-support-client
+allow: POST
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=QRE3z5BnjDqoLMYii0bdKAhL2EppJlWJgKzlnGnOmu63DcBY565KKagb37e7hLOSKFcjQ35yg0Ttu23HW7Fb1w6wt%2BY%2FZ5h9rqxr6k6mgAovBKrXFa5f4fRRa5tijg4%2B4hBJMlE%3D"}]}
+CF-RAY: a712ab3bcfad586f-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== GET Origin:https://polyfrost.org tos.json
+> curl -H Origin: https://polyfrost.org https://data-v2.polyfrost.org/oneclient/tos.json
+HTTP/1.1 200 OK
+Date: Mon, 28 Dec 2026 18:36:09 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 67295
+Connection: keep-alive
+Cache-Control: max-age=600
+ETag: "9b955adb8e1c98f4f9ac9bc68c842ebb"
+Last-Modified: Mon, 28 Dec 2026 08:01:48 GMT
+Accept-Ranges: bytes
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+cf-cache-status: MISS
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Qd9Fb168fSsiS7hr8ZZDhed8lQUkFEvjAp6ie%2BgTtPS2a3NA4CT1MyPa608QrYQlUDi45AorHirzo7lOpXAcygLHZ91cGztcQvnmSGGtd4ZT5K5SBFQTARR%2FEQFGg7cUodPN6nDNJzU%3D"}]}
+CF-RAY: a712ab3e5a571e0f-LAX
+
+
+
+===== WS handshake, no auth
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 https://plus.polyfrost.org/websocket
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:10 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=tew4wbXMKohiFsM6Fg7xrRCrpPIA8fkjN%2BTmqCs4dVOLSfGy%2Fhg5BCLj0IlUTzTmX%2BmUEc4IfxmpD2ciLzzT2xhSeyQG9Ex8HFGrt3sdAm8y6G5ATVQLIj%2FUoK2pxR9Cqi8dJV4%3D"}]}
+CF-RAY: a712ab416c9860d0-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== WS handshake, Authorization: Bearer invalid
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 -H Authorization: Bearer invalid-token-net2 https://plus.polyfrost.org/websocket
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:10 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MROCWMq9qxWPFlBjRrAAc%2BRiD%2FD%2BzimQ7Xp0eHl0kSZdj1GHb8G0yEtJrxzM%2B7%2FF02WJbCSQ0YRzIlAj12IZbxSrKa4XBmEnnjbOM%2BjjQNsmCCFyKvRW%2BtxzA82aG6gmKkRJXNA%3D"}]}
+CF-RAY: a712ab458c14d3d7-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== WS handshake, Authorization: Basic (what a browser sends for wss://user:pass@ URL)
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 -u x:invalid-token-net2 https://plus.polyfrost.org/websocket
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:11 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XVFTfcazg4fgqNwWxRolyYAfv%2FOBZx7vrCkaLFEZNm31Er%2B7WcFFOI4DO0MCBWOFfJjiyG2YFIU8%2BWzRc4gsY97lobzJyIPZAJtdQDpUkA9YMJtQqmkGASCvLgIwAY%2FZM2W6aQU%3D"}]}
+CF-RAY: a712ab49acafce78-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== WS handshake, ?token=
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 https://plus.polyfrost.org/websocket?token=invalid-token-net2
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:12 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=JuVj1uo9acn8UQHVWmZReWLjiFE%2F3wm9zN3LODEQWea74i3kWnYIrUD9XIlHCJToTc%2FJ5I%2F1NfNzLv3HTxmkCYr5B2h%2BU%2Bs1IF%2BkNaH7nwoAMA0RUlv9USBsTojAiZ6isUm39RI%3D"}]}
+CF-RAY: a712ab4d9bc114cc-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== WS handshake, Sec-WebSocket-Protocol bearer
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 -H Sec-WebSocket-Protocol: Bearer, invalid-token-net2 https://plus.polyfrost.org/websocket
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:12 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=UWE5%2BYj7YvydQq8jES9vDybo2p%2BZFqQRS4l5cX%2Bg9w6MNnyfKOR6P3%2F%2BbN8I%2FsxrYsrQx31gMyc9Vtv0EzANEhgZKG9w6YwwKPPvJLGW6lO%2FlN2JMtnd5KRl4jeCzD4SJ8ZFN%2Fw%3D"}]}
+CF-RAY: a712ab519856c782-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+
+===== WS handshake, Cookie
+> curl -H Connection: Upgrade -H Upgrade: websocket -H Sec-WebSocket-Version: 13 -H Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ== -H Origin: null --http1.1 -H Cookie: token=invalid-token-net2; Authorization=Bearer%20invalid https://plus.polyfrost.org/websocket
+HTTP/1.1 401 Unauthorized
+Date: Mon, 28 Dec 2026 18:36:13 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Connection: keep-alive
+Server: cloudflare
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+access-control-expose-headers: content-disposition,x-gift-codes-skipped
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=qM%2FPfg6AnWrwUEIa3eKcs14VoJw6D62uJoqbQTLYGSONnCXaD3aqtIJLWY0cyZf1PPHz3Vn91i%2F8f%2BaJbVESN5Zhg9BU9I%2BFZXDhm%2BAh8mtNA9KByxUCOrZfF982Z1QzhpTaB9c%3D"}]}
+CF-RAY: a712ab558dc4cf23-SJC
+alt-svc: h3=":443"; ma=86400
+
+

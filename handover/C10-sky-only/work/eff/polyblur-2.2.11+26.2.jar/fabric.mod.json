@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "polyblur",
+    "version": "2.2.11",
+    "name": "PolyBlur",
+    "icon": "icon.png",
+    "description": "Motion blur",
+    "authors": [
+        "Polyfrost"
+    ],
+    "contact": {
+        "issues": "https://github.com/Polyfrost/PolyBlur/issues",
+        "sources": "https://github.com/Polyfrost/PolyBlur"
+    },
+    "license": "GPL-3.0-or-later",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            {
+                "adapter": "kotlin",
+                "value": "org.polyfrost.polyblur.PolyBlurEntrypoint"
+            }
+        ]
+    },
+    "mixins": [
+        "mixins.polyblur.json"
+    ],
+    "depends": {
+        "minecraft": "26.2",
+        "fabricloader": ">=0.19.3",
+        "fabric-language-kotlin": "*",
+        "oneconfigv1": ">=1.8.0"
+    }
+}

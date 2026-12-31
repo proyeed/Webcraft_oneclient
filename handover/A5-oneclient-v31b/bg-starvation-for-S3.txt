@@ -1,0 +1,35 @@
+Background-thread starvation with 140 jars: evidence from the OneClient task (A5), 2026-12-26 04:45 PST. For the start-up speed task (S3), owner of stepBackgroundThreads (ruling 04:40).
+
+Symptom: OneConfig writes its config on UI close through Executors.newSingleThreadExecutor (OneConfigUIScreen.SAVE_EXECUTOR,
+task = ConfigManager.active().saveAll()). With 140 jars the save fiber was still running 5 minutes later, so the change was
+lost on reload. With 6 jars the save completes before the reload.
+
+Build OUT\A2-all24.html (C6 full-Polydium set + A2/A3/A4 recipes), 140 jars, fresh profile. Probes (page.evaluate, a-test "eval"):
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\probe-ocfile.js  IndexedDB minecraft_web263/files: /config/polyplus-screens.json
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\probe-bg.js      savePending, SAVE_EXECUTOR queue/fibers, rt._bgThreads names+states, Java-side file
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\probe-bg2.js     + save fiber top frames, state counts
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\probe-bg3.js     + top 4 frames of 6 DefaultDispatcher workers and of 14 other RUNNABLE fibers
+Runs/logs: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\a5p1..a5p4.{stdout,log} (EVAL lines in .stdout)
+
+Findings:
+- a5p2/a5p3: after the close savePending=false (task started); SAVE_EXECUTOR has 1 fiber "pool-worker-9", RUNNABLE, depth 11,
+  top: FileBackend.save0 < NightConfigSerializer.serialize < ConfigWriter.writeToString < FancyJsonWriter.write/writeObject,
+  and still there at +5 min. Java file and IndexedDB both still customSettings:false.
+- State counts at that time: RUNNABLE 58, WAITING 3, PARKED 2, SLEEPING 3 (66 bg threads), 45 named DefaultDispatcher-worker-N
+  (several schedulers: names repeat -1..-16).
+- a5p4, the 38 dispatcher workers' top frames (sample of 6):
+    4x  CoroutineScheduler$Worker.run > runWorker > tryPark > park          (state shown RUNNABLE)
+    2x  CoroutineScheduler.signalCpuWork > tryCreateWorker$default > tryCreateWorker > createNewWorker   (RUNNABLE)
+  So most are idle workers in Worker.park(). It calls LockSupport.parkNanos(idleWorkerKeepAliveNs = 60 s), and Webcraft caps
+  the sleep at 5000 ms virtual, so each one wakes about every 5 s, loops (tryPark while inStack), and parks again. They are
+  listed RUNNABLE between those wakes. Others keep creating new workers (signalCpuWork > createNewWorker). That is idle
+  churn, not real work, but each turn costs a scheduler slot.
+- Other RUNNABLE fibers doing real work (a5p4): c2me-worker-0 (BucketTaskPriorityQueue.dequeue), c2me-urgent, OneConfig Config
+  Watcher (FileBackend watcher), 2x OneConfig Class Preloader (ClassPreloader.preload), WalksyLib update check, Thread-0
+  (ModConfig.load), spark pool-worker-4/10/11/16 (RollingAverage.percentile / MetricSeries.record every tick),
+  wwaypoints-gui-warmup, kotlinx DefaultExecutor, Polydium Inventory Preload.
+- Scheduler (js_translator.js stepBackgroundThreads, beta.70): wall budget per call "l = now + (arg || (Ot()?1:2.5)) ms", step
+  budget 40k/120k, per fiber 15k/40k steps, round robin from _bgRoundRobinIdx, which moves one place per call. With ~58
+  RUNNABLE fibers the save fiber gets a slice about once per 60 frames. Fibers run in the bytecode interpreter (ha), so
+  ConfigManager.saveAll over all configs takes many slices.
+Not changed by A5 (ruling 04:40). After S3's fix, A5 reruns the persist test (steps in the same folder's HANDOVER.md).

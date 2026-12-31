@@ -1,0 +1,23 @@
+﻿A4 ready: the OneConfig config screen with all 140 jars, from the OneClient lobby (2026-12-26 03:37 PST).
+
+Build: OUT\A2-all24.html, the same build as ready-lobby-140.txt (C6 Polydium set + E 030/032 + A2 040/050/060/071/080 + A3 092 + A4 093).
+
+Run all25 (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\all25.*, 140 jars, fresh profile, RELOADS=1; steps C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-all25a.json and steps-all25b.json):
+  Card drawn; Agree (499,418), then "Skip setup" (142,547), then Escape (closes the mod-errors screen). Probe: PolyPlusLobbyScreen.
+  Right Shift: probe screen org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen (shots\all25-oc1.png).
+  The Mods page draws, with the sidebar (Mods / Profiles / Keybinds / Screenshots, OneClient General ... Pause screen, Edit HUD).
+    The first card opens "Screens (OneClient)" with Settings / Create and edit world / Connecting / Realms
+    (shots\all25-oc-card.png: Settings Off).
+  Toggle (910,215): Settings Off -> On (shots\all25-oc-toggled2.png). Escape twice: back to PolyPlusLobbyScreen.
+  After the page reload: the consent card and then a PolyPlus onboarding tip page ("Where to change this later: Better
+    Grass", Back / Got it) are up again (shots\all25-r-oc.png), and Right Shift is ignored while they show (PolyPlus's own
+    rule, as in A3). So all25 did not reach OneConfig after the reload. all26 adds "Got it" before Right Shift to check that
+    the setting survives: see HANDOVER.md.
+Key name: A2-KeysImpl port (A3) is in the build.
+
+all26 (03:49, same build and steps; after the reload it clicks Got it twice before Right Shift):
+  First boot: OneConfig opens again, Screens > Settings Off -> On (shots\all26-oc-toggled2.png: On).
+  After the reload: Right Shift opens OneConfigUIScreen (probe) and the Screens card draws, but Settings is **Off**
+    (shots\all26-r-oc-card.png). So with 140 jars **the setting did not survive the reload** (6 jars, A3 a3c5: it did).
+  PROVEN at 140 jars: opens (Right Shift on the lobby), draws, setting changes. NOT proven: kept across a page reload.
+  Not checked yet: whether OneConfig writes the change before the reload (save timing with 140 jars) or reads it on start.

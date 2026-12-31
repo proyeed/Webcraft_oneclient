@@ -1,0 +1,17 @@
+{
+ "checks": [
+  "ok find c2me_natives_noise_stack_263_get_generic",
+  "ok find c2me_natives_noise_stack_263_add_to_volume_generic",
+  "ok find c2me_natives_end_islands_263_sample_generic",
+  "ok find c2me_natives_biome_access_sample_generic",
+  "ok all values bit-exact through the recipe path"
+ ],
+ "stackPoints": 850,
+ "stackMismatch": 0,
+ "volumeValues": 6510,
+ "volumeMismatch": 0,
+ "endPoints": 20,
+ "endMismatch": 0,
+ "cases": 35,
+ "mismatches": 0
+}

@@ -1,0 +1,15 @@
+### -Dmix2.iris=false -Dmix2.pack=false
+PASS  iris=false packInUse=false shouldRenderLevel=false -> original clear called x1 with the same 5 args (expected clear)
+PASS  iris=false packInUse=false shouldRenderLevel=true -> first main clear skipped (expected skip)
+ALL PASS
+exit 0
+### -Dmix2.iris=true -Dmix2.pack=false
+PASS  iris=true packInUse=false shouldRenderLevel=false -> original clear called x1 with the same 5 args (expected clear)
+PASS  iris=true packInUse=false shouldRenderLevel=true -> first main clear skipped (expected skip)
+ALL PASS
+exit 0
+### -Dmix2.iris=true -Dmix2.pack=true
+PASS  iris=true packInUse=true shouldRenderLevel=false -> original clear called x1 with the same 5 args (expected clear)
+PASS  iris=true packInUse=true shouldRenderLevel=true -> original clear called x1 with the same 5 args (expected clear)
+ALL PASS
+exit 0

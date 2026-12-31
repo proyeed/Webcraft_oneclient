@@ -1,0 +1,1019 @@
+class net/minecraft/client/multiplayer/ClientLevel
+browser restored: ['doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V']
+harness restored: ['doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V']
+same set: True
+
+====================================================================================================
+### doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V
+--- diff Mojang -> port (214 vs 350 lines)
+--- mojang
++++ port
+@@ -1,9 +1,2 @@
+-    // parameter final  xt
+-    // parameter final  yt
+-    // parameter final  zt
+-    // parameter final  r
+-    // parameter final  animateRandom
+-    // parameter final  markerParticleTarget
+-    // parameter final  pos
+   @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+    L0
+@@ -47,4 +40,66 @@
+     ISTORE 10
+    L3
++    ALOAD 0
++    ILOAD 9
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.isOutsideBuildHeight (I)Z
++    IFEQ L4
++    RETURN
++   L4
++    ALOAD 0
++    ILOAD 8
++    INVOKESTATIC net/minecraft/core/SectionPos.blockToSectionCoord (I)I
++    ILOAD 10
++    INVOKESTATIC net/minecraft/core/SectionPos.blockToSectionCoord (I)I
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getChunk (II)Lnet/minecraft/world/level/chunk/LevelChunk;
++    ASTORE 11
++   L5
++    ALOAD 11
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.isEmpty ()Z
++    IFEQ L6
++    RETURN
++   L6
++    ALOAD 11
++    ALOAD 11
++    ILOAD 9
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.getSectionIndex (I)I
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.getSection (I)Lnet/minecraft/world/level/chunk/LevelChunkSection;
++    ASTORE 12
++   L7
++    ALOAD 12
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.hasOnlyAir ()Z
++    ISTORE 13
++   L8
++    ILOAD 13
++    IFEQ L9
++    ALOAD 6
++    IFNULL L10
++    ALOAD 6
++    INVOKEVIRTUAL net/minecraft/world/level/block/Block.defaultBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
++    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isAir ()Z
++    IFNE L9
++   L10
++    ALOAD 0
++    GETFIELD net/minecraft/client/multiplayer/ClientLevel.web263AmbientBase : Ljava/util/List;
++    ASTORE 14
++   L11
++    ALOAD 14
++    IFNONNULL L12
++    ALOAD 0
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.environmentAttributes ()Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;
++    GETSTATIC net/minecraft/world/attribute/EnvironmentAttributes.AMBIENT_PARTICLES : Lnet/minecraft/world/attribute/EnvironmentAttribute;
++    INVOKEVIRTUAL net/minecraft/world/attribute/EnvironmentAttributeSystem.getDimensionValue (Lnet/minecraft/world/attribute/EnvironmentAttribute;)Ljava/lang/Object;
++    CHECKCAST java/util/List
++    ASTORE 14
++   L12
++    ALOAD 14
++    INVOKEINTERFACE java/util/List.isEmpty ()Z (itf)
++    IFEQ L13
++    ALOAD 12
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.getBiomes ()Lnet/minecraft/world/level/chunk/PalettedContainerRO;
++    GETSTATIC net/minecraft/client/multiplayer/ClientLevel.WEB263_HAS_AMBIENT_PARTICLES : Ljava/util/function/Predicate;
++    INVOKEINTERFACE net/minecraft/world/level/chunk/PalettedContainerRO.maybeHas (Ljava/util/function/Predicate;)Z (itf)
++    IFNE L13
++    RETURN
++   L13
+     ALOAD 7
+     ILOAD 8
+@@ -54,68 +109,143 @@
+     POP
+     ALOAD 0
+-    ALOAD 7
+-    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+-    ASTORE 11
+-   L4
+-    ALOAD 11
++    ALOAD 12
++    ALOAD 7
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.web263AmbientParticlesFromSection (Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
++    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
++    ASTORE 15
++   L14
++    ALOAD 15
++    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
++    IFEQ L15
++    ALOAD 15
++    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
++    CHECKCAST net/minecraft/world/attribute/AmbientParticle
++    ASTORE 16
++   L16
++    ALOAD 16
++    ALOAD 0
++    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
++    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.canSpawn (Lnet/minecraft/util/RandomSource;)Z
++    IFEQ L17
++    ALOAD 0
++    ALOAD 16
++    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.particle ()Lnet/minecraft/core/particles/ParticleOptions;
++    ALOAD 7
++    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getX ()I
++    I2D
++    ALOAD 0
++    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
++    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
++    DADD
++    ALOAD 7
++    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getY ()I
++    I2D
++    ALOAD 0
++    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
++    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
++    DADD
++    ALOAD 7
++    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getZ ()I
++    I2D
++    ALOAD 0
++    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
++    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
++    DADD
++    DCONST_0
++    DCONST_0
++    DCONST_0
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
++   L17
++    GOTO L14
++   L15
++    RETURN
++   L9
++    ALOAD 7
++    ILOAD 8
++    ILOAD 9
++    ILOAD 10
++    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.set (III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
++    POP
++    ILOAD 13
++    IFEQ L18
++    GETSTATIC net/minecraft/world/level/block/Blocks.AIR : Lnet/minecraft/world/level/block/Block;
++    INVOKEVIRTUAL net/minecraft/world/level/block/Block.defaultBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
++    GOTO L19
++   L18
++    ALOAD 12
++    ILOAD 8
++    BIPUSH 15
++    IAND
++    ILOAD 9
++    BIPUSH 15
++    IAND
++    ILOAD 10
++    BIPUSH 15
++    IAND
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.getBlockState (III)Lnet/minecraft/world/level/block/state/BlockState;
++   L19
++    ASTORE 14
++   L20
++    ILOAD 13
++    IFNE L21
++    ALOAD 14
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+-    ALOAD 11
++    ALOAD 14
+     ALOAD 0
+     ALOAD 7
+     ALOAD 5
+     INVOKEVIRTUAL net/minecraft/world/level/block/Block.animateTick (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
+-    ALOAD 0
+-    ALOAD 7
+-    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getFluidState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+-    ASTORE 12
+-   L5
+-    ALOAD 12
++    ALOAD 14
++    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getFluidState ()Lnet/minecraft/world/level/material/FluidState;
++    ASTORE 15
++   L22
++    ALOAD 15
+     INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.isEmpty ()Z
+-    IFNE L6
+-    ALOAD 12
++    IFNE L21
++    ALOAD 15
+     ALOAD 0
+     ALOAD 7
+     ALOAD 5
+     INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.animateTick (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
+-    ALOAD 12
++    ALOAD 15
+     INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.getDripParticle ()Lnet/minecraft/core/particles/ParticleOptions;
+-    ASTORE 13
+-   L7
+-    ALOAD 13
+-    IFNULL L6
++    ASTORE 16
++   L23
++    ALOAD 16
++    IFNULL L21
+     ALOAD 0
+     GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+     BIPUSH 10
+     INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+-    IFNE L6
+-    ALOAD 11
++    IFNE L21
++    ALOAD 14
+     ALOAD 0
+     ALOAD 7
+     GETSTATIC net/minecraft/core/Direction.DOWN : Lnet/minecraft/core/Direction;
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isFaceSturdy (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+-    ISTORE 14
+-   L8
++    ISTORE 17
++   L24
+     ALOAD 7
+     INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.below ()Lnet/minecraft/core/BlockPos;
+-    ASTORE 15
+-   L9
+-    ALOAD 0
+-    ALOAD 15
+-    ALOAD 0
+-    ALOAD 15
++    ASTORE 18
++   L25
++    ALOAD 0
++    ALOAD 18
++    ALOAD 0
++    ALOAD 18
+     INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+-    ALOAD 13
+-    ILOAD 14
++    ALOAD 16
++    ILOAD 17
+     INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.trySpawnDripParticles (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/particles/ParticleOptions;Z)V
+-   L6
++   L21
+     ALOAD 6
+-    ALOAD 11
++    ALOAD 14
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+-    IF_ACMPNE L10
++    IF_ACMPNE L26
+     ALOAD 0
+     NEW net/minecraft/core/particles/BlockParticleOption
+     DUP
+     GETSTATIC net/minecraft/core/particles/ParticleTypes.BLOCK_MARKER : Lnet/minecraft/core/particles/ParticleType;
+-    ALOAD 11
++    ALOAD 14
+     INVOKESPECIAL net/minecraft/core/particles/BlockParticleOption.<init> (Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V
+     ILOAD 8
+@@ -135,34 +265,35 @@
+     DCONST_0
+     INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+-   L10
+-    ALOAD 11
++   L26
++    ILOAD 13
++    IFNE L27
++    ALOAD 14
+     ALOAD 0
+     ALOAD 7
+     INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+-    IFNE L11
+-    ALOAD 0
+-    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.environmentAttributes ()Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;
+-    GETSTATIC net/minecraft/world/attribute/EnvironmentAttributes.AMBIENT_PARTICLES : Lnet/minecraft/world/attribute/EnvironmentAttribute;
+-    ALOAD 7
+-    INVOKEVIRTUAL net/minecraft/world/attribute/EnvironmentAttributeSystem.getValue (Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/core/BlockPos;)Ljava/lang/Object;
+-    CHECKCAST java/util/List
++    IFNE L28
++   L27
++    ALOAD 0
++    ALOAD 12
++    ALOAD 7
++    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.web263AmbientParticlesFromSection (Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+     INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+-    ASTORE 13
+-   L12
+-    ALOAD 13
++    ASTORE 15
++   L29
++    ALOAD 15
+     INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+-    IFEQ L11
+-    ALOAD 13
++    IFEQ L28
++    ALOAD 15
+     INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+     CHECKCAST net/minecraft/world/attribute/AmbientParticle
+-    ASTORE 14
+-   L13
+-    ALOAD 14
++    ASTORE 16
++   L30
++    ALOAD 16
+     ALOAD 0
+     GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+     INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.canSpawn (Lnet/minecraft/util/RandomSource;)Z
+-    IFEQ L14
+-    ALOAD 0
+-    ALOAD 14
++    IFEQ L31
++    ALOAD 0
++    ALOAD 16
+     INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.particle ()Lnet/minecraft/core/particles/ParticleOptions;
+     ALOAD 7
+@@ -191,24 +322,29 @@
+     DCONST_0
+     INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+-   L14
+-    GOTO L12
+-   L11
+-    RETURN
+-   L15
+-    LOCALVARIABLE hasWatertightBottom Z L8 L6 14
+-    LOCALVARIABLE below Lnet/minecraft/core/BlockPos; L9 L6 15
+-    LOCALVARIABLE dripParticle Lnet/minecraft/core/particles/ParticleOptions; L7 L6 13
+-    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L13 L14 14
+-    LOCALVARIABLE this Lnet/minecraft/client/multiplayer/ClientLevel; L0 L15 0
+-    LOCALVARIABLE xt I L0 L15 1
+-    LOCALVARIABLE yt I L0 L15 2
+-    LOCALVARIABLE zt I L0 L15 3
+-    LOCALVARIABLE r I L0 L15 4
+-    LOCALVARIABLE animateRandom Lnet/minecraft/util/RandomSource; L0 L15 5
+-    LOCALVARIABLE markerParticleTarget Lnet/minecraft/world/level/block/Block; L0 L15 6
+-    LOCALVARIABLE pos Lnet/minecraft/core/BlockPos$MutableBlockPos; L0 L15 7
+-    LOCALVARIABLE x I L1 L15 8
+-    LOCALVARIABLE y I L2 L15 9
+-    LOCALVARIABLE z I L3 L15 10
+-    LOCALVARIABLE state Lnet/minecraft/world/level/block/state/BlockState; L4 L15 11
+-    LOCALVARIABLE fluidState Lnet/minecraft/world/level/material/FluidState; L5 L15 12
++   L31
++    GOTO L29
++   L28
++    RETURN
++   L32
++    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L16 L17 16
++    LOCALVARIABLE base Ljava/util/List; L11 L9 14
++    LOCALVARIABLE hasWatertightBottom Z L24 L21 17
++    LOCALVARIABLE below Lnet/minecraft/core/BlockPos; L25 L21 18
++    LOCALVARIABLE dripParticle Lnet/minecraft/core/particles/ParticleOptions; L23 L21 16
++    LOCALVARIABLE fluidState Lnet/minecraft/world/level/material/FluidState; L22 L21 15
++    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L30 L31 16
++    LOCALVARIABLE this Lnet/minecraft/client/multiplayer/ClientLevel; L0 L32 0
++    LOCALVARIABLE xt I L0 L32 1
++    LOCALVARIABLE yt I L0 L32 2
++    LOCALVARIABLE zt I L0 L32 3
++    LOCALVARIABLE r I L0 L32 4
++    LOCALVARIABLE animateRandom Lnet/minecraft/util/RandomSource; L0 L32 5
++    LOCALVARIABLE markerParticleTarget Lnet/minecraft/world/level/block/Block; L0 L32 6
++    LOCALVARIABLE pos Lnet/minecraft/core/BlockPos$MutableBlockPos; L0 L32 7
++    LOCALVARIABLE x I L1 L32 8
++    LOCALVARIABLE y I L2 L32 9
++    LOCALVARIABLE z I L3 L32 10
++    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/LevelChunk; L5 L32 11
++    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L7 L32 12
++    LOCALVARIABLE onlyAir Z L8 L32 13
++    LOCALVARIABLE state Lnet/minecraft/world/level/block/state/BlockState; L20 L32 14
+====================================================================================================
+### PORT doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+   L0
+    ILOAD 1
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 8
+   L1
+    ILOAD 2
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 9
+   L2
+    ILOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 10
+   L3
+    ALOAD 0
+    ILOAD 9
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.isOutsideBuildHeight (I)Z
+    IFEQ L4
+    RETURN
+   L4
+    ALOAD 0
+    ILOAD 8
+    INVOKESTATIC net/minecraft/core/SectionPos.blockToSectionCoord (I)I
+    ILOAD 10
+    INVOKESTATIC net/minecraft/core/SectionPos.blockToSectionCoord (I)I
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getChunk (II)Lnet/minecraft/world/level/chunk/LevelChunk;
+    ASTORE 11
+   L5
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.isEmpty ()Z
+    IFEQ L6
+    RETURN
+   L6
+    ALOAD 11
+    ALOAD 11
+    ILOAD 9
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.getSectionIndex (I)I
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunk.getSection (I)Lnet/minecraft/world/level/chunk/LevelChunkSection;
+    ASTORE 12
+   L7
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.hasOnlyAir ()Z
+    ISTORE 13
+   L8
+    ILOAD 13
+    IFEQ L9
+    ALOAD 6
+    IFNULL L10
+    ALOAD 6
+    INVOKEVIRTUAL net/minecraft/world/level/block/Block.defaultBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isAir ()Z
+    IFNE L9
+   L10
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.web263AmbientBase : Ljava/util/List;
+    ASTORE 14
+   L11
+    ALOAD 14
+    IFNONNULL L12
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.environmentAttributes ()Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;
+    GETSTATIC net/minecraft/world/attribute/EnvironmentAttributes.AMBIENT_PARTICLES : Lnet/minecraft/world/attribute/EnvironmentAttribute;
+    INVOKEVIRTUAL net/minecraft/world/attribute/EnvironmentAttributeSystem.getDimensionValue (Lnet/minecraft/world/attribute/EnvironmentAttribute;)Ljava/lang/Object;
+    CHECKCAST java/util/List
+    ASTORE 14
+   L12
+    ALOAD 14
+    INVOKEINTERFACE java/util/List.isEmpty ()Z (itf)
+    IFEQ L13
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.getBiomes ()Lnet/minecraft/world/level/chunk/PalettedContainerRO;
+    GETSTATIC net/minecraft/client/multiplayer/ClientLevel.WEB263_HAS_AMBIENT_PARTICLES : Ljava/util/function/Predicate;
+    INVOKEINTERFACE net/minecraft/world/level/chunk/PalettedContainerRO.maybeHas (Ljava/util/function/Predicate;)Z (itf)
+    IFNE L13
+    RETURN
+   L13
+    ALOAD 7
+    ILOAD 8
+    ILOAD 9
+    ILOAD 10
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.set (III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+    POP
+    ALOAD 0
+    ALOAD 12
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.web263AmbientParticlesFromSection (Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 15
+   L14
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L15
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/attribute/AmbientParticle
+    ASTORE 16
+   L16
+    ALOAD 16
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.canSpawn (Lnet/minecraft/util/RandomSource;)Z
+    IFEQ L17
+    ALOAD 0
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.particle ()Lnet/minecraft/core/particles/ParticleOptions;
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getX ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getY ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getZ ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    DCONST_0
+    DCONST_0
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+   L17
+    GOTO L14
+   L15
+    RETURN
+   L9
+    ALOAD 7
+    ILOAD 8
+    ILOAD 9
+    ILOAD 10
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.set (III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+    POP
+    ILOAD 13
+    IFEQ L18
+    GETSTATIC net/minecraft/world/level/block/Blocks.AIR : Lnet/minecraft/world/level/block/Block;
+    INVOKEVIRTUAL net/minecraft/world/level/block/Block.defaultBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
+    GOTO L19
+   L18
+    ALOAD 12
+    ILOAD 8
+    BIPUSH 15
+    IAND
+    ILOAD 9
+    BIPUSH 15
+    IAND
+    ILOAD 10
+    BIPUSH 15
+    IAND
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.getBlockState (III)Lnet/minecraft/world/level/block/state/BlockState;
+   L19
+    ASTORE 14
+   L20
+    ILOAD 13
+    IFNE L21
+    ALOAD 14
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+    ALOAD 14
+    ALOAD 0
+    ALOAD 7
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/block/Block.animateTick (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
+    ALOAD 14
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getFluidState ()Lnet/minecraft/world/level/material/FluidState;
+    ASTORE 15
+   L22
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.isEmpty ()Z
+    IFNE L21
+    ALOAD 15
+    ALOAD 0
+    ALOAD 7
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.animateTick (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.getDripParticle ()Lnet/minecraft/core/particles/ParticleOptions;
+    ASTORE 16
+   L23
+    ALOAD 16
+    IFNULL L21
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    BIPUSH 10
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IFNE L21
+    ALOAD 14
+    ALOAD 0
+    ALOAD 7
+    GETSTATIC net/minecraft/core/Direction.DOWN : Lnet/minecraft/core/Direction;
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isFaceSturdy (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+    ISTORE 17
+   L24
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.below ()Lnet/minecraft/core/BlockPos;
+    ASTORE 18
+   L25
+    ALOAD 0
+    ALOAD 18
+    ALOAD 0
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+    ALOAD 16
+    ILOAD 17
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.trySpawnDripParticles (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/particles/ParticleOptions;Z)V
+   L21
+    ALOAD 6
+    ALOAD 14
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+    IF_ACMPNE L26
+    ALOAD 0
+    NEW net/minecraft/core/particles/BlockParticleOption
+    DUP
+    GETSTATIC net/minecraft/core/particles/ParticleTypes.BLOCK_MARKER : Lnet/minecraft/core/particles/ParticleType;
+    ALOAD 14
+    INVOKESPECIAL net/minecraft/core/particles/BlockParticleOption.<init> (Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V
+    ILOAD 8
+    I2D
+    LDC 0.5D
+    DADD
+    ILOAD 9
+    I2D
+    LDC 0.5D
+    DADD
+    ILOAD 10
+    I2D
+    LDC 0.5D
+    DADD
+    DCONST_0
+    DCONST_0
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+   L26
+    ILOAD 13
+    IFNE L27
+    ALOAD 14
+    ALOAD 0
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isCollisionShapeFullBlock (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+    IFNE L28
+   L27
+    ALOAD 0
+    ALOAD 12
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.web263AmbientParticlesFromSection (Lnet/minecraft/world/level/chunk/LevelChunkSection;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 15
+   L29
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L28
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/attribute/AmbientParticle
+    ASTORE 16
+   L30
+    ALOAD 16
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.canSpawn (Lnet/minecraft/util/RandomSource;)Z
+    IFEQ L31
+    ALOAD 0
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.particle ()Lnet/minecraft/core/particles/ParticleOptions;
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getX ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getY ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getZ ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    DCONST_0
+    DCONST_0
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+   L31
+    GOTO L29
+   L28
+    RETURN
+   L32
+    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L16 L17 16
+    LOCALVARIABLE base Ljava/util/List; L11 L9 14
+    LOCALVARIABLE hasWatertightBottom Z L24 L21 17
+    LOCALVARIABLE below Lnet/minecraft/core/BlockPos; L25 L21 18
+    LOCALVARIABLE dripParticle Lnet/minecraft/core/particles/ParticleOptions; L23 L21 16
+    LOCALVARIABLE fluidState Lnet/minecraft/world/level/material/FluidState; L22 L21 15
+    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L30 L31 16
+    LOCALVARIABLE this Lnet/minecraft/client/multiplayer/ClientLevel; L0 L32 0
+    LOCALVARIABLE xt I L0 L32 1
+    LOCALVARIABLE yt I L0 L32 2
+    LOCALVARIABLE zt I L0 L32 3
+    LOCALVARIABLE r I L0 L32 4
+    LOCALVARIABLE animateRandom Lnet/minecraft/util/RandomSource; L0 L32 5
+    LOCALVARIABLE markerParticleTarget Lnet/minecraft/world/level/block/Block; L0 L32 6
+    LOCALVARIABLE pos Lnet/minecraft/core/BlockPos$MutableBlockPos; L0 L32 7
+    LOCALVARIABLE x I L1 L32 8
+    LOCALVARIABLE y I L2 L32 9
+    LOCALVARIABLE z I L3 L32 10
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/LevelChunk; L5 L32 11
+    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L7 L32 12
+    LOCALVARIABLE onlyAir Z L8 L32 13
+    LOCALVARIABLE state Lnet/minecraft/world/level/block/state/BlockState; L20 L32 14
+====================================================================================================
+### WOVEN (harness out) doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V
+    // parameter final  xt
+    // parameter final  yt
+    // parameter final  zt
+    // parameter final  r
+    // parameter final  animateRandom
+    // parameter final  markerParticleTarget
+    // parameter final  pos
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+   L0
+    ILOAD 1
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 8
+   L1
+    ILOAD 2
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 9
+   L2
+    ILOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IADD
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    ILOAD 4
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    ISUB
+    ISTORE 10
+   L3
+    ALOAD 7
+    ILOAD 8
+    ILOAD 9
+    ILOAD 10
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.set (III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
+    POP
+    ALOAD 0
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+    ASTORE 11
+   L4
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+    ALOAD 11
+    ALOAD 0
+    ALOAD 7
+    ALOAD 5
+    ASTORE 21
+    ASTORE 20
+    ASTORE 18
+    ASTORE 17
+    ASTORE 16
+    ALOAD 0
+    ALOAD 16
+    ALOAD 17
+    ALOAD 18
+    ALOAD 20
+    ALOAD 21
+    INVOKEDYNAMIC call()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ([Ljava/lang/Object;)Ljava/lang/Object;, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/client/multiplayer/ClientLevel.mixinextras$bridge$animateTick$226([Ljava/lang/Object;)Ljava/lang/Void;, 
+      ([Ljava/lang/Object;)Ljava/lang/Void;
+    ]
+    ASTORE 23
+    ASTORE 21
+    ASTORE 20
+    ASTORE 18
+    ASTORE 17
+    ASTORE 16
+    POP
+    ALOAD 0
+    ALOAD 16
+    ALOAD 17
+    ALOAD 18
+    ALOAD 20
+    ALOAD 21
+    ALOAD 0
+    ALOAD 23
+    INVOKEDYNAMIC call(Lnet/minecraft/client/multiplayer/ClientLevel;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ([Ljava/lang/Object;)Ljava/lang/Object;, 
+      // handle kind 0x7 : INVOKESPECIAL
+      net/minecraft/client/multiplayer/ClientLevel.mixinextras$bridge$wrapOperation$zzj000$overflowanimations$voidParticles$232(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;[Ljava/lang/Object;)Ljava/lang/Void;, 
+      ([Ljava/lang/Object;)Ljava/lang/Void;
+    ]
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.wrapOperation$zbi000$polytone$extraParticles (Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+    ALOAD 0
+    ALOAD 7
+    ASTORE 17
+    ASTORE 16
+    ALOAD 0
+    ALOAD 16
+    ALOAD 17
+    INVOKEDYNAMIC call()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ([Ljava/lang/Object;)Ljava/lang/Object;, 
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/client/multiplayer/ClientLevel.mixinextras$bridge$getFluidState$230([Ljava/lang/Object;)Lnet/minecraft/world/level/material/FluidState;, 
+      ([Ljava/lang/Object;)Lnet/minecraft/world/level/material/FluidState;
+    ]
+    NEW com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl
+    DUP
+    INVOKESPECIAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.<init> ()V
+    ASTORE 22
+    ALOAD 22
+    ALOAD 22
+    ALOAD 11
+    INVOKEVIRTUAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.init (Ljava/lang/Object;)V
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.wrapOperation$zbb000$polydium$fluidFromState$mixinextras$bridge$222 (Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/core/BlockPos;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/world/level/material/FluidState;
+    ALOAD 22
+    INVOKEVIRTUAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.dispose ()Ljava/lang/Object;
+    CHECKCAST net/minecraft/world/level/block/state/BlockState
+    ASTORE 11
+    ASTORE 12
+   L5
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.isEmpty ()Z
+    IFNE L6
+    ALOAD 12
+    ALOAD 0
+    ALOAD 7
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.animateTick (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/material/FluidState.getDripParticle ()Lnet/minecraft/core/particles/ParticleOptions;
+    ASTORE 13
+   L7
+    ALOAD 13
+    IFNULL L6
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    BIPUSH 10
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextInt (I)I (itf)
+    IFNE L6
+    ALOAD 11
+    ALOAD 0
+    ALOAD 7
+    GETSTATIC net/minecraft/core/Direction.DOWN : Lnet/minecraft/core/Direction;
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.isFaceSturdy (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+    ISTORE 14
+   L8
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.below ()Lnet/minecraft/core/BlockPos;
+    ASTORE 15
+   L9
+    ALOAD 0
+    ALOAD 15
+    ALOAD 0
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.getBlockState (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+    ALOAD 13
+    ILOAD 14
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.trySpawnDripParticles (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/particles/ParticleOptions;Z)V
+   L6
+    ALOAD 6
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getBlock ()Lnet/minecraft/world/level/block/Block;
+    IF_ACMPNE L10
+    ALOAD 0
+    NEW net/minecraft/core/particles/BlockParticleOption
+    DUP
+    GETSTATIC net/minecraft/core/particles/ParticleTypes.BLOCK_MARKER : Lnet/minecraft/core/particles/ParticleType;
+    ALOAD 11
+    INVOKESPECIAL net/minecraft/core/particles/BlockParticleOption.<init> (Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/world/level/block/state/BlockState;)V
+    ILOAD 8
+    I2D
+    LDC 0.5D
+    DADD
+    ILOAD 9
+    I2D
+    LDC 0.5D
+    DADD
+    ILOAD 10
+    I2D
+    LDC 0.5D
+    DADD
+    DCONST_0
+    DCONST_0
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+   L10
+    ALOAD 11
+    ALOAD 0
+    ALOAD 7
+    ASTORE 18
+    ASTORE 17
+    ASTORE 16
+    ALOAD 0
+    ALOAD 16
+    ALOAD 17
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.redirect$zzi000$lithium$evaluateChanceEarly (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z
+    IFNE L11
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.environmentAttributes ()Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;
+    GETSTATIC net/minecraft/world/attribute/EnvironmentAttributes.AMBIENT_PARTICLES : Lnet/minecraft/world/attribute/EnvironmentAttribute;
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/world/attribute/EnvironmentAttributeSystem.getValue (Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/core/BlockPos;)Ljava/lang/Object;
+    CHECKCAST java/util/List
+    INVOKEINTERFACE java/util/List.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 13
+   L12
+    ALOAD 13
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L11
+    ALOAD 13
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/attribute/AmbientParticle
+    ASTORE 14
+   L13
+    ALOAD 14
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.canSpawn (Lnet/minecraft/util/RandomSource;)Z
+    IFEQ L14
+    ALOAD 0
+    ALOAD 14
+    INVOKEVIRTUAL net/minecraft/world/attribute/AmbientParticle.particle ()Lnet/minecraft/core/particles/ParticleOptions;
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getX ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getY ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    ALOAD 7
+    INVOKEVIRTUAL net/minecraft/core/BlockPos$MutableBlockPos.getZ ()I
+    I2D
+    ALOAD 0
+    GETFIELD net/minecraft/client/multiplayer/ClientLevel.random : Lnet/minecraft/util/RandomSource;
+    INVOKEINTERFACE net/minecraft/util/RandomSource.nextDouble ()D (itf)
+    DADD
+    DCONST_0
+    DCONST_0
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/client/multiplayer/ClientLevel.addParticle (Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V
+   L14
+    GOTO L12
+   L11
+    RETURN
+   L15
+    LOCALVARIABLE hasWatertightBottom Z L8 L6 14
+    LOCALVARIABLE below Lnet/minecraft/core/BlockPos; L9 L6 15
+    LOCALVARIABLE dripParticle Lnet/minecraft/core/particles/ParticleOptions; L7 L6 13
+    LOCALVARIABLE particle Lnet/minecraft/world/attribute/AmbientParticle; L13 L14 14
+    LOCALVARIABLE this Lnet/minecraft/client/multiplayer/ClientLevel; L0 L15 0
+    LOCALVARIABLE xt I L0 L15 1
+    LOCALVARIABLE yt I L0 L15 2
+    LOCALVARIABLE zt I L0 L15 3
+    LOCALVARIABLE r I L0 L15 4
+    LOCALVARIABLE animateRandom Lnet/minecraft/util/RandomSource; L0 L15 5
+    LOCALVARIABLE markerParticleTarget Lnet/minecraft/world/level/block/Block; L0 L15 6
+    LOCALVARIABLE pos Lnet/minecraft/core/BlockPos$MutableBlockPos; L0 L15 7
+    LOCALVARIABLE x I L1 L15 8
+    LOCALVARIABLE y I L2 L15 9
+    LOCALVARIABLE z I L3 L15 10
+    LOCALVARIABLE state Lnet/minecraft/world/level/block/state/BlockState; L4 L15 11
+    LOCALVARIABLE fluidState Lnet/minecraft/world/level/material/FluidState; L5 L15 12

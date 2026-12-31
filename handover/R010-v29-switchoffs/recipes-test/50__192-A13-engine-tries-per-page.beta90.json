@@ -1,0 +1,10 @@
+[
+ {
+  "id": "A13-192-engine-tries-per-page-b90",
+  "target": "jvm:js_translator.js",
+  "anchor": "var t=ln.localStorage;if(void 0===e)return Number(t.getItem(ys))||0;0===e?t.removeItem(ys):t.setItem(ys,String(e))",
+  "replacement": "var t=ln.localStorage,k=ys+\":\"+(ln.location&&ln.location.pathname||\"\");if(void 0===e)return Number(t.getItem(k))||0;0===e?(t.removeItem(k),t.removeItem(ys)):t.setItem(k,String(e))",
+  "count": 1,
+  "note": "A13 on beta.90 (stock 7b25873): the 'mods did not start N times in a row' count is kept per page file (minecraft.webmods.engineTries:<page path>); a reset also clears the old shared key. beta.90 has no boot-script cleanup of this key, so only the translator entry is needed."
+ }
+]

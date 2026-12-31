@@ -1,0 +1,15 @@
+{
+ "required": false,
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "package": "org.polyfrost.compose.minecraft.mixin",
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "injectors": {
+  "defaultRequire": 0
+ },
+ "client": [
+  "screen.Mixin_ScreenGuard"
+ ]
+}

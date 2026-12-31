@@ -1,0 +1,195 @@
+# command: python C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\s35\tagproof.py lithium   (expected from B33S build-lithium.log: weave tag: 292 of 341 recipes keyed, 14 neutral-listed left out / cache tag wc-c60a5cc986)
+== lithium: 341 recipes, 655 port entries
+B93-15 jvm-mode tag (what b93-32 shipped): wc-05aa78ea46
+S35 weave tag: wc-c60a5cc986
+recipes in the weave key: 292 of 341 | why counts: {'jvm': 273, 'engine-handoff': 19, 'non-jvm': 35, 'neutral:log': 2, 'neutral:gpu': 5, 'neutral:auth': 4, 'neutral:network': 3}
+
+== A. take one recipe file out: does the tag move?  (file | targets | weave tag moves | jvm tag moves | reason)
+B93-3\recipesL                     01__010-v29-hooks-C.json                   boot:5,js_all:js_boot_main.js,js_all:js_modr weave MOVES jvm MOVES engine-handoff js_all:js_boot_main.js; engine-handoff js_all:runtime.js; jvm; non-jvm boot
+B93-3\recipesL                     02__020-updater-off.json                   inline:webcraft.ota.pendingBoot,js_all:js_up weave same  jvm same  non-jvm inline; non-jvm js_all
+B93-3\recipesL                     03__040-ctor-wrapop.json                   jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     04__041-gameconfig-gamedata.json           jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     05__042-gameconfig-game-field.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     06__030-accessor-ifaces.E-live.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     07__032-engine-mixin-field-inits.json      jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B93-3\recipesL                     08__040-A2-queue-iterator-remove.json      jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     09__050-A2-narrator-speech.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     10__060-A2-native-nbt-alloc-mixins.json    jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     11__070-E-plugin-mixins-config.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     12__b3-zip-only.json                       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     13__047-c3-zip-engine.json                 jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     14__080-A2-collections-sequenced.json      jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     15__033-bg-threads-progress.json           jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     16__130-S3-bg-fair-least-used-first.json   jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     17__131-S3-bg-idle-time-steps.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     18__092-A3-connectscreen-native-hooks.json jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     19__094-A6-renderiteminhand-native-hooks.j jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     20__093-A4-early-class-mixin-field-inits.j jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     21__010-S1-mixin-config-lenient.json       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     22__020-S1-interp-field-ic.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     23__021-S1-interp-virtual-ic.json          jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     24__022-S1-interp-clock-check.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     25__023-S1-remap-scan-indexof.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     26__024-S1-loop-budget-working-loops.json  jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     27__030-S1-file-creation-time.json         jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     28__031-S1-filechannel-open-dir.json       jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     29__040-S1-first-menu-is-title.json        boot:4                                       weave same  jvm same  non-jvm boot
+B93-3\recipesL                     30__050-S2-moddata-persist.json            jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     31__060-S2-interp-compiled-leaves.json     jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     32__070-S2-lazy-stack-trace.json           js_all:runtime.js                            weave MOVES jvm same  engine-handoff js_all:runtime.js
+B93-3\recipesL                     33__080-S2-semaphore-blocks.json           jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     34__081-S2-onspinwait-yields.json          jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     35__100-S3-compiled-calls-by-receiver.json jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     37__140-S4-engine-zipfile-entry-stream.jso jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     38__160-S5-held-field-readers.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     39__161-B88-139-keep-pack-mods.json        js_all:js_modrinth.js,jvm:js_translator.js   weave MOVES jvm MOVES jvm; non-jvm js_all
+B93-3\recipesL                     40__U1-030-B3-hooks.json                   jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-032-E-jso-null-functor.json         js_all:runtime.js                            weave MOVES jvm same  engine-handoff js_all:runtime.js
+B93-3\recipesL                     40__U1-045-B4-asynclogger.json             jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-046-B4-cwb-query.json               jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-048-B5-cwb-screens.json             boot:4,jvm:js_bridge.js                      weave MOVES jvm MOVES jvm; non-jvm boot
+B93-3\recipesL                     40__U1-051-X2-members.json                 jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-061-X3-members.json                 jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-071-X4-text2speech.json             jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     40__U1-091-C12-W3-java-lang-foreign-263.js jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     41__120-M1-engine-immutable-args.json      jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     42__170-A8-realms-not-shipped.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     43__095-E-split-callers-of-changed.json    jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     44__096-E-guirenderer-port-range-through-m jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     45__180-S6-one-stack-capture-per-exception js_all:runtime.js                            weave MOVES jvm same  engine-handoff js_all:runtime.js
+B93-3\recipesL                     46__181-S6-b88-semaphore-timed-tryacquire. jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     47__182-S6-interp-getfield-coerce-once.jso jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     48__097-E-early-ctor-weave.b88.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     49__191-A12-zip-entries-enum.beta88.json   jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     50__192-A13-engine-tries-per-page.beta90.j jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     50b__196-A15-restart-chain-ends.json       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     51__195-B90-154-merges.json                jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     52__193-A14-accessor-readd-fast.beta88.jso jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     53__194-A14-e095-keep-constructors.beta88. jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     54__197-P90-zipfile-stubreturn-view.beta90 jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     55__R010-201-mixinphase-mathutil-pot.json  jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     57__100-c8-client-bg-pump.json             jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B93-3\recipesL                     58__101-c8-c2me-fullupdate-dispatch.b90.js jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     59__102-c8-s5-160-class-map.b90.json       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-3\recipesL                     70__B93-3-pack-mods-not-incompatible.json  js_all:js_modrinth.js,jvm:js_translator.js   weave MOVES jvm MOVES jvm; non-jvm js_all
+S7-b93-startup\recipes             210-S7-honest-load-progress.json           boot:4                                       weave same  jvm same  non-jvm boot
+S7-b93-startup\recipes             211-S7-keep-mixin-cache-across-preview-swi boot:6,jvm:js_translator.js                  weave MOVES jvm MOVES engine-handoff boot:6; jvm
+S7-b93-startup\recipes             212-S7-log-mod-registration-drains.json    jvm:js_bridge.js                             weave same  jvm MOVES neutral:log
+L1-lithium-blockinfo\recipes       220-L1-097-class-parser.json               jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+S8-b93-one-reload\recipes          213-S8-log-saved-pack-list.json            boot:4                                       weave same  jvm same  non-jvm boot
+L3-b93-6\recipes                   230-L3-early-field-inits-once.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+S9-b93-join-reload\recipes         214-S9-log-pack-list-changes.json          boot:4                                       weave same  jvm same  non-jvm boot
+B93-7\recipes                      240-B93-7-auto-disabled-mods-retry-on-new- jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+S10-countdown\recipes              215-S10-startup-countdown.json             boot:4                                       weave same  jvm same  non-jvm boot
+B93-9-alttab\recipes               250-B93-9-no-blame-for-background-tab-gl-l jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-10-lobby-render\recipes        260-B93-10-bundle-awt-standins.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+P1-pruned-injectors\recipes        250-P1-pruner-names-designed-drops.json    jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-12-lobby-avatar\recipes        271-B93-12-view-and-present-log.json       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-12-lobby-avatar\recipes        272-B93-12-bundle-xml-dom.json             jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+NET1-polyplus-connection\recipes   280-NET1-browser-fetch.json                jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-13\recipes                     282-LAG1-frame-time-logger.json            boot:4                                       weave same  jvm same  non-jvm boot
+B93-13\recipes                     283-LAG1-mod-debug-to-debug-log.json       jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+S11-startup-freezes\recipes        290-S11-stall-log-and-live-clock.json      boot:4                                       weave same  jvm same  non-jvm boot
+S13-long-calls\recipes             295-S13-main-thread-wait-log.json          jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+S14-compile-cache\recipes          300-S14-compile-cache-line.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-15\recipes                     301-B93-15-F1-keep-mixin-cache-on-new-buil boot:6                                       weave MOVES jvm same  engine-handoff boot:6
+B93-16-squish\recipes              310-B93-16-size-line.json                  jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-19-gpudiag\recipes             320-B93-19-gpu-line.json                   jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-20\recipes                     321-S15-long-task-culprit.json             jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B93-20\recipes                     322-B93-20-harden-320.json                 jvm:js_translator.js                         weave same  jvm MOVES neutral:gpu
+OPT1-empty-options\recipes         330-OPT1-gson-tojson-jsonelement.json      jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+OPT1-empty-options\recipes         331-OPT1-options-line.json                 boot:4                                       weave same  jvm same  non-jvm boot
+MSA1-microsoft-login\recipes       340-MSA1-account-uuid-for-mods.json        jvm:js_bridge.js                             weave same  jvm MOVES neutral:auth
+MIX2-polydium-oneconfig\recipes    350-MIX2-server-sends-client-deps.json     jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+PP2-polyplus-login\recipes         360-PP2-vault-join-raw.json                inline:webcraft-auth-vault-v1                weave same  jvm same  non-jvm inline
+PP2-polyplus-login\recipes         361-PP2-bridge-session-join.json           jvm:js_bridge.js                             weave same  jvm MOVES neutral:network
+PP2-polyplus-login\recipes         362-PP2-services-session-for-mods.json     jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+PP2-polyplus-login\recipes         363-PP2-polyfrost-forward.json             jvm:js_translator.js                         weave same  jvm MOVES neutral:network
+CR1-lobby-crash\recipes            370-CR1-crash-log.json                     inline:webcraft-auth-vault-v1,jvm:js_bridge. weave same  jvm MOVES neutral:log; non-jvm inline
+OPT2-options-still-empty\recipes   380-OPT2-gson-gap-engine-class.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+RLD1-false-webgpu-reload\recipes   395-RLD1-fiber-monitor-slices.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+RLD1-false-webgpu-reload\recipes   396-RLD1-gpu-evidence-fallback.json        boot:6,js_all:runtime.js                     weave MOVES jvm same  engine-handoff boot:6; engine-handoff js_all:runtime.js
+FRZ1-msdf-glyph-sdf\recipes        390-FRZ1-standins-fast-sdf.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+SRC3-b93-source-190\recipes        397-SRC3-rld1-sig-b93-190.json             boot:6                                       weave MOVES jvm same  engine-handoff boot:6
+B25-b93-25-build\recipes           385-PP3-mod-session-service.json           jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B25-b93-25-build\recipes           411-PP5-canblock-reads-fiber-depth.json    jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B25-b93-25-build\recipes           420-S16-trip-bg-step-pacing.json           jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B25-b93-25-build\recipes           430-STJ1-standins-newest-wins.json         jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B25-b93-25-build\recipes           450-QP1-loop-budget-own-time.json          jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+FPS1-b93-23-lobby-fps\recipes      440-FPS1-unique-thread-ids.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B30-b93-30-build\r500              500-S17-one-stack-capture-per-exception.js js_all:runtime.js,jvm:js_translator.js       weave MOVES jvm MOVES engine-handoff js_all:runtime.js; jvm
+B30-b93-30-build\r510              510-S18-lookup-fast-paths.json             jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B30-b93-30-build\r520              520-S19-fskind-modjar.json                 jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B30-b93-30-build\r530              530-S20-path-chain.json                    jvm:js_bridge.js                             weave MOVES jvm MOVES jvm
+B30-b93-30-build\r540              540-S21-hook-m1-key-test.json              jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B30-b93-30-build\r550              550-S22-interp-call-site-cache.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B30-b93-30-build\r560              560-S25-filechannel-range.json             jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B31-b93-31-build\r570              570-S26-bg-leaf-native-class-cha.json      jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B31-b93-31-build\r590              590-S28-tokenizer-bound-reader.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B31-b93-31-build\r580              580-S27-charsequence-spec.json             jvm:js_bridge.js,jvm:js_translator.js        weave MOVES jvm MOVES jvm
+B32-b93-32-build\r600b             600b-S30-native-interface-bound-fast.json  jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r620             620-S32-hook-listener-gen.json             jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r625             625-FB4-dormant-web263reload.json          jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r633             633-S33-string-replace-cc-memo.json        jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r645             645-CMP1-inflate-wasm-cap.json             jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r646             646-CMP1-inflate-big-entry.json            js_all:js_simd_kernels.js,jvm:js_translator. weave MOVES jvm MOVES jvm; non-jvm js_all
+B33S-b93-33-stage\r650             650-CMP2-inert-plugin-callbacks.json       jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r700             700-NET2-urlconnection-browser-net.json    jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r710             710-HOOK2-dormant-pc-wakes.json            jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r720             720-PX1-proxy-translator.json              jvm:js_translator.js                         weave MOVES jvm MOVES jvm
+B33S-b93-33-stage\r721             721-PX1-proxy-vault.json                   inline:webcraft-auth-vault-v1                weave same  jvm same  non-jvm inline
+summary (weave moves, jvm moves) -> files: {'weave moves / jvm moves': 110, 'weave same / jvm same': 11, 'weave moves / jvm same': 6, 'weave same / jvm moves': 6}
+
+== B. the S35 weave tag against the checks
+  must move  add recipe 633 (jvm:js_translator.js, String.replace(CC) memo)         MOVES (ok)
+  must move  edit 600b-a replacement (jvm:js_translator.js)                         MOVES (ok)
+  must move  edit S27-580k-sb-head (jvm:js_bridge.js)                               MOVES (ok)
+  must move  edit 600b-a anchor only                                                MOVES (ok)
+  must move  swap order of 600b-a and 600b-b                                        MOVES (ok)
+  must move  edit listed-neutral B93-20-320-buffersubdata-guard (sha256 no longer matches) MOVES (ok)
+  must move  add unlisted jvm recipe that only logs                                 MOVES (ok)
+  must move  listed-neutral jvm recipe that touches _resolveClassNoInit (guard)     MOVES (ok)
+  must move  change one source-port class (ported bytes)                            MOVES (ok)
+  must move  change one gpu relocation                                              MOVES (ok)
+  must move  change stock translator (same version, same recipes)                   MOVES (ok)
+  must move  change stock bridge                                                    MOVES (ok)
+  must move  change stock p-engine-intermediary chunk                               MOVES (ok)
+  must move  change stock p-engine-mixins chunk                                     MOVES (ok)
+  must move  change webcraft version                                                MOVES (ok)
+  must move  add js_all:runtime.js recipe                                           MOVES (ok)
+  must move  add js_all:js_boot_main.js recipe                                      MOVES (ok)
+  must move  add boot:6 (engine loader) recipe                                      MOVES (ok)
+  must stay  add boot:4 Console-only recipe                                         same  (ok)
+  must stay  add inline: (auth vault) recipe                                        same  (ok)
+  must stay  add js_all:js_net.js recipe                                            same  (ok)
+  must stay  remove all 14 listed-neutral jvm entries                               same  (ok)
+  must stay  remove 361-PP2 (network) only                                          same  (ok)
+  must stay  remove every boot:/inline:/other js_all recipe                         same  (ok)
+weave tag: 0 failures []
+
+== B2. the same checks on the B93-15 jvm-mode tag (today), for comparison
+jvm-mode tag: 10 failures
+   move: change stock translator (same version, same recipes)
+   move: change stock bridge
+   move: change stock p-engine-intermediary chunk
+   move: change stock p-engine-mixins chunk
+   move: change webcraft version
+   move: add js_all:runtime.js recipe
+   move: add js_all:js_boot_main.js recipe
+   move: add boot:6 (engine loader) recipe
+   stay: remove all 14 listed-neutral jvm entries
+   stay: remove 361-PP2 (network) only
+
+== C. deliberately broken tags: each must be caught (>= 1 failure)
+  broken_no_ports                    CAUGHT  ['move: change one source-port class (ported bytes)', 'move: change one gpu relocation']
+  broken_no_stock                    CAUGHT  ['move: change stock translator (same version, same recipes)', 'move: change stock bridge', 'move: change stock p-engine-intermediary chunk']
+  broken_no_bridge                   CAUGHT  ['move: edit S27-580k-sb-head (jvm:js_bridge.js)']
+  broken_no_sha                      CAUGHT  ['move: edit listed-neutral B93-20-320-buffersubdata-guard (sha256 no longer matches)', 'move: listed-neutral jvm recipe that touches _resolveClassNoInit (guard)']
+  broken_no_guard                    CAUGHT  ['move: listed-neutral jvm recipe that touches _resolveClassNoInit (guard)']
+  broken_ids_only                    CAUGHT  ['move: edit 600b-a replacement (jvm:js_translator.js)', 'move: edit S27-580k-sb-head (jvm:js_bridge.js)', 'move: edit 600b-a anchor only']
+  broken_no_engine_nonjvm            CAUGHT  ['move: add js_all:runtime.js recipe', 'move: add js_all:js_boot_main.js recipe', 'move: add boot:6 (engine loader) recipe']
+  broken_only_translator_recipes     CAUGHT  ['move: edit S27-580k-sb-head (jvm:js_bridge.js)', 'move: add js_all:runtime.js recipe', 'move: add js_all:js_boot_main.js recipe']
+  broken_no_engine_chunks            CAUGHT  ['move: change stock p-engine-intermediary chunk', 'move: change stock p-engine-mixins chunk']
+
+RESULT lithium: weave tag PASS, broken tags all caught
+# exit: 0

@@ -1,0 +1,2 @@
+callins net/minecraft/world/level/levelgen/structure/templatesystem/RuleTest test (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)Z (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)Z aload:1,getfield:net/minecraft/client/particle/Particle:x:D,aload:1,getfield:net/minecraft/client/particle/Particle:y:D,aload:1,getfield:net/minecraft/client/particle/Particle:z:D,invokestatic:net/minecraft/core/BlockPos:containing:(DDD)Lnet/minecraft/core/BlockPos;,swap
+require 1

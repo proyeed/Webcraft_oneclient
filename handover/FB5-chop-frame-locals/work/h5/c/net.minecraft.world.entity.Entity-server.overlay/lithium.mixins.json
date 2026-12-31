@@ -1,0 +1,26 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "alloc.deep_passengers.EntityMixin",
+  "block.hopper.EntityAccessor",
+  "entity.collisions.movement.EntityMixin",
+  "entity.collisions.unpushable_cramming.EntityMixin",
+  "entity.sprinting_particles.EntityMixin",
+  "experimental.entity.block_caching.EntityMixin",
+  "experimental.entity.block_caching.block_support.EntityMixin",
+  "experimental.entity.block_caching.suffocation.EntityMixin",
+  "util.in_world_tracking.entity.EntityMixin"
+ ],
+ "client": []
+}

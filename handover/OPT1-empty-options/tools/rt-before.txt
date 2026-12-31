@@ -1,0 +1,17 @@
+version:4671
+ao:
+biomeBlendRadius:
+enableVsync:
+fov:
+gamma:
+graphicsMode:
+preferredGraphicsBackend:
+guiScale:
+renderDistance:
+maxFps:
+soundCategory_master:
+mouseSensitivity:
+chatLinks:
+lang:en_us
+resourcePacks:["vanilla","file/__mcweb_mod_x.zip",3]
+key_key.attack:key.mouse.left

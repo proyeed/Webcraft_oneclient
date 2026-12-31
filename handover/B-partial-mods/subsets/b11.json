@@ -1,0 +1,19 @@
+[
+ "overlaytweaks-2.0.4+26.2-fabric.jar",
+ "entity_model_features-3.3.13-26.2-fabric.jar",
+ "overflowanimations-5.1.13+26.2-fabric.jar",
+ "vmp-fabric-mc26.2-0.2.0+beta.7.236-all.jar",
+ "collective-26.2.0-8.67.jar",
+ "polytone-fabric-26.2-5.10.2.jar",
+ "NBTac-FABRIC-26.2-2.1.jar",
+ "respackopts-26.2.2.jar",
+ "WalksyLib-2.0.7+26.2.jar",
+ "entityculling-fabric-1.12.2-mc26.2.jar",
+ "noxesium-fabric-3.2.5.jar",
+ "fabric-api-0.161.0+26.2.jar",
+ "libjf-26.2.2.jar",
+ "OneConfig-26.2-fabric-1.9.5.jar",
+ "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+ "polycompose-26.2-fabric-3.0.10.jar",
+ "entity_texture_features-7.2.8-26.2-fabric.jar"
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "CD1-780a-b93-step-shape",
+  "target": "boot:4",
+  "anchor": "var __s10REF={cold:{compile:34e3,start:22e3,pass1:39e3,menu:97e3,pass2:72e3,finish:33e3},warm:{compile:26e3,start:17e3,pass1:37e3,menu:62e3,pass2:67e3,finish:21e3}};",
+  "replacement": "var __s10REF={cold:{compile:23.1e3,start:17.5e3,pass1:32.6e3,menu:29.5e3,pass2:72e3,finish:33e3},warm:{compile:17.8e3,start:14.4e3,pass1:31.6e3,menu:24.6e3,pass2:67e3,finish:21e3}};"
+ },
+ {
+  "id": "CD1-780b-no-pass2-by-default",
+  "target": "boot:4",
+  "anchor": "S.p2=!S.om||!!(S.hist&&S.hist.om&&S.hist.p2);",
+  "replacement": "S.p2=!!(S.hist&&S.hist.om&&S.hist.p2);"
+ },
+ {
+  "id": "CD1-780c-speed-without-cold-warm-compile",
+  "target": "boot:4",
+  "anchor": "for(i=0;i<S.step;i++){s=st[i];S.ms[s]>0&&(a+=S.ms[s],b+=B[s])}",
+  "replacement": "for(i=0;i<S.step;i++){s=st[i];S.ms[s]>0&&(\"compile\"!==s||!h||h.cold===S.cold)&&(a+=S.ms[s],b+=B[s])}"
+ },
+ {
+  "id": "CD1-780d-lobby-time-from-console",
+  "target": "boot:4",
+  "anchor": "function __s10h(e){var S=__s10;if(S.done||!S.steps||\"string\"!=typeof e)return;S.stepL++;",
+  "replacement": "function __s10h(e){var S=__s10;if(S.done||!S.steps||\"string\"!=typeof e)return;S.stepL++;if(C.titleSeen&&!S.titleT&&(S.titleT=performance.now(),!S.p2&&S.step<=3)){try{__s10go(\"menu\");__s10end(S.titleT)}catch(x){}return}"
+ }
+]

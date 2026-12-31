@@ -1,0 +1,29 @@
+ok   translator still makes lambda proxies as {__cls,__interfaces,__samName,__samMethodMap,__jsCallable,__lambdaSite}
+ok   old (b93-33s): OneConfig submit ran inline, 3 sync XHR, page blocked 3848 ms
+ok   new: OneConfig ExternalSounds-style submit x3 on fibers, call 19 ms, max heartbeat gap 22 ms, 0 sync XHR
+ok   same Future result: done null ok | done null ok | done null ok
+ok   old: Resourcify supplyAsync(pool) ran inline, page blocked 1282 ms
+ok   new: Resourcify getStringAsync on a fiber (pool), not done at return, max gap 18 ms, 0 sync XHR
+ok   same value and callback order: value parsed(bytes:3000:0b30557a9fc4e90e) | order thenApply,thenAccept:parsed(bytes
+ok   old: ChatTweaks runAsync ran inline, page blocked 1270 ms
+ok   new: ChatTweaks ImagePreview runAsync on a fiber, max gap 17 ms, 0 sync XHR
+ok   same result: value null image bytes:3000:0b30557a9fc4e90e error undefined
+ok   exception as Java (CompletionException / ExecutionException / exceptionally), on a fiber: join throws java/util/concurrent/CompletionException cause java/io/FileNotFoundException:http://127.0.0.1:62536/404 | get throws java/util/concurrent/ExecutionException cause java/io/FileNotFoundException | exceptionally got value handled java/util/concurrent/CompletionException cause java/io/FileNotFoundException
+ok   the task exception went into the future, not to the uncaught handler
+ok   render-thread join() right after supplyAsync: join throws java/util/concurrent/CompletionException cause java/io/FileNotFoundException:http://127.0.0.1:62536/404x (task on the fiber, stepped inside the wait)
+ok   render-thread get(5 s), answer after 1.2 s: value bytes:3000:0b30557a9fc4e90e
+ok   a render-thread waiter uses the blocking request (the PC render thread blocks in join/get too)
+ok   non-network supplyAsync: same thread, order and result as today: value local:x | order after-call,thenAccept:local:x,after-thenAccept | done at return true
+ok   supplyAsync(net task, a mod's own Executor): that executor runs it, as today: executor.execute calls 1 done true join throws java/util/concurrent/CompletionException cause java/io/FileNotFoundException:http://127.0.0.1:62536/404y
+ok   one Console line names each moved task
+info 730 as shipped, same OneConfig proxy task: 0 fibers, 3 sync XHR, page blocked 3818 ms
+18 pass, 0 fail
+mutant "old 730 __jsCallable guard restored": CAUGHT (6 checks failed)
+mutant "Supplier target not recorded (make path)": CAUGHT (4 checks failed)
+mutant "async gate removed": CAUGHT (5 checks failed)
+mutant "error not wrapped in CompletionException": CAUGHT (1 checks failed)
+mutant "dependents not fired on settle": CAUGHT (2 checks failed)
+mutant "fiber stepped inside supplyAsync (no defer)": CAUGHT (3 checks failed)
+mutant "waiter flag ignored by the request start": CAUGHT (3 checks failed)
+mutant "foreign executor bypassed": CAUGHT (1 checks failed)
+mutant "sink lookup broken": CAUGHT (6 checks failed)

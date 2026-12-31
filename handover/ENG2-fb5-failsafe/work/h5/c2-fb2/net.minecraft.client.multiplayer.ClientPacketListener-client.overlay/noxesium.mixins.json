@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "com.noxcrew.noxesium.core.fabric.mixin",
+ "compatibilityLevel": "JAVA_17",
+ "client": [
+  "feature.config.DebugScoreboardTeamEdits",
+  "feature.qib.QibPacketHooksMixin",
+  "fix.FixVehicleTeleportMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": []
+}

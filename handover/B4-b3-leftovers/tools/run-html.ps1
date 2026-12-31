@@ -1,0 +1,32 @@
+# Task B3: run an existing build (no repack) on a subset under the shared lock, like run-subset.ps1.
+# Usage: run-html.ps1 <html path> <subset.json> <log name> [-Steps "..."]
+param([string]$Html, [string]$Subset, [string]$Name, [string]$Steps = 'wait:TitleScreen:300|sleep:8|shot:title|records|tail:40')
+$H = 'C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B4-b3-leftovers'
+if (-not $env:LOCK_WAIT) { $env:LOCK_WAIT = '3000' }
+$env:VERBOSE = '1'
+$env:OUTDIR = "$H\logs\shots"; New-Item -ItemType Directory -Force $env:OUTDIR | Out-Null
+$env:SHOT_PREFIX = $Name
+$env:RECORDS_JSON = "$H\logs\$Name-records.json"
+python "$H\tools\lock.py" take $Name
+if ($LASTEXITCODE -ne 0) { "lock not taken"; exit 1 }
+$ProfArgs = @()
+if ((Get-Content "$H\logs\slot-$PID.txt" -ea 0) -eq '2') {
+  # slot-2 run: its own output names and its own browser profile dir (conductor rule, 5:00 PM)
+  $Name = "$Name-s2"; $env:SHOT_PREFIX = $Name; $env:RECORDS_JSON = "$H\logs\$Name-records.json"
+  $ProfArgs = @('--profile', "$H\profiles\$Name")
+}
+"slot $(Get-Content "$H\logs\slot-$PID.txt" -ea 0), name $Name"
+try {
+  Remove-Item "$H\logs\VOID" -ea 0
+  $w = Start-Process python -ArgumentList "$H\tools\lock.py",'watch',$PID -NoNewWindow -PassThru
+  # write each line as it arrives, so a run cut short still leaves its log
+  $log = "$H\logs\$Name.log"; [IO.File]::WriteAllText($log, '')
+  python "$H\tools\kiro-D-run.py" $Html @ProfArgs $Subset @($Steps -split '\|') 2>&1 | ForEach-Object { [IO.File]::AppendAllText($log, "$_`r`n") }
+  Stop-Process -Id $w.Id -ea 0
+  if (Test-Path "$H\logs\VOID") { [IO.File]::AppendAllText($log, 'RUN VOID: ' + (Get-Content "$H\logs\VOID") + "`r`n") }
+  "log $H\logs\$Name.log"
+  python 'C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-B\kiro-gui-check.py' "$env:OUTDIR\$Name-title.png"
+} finally {
+  python "$H\tools\lock.py" release
+  Start-Sleep -Seconds 120   # leave the lock free for 2 minutes (conductor rule)
+}

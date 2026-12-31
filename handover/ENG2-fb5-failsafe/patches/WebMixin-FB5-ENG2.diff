@@ -1,0 +1,121 @@
+diff --git a/scripts/mod_engine/mixin/WebMixin.java b/scripts/mod_engine/mixin/WebMixin.java
+index 65b8ce9..6e2f365 100644
+--- a/scripts/mod_engine/mixin/WebMixin.java
++++ b/scripts/mod_engine/mixin/WebMixin.java
+@@ -9,6 +9,9 @@ import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
++import org.objectweb.asm.tree.MethodNode;
++import org.spongepowered.asm.mixin.transformer.ClassInfo;
++import java.lang.reflect.Field;
+ import org.objectweb.asm.ClassReader;
+ import org.objectweb.asm.ClassWriter;
+ import org.objectweb.asm.tree.ClassNode;
+@@ -114,6 +117,7 @@ public final class WebMixin {
+ 	 */
+ 	public static byte[] transform(String name, byte[] bytes) {
+ 		edits = restored = null;
++		FRAMES_FROM.put(name, bytes);
+ 		base = null;
+ 		Official official = null;
+ 		byte[] from = bytes;
+@@ -153,11 +157,98 @@ public final class WebMixin {
+ 		}
+ 	}
+ 
++	// Mixin keeps one ClassInfo per class, with frame metadata (FrameData) read from the class bytes the first time it
++	// was asked for. Locals.getLocalsAt pairs that metadata with the frames of the body being woven, by index. When a
++	// retry swaps in Mojang's bodies the metadata still describes the port's bodies, so @Local and LocalCapture could
++	// resolve a wrong local with no error. Before each apply the frame metadata is rebuilt from the bytes about to be
++	// woven, read the way ClassInfo.forName reads them, so locals come out as Fabric Loader's Mixin computes them.
++	// ClassInfo.Method.frames is a private final field. Webcraft's JVM translator writes it like any other field
++	// (Field.set has no final check there), and each write is read back through getFrames(). If anything here fails,
++	// the class gets back the metadata Mixin read first, one line is logged, and from then on no class is touched:
++	// the transform goes on exactly as it did before this rebuild existed.
++	private static final Map<String, byte[]> FRAMES_FROM = new HashMap<>();
++	private static final Map<String, Map<ClassInfo.Method, Object>> FRAMES_FIRST = new HashMap<>();
++	private static boolean framesOff;
++
++	private static void framesFrom(String name, byte[] bytes) {
++		if (framesOff || FRAMES_FROM.get(name) == bytes) {
++			return;
++		}
++		FRAMES_FROM.put(name, bytes);
++		List<ClassInfo.Method> methods = new ArrayList<>();
++		List<Object> fresh = new ArrayList<>();
++		Field frames;
++		try {
++			ClassInfo info = ClassInfo.forName(name);
++			if (info == null) {
++				return;
++			}
++			int flags = MixinEnvironment.getCurrentEnvironment().getOption(MixinEnvironment.Option.CLASSREADER_EXPAND_FRAMES) ? ClassReader.EXPAND_FRAMES : 0;
++			ClassNode node = new ClassNode();
++			new ClassReader(bytes).accept(node, flags);
++			Method gather = ClassInfo.Method.class.getDeclaredMethod("gatherFrames", MethodNode.class);
++			frames = ClassInfo.Method.class.getDeclaredField("frames");
++			gather.setAccessible(true);
++			frames.setAccessible(true);
++			for (MethodNode m : node.methods) {
++				ClassInfo.Method method = info.findMethod(m.name, m.desc, ClassInfo.INCLUDE_ALL);
++				if (method != null && method.getOwner() == info) {
++					methods.add(method);
++					fresh.add(gather.invoke(method, m));
++				}
++			}
++		} catch (Exception | LinkageError e) {
++			framesFailed(name, e);
++			return;
++		}
++		Map<ClassInfo.Method, Object> first = FRAMES_FIRST.computeIfAbsent(name, k -> new HashMap<>());
++		try {
++			for (int i = 0; i < methods.size(); i++) {
++				ClassInfo.Method method = methods.get(i);
++				if (!first.containsKey(method)) {
++					first.put(method, frames.get(method));
++				}
++				frames.set(method, fresh.get(i));
++				if (method.getFrames() != fresh.get(i)) {
++					throw new IllegalStateException("ClassInfo.Method.frames kept its old value");
++				}
++			}
++		} catch (Exception | LinkageError e) {
++			framesFailed(name, e);
++		}
++	}
++
++	private static void framesFailed(String name, Throwable error) {
++		framesOff = true;
++		int back = 0;
++		Map<ClassInfo.Method, Object> first = FRAMES_FIRST.getOrDefault(name, Map.of());
++		try {
++			Field frames = ClassInfo.Method.class.getDeclaredField("frames");
++			frames.setAccessible(true);
++			for (Map.Entry<ClassInfo.Method, Object> entry : first.entrySet()) {
++				try {
++					frames.set(entry.getKey(), entry.getValue());
++					back++;
++				} catch (Exception | LinkageError e) {
++					// counted in the line below: it says how many methods kept rebuilt metadata
++				}
++			}
++		} catch (Exception | LinkageError e) {
++			// nothing can be put back; the line below says so
++		}
++		try {
++			host.log(1, "Mixin frame metadata could not be rebuilt for " + name + " (" + error + "); " + back + " of "
++					+ first.size() + " method(s) put back, and every class now keeps the frame metadata Mixin read first", null);
++		} catch (RuntimeException e) {
++			// a log line is never worth failing a transform for (level 1: the page prints levels 0-1, and 2 only with an error)
++		}
++	}
+ 	private static byte[] apply(String name, byte[] bytes) {
+ 		MixinEnvironment environment = MixinEnvironment.getCurrentEnvironment();
+ 		if (!transformer.couldTransformClass(environment, name)) {
+ 			return bytes;
+ 		}
++		framesFrom(name, bytes);
+ 		ClassNode node = new ClassNode();
+ 		new ClassReader(bytes).accept(node, ClassReader.EXPAND_FRAMES);
+ 		Edits before = new Edits(node);

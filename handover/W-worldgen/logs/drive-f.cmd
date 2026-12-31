@@ -1,0 +1,26 @@
+wait:WebModErrorsScreen:400
+sleep:3
+click:740,641
+wait:TitleScreen:60
+sleep:3
+click:500,285
+wait:CreateWorldScreen:90
+waitlog:background work drained:400
+sleep:5
+click:500,27
+sleep:3
+click:500,203
+sleep:2
+type:-896190203255285755
+sleep:2
+shot:f-seed
+click:342,647
+wait:LevelLoadingScreen:90
+wait:-:600
+sleep:20
+shot:f-world
+key:Escape
+sleep:5
+dumpsave:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\W-worldgen\saves\f-t2-worldgen
+records
+quit

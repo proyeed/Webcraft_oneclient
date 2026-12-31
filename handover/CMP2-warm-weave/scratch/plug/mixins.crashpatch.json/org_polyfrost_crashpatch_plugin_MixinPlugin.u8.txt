@@ -1,0 +1,120 @@
+Compiled from "MixinPlugin.kt"
+public final class org.polyfrost.crashpatch.plugin.MixinPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  public static final int $stable;
+
+  public org.polyfrost.crashpatch.plugin.MixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #10                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: new           #18                 // class java/util/ArrayList
+         3: dup
+         4: invokespecial #19                 // Method java/util/ArrayList."<init>":()V
+         7: checkcast     #21                 // class java/util/List
+        10: astore_1
+        11: aload_1
+        12: ldc           #23                 // String Mixin_EntryPointErrorForceCrashPatchUI
+        14: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        19: pop
+        20: aload_1
+        21: ldc           #29                 // String Mixin_InGameCatcherForceCrashPatchUI
+        23: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        28: pop
+        29: aload_1
+        30: ldc           #31                 // String Mixin_InGameCatcherKeepWorld
+        32: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        37: pop
+        38: aload_1
+        39: ldc           #33                 // String Mixin_LogCrashWhenScreenSkipped
+        41: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        46: pop
+        47: aload_1
+        48: ldc           #35                 // String Mixin_CrashPatchInitUI
+        50: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        55: pop
+        56: aload_1
+        57: ldc           #37                 // String Mixin_CrashInitGui
+        59: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        64: pop
+        65: aload_1
+        66: ldc           #39                 // String Mixin_ModLoaders_Debug
+        68: invokeinterface #27,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        73: pop
+        74: aload_1
+        75: areturn
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: aload_1
+         1: ldc           #48                 // String targetClassName
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #56                 // String mixinClassName
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: iconst_1
+        13: ireturn
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: aload_1
+         1: ldc           #61                 // String mixinPackage
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: invokestatic  #66                 // Method org/polyfrost/crashpatch/client/crashes/LogScanner.install:()V
+         9: invokestatic  #71                 // Method com/llamalad7/mixinextras/MixinExtrasBootstrap.init:()V
+        12: invokestatic  #74                 // Method com/bawnorton/mixinsquared/MixinSquaredBootstrap.init:()V
+        15: return
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: aload_1
+         1: ldc           #79                 // String myTargets
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #81                 // String otherTargets
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: return
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_1
+         1: ldc           #48                 // String targetClassName
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #86                 // String targetClass
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: aload_3
+        13: ldc           #56                 // String mixinClassName
+        15: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        18: aload         4
+        20: ldc           #88                 // String mixinInfo
+        22: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        25: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_1
+         1: ldc           #48                 // String targetClassName
+         3: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_2
+         7: ldc           #86                 // String targetClass
+         9: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: aload_3
+        13: ldc           #56                 // String mixinClassName
+        15: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        18: aload         4
+        20: ldc           #88                 // String mixinInfo
+        22: invokestatic  #54                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        25: return
+
+  static {};
+    Code:
+         0: return
+}

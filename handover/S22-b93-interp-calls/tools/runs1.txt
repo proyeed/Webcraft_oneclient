@@ -1,0 +1,7 @@
+s22P0|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S21-b93-startup-profile\build\webcraft-v31-preview-b93-27-s21-lithium.html|prof|1 138 250 150
+s22P1|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S22-b93-interp-calls\build\webcraft-v31-preview-b93-27-s22-lithium.html|prof|1 138 250 150
+s22D2|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S22-b93-interp-calls\build\s22-diag551-lithium.html|nocdp|
+s22N0a|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S21-b93-startup-profile\build\webcraft-v31-preview-b93-27-s21-lithium.html|nocdp|
+s22N1a|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S22-b93-interp-calls\build\webcraft-v31-preview-b93-27-s22-lithium.html|nocdp|
+s22N0b|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S21-b93-startup-profile\build\webcraft-v31-preview-b93-27-s21-lithium.html|nocdp|
+s22N1b|C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S22-b93-interp-calls\build\webcraft-v31-preview-b93-27-s22-lithium.html|nocdp|

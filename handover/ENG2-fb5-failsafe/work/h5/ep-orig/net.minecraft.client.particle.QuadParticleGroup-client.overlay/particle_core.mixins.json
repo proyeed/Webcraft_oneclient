@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "package": "me.fzzyhmstrs.particle_core.mixins",
+ "compatibilityLevel": "JAVA_16",
+ "mixins": [],
+ "client": [
+  "ParticleGroupFrustumMixin",
+  "ParticleGroupRenderDistanceMixin"
+ ],
+ "server": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

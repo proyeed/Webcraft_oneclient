@@ -1,0 +1,66 @@
+Webcraft preview b93-30 - what to test
+=======================================
+
+Files:
+  webcraft-v31-preview-b93-30-lithium.html   (try this one first)
+  webcraft-v31-preview-b93-30.html
+
+Load your 140 mods plus webcraft-awt-standins.jar as usual.
+b93-29's first start took about 1 min 45 s to 1 min 55 s on our test PC with
+DevTools closed. b93-30 was built only, not started on our PC (you are
+testing), so it has no timing of its own yet.
+Keep the Webcraft tab in front while it starts; a tab in the background
+starts much slower.
+
+What is new since b93-29
+- Background-thread method lookups (recipe 550): when the game runs code on a
+  background thread, each call to a static method used to look the method up
+  again every time. Now each call spot remembers what it found, and looks it
+  up again whenever classes change. In our checks it gave the same answer
+  every time (about 94,000 compared calls, 0 different) and saved about
+  0.7 s of background work per start.
+- Saved-file reads (recipe 560): reading part of a saved file used to copy
+  the whole file each time. Now only the part asked for is copied. Almost all
+  of these reads are SmartSearch's search index (/smartsearch-db/...). On our
+  PC the second start's index check went from about 47 s to about 30 s, and
+  the cold start's second index pass from about 53 s to about 42 s. Every read
+  was compared with the old way in a test build: 0 different.
+
+What b93-29 checked and it worked (both files), please check again on b93-30
+- First start reaches the OneClient lobby, with WebGPU, no reload into WebGL2,
+  and no "Resource reload failed" error.
+- The lobby Settings button opened on the first click.
+- FOV 92, GUI scale 1 and render distance 24 stayed after F5.
+- All saved settings and mod data were exactly the same after F5.
+- Right Shift opens OneConfig before and after F5.
+- 10 minutes in the lobby: no crash, no black screen, about 48-57 FPS.
+- Lithium file: joined a local server through OneClient's own
+  "All servers" -> "Direct connect" and played 5 minutes: no disconnect,
+  no "Ticking entity" errors.
+- PolyPlus did not show "Failed to authenticate with Mojang" and did not
+  keep reconnecting. (Without a Microsoft sign-in, friends/chat say
+  "not signed in"; that is normal.)
+
+Notes
+- After F5 a PolyPlus help card ("Where to change this later") can show.
+  Press "Got it" first, then Right Shift works.
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not come
+  back after F5. To join a server, use "All servers" (bottom right) -> "Direct connect".
+- SmartSearch may print "Failed to load native libraries ... OnnxRuntime:
+  Unsupported arch:wasm" in the Console. b93-29 prints it too; it is the mod's
+  own fallback.
+
+Please try
+1. First start with the Lithium file. How long until the lobby?
+2. Mod search: open the mod/settings search (SmartSearch) and type a few
+   words, e.g. "fov", "sodium", "chat". Do results show, and do they make
+   sense?
+3. Click around the lobby (Settings, Servers, Wardrobe). Does every click work?
+4. Change FOV, GUI scale and render distance, press F5, check they stayed.
+   Try the mod search again after F5.
+5. Join your server (or a world) and play a while. Any missing textures or
+   sounds, disconnect or crash?
+6. Second start with storage kept: close the tab, open the same file again
+   without clearing site data. How long until the lobby this time (it should
+   be faster than b93-29's second start)? Do your settings and the mod
+   search still work?

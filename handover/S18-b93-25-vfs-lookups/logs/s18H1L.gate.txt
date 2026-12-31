@@ -1,0 +1,13 @@
+﻿gate open 00:33:45 locks=0 free=16.4 (recount after 10 s)
+powershell : C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S18-b93-25-vfs-lookups\t25tools\p4go.py:2: 
+SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A 
+raw string is also an option.
+At line:1 char:478
++ ... 8.html"))){ powershell -File "$S\t25tools\gate.ps1" -tag $r[0] -html  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\JJ\.ki...also an option.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Profile: P90-4-b90-start\prof-TAG (deleted before and after the run = clean localStorage/IndexedDB)."""
+WATCHER exit rc=0 after 481 s
+p4go rc=0

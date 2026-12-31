@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "minVersion": "0.7",
+ "package": "org.polyfrost.damagetint.mixin",
+ "refmap": "mixins.${mod_id}.refmap.json",
+ "client": [
+  "client.Mixin_ClientPacketListener"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

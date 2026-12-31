@@ -1,0 +1,2 @@
+STARTUP first first-screens(s)={"GenericMessageScreen": 73.4, "Screen": 129.9} peak_tree_MB=6248 peak_renderer_MB=5555
+STARTUP reload first-screens(s)={"GenericMessageScreen": 63.0, "Screen": 117.0} peak_tree_MB=6775 peak_renderer_MB=6190

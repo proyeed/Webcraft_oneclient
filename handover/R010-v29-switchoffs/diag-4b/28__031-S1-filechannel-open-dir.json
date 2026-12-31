@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S1-031-filechannel-open-dir",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r=t}else{if(!i.write||!i.create&&!i.createNew)throw C.makeException(Rg+\"file/NoSuchFileException\",n);",
+  "replacement": "r=t}else{if(!i.write&&sg.isDirectory(n))return l(Rg+\"channels/FileChannel\",{_path:n,_pos:0,_append:!1,_closed:!1,_read:!0,_write:!1,_del:!1,_ro:new Uint8Array(0)});if(!i.write||!i.create&&!i.createNew)throw C.makeException(Rg+\"file/NoSuchFileException\",n);"
+ }
+]

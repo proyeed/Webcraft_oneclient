@@ -1,0 +1,151 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/particle_core-ParticleGroupCountMixin-modcp.class
+  Last modified Dec 28, 2026; size 1908 bytes
+  SHA-256 checksum 6b1f038f975b1d4cf81737091b67156fe3073748066c576f440e5c34700cac43
+  Compiled from "ParticleGroupCountMixin.java"
+public class me.fzzyhmstrs.particle_core.mixins.ParticleGroupCountMixin
+  minor version: 0
+  major version: 69
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #35                         // me/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 4
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Fieldref           #8.#9          // me/fzzyhmstrs/particle_core/PcConfig.INSTANCE:Lme/fzzyhmstrs/particle_core/PcConfig;
+   #8 = Class              #10            // me/fzzyhmstrs/particle_core/PcConfig
+   #9 = NameAndType        #11:#12        // INSTANCE:Lme/fzzyhmstrs/particle_core/PcConfig;
+  #10 = Utf8               me/fzzyhmstrs/particle_core/PcConfig
+  #11 = Utf8               INSTANCE
+  #12 = Utf8               Lme/fzzyhmstrs/particle_core/PcConfig;
+  #13 = Methodref          #8.#14         // me/fzzyhmstrs/particle_core/PcConfig.getImpl:()Lme/fzzyhmstrs/particle_core/PcConfigImpl;
+  #14 = NameAndType        #15:#16        // getImpl:()Lme/fzzyhmstrs/particle_core/PcConfigImpl;
+  #15 = Utf8               getImpl
+  #16 = Utf8               ()Lme/fzzyhmstrs/particle_core/PcConfigImpl;
+  #17 = Methodref          #18.#19        // me/fzzyhmstrs/particle_core/PcConfigImpl.getMaxParticlesPerSheet:()Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt;
+  #18 = Class              #20            // me/fzzyhmstrs/particle_core/PcConfigImpl
+  #19 = NameAndType        #21:#22        // getMaxParticlesPerSheet:()Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt;
+  #20 = Utf8               me/fzzyhmstrs/particle_core/PcConfigImpl
+  #21 = Utf8               getMaxParticlesPerSheet
+  #22 = Utf8               ()Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt;
+  #23 = Methodref          #24.#25        // me/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt.get:()Ljava/lang/Object;
+  #24 = Class              #26            // me/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt
+  #25 = NameAndType        #27:#28        // get:()Ljava/lang/Object;
+  #26 = Utf8               me/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt
+  #27 = Utf8               get
+  #28 = Utf8               ()Ljava/lang/Object;
+  #29 = Class              #30            // java/lang/Integer
+  #30 = Utf8               java/lang/Integer
+  #31 = Methodref          #29.#32        // java/lang/Integer.intValue:()I
+  #32 = NameAndType        #33:#34        // intValue:()I
+  #33 = Utf8               intValue
+  #34 = Utf8               ()I
+  #35 = Class              #36            // me/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin
+  #36 = Utf8               me/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin
+  #37 = Utf8               Code
+  #38 = Utf8               LineNumberTable
+  #39 = Utf8               LocalVariableTable
+  #40 = Utf8               this
+  #41 = Utf8               Lme/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin;
+  #42 = Utf8               particle_core_modifyParticleMaxCount
+  #43 = Utf8               (I)I
+  #44 = Utf8               original
+  #45 = Utf8               I
+  #46 = Utf8               RuntimeVisibleAnnotations
+  #47 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyConstant;
+  #48 = Utf8               method
+  #49 = Utf8               constant
+  #50 = Utf8               Lorg/spongepowered/asm/mixin/injection/Constant;
+  #51 = Integer            16384
+  #52 = Utf8               SourceFile
+  #53 = Utf8               ParticleGroupCountMixin.java
+  #54 = Utf8               Lme/fallenbreath/conditionalmixin/api/annotation/Restriction;
+  #55 = Utf8               require
+  #56 = Utf8               Lme/fallenbreath/conditionalmixin/api/annotation/Condition;
+  #57 = Utf8               type
+  #58 = Utf8               Lme/fallenbreath/conditionalmixin/api/annotation/Condition$Type;
+  #59 = Utf8               TESTER
+  #60 = Utf8               tester
+  #61 = Utf8               Lme/fzzyhmstrs/particle_core/plugin/PcConditionTester;
+  #62 = Utf8               RuntimeInvisibleAnnotations
+  #63 = Utf8               Lnet/fabricmc/api/Environment;
+  #64 = Utf8               value
+  #65 = Utf8               Lnet/fabricmc/api/EnvType;
+  #66 = Utf8               CLIENT
+  #67 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #68 = Utf8               Lnet/minecraft/client/particle/ParticleGroup;
+  #69 = Utf8               priority
+  #70 = Integer            100000
+  #71 = Utf8               InnerClasses
+  #72 = Class              #73            // me/fallenbreath/conditionalmixin/api/annotation/Condition$Type
+  #73 = Utf8               me/fallenbreath/conditionalmixin/api/annotation/Condition$Type
+  #74 = Class              #75            // me/fallenbreath/conditionalmixin/api/annotation/Condition
+  #75 = Utf8               me/fallenbreath/conditionalmixin/api/annotation/Condition
+  #76 = Utf8               Type
+{
+  public me.fzzyhmstrs.particle_core.mixins.ParticleGroupCountMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 21: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lme/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin;
+
+  private int particle_core_modifyParticleMaxCount(int);
+    descriptor: (I)I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=2, args_size=2
+         0: getstatic     #7                  // Field me/fzzyhmstrs/particle_core/PcConfig.INSTANCE:Lme/fzzyhmstrs/particle_core/PcConfig;
+         3: invokevirtual #13                 // Method me/fzzyhmstrs/particle_core/PcConfig.getImpl:()Lme/fzzyhmstrs/particle_core/PcConfigImpl;
+         6: invokevirtual #17                 // Method me/fzzyhmstrs/particle_core/PcConfigImpl.getMaxParticlesPerSheet:()Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt;
+         9: invokevirtual #23                 // Method me/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt.get:()Ljava/lang/Object;
+        12: checkcast     #29                 // class java/lang/Integer
+        15: invokevirtual #31                 // Method java/lang/Integer.intValue:()I
+        18: ireturn
+      LineNumberTable:
+        line 25: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lme/fzzyhmstrs/particle_core/mixins/ParticleGroupCountMixin;
+            0      19     1 original   I
+    RuntimeVisibleAnnotations:
+      0: #47(#48=[s#5],#49=[@#50(#33=I#51)])
+        org.spongepowered.asm.mixin.injection.ModifyConstant(
+          method=["<init>"]
+          constant=[@org.spongepowered.asm.mixin.injection.Constant(
+            intValue=16384
+          )]
+        )
+}
+SourceFile: "ParticleGroupCountMixin.java"
+RuntimeVisibleAnnotations:
+  0: #54(#55=[@#56(#57=e#58.#59,#60=c#61)])
+    me.fallenbreath.conditionalmixin.api.annotation.Restriction(
+      require=[@me.fallenbreath.conditionalmixin.api.annotation.Condition(
+        type=Lme/fallenbreath/conditionalmixin/api/annotation/Condition$Type;.TESTER
+        tester=class Lme/fzzyhmstrs/particle_core/plugin/PcConditionTester;
+      )]
+    )
+RuntimeInvisibleAnnotations:
+  0: #63(#64=e#65.#66)
+    net.fabricmc.api.Environment(
+      value=Lnet/fabricmc/api/EnvType;.CLIENT
+    )
+  1: #67(#64=[c#68],#69=I#70)
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/particle/ParticleGroup;]
+      priority=100000
+    )
+InnerClasses:
+  public static final #76= #72 of #74;    // Type=class me/fallenbreath/conditionalmixin/api/annotation/Condition$Type of class me/fallenbreath/conditionalmixin/api/annotation/Condition

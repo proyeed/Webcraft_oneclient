@@ -1,0 +1,24 @@
+{
+ "package": "org.polyfrost.polydium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true,
+  "requireAnnotations": true
+ },
+ "minVersion": "0.8",
+ "client": [
+  "client.perf.MixinOutlineScissorLevelRenderer",
+  "client.perf.iris.MixinLevelRenderer",
+  "client.perf.MixinGizmoCollectionReuse",
+  "client.perf.MixinDeferredSky",
+  "client.perf.sodium.MixinVanillaGraphSkip",
+  "client.perf.vulkan.MixinLevelRendererVertexCopy",
+  "client.perf.MixinEntityOutlineGate",
+  "client.perf.MixinOcclusionDepthCapture",
+  "client.perf.MixinBobbySkyFog"
+ ]
+}

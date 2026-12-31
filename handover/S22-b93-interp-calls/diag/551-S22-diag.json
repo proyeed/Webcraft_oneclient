@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S22-551a-diag-fns",
+  "target": "jvm:js_translator.js",
+  "anchor": "function __s22ok(",
+  "replacement": "function __s22c(){var c=globalThis.__s22C;if(!c){c=globalThis.__s22C={hitS:0,cmpS:0,difS:0,objS:0,misS:0,stS:0,hitP:0,cmpP:0,difP:0,objP:0,misP:0,stP:0,ex:[]};var side=\"undefined\"==typeof document?\"worker\":\"page\";setInterval(function(){console.info(\"[S22check] \"+side+\" \"+JSON.stringify(c))},15e3)}return c}function __s22d(c,k,z,o,x){var same=o===z.n||o&&z.n&&o.fn===z.n.fn&&o.owner===z.n.owner;if(x||!same){c[\"dif\"+k]++;c.ex.length<12&&c.ex.push(k+\" \"+x+\" \"+(z.n&&z.n.owner&&z.n.owner.name)+\" vs \"+(o&&o.owner&&o.owner.name))}else o!==z.n&&c[\"obj\"+k]++}function __s22cmpS(l,L,z){var c=__s22c();c.hitS++;z.h=(0|z.h)+1;if(1!==z.h&&0!=z.h%64)return;c.cmpS++;var C=l.loadClass(L.owner),w=l.resolveMemberAlias(L.owner,L.name),n;n=(n=l._lookupMethodHierarchy(C,w,L.descriptor,!1)||(w!==L.name?l._lookupMethodHierarchy(C,L.name,L.descriptor,!1):null))||!C.isNative||C.isStub?n:l._shadowStaticMethod(C,w,L.descriptor);__s22d(c,\"S\",z,n,C!==z.C?\"cls\":w!==z.w?\"alias\":\"\")}function __s22cmpP(l,L,z,t){var c=__s22c();c.hitP++;z.h=(0|z.h)+1;if(1!==z.h&&0!=z.h%64)return;c.cmpP++;var e=l._resolveClassNoInit(L.owner),a=l.resolveMemberAlias(L.owner,L.name),e0=e,n=null;if(\"<init>\"===a)return void __s22d(c,\"P\",z,null,\"init\");e&&!e.isInterface&&t&&t.parsed&&0!=(32&t.parsed.accessFlags)&&t.superName&&e.name!==t.name&&l._isAssignableFrom(t.superName,e.name)&&(e=l._resolveClassNoInit(t.superName));n=l._lookupMethodHierarchy(e,a,L.descriptor,!0,null,null,!0)||(a!==L.name?l._lookupMethodHierarchy(e,L.name,L.descriptor,!0,null,null,!0):null);__s22d(c,\"P\",z,n,e!==z.E?\"cls\":a!==z.a?\"alias\":\"\")}function __s22ok("
+ },
+ {
+  "id": "S22-551b-static-hit",
+  "target": "jvm:js_translator.js",
+  "anchor": "C=__z.C,w=__z.w,n=__z.n/*S22H1*/;",
+  "replacement": "(C=__z.C,w=__z.w,n=__z.n,__s22cmpS(l,L,__z))/*S22H1*/;"
+ },
+ {
+  "id": "S22-551c-static-miss",
+  "target": "jvm:js_translator.js",
+  "anchor": "else{C=l.loadClass(L.owner),w=",
+  "replacement": "else{__s22c().misS++,C=l.loadClass(L.owner),w="
+ },
+ {
+  "id": "S22-551d-static-store",
+  "target": "jvm:js_translator.js",
+  "anchor": ",L.__s22s={e:__ze,C:C,w:w,n:n,sc:C._scache})/*S22M1*/",
+  "replacement": ",__s22c().stS++,L.__s22s={e:__ze,C:C,w:w,n:n,sc:C._scache})/*S22M1*/"
+ }
+]

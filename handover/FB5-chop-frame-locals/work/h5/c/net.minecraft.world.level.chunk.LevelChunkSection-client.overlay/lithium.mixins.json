@@ -1,0 +1,21 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "chunk.no_locking.LevelChunkSectionMixin",
+  "util.block_tracking.LevelChunkSectionMixin",
+  "util.section_data_storage.LevelChunkSectionMixin",
+  "world.chunk_ticking.random_block_ticking.LevelChunkSectionMixin"
+ ],
+ "client": []
+}

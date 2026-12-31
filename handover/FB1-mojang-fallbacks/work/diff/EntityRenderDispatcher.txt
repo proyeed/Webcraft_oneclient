@@ -1,0 +1,158 @@
+class net/minecraft/client/renderer/entity/EntityRenderDispatcher
+browser restored: ['onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V']
+harness restored: ['onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V']
+same set: True
+
+====================================================================================================
+### onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+--- diff Mojang -> port (46 vs 25 lines)
+--- mojang
++++ port
+@@ -1,46 +1,25 @@
+-    // parameter final  resourceManager
+    L0
+-    NEW net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+-    DUP
++    GETSTATIC net/minecraft/client/renderer/entity/EntityRenderDispatcher.WEB263_LAZY : Z
++    IFEQ L1
+     ALOAD 0
++    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.renderers : Ljava/util/Map;
++    INVOKEINTERFACE java/util/Map.isEmpty ()Z (itf)
++    IFEQ L1
+     ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.blockModelResolver : Lnet/minecraft/client/renderer/block/BlockModelResolver;
++    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
++    IFNONNULL L1
+     ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.itemModelResolver : Lnet/minecraft/client/renderer/item/ItemModelResolver;
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.mapRenderer : Lnet/minecraft/client/renderer/MapRenderer;
+     ALOAD 1
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.entityModels : Ljava/util/function/Supplier;
+-    INVOKEINTERFACE java/util/function/Supplier.get ()Ljava/lang/Object; (itf)
+-    CHECKCAST net/minecraft/client/model/geom/EntityModelSet
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.equipmentAssets : Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.atlasManager : Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.font : Lnet/minecraft/client/gui/Font;
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.playerSkinRenderCache : Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+-    ALOAD 0
+-    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.palettedTextures : Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+-    INVOKESPECIAL net/minecraft/client/renderer/entity/EntityRendererProvider$Context.<init> (Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lnet/minecraft/client/renderer/block/BlockModelResolver;Lnet/minecraft/client/renderer/item/ItemModelResolver;Lnet/minecraft/client/renderer/MapRenderer;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/EquipmentAssetManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/resources/palette/PalettedTextureManager;)V
+-    ASTORE 2
++    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
++    RETURN
+    L1
+     ALOAD 0
+-    ALOAD 2
+-    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createEntityRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+-    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.renderers : Ljava/util/Map;
++    ACONST_NULL
++    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
+     ALOAD 0
+-    ALOAD 2
+-    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+-    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.playerRenderers : Ljava/util/Map;
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+-    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.mannequinRenderers : Ljava/util/Map;
++    ALOAD 1
++    INVOKEVIRTUAL net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263LoadRenderers (Lnet/minecraft/server/packs/resources/ResourceManager;)V
+     RETURN
+    L2
+     LOCALVARIABLE this Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher; L0 L2 0
+     LOCALVARIABLE resourceManager Lnet/minecraft/server/packs/resources/ResourceManager; L0 L2 1
+-    LOCALVARIABLE context Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context; L1 L2 2
+====================================================================================================
+### PORT onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+   L0
+    GETSTATIC net/minecraft/client/renderer/entity/EntityRenderDispatcher.WEB263_LAZY : Z
+    IFEQ L1
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.renderers : Ljava/util/Map;
+    INVOKEINTERFACE java/util/Map.isEmpty ()Z (itf)
+    IFEQ L1
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
+    IFNONNULL L1
+    ALOAD 0
+    ALOAD 1
+    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
+    RETURN
+   L1
+    ALOAD 0
+    ACONST_NULL
+    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263DeferredManager : Lnet/minecraft/server/packs/resources/ResourceManager;
+    ALOAD 0
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/client/renderer/entity/EntityRenderDispatcher.web263LoadRenderers (Lnet/minecraft/server/packs/resources/ResourceManager;)V
+    RETURN
+   L2
+    LOCALVARIABLE this Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher; L0 L2 0
+    LOCALVARIABLE resourceManager Lnet/minecraft/server/packs/resources/ResourceManager; L0 L2 1
+====================================================================================================
+### WOVEN (harness out) onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+    // parameter final  resourceManager
+   L0
+    NEW net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+    DUP
+    ALOAD 0
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.blockModelResolver : Lnet/minecraft/client/renderer/block/BlockModelResolver;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.itemModelResolver : Lnet/minecraft/client/renderer/item/ItemModelResolver;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.mapRenderer : Lnet/minecraft/client/renderer/MapRenderer;
+    ALOAD 1
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.entityModels : Ljava/util/function/Supplier;
+    INVOKEINTERFACE java/util/function/Supplier.get ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/client/model/geom/EntityModelSet
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.equipmentAssets : Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.atlasManager : Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.font : Lnet/minecraft/client/gui/Font;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.playerSkinRenderCache : Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+    ALOAD 0
+    GETFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.palettedTextures : Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+    INVOKESPECIAL net/minecraft/client/renderer/entity/EntityRendererProvider$Context.<init> (Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lnet/minecraft/client/renderer/block/BlockModelResolver;Lnet/minecraft/client/renderer/item/ItemModelResolver;Lnet/minecraft/client/renderer/MapRenderer;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/EquipmentAssetManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/resources/palette/PalettedTextureManager;)V
+    ASTORE 2
+   L1
+    ALOAD 0
+    ALOAD 2
+    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createEntityRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+    ASTORE 3
+    ALOAD 0
+    SWAP
+    ALOAD 3
+    INVOKEVIRTUAL net/minecraft/client/renderer/entity/EntityRenderDispatcher.redirect$zzd000$modernfix$setRendererField (Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Ljava/util/Map;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.playerRenderers : Ljava/util/Map;
+    ALOAD 0
+    ALOAD 2
+    INVOKESTATIC net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers (Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+    PUTFIELD net/minecraft/client/renderer/entity/EntityRenderDispatcher.mannequinRenderers : Ljava/util/Map;
+    ALOAD 0
+    ALOAD 1
+    ACONST_NULL
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/client/renderer/entity/EntityRenderDispatcher.handler$zza000$fabric-rendering-v1$createArmorRenderers (Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V
+    ALOAD 0
+    ALOAD 1
+    ACONST_NULL
+    INVOKEVIRTUAL net/minecraft/client/renderer/entity/EntityRenderDispatcher.handler$zzf000$polydium$clearTypeCaches (Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+    RETURN
+   L2
+    LOCALVARIABLE this Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher; L0 L2 0
+    LOCALVARIABLE resourceManager Lnet/minecraft/server/packs/resources/ResourceManager; L0 L2 1
+    LOCALVARIABLE context Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context; L1 L2 2

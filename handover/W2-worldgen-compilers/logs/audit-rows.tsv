@@ -1,0 +1,363 @@
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IBlendingData	accessor-field-type	net/minecraft/world/level/levelgen/blending/BlendingData	heights:[D (26.3 [F)	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockX:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockY:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellWidth:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellHeight:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	interpolating:Z	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	fillingCell:Z	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	firstNoiseX:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	firstNoiseZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellCountXZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellCountY:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	cellNoiseMinY:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellX:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellY:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	invoker-method	net/minecraft/world/level/levelgen/NoiseChunk	getInterpolatedState()Lnet/minecraft/world/level/block/state/BlockState;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	noiseSizeXZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	beardifier:Lnet/minecraft/world/level/levelgen/DensityFunctions$BeardifierOrMarker;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	firstCellX:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	firstCellZ:I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/NoiseChunk	blender:Lnet/minecraft/world/level/levelgen/blending/Blender;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IChunkNoiseSamplerDensityInterpolator	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator	(class)	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IDensityFunctionTypesEndIslands	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction	(class)	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IDoublePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/NormalNoise	first:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IDoublePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/NormalNoise	second:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IDoublePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/NormalNoise	valueFactor:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	minLimitNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	maxLimitNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	mainNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	xzMultiplier:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	yMultiplier:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IInterpolatedNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	maxValue:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/INoiseChunkGenerator	invoker-method	net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator	createNoiseChunk(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;)Lnet/minecraft/world/level/levelgen/NoiseChunk;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IOctavePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	noiseLevels:[Lnet/minecraft/world/level/levelgen/synth/ImprovedNoise;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IOctavePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	amplitudes:Lit/unimi/dsi/fastutil/doubles/DoubleList;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IOctavePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	lowestFreqValueFactor:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IOctavePerlinNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	lowestFreqInputFactor:D	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/IPerlinNoiseSampler	mixin-target-class	net/minecraft/world/level/levelgen/synth/ImprovedNoise	(class)	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/access/ISimplexNoiseSampler	accessor-field	net/minecraft/world/level/levelgen/synth/SimplexNoise	p:[I	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/instrumentation/MixinServerChunkManager	inject-method	net/minecraft/server/level/ServerChunkCache	@WrapOperation getChunkBlocking(IILnet/minecraft/world/chunk/ChunkStatus;Z)Lnet/minecraft/world/chunk/Chunk;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/instrumentation/MixinServerChunkManager	inject-method	net/minecraft/server/level/ServerChunkCache	@WrapOperation getChunkBlocking(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/client/taskredir/MixinChunkRenderingDataPreparer	at-not-in-method	net/minecraft/client/renderer/SectionOcclusionGraph	@ModifyArg @At(INVOKE) Ljava/util/concurrent/CompletableFuture;runAsync(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture; in scheduleFullUpdate	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/mixin/exp_warning/MixinMinecraftClient	inject-method	net/minecraft/client/Minecraft	@Inject createInitScreens	
+c2me	c2me-fabric-base-mc26.2-0.4.2-alpha.0.73-all.jar	com/ishland/c2me/base/common/integration/lithostitched/FastNoiseBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-allocs-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/allocs/mixin/surfacebuilder/MixinMaterialRulesSequenceBlockStateRule	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceRules$SequenceRule	(class)	
+c2me	c2me-fabric-opts-allocs-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/allocs/mixin/surfacebuilder/MixinMaterialRulesSequenceBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	inject-method	net/minecraft/world/level/levelgen/NoiseChunk	@Inject wrapNew	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	at-target-member	net/minecraft/world/level/levelgen/NoiseChunk	@ModifyArg @At(INVOKE) Lnet/minecraft/world/level/levelgen/NoiseRouter;mapAll(Lnet/minecraft/world/level/levelgen/DensityFunction$Visitor;)Lnet/minecraft/world/level/levelgen/NoiseRouter;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	inject-method	net/minecraft/world/level/levelgen/NoiseChunk	@ModifyArg cachedClimateSampler	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	at-target-class	net/minecraft/world/level/levelgen/NoiseChunk	@ModifyArg @At(INVOKE) Lnet/minecraft/world/level/levelgen/DensityFunction;mapAll(Lnet/minecraft/world/level/levelgen/DensityFunction$Visitor;)Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	overwrite	net/minecraft/world/level/levelgen/NoiseChunk	updateForY(ID)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	overwrite	net/minecraft/world/level/levelgen/NoiseChunk	updateForX(ID)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	overwrite	net/minecraft/world/level/levelgen/NoiseChunk	updateForZ(ID)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	overwrite	net/minecraft/world/level/levelgen/NoiseChunk	swapSlices()V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	cellHeight:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	cellWidth:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockY:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockX:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	cellStartBlockZ:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	interpolating:Z	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	interpolators:Ljava/util/List;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellY:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellX:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	inCellZ:I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	interpolationCounter:J	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/NoiseChunk	blender:Lnet/minecraft/world/level/levelgen/blending/Blender;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler1	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$1	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCache2D	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$Cache2D	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCacheOnce	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$CacheOnce	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCellCache	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$CacheAllInCell	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerDensityInterpolator	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerFlatCache	mixin-target-class	net/minecraft/world/level/levelgen/NoiseChunk$FlatCache	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDensityFunctionVisitorWrapper	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunction$1RecursiveVisitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTBinaryOperation	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunctions$Ap2	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	inject-handler-signature	net/minecraft/world/level/levelgen/RandomState	postCreate(Lnet/minecraft/world/level/levelgen/NoiseGeneratorSettings;Lnet/minecraft/core/HolderGetter;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V vs 26.3 <init>(Lnet/minecraft/core/HolderGetter;JZLnet/minecraft/world/level/block/state/BlockState;ILnet/minecraft/world/level/levelgen/NoiseRouter;)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	shadow-field	net/minecraft/world/level/levelgen/RandomState	sampler:Lnet/minecraft/world/level/biome/Climate$Sampler;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseRouter	inject-method	net/minecraft/world/level/levelgen/NoiseRouter	@Inject mapAll	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinDensityFunctionNoise	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinDFTEndIslands	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	valueFactor:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	first:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	second:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinInterpolatedNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	minLimitNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinInterpolatedNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	maxLimitNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinInterpolatedNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	mainNoise:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinInterpolatedNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	xzMultiplier:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinInterpolatedNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/BlendedNoise	yMultiplier:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinOctavePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	noiseLevels:[Lnet/minecraft/world/level/levelgen/synth/ImprovedNoise;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinOctavePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	amplitudes:Lit/unimi/dsi/fastutil/doubles/DoubleList;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinOctavePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	lowestFreqValueFactor:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinOctavePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/PerlinNoise	lowestFreqInputFactor:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinPerlinNoiseSampler	mixin-target-class	net/minecraft/world/level/levelgen/synth/ImprovedNoise	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinSimplexNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/SimplexNoise	p:[I	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinSimplexNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/SimplexNoise	xo:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinSimplexNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/SimplexNoise	yo:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/equality/MixinSimplexNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/SimplexNoise	zo:D	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst$1	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Mapped$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst$1	code-class	net/minecraft/world/level/levelgen/DensityFunctions$TwoArgumentSimpleFunction$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Spline$Coordinate	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$FindTopSurface	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Spline	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$IntervalSelect	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$YClampedGradient	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftB	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftA	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Shift	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Noise	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftedNoise	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$RangeChoice	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Mapped	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Mapped$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$HolderHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Constant	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Clamp	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$TwoArgumentSimpleFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$TwoArgumentSimpleFunction$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$BlendAlpha	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$BlendOffset	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$BlendAlpha	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$BlendOffset	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Ap2	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$MulOrAdd	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$Cache2D	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$CacheOnce	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/NoiseChunk$FlatCache	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/McToAst	code-class	net/minecraft/world/level/levelgen/DensityFunctions$BeardifierMarker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/CeilBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/CosBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/FloorBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/MixBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/SelectBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/ShiftBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/SinBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/lithostitched/SqrtBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/tectonic/ConfigClampBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/tectonic/ConfigNoiseBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/integration/tectonic/ConfigNoiseBindings	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/misc/BeardifierNode	code-class	net/minecraft/world/level/levelgen/DensityFunctions$BeardifierMarker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/misc/CacheLikeNode	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/misc/CacheLikeNode	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/misc/DelegateNode	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/noise/GenericShiftedNoiseNode	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/opto/passes/CacheElimination	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/opto/passes/CacheElimination	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ast/spline/SplineAstNode	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Spline$Coordinate	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ducks/ICompiledCachingAwareVisitor	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ducks/ICompiledCachingAwareVisitor	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ducks/ICompiledCachingAwareVisitor	code-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/ducks/IFastCacheLike	extends-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/DelegatingBlendingCachingAwareVisitor	extends-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/DelegatingBlendingCachingAwareVisitor	code-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/dot/DotGenRegistry	code-member	net/minecraft/world/level/levelgen/synth/BlendedNoise	parityConfigString(Ljava/lang/StringBuilder;)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/AbstractCompiledDensityFunction	extends-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/AbstractCompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/AbstractCompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/AbstractCompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/BytecodeGen$Context	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/BytecodeGen$Context	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/BytecodeGen$Context	code-class	net/minecraft/world/level/levelgen/DensityFunctions	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/BytecodeGen	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/CompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/CompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/InvocationShim	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/InvocationShim	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/SubCompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/SubCompiledDensityFunction	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/emitters/misc/CacheLikeNodeBytecodeEmitter	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/emitters/misc/DelegateNodeBytecodeEmitter	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/emitters/misc/DelegateNodeBytecodeEmitter	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/emitters/misc/DelegateNodeBytecodeEmitter	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/emitters/misc/GenericShiftedNoiseNodeBytecodeEmitter	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/vif/EachApplierVanillaInterface	extends-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/vif/EachApplierVanillaInterface	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/common/gen/jvm/vif/NoisePosVanillaInterface	extends-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSampler	code-class	net/minecraft/world/level/levelgen/NoiseChunk$NoiseInterpolator	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCacheOnce	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCacheOnce	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCellCache	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerCellCache	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinChunkNoiseSamplerDensityInterpolator	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTBinaryOperation	code-class	net/minecraft/world/level/levelgen/DensityFunctions$TwoArgumentSimpleFunction$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTBinaryOperation	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping$1	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	extends-class	net/minecraft/world/level/levelgen/DensityFunctions$MarkerOrMarked	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker$Type	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	code-class	net/minecraft/world/level/levelgen/DensityFunctions$Marker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	code-member	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping (via mod subclass)	wrapped()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinDFTWrapping	code-class	net/minecraft/world/level/levelgen/DensityFunction$Visitor	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-class	net/minecraft/world/level/levelgen/DensityFunctions$BeardifierMarker	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-class	net/minecraft/world/level/levelgen/DensityFunctions	(class)	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/levelgen/NoiseRouter	<init>(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	temperature()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	humidity()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	continentalness()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	erosion()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	depth()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	weirdness()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	spawnTarget()Ljava/util/List;	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseConfig	code-member	net/minecraft/world/level/biome/Climate$Sampler	<init>(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Ljava/util/List;)V	
+c2me	c2me-fabric-opts-dfc-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/dfc/mixin/MixinNoiseRouter	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinBiomeAccess	shadow-field-type	net/minecraft/world/level/biome/BiomeManager	noiseBiomeSource:Lnet/minecraft/world/level/biome/BiomeManager$NoiseBiomeSource; (26.3 Lnet/minecraft/world/level/biome/BiomeResolver;)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDFTypesEndIslands	mixin-target-class	net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDoublePerlinNoiseSampler	overwrite	net/minecraft/world/level/levelgen/synth/NormalNoise	getValue(DDD)D	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	valueFactor:D	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	first:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDoublePerlinNoiseSampler	shadow-field	net/minecraft/world/level/levelgen/synth/NormalNoise	second:Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinInterpolatedNoiseSampler	inject-method	net/minecraft/world/level/levelgen/synth/BlendedNoise	@Inject <init>(Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;Lnet/minecraft/world/level/levelgen/synth/PerlinNoise;DDDDD)V	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinInterpolatedNoiseSampler	overwrite	net/minecraft/world/level/levelgen/synth/BlendedNoise	compute(Lnet/minecraft/world/level/levelgen/DensityFunction$FunctionContext;)D	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/common/BindingsTemplate	code-class	net/minecraft/world/level/levelgen/synth/ImprovedNoise	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/common/BindingsTemplate	code-member	net/minecraft/world/level/levelgen/synth/PerlinNoise	getOctaveNoise(I)Lnet/minecraft/world/level/levelgen/synth/ImprovedNoise;	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinBiomeAccess	code-class	net/minecraft/world/level/biome/BiomeManager$NoiseBiomeSource	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinDFTypesEndIslands	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/MixinInterpolatedNoiseSampler	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTNoise	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTNoise	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTNoise	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTNoise	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShift	extends-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftNoise	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShift	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShift	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShift	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftA	extends-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftNoise	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftA	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftA	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftA	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftB	extends-class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftNoise	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftB	code-class	net/minecraft/world/level/levelgen/DensityFunction$NoiseHolder	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftB	code-class	net/minecraft/world/level/levelgen/DensityFunction$ContextProvider	(class)	
+c2me	c2me-fabric-opts-natives-math-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/natives_math/mixin/df/MixinDFTShiftB	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+c2me	c2me-fabric-opts-worldgen-vanilla-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/worldgen/vanilla/mixin/the_end_biome_cache/MixinTheEndBiomeSource	code-member	net/minecraft/world/level/biome/Climate$Sampler	erosion()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+c2me	c2me-fabric-opts-worldgen-vanilla-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/worldgen/vanilla/mixin/the_end_biome_cache/MixinTheEndBiomeSource	code-class	net/minecraft/world/level/levelgen/DensityFunction$SinglePointContext	(class)	
+c2me	c2me-fabric-opts-worldgen-vanilla-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/opts/worldgen/vanilla/mixin/the_end_biome_cache/MixinTheEndBiomeSource	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+c2me	c2me-fabric-rewrites-chunk-serializer-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/rewrites/chunk_serializer/common/ChunkDataSerializer	code-member	net/minecraft/world/level/chunk/storage/SerializableChunkData	carvingMask()[J	
+c2me	c2me-fabric-rewrites-chunk-system-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/rewrites/chunksystem/mixin/MixinChunkLevelManager	inject-method	net/minecraft/server/level/DistanceManager	@Redirect @MixinSquared:Handler	
+c2me	c2me-fabric-rewrites-chunk-system-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/rewrites/chunksystem/mixin/MixinThreadedAnvilChunkStorage	at-not-in-method	net/minecraft/server/level/ChunkMap	@ModifyArg @At(INVOKE) Ljava/util/concurrent/CompletableFuture;supplyAsync(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture; in save	
+c2me	c2me-fabric-rewrites-chunk-system-mc26.2-0.4.2-alpha.0.73.jar	com/ishland/c2me/rewrites/chunksystem/mixin/MixinThreadedAnvilChunkStorage	at-not-in-method	net/minecraft/server/level/ChunkMap	@Redirect @At(INVOKE) Lnet/minecraft/world/level/chunk/status/ChunkStatus;getChunkType()Lnet/minecraft/world/level/chunk/status/ChunkType; in save	
+zfastnoise		org/codeberg/zenxarch/fastnoise/biome/FastBiomeGen$EndBiomeNoisePos	extends-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+zfastnoise		org/codeberg/zenxarch/fastnoise/biome/FastBiomeGen$EndBiomeNoisePos	code-member	net/minecraft/world/level/biome/Climate$Sampler	erosion()Lnet/minecraft/world/level/levelgen/DensityFunction;	
+zfastnoise		org/codeberg/zenxarch/fastnoise/biome/FastBiomeGen$EndBiomeNoisePos	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+zfastnoise		org/codeberg/zenxarch/fastnoise/biome/FastBiomeGen	code-member	net/minecraft/world/level/biome/BiomeResolver	getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	initializeForFirstCellX()V	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	cellWidth()I	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	cellHeight()I	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	advanceCellX(I)V	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	selectCellYZ(II)V	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	getInterpolatedState()Lnet/minecraft/world/level/block/state/BlockState;	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/FastNoiseGen	code-member	net/minecraft/world/level/levelgen/NoiseChunk	stopInterpolation()V	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/OreVeinSamplerImpl	extends-class	net/minecraft/world/level/levelgen/NoiseChunk$BlockStateFiller	(class)	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/OreVeinSamplerImpl	code-class	net/minecraft/world/level/levelgen/DensityFunction	(class)	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/OreVeinSamplerImpl	code-class	net/minecraft/world/level/levelgen/DensityFunction$FunctionContext	(class)	
+zfastnoise		org/codeberg/zenxarch/fastnoise/noise/OreVeinSamplerImpl	code-class	net/minecraft/world/level/levelgen/OreVeinifier$VeinType	(class)	
+zfastnoise	zfastnoise-ocl-1.0.0-beta.1+26.2.jar	org/codeberg/zenxarch/fastnoise/ocl/FastCopyBufferDataIntoChunks	code-member	net/minecraft/world/level/chunk/status/ChunkStatus	NOISE:Lnet/minecraft/world/level/chunk/status/ChunkStatus;	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastBlockColumn	code-member	net/minecraft/world/level/chunk/status/ChunkStatus	NOISE:Lnet/minecraft/world/level/chunk/status/ChunkStatus;	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastSurfaceGen	code-class	net/minecraft/world/level/levelgen/SurfaceSystem	(class)	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastSurfaceGen	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastSurfaceGen	code-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastSurfaceGen	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/FastSurfaceGen	code-class	net/minecraft/world/level/levelgen/SurfaceRules$BlockRuleSource	(class)	
+zfastsurface		org/codeberg/zenxarch/fastsurface/surface/MaterialRuleContextHelper	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/compiler/SurfaceBuilderMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceSystem	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/compiler/SequenceMaterialRuleMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/BiomeMaterialConditionMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/ConditionMaterialRuleMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceRules$TestRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/AboveYMaterialConditionMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceRules$YConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/biome/SurfaceBuilderMixin	mixin-target-class	net/minecraft/world/level/levelgen/SurfaceSystem	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/packed/ChunkGeneratingMixin	overwrite	net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator	collectPossibleBiomes(Lnet/minecraft/server/level/WorldGenRegion;I)Ljava/util/Set;	
+zmatcomp		org/codeberg/zenxarch/matcomp/biome/FastPosToBiome	code-member	net/minecraft/world/level/biome/BiomeManager	noiseBiomeSource:Lnet/minecraft/world/level/biome/BiomeManager$NoiseBiomeSource; (26.3 type Lnet/minecraft/world/level/biome/BiomeResolver;)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledBlockStateRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledMaterialRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/CompiledMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/MaterialRuleCompilerCacheHeightContextSpecific	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/MaterialRuleCompilerFunctions	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/MaterialRuleCompilerFunctions	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/PreCompileBlockStateRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/PreCompileBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/PreCompileBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/PreCompileBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/PreCompileBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialCondition	code-class	net/minecraft/world/level/levelgen/SurfaceRules$VerticalGradientConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialCondition	code-class	net/minecraft/world/level/levelgen/SurfaceRules$YConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialCondition	code-class	net/minecraft/world/level/levelgen/SurfaceRules$StoneDepthCheck	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialCondition	code-class	net/minecraft/world/level/levelgen/SurfaceRules$WaterConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialCondition	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/StaticMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceSystem	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/BaseMaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/BaseMaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/BaseMaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/FlattenedMaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/MaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/cw/PreCompileMaterialRuleClassWriter	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$BlockRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$TestRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$NotConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/compiler/ir/FlattenedMaterialRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/AllOfConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/AnyOfConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/BandlandsRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/ExtraMaterialRules$LithostitchedBiomeConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/ExtraMaterialRules$TagFilledConditionMixin	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/ExtraMaterialRules$TagFilledConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/lithostitched/SlopeConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/compiler/SequenceMaterialRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/AboveYMaterialConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/BiomeMaterialConditionMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/ConditionMaterialRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/ConditionMaterialRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/ConditionMaterialRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/mixin/perf/surface/ConditionMaterialRuleMixin	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/AboveYPredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/AboveYPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/BiomePredicate$ConstantBooleanSupplier	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/BiomePredicate$NullBlockStateRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/BiomePredicate$SingleBiomePredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/BiomePredicate$SingleBiomePredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/BiomePredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/ConditionalBlockStateRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/ConditionalBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/ConditionalBlockStateRule	code-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AllOfCondition	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AllOfConditionImpl	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AllOfConditionImpl	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AnyOfCondition	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AnyOfConditionImpl	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$AnyOfConditionImpl	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$LithostitchedBiomeCondition	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$SlopeCondition	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$SlopeConditionImpl	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions$SlopeConditionImpl	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions	code-class	net/minecraft/world/level/levelgen/SurfaceRules$ConditionSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedConditions	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedRules$BandlandsRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedRules$BandlandsRuleCompiled	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedRules$ReferenceRule	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$RuleSource	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/LithostitchedRules	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/StoneDepthPredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/StoneDepthPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$StoneDepthCheck	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/StoneDepthPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VanillaBiomePredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VanillaBiomePredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate$CheckedVerticalGradientPredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate$CheckedVerticalGradientPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate$XoroshiroVerticalGradientPredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate$XoroshiroVerticalGradientPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate	extends-class	net/minecraft/world/level/levelgen/SurfaceRules$Condition	(class)	
+zmatcomp		org/codeberg/zenxarch/matcomp/rules/VerticalGradientPredicate	code-class	net/minecraft/world/level/levelgen/SurfaceRules$Context	(class)	

@@ -1,0 +1,3 @@
+exact lambda$createPauseMenu$12 lambda$createPauseMenu$10$port
+args onDisconnect (Lnet/minecraft/client/gui/components/Button;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V 1
+wraparg onDisconnect 1

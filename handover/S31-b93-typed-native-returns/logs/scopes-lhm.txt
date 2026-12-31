@@ -1,0 +1,15 @@
+===== java/util/LinkedHashMap.values()Ljava/util/Collection; native java/util/LinkedHashMap waits=undefined acc=undefined
+"values()Ljava/util/Collection;"(){let e=this._jvv;return!S(e)&&e._m===this||(e=Da(this,1),this._jvv=e),e}
+  - S@0 = e=>null==e
+  - Da@0 = function Da(e,t){Ft(e);let a=qe[0===e._jk?1:0][t],n=et.get(a);void 0===n&&(n=Oa(a,Xe),et.set(a,n));var r=Object.create(n);return r.__cls=a,r._m=e,r._mode=t,r}
+    - et@0 = [object Map]
+    - Xe@0 = [object Object]
+    - Ft@0 = function Ft(e){var t;null!=e._js?null===(t=e._jy)||!e._jd&&t.length===e._jn||ma(e,!1):e._ja===(t=e._entries)&&null!=t&&(0===e._jk?t.length<=Ce:e._jh.length===t.length)||ga(e,!1)}
+    - r@0 = function ce(e){return null==e?0:"string"==typeof e?lh(e):"object"!=typeof e?"number"==typeof e?0|e:"bigint"==typeof e?Number(BigInt.asIntN(32,e^BigInt.asUintN(64,e)>>32n)):"boolean"==typeof e?e?1231:1237:0:!$(e)||e.__proxyHandler||e.__samMethodMap?0|o(e,"hashCode","()I"):0|(e.__cls===se.cls&&se.fn?se.fn(u,e):kc.icVirt0(u,se,e))}
+    - qe@0 = [object Array]
+    - Oa@0 = function Oa(e,t){var a,n=Object.create(Object.getPrototypeOf(gt.newInstance(e)));for(a of Object.keys(t)){var r=t[a];"value"in r?Object.defineProperty(n,a,{value:r.value,writable:!0,enumerable:!1,configurable:!0}):Object.defineProperty(n,a,{get:r.get,set:r.set||function(){},enumerable:!1,configurable:!0})}return n}
+    - n@0 = (e,t,a,n)=>$.invokeVirtual(e,t,a,n||j)
+    - a@0 = function ue(e,t){return e===t||null!=e&&le(e,t)}
+    - Da@0 = function Da(e,t){Ft(e);let a=qe[0===e._jk?1:0][t],n=et.get(a);void 0===n&&(n=Oa(a,Xe),et.set(a,n));var r=Object.create(n);return r.__cls=a,r._m=e,r._mode=t,r}
+    - t@5 = function t(e,t,a){var n=new Int32Array(16),r=new Int32Array(16),i=new Int32Array(a),l=new Int32Array(s);return{counts:n,symbols:i,fast:l,maxBits:J(e,t,a,n,r,i,l,R)}}
+    - Object@7 = function Object() { [native code] }

@@ -1,0 +1,1 @@
+atset changeSuffocationOverlayColor INVOKE Lnet/minecraft/client/renderer/ScreenEffectRenderer;buildQuad(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lorg/joml/Matrix4f;FFFFFFFFFI)V

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "S27-580a-rt-helpers",
+  "target": "jvm:js_translator.js",
+  "anchor": "jvmToString(t,e){if(\"Z\"===e)return ui(t)?\"true\":\"false\";",
+  "replacement": "_s27D(t){return null!=t&&\"object\"==typeof t&&\"string\"==typeof t.__cls&&t.__cls!==pc&&(!!t.__proxyHandler||!!t.__samMethodMap||this.definedClasses.has(t.__cls))},_s27Len(t){return 0|this.invokeInterface(t,lc+\"CharSequence\",\"length\",\"()I\",[])},_s27Chars(t,s,e){if(null==t)return\"null\";if(!this._s27D(t)){var v=\"string\"==typeof t?t:this.jvmToString(t,\"Ljava/lang/Object;\");return void 0===s?v:v.slice(s,e)}void 0===s&&(s=0,e=this._s27Len(t));for(var r=\"\",a=[],i=s;i<e;i++)a.push(65535&this.invokeInterface(t,lc+\"CharSequence\",\"charAt\",\"(I)C\",[i])),8192<=a.length&&(r+=String.fromCharCode.apply(null,a),a.length=0);return r+String.fromCharCode.apply(null,a)},_s27Sub(t,s,e){var r=this.invokeInterface(t,lc+\"CharSequence\",\"subSequence\",\"(II)Ljava/lang/CharSequence;\",[s,e]);return null==r?\"null\":this.jvmToString(r,\"Ljava/lang/Object;\")},jvmToString(t,e){if(\"Z\"===e)return ui(t)?\"true\":\"false\";"
+ },
+ {
+  "id": "S27-580b-char-cs",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Au(e){return\"string\"==typeof e?e:qu(zu(e,lc+\"CharSequence\",\"toString\",Kc,xc))}",
+  "replacement": "function Au(e){return\"string\"==typeof e?e:Zu._s27Chars(e)}"
+ },
+ {
+  "id": "S27-580c-rx-input",
+  "target": "jvm:js_translator.js",
+  "anchor": "I=e=>{if(null==e)throw l();return\"string\"==typeof e?e:String(ie.jvmToString(e,o))}",
+  "replacement": "I=e=>{if(null==e)throw l();return\"string\"==typeof e?e:ie._s27Chars(e)}"
+ },
+ {
+  "id": "S27-580d-str-replace-cs",
+  "target": "jvm:js_translator.js",
+  "anchor": "var a=S(this),e=I(e),n=I(t);",
+  "replacement": "var a=S(this),e=String(ie.jvmToString(e,\"Ljava/lang/Object;\")),n=String(ie.jvmToString(t,\"Ljava/lang/Object;\"));"
+ },
+ {
+  "id": "S27-580e-rx-group",
+  "target": "jvm:js_translator.js",
+  "anchor": "function fe(e,t){var a=e._g[2*t],t=e._g[2*t+1];return-1===a||-1===t?null:w(e).substring(a,t)}",
+  "replacement": "function fe(e,t){var a=e._g[2*t],t=e._g[2*t+1];return-1===a||-1===t?null:null!==e._cs&&ie._s27D(e._cs)?ie._s27Sub(e._cs,a,t):w(e).substring(a,t)}"
+ },
+ {
+  "id": "S27-580f-rx-replaceall",
+  "target": "jvm:js_translator.js",
+  "anchor": "function _e(e,t){if(ce(e),!he(e))return w(e);",
+  "replacement": "function _e(e,t){if(ce(e),!he(e))return null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,\"Ljava/lang/Object;\")):w(e);"
+ },
+ {
+  "id": "S27-580g-rx-replacefirst-fn",
+  "target": "jvm:js_translator.js",
+  "anchor": "a.s+w(e).substring(e._lap)):w(e)}function je(e,t,a){if(null==t)throw l();if(ce(e),!he(e))return w(e);",
+  "replacement": "a.s+w(e).substring(e._lap)):null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,\"Ljava/lang/Object;\")):w(e)}function je(e,t,a){if(null==t)throw l();if(ce(e),!he(e))return null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,\"Ljava/lang/Object;\")):w(e);"
+ },
+ {
+  "id": "S27-580h-rx-tomatchresult",
+  "target": "jvm:js_translator.js",
+  "anchor": "_t:0<=e._first?w(e):null",
+  "replacement": "_t:0<=e._first?null!==e._cs&&ie._s27D(e._cs)?(()=>{var g=e._g,a=e._first,b=e._last;for(var k=0;k<g.length;k+=2)0<=g[k]&&(g[k]<a&&(a=g[k]),g[k+1]>b&&(b=g[k+1]));return\" \".repeat(a)+ie._s27Sub(e._cs,a,b)})():w(e):null"
+ },
+ {
+  "id": "S27-580h5-rx-split-call",
+  "target": "jvm:js_translator.js",
+  "anchor": "T(Ie(this,I(e),0,!1))",
+  "replacement": "T(Ie(this,I(e),0,!1,e))"
+ },
+ {
+  "id": "S27-580h6-rx-split-call",
+  "target": "jvm:js_translator.js",
+  "anchor": "T(Ie(this,I(e),0|t,!1))",
+  "replacement": "T(Ie(this,I(e),0|t,!1,e))"
+ },
+ {
+  "id": "S27-580h7-rx-split-call",
+  "target": "jvm:js_translator.js",
+  "anchor": "T(Ie(this,I(e),0|t,!0))",
+  "replacement": "T(Ie(this,I(e),0|t,!0,e))"
+ },
+ {
+  "id": "S27-580i1-rx-split",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Ie(e,t,a,n){return ye(oe(e,t),t,a,n)}function ye(e,t,a,n){let r=0,i=0;for(var l=0<a,s=[];he(e);)if(!l||r<a-1)0===i&&i===e._first&&e._first===e._last||(s.push(t.substring(i,e._first)),i=e._last,n&&s.push(t.substring(e._first,i)),++r);else if(r===a-1){s.push(t.substring(i)),i=e._last,++r;break}if(0===i)return[t];(!l||r<a)&&s.push(t.substring(i));",
+  "replacement": "function Ie(e,t,a,n,c){return ye(oe(e,t),t,a,n,void 0!==c&&ie._s27D(c)?c:null)}function ye(e,t,a,n,c){let P=(e,a)=>null!==c?ie._s27Sub(c,e,void 0===a?t.length:a):t.substring(e,a),r=0,i=0;for(var l=0<a,s=[];he(e);)if(!l||r<a-1)0===i&&i===e._first&&e._first===e._last||(s.push(P(i,e._first)),i=e._last,n&&s.push(P(e._first,i)),++r);else if(r===a-1){s.push(P(i)),i=e._last,++r;break}if(0===i)return[null!==c?String(ie.jvmToString(c,\"Ljava/lang/Object;\")):t];(!l||r<a)&&s.push(P(i));"
+ },
+ {
+  "id": "S27-580i2-rx-splitstream-head",
+  "target": "jvm:js_translator.js",
+  "anchor": "T(((e,t)=>{var a=[];if(0===t.length)return[\"\"];let n=oe(e,t),r=0,i=0;for(;he(n);){var l=t.substring(r,n._first);",
+  "replacement": "T(((e,t,c)=>{c=ie._s27D(c)?c:null;let P=(e,a)=>null!==c?ie._s27Sub(c,e,a):t.substring(e,a);var a=[];if(0===t.length)return[\"\"];let n=oe(e,t),r=0,i=0;for(;he(n);){var l=P(r,n._first);"
+ },
+ {
+  "id": "S27-580i3-rx-splitstream-tail",
+  "target": "jvm:js_translator.js",
+  "anchor": "e=t.substring(r);if(0<e.length){for(;0<i;i--)a.push(\"\");a.push(e)}return a})(this,I(e)))",
+  "replacement": "e=P(r,t.length);if(0<e.length){for(;0<i;i--)a.push(\"\");a.push(e)}return a})(this,I(e),e))"
+ },
+ {
+  "id": "S27-580i4-parse-cs-range",
+  "target": "jvm:js_translator.js",
+  "anchor": "e=Ha(e);if(t<0||a<t||a>e.length)throw $u(lc+\"IndexOutOfBoundsException\",\"Range [\"",
+  "replacement": "e=Zu._s27Chars(e);if(t<0||a<t||a>e.length)throw $u(lc+\"IndexOutOfBoundsException\",\"Range [\""
+ },
+ {
+  "id": "S27-580i-stringjoiner",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"<init>(Ljava/lang/CharSequence;)V\"(e){if(null==e)throw $u(jc,\"The delimiter must not be null\");this._delim=qu(e),this._prefix=\"\",this._suffix=\"\",this._parts=[],this._emptyVal=null},\"<init>(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V\"(e,t,a){if(null==t)throw $u(jc,\"The prefix must not be null\");if(null==e)throw $u(jc,\"The delimiter must not be null\");if(null==a)throw $u(jc,\"The suffix must not be null\");this._delim=qu(e),this._prefix=qu(t),this._suffix=qu(a),this._parts=[],this._emptyVal=null},\"setEmptyValue(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;\"(e){if(null==e)throw $u(jc,\"The empty value must not be null\");return this._emptyVal=qu(e),this},\"add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;\"(e){return this._parts||(this._parts=[]),this._parts.push(null==e?\"null\":qu(e)),this},",
+  "replacement": "\"<init>(Ljava/lang/CharSequence;)V\"(e){if(null==e)throw $u(jc,\"The delimiter must not be null\");this._delim=Zu.jvmToString(e,Oc),this._prefix=\"\",this._suffix=\"\",this._parts=[],this._emptyVal=null},\"<init>(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V\"(e,t,a){if(null==t)throw $u(jc,\"The prefix must not be null\");if(null==e)throw $u(jc,\"The delimiter must not be null\");if(null==a)throw $u(jc,\"The suffix must not be null\");this._delim=Zu.jvmToString(e,Oc),this._prefix=Zu.jvmToString(t,Oc),this._suffix=Zu.jvmToString(a,Oc),this._parts=[],this._emptyVal=null},\"setEmptyValue(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;\"(e){if(null==e)throw $u(jc,\"The empty value must not be null\");return this._emptyVal=Zu.jvmToString(e,Oc),this},\"add(Ljava/lang/CharSequence;)Ljava/util/StringJoiner;\"(e){return this._parts||(this._parts=[]),this._parts.push(null==e?\"null\":Zu.jvmToString(e,Oc)),this},"
+ },
+ {
+  "id": "S27-580j-collectors-joining",
+  "target": "jvm:js_translator.js",
+  "anchor": "t=>{let a=\"\";for(let e=0;e<t.length;e++)a+=De(t[e]);return a})},\"joining(Ljava/lang/CharSequence;)Ljava/util/stream/Collector;\"",
+  "replacement": "t=>{let a=\"\";for(let e=0;e<t.length;e++)a+=Be._s27Chars(t[e]);return a})},\"joining(Ljava/lang/CharSequence;)Ljava/util/stream/Collector;\""
+ },
+ {
+  "id": "S27-580j2-charbuffer-wrap-src",
+  "target": "jvm:js_translator.js",
+  "anchor": "n=J(1,3,new Ou(n),0,\"string\"==typeof t?t.length:j.invokeInterface(t,A,\"length\",\"()I\",xc),Iu,!0);",
+  "replacement": "n=J(1,3,new Ou(n),0,\"string\"==typeof t?t.length:j.invokeInterface(t,A,\"length\",\"()I\",xc),Iu,!0);\"string\"!=typeof t&&j._s27D(t)&&n._mem&&(n._mem._s27cs=t);"
+ },
+ {
+  "id": "S27-580j3-charbuffer-tostring",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"toString()Ljava/lang/String;\"(){return H(this)}",
+  "replacement": "\"toString()Ljava/lang/String;\"(){var m=this._mem;if(1===this._kind&&m&&void 0!==m._s27cs){var o=this._at>>1;return j._s27Sub(m._s27cs,o+this._pos,o+this._limit)}return H(this)}"
+ },
+ {
+  "id": "S27-580k-sb-head",
+  "target": "jvm:js_bridge.js",
+  "anchor": "function U(e){var t=\"L\"+e+\";\",r={};",
+  "replacement": "function U(e){var t=\"L\"+e+\";\",r={},__s27c=a.chars,__s27p=a.codePoints;function __s27R(e,t,r){e=null==e?\"null\":e;var n=v._s27D(e)?v._s27Len(e):(e=v._s27Chars(e)).length;t=Xm(t),r=Xm(r);if(t<0||t>r||r>n)throw v.makeException(Ym+\"IndexOutOfBoundsException\",\"start \"+t+\", end \"+r+\", length \"+n);return\"string\"==typeof e?e.slice(t,r):v._s27Chars(e,t,r)}"
+ },
+ {
+  "id": "S27-580l-sb-init",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r[\"<init>(Ljava/lang/CharSequence;)V\"]=function(e){this._buf=null==e?\"\":Zm(e)}",
+  "replacement": "r[\"<init>(Ljava/lang/CharSequence;)V\"]=function(e){this._buf=null==e?\"\":v._s27Chars(e)}"
+ },
+ {
+  "id": "S27-580m-sb-append",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r[\"append(Ljava/lang/CharSequence;)\"+t]=function(e){return this._buf=l(this)+(null==e?\"null\":Zm(e)),this}",
+  "replacement": "r[\"append(Ljava/lang/CharSequence;)\"+t]=function(e){return this._buf=l(this)+(null==e?\"null\":v._s27Chars(e)),this}"
+ },
+ {
+  "id": "S27-580n-sb-append-range",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r[\"append(Ljava/lang/CharSequence;II)\"+t]=function(e,t,r){e=null==e?\"null\":Zm(e);return this._buf=l(this)+e.substring(Xm(t),Xm(r)),this}",
+  "replacement": "r[\"append(Ljava/lang/CharSequence;II)\"+t]=function(e,t,r){return this._buf=l(this)+__s27R(e,t,r),this}"
+ },
+ {
+  "id": "S27-580o-sb-insert",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r[\"insert(ILjava/lang/CharSequence;)\"+t]=r[\"insert(ILjava/lang/String;)\"+t],",
+  "replacement": "r[\"insert(ILjava/lang/CharSequence;)\"+t]=function(e,t){return n(this,e,null==t?\"null\":v._s27Chars(t))},r[\"insert(ILjava/lang/CharSequence;II)\"+t]=function(e,t,r,i){return n(this,e,__s27R(t,r,i))},"
+ },
+ {
+  "id": "S27-580p-sb-subseq-chars",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r.toString=function(){return l(this)},",
+  "replacement": "r.toString=function(){return l(this)},r.subSequence=r[\"subSequence(II)Ljava/lang/CharSequence;\"]=function(e,t){var a=l(this);e=Xm(e),t=Xm(t);if(e<0||t>a.length||e>t)throw v.makeException(Ym+\"StringIndexOutOfBoundsException\",\"start \"+e+\", end \"+t+\", length \"+a.length);return a.slice(e,t)},r.chars=r[\"chars()Ljava/util/stream/IntStream;\"]=function(){return __s27c.call(l(this))},r.codePoints=r[\"codePoints()Ljava/util/stream/IntStream;\"]=function(){return __s27p.call(l(this))},"
+ },
+ {
+  "id": "S27-580q-sb-compareto",
+  "target": "jvm:js_bridge.js",
+  "anchor": "r.compareTo=function(e){var t=l(this),e=null!=e?\"string\"==typeof e._buf?e._buf:Zm(e):\"\";return t<e?-1:e<t?1:0}",
+  "replacement": "r.compareTo=function(e){var t=l(this),e=null!=e?\"string\"==typeof e._buf?e._buf:Zm(e):\"\";for(var a=Math.min(t.length,e.length),i=0;i<a;i++){var c=t.charCodeAt(i)-e.charCodeAt(i);if(0!=c)return c}return t.length-e.length}"
+ },
+ {
+  "id": "S27-580r-str-contentequals",
+  "target": "jvm:js_bridge.js",
+  "anchor": "a.contentEquals=tg(function(e){return null!=e&&Zm(this)===Zm(e)})",
+  "replacement": "a.contentEquals=tg(function(e){return null!=e&&Zm(this)===v._s27Chars(e)})"
+ },
+ {
+  "id": "S27-580s-str-contains",
+  "target": "jvm:js_bridge.js",
+  "anchor": "a.contains=tg(function(e){return 0<=Zm(this).indexOf(Zm(e))})",
+  "replacement": "a.contains=tg(function(e){return 0<=Zm(this).indexOf(ng(v,e))})"
+ },
+ {
+  "id": "S27-580t-str-join",
+  "target": "jvm:js_bridge.js",
+  "anchor": "var e=Zm(e),r=[];function n(e){r.push(null==e?\"null\":Zm(e))}",
+  "replacement": "var e=ng(v,e),r=[];function n(e){r.push(null==e?\"null\":ng(v,e))}"
+ },
+ {
+  "id": "S27-580u-charsequence-iface",
+  "target": "jvm:js_bridge.js",
+  "anchor": "U(Ym+\"StringBuilder\"),U(Ym+\"StringBuffer\");",
+  "replacement": "U(Ym+\"StringBuilder\"),U(Ym+\"StringBuffer\");(function(c,q){var C=Ym+\"CharSequence\",h=function(e,t){return 65535&v.invokeInterface(e,C,\"charAt\",\"(I)C\",[t])};p(C,{isInterface:!0,methods:{\"isEmpty()Z\":function(){return 0===(v._s27D(this)?v._s27Len(this):v._s27Chars(this).length)?1:0},\"chars()Ljava/util/stream/IntStream;\":function(){return c.call(v._s27Chars(this))},\"codePoints()Ljava/util/stream/IntStream;\":function(){return q.call(v._s27Chars(this))}},staticMethods:{\"compare(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)I\":function(e,t){if(null==e||null==t)throw v.makeException(Ym+\"NullPointerException\",null);if(e===t)return 0;var A=v._s27D(e),B=v._s27D(t);if(A&&B&&e.__cls===t.__cls&&v.isInstanceOf(e,Ym+\"Comparable\"))return 0|v.invokeInterface(e,Ym+\"Comparable\",\"compareTo\",\"(Ljava/lang/Object;)I\",[t]);var x=A?null:v._s27Chars(e),y=B?null:v._s27Chars(t),m=A?v._s27Len(e):x.length,n=B?v._s27Len(t):y.length,k=Math.min(m,n);for(var i=0;i<k;i++){var d=(A?h(e,i):x.charCodeAt(i))-(B?h(t,i):y.charCodeAt(i));if(0!=d)return d}return m-n}}}),globalThis.__s27l||(globalThis.__s27l=1,console.info(\"[S27] CharSequence arguments are read through length()/charAt()/toString() as Java specifies\"))})(a.chars,a.codePoints);"
+ }
+]

@@ -1,0 +1,91 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=SERVER
+[log 4] Initialising Mixin Platform Manager
+[log 4] Adding mixin platform agents for container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Compatibility level JAVA_25 specified by fabric-events-interaction-v0.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level set to JAVA_25
+[log 4] Mixin config fabric-events-interaction-v0.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 4] Preparing mixins for MixinEnvironment[DEFAULT]
+[log 4] Selecting config fabric-events-interaction-v0.mixins.json
+[log 4] Selecting config collective_fabric.mixins.json
+[log 4] Selecting config architectury-common.mixins.json
+[log 4] Selecting config architectury.mixins.json
+[log 4] Preparing fabric-events-interaction-v0.mixins.json (8)
+[log 5] Added class metadata for net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase to metadata cache
+[log 5] Added class metadata for net/minecraft/world/item/ItemStack to metadata cache
+[log 5] Added class metadata for net/minecraft/server/PlayerAdvancements to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/player/Player to metadata cache
+[log 5] Added class metadata for net/minecraft/server/network/ServerGamePacketListenerImpl to metadata cache
+[log 5] Added class metadata for net/minecraft/server/level/ServerPlayerGameMode to metadata cache
+[log 5] Added class metadata for net/minecraft/server/level/ServerPlayer to metadata cache
+[log 4] Preparing collective_fabric.mixins.json (50)
+[log 3] Instancing error handler class net.minecraft.client.web.mixin.WebMixin$Errors
+[FAILED] target=null mixin=com.natamus.collective.fabric.mixin.AbstractFurnaceBlockEntityMixin config=collective_fabric.mixins.json :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: java.lang.IllegalStateException: invoked too early?
+    cause java.lang.IllegalStateException: invoked too early?
+[log 2] Mixin prepare for mod collective failed preparing AbstractFurnaceBlockEntityMixin in collective_fabric.mixins.json: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException java.lang.IllegalStateException: invoked too early? :: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: java.lang.IllegalStateException: invoked too early?
+[log 4] Preparing architectury-common.mixins.json (8)
+[log 5] Added class metadata for net/minecraft/world/level/block/Block to metadata cache
+[log 5] Added class metadata for net/minecraft/world/item/BucketItem to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/EntityType to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/material/Fluid to metadata cache
+[log 5] Added class metadata for net/minecraft/world/item/Item to metadata cache
+[log 5] Added class metadata for net/minecraft/world/item/Item$Properties to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/block/LiquidBlock to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/LightningBolt to metadata cache
+[log 4] Preparing architectury.mixins.json (49)
+[log 5] Added class metadata for net/minecraft/world/level/biome/Biome to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/ai/goal/RunAroundLikeCrazyGoal to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/LivingEntity to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/BaseSpawner to metadata cache
+[log 5] Added class metadata for net/minecraft/world/item/BlockItem to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/npc/CatSpawner to metadata cache
+[log 5] Added class metadata for net/minecraft/server/level/ChunkMap to metadata cache
+[log 5] Added class metadata for net/minecraft/commands/Commands to metadata cache
+[log 5] Added class metadata for net/minecraft/server/dedicated/DedicatedServer to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/Entity to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/item/FallingBlockEntity to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/block/FarmlandBlock to metadata cache
+[log 5] Added class metadata for net/minecraft/world/inventory/FurnaceResultSlot to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/item/ItemEntity to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/NaturalSpawner to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/animal/feline/Ocelot to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/levelgen/PatrolSpawner to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/entity/PersistentEntitySectionManager to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/levelgen/PhantomSpawner to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/block/piston/PistonBaseBlock to metadata cache
+[log 5] Added class metadata for net/minecraft/server/players/PlayerList to metadata cache
+[log 5] Added class metadata for net/minecraft/world/inventory/ResultSlot to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/chunk/storage/SerializableChunkData to metadata cache
+[log 5] Added class metadata for net/minecraft/world/level/ServerExplosion to metadata cache
+[log 5] Added class metadata for net/minecraft/server/level/ServerLevel to metadata cache
+[log 5] Added class metadata for net/minecraft/world/entity/TamableAnimal to metadata cache
+[log 4] Inner class dev/architectury/mixin/fabric/MixinLivingEntity$1 in dev/architectury/mixin/fabric/MixinLivingEntity on net/minecraft/world/entity/LivingEntity gets unique name net/minecraft/world/entity/LivingEntity$Anonymous$3fcc00b939993ddc8097441b2aebdca0
+[log 4] Inner class dev/architectury/mixin/fabric/MixinLivingEntity$2 in dev/architectury/mixin/fabric/MixinLivingEntity on net/minecraft/world/entity/LivingEntity gets unique name net/minecraft/world/entity/LivingEntity$Anonymous$525c4f4e8f1432288c4aa6cea5ac1e7e
+[log 4] Inner class dev/architectury/mixin/fabric/MixinPlayer$1 in dev/architectury/mixin/fabric/MixinPlayer on net/minecraft/world/entity/player/Player gets unique name net/minecraft/world/entity/player/Player$Anonymous$917be1327c3f38e290fc7b578298fc71
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[log 4] Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[log 4] Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[log 4] Mixing ServerPlayerGameModeMixin from fabric-events-interaction-v0.mixins.json into net.minecraft.server.level.ServerPlayerGameMode
+[log 4] Mixing MixinServerPlayerGameMode from architectury.mixins.json into net.minecraft.server.level.ServerPlayerGameMode
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::startBlockBreak(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;IILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::interactBlock(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::interactItem(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::breakBlock(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] fabric-events-interaction-v0.mixins.json:ServerPlayerGameModeMixin from mod fabric-events-interaction-v0->@Inject::onBlockBroken(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[log 4] architectury.mixins.json:MixinServerPlayerGameMode from mod architectury->@Inject::onBreak(Lnet/minecraft/core/BlockPos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[result] transformed=true failures=1 restored=null

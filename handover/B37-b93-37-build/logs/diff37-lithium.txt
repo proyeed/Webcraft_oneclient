@@ -1,0 +1,23 @@
+part sets equal: True 39
+anchor WGP1-800-interface-dispatch jvm:js_translator.js hits [('jvm:js_translator', 1)]
+anchor WGP1-800-webgpu-mark-per-build inline:webcraft-auth-vault-v1 hits [('inline:0', 1)]
+anchor FRZ2-800a-rethrow-null-wrapper js_all:runtime.js hits [('js_all:runtime', 1)]
+anchor FRZ2-800b-getjsexception-null js_all:runtime.js hits [('js_all:runtime', 1)]
+anchor FRZ2-800c-rethrow-js-null-safe js_all:runtime.js hits [('js_all:runtime', 1)]
+chunk:p-jvm                  both: compressed container of jvm/js_all members, proven member by member equal=True exact=True
+chunk:p-ppmd                 FRZ2 only                                                    equal=True exact=True
+inline:0                     WGP1 only                                                    equal=True exact=True
+js_all:runtime               FRZ2 only                                                    equal=True exact=True
+jvm:js_translator            both (FRZ2 + WGP1 entry: True, WGP1 + FRZ2 entry: False)     equal=True exact=True
+replacement WGP1-800-interface-dispatch in new: {'jvm:js_translator': 1}
+replacement WGP1-800-webgpu-mark-per-build in new: {'inline:0': 1}
+replacement FRZ2-800a-rethrow-null-wrapper in new: {'js_all:runtime': 1}
+replacement FRZ2-800b-getjsexception-null in new: {'js_all:runtime': 1}
+replacement FRZ2-800c-rethrow-js-null-safe in new: {'js_all:runtime': 1}
+inline 0 marker /* WGP1 count 1 at 792
+inline 0 marker /* BLK2 black-screen message (recipe 790). count 1 at 2412
+inline 0 marker /* CR1 crash-safe Console log (recipe 370). count 1 at 9636
+cache tags old ['wc-e2dffaff55'] wgp1 ['wc-5a7d87e58c'] frz2 ['wc-f87fa1e823'] new ['wc-c47b1474a1']
+ota-hash keys that differ old->new: ['p-jvm', 'p-ppmd']
+FRZ2 port More Culling: BlockStateBase_cullShapeMixin.moreculling$initCustomCullingShape first calls the 26.3 API asState().getFaceOcclusionShape(DOWN), which builds Webcraft's lazily filled occlusionShapesByFace (web263LazyCache) as initCache() does on a PC, so the mod's @Shadow copy of that array is never null (FRZ2: was 'Array access on null' in moreculling$getFaceCullingShape -> ReportedException 'Tesselating block in world' every frame in the lobby) ported b64 count in new js_translator: 1 | in frz2: 1 | in old: 0
+RESULT PASS

@@ -1,0 +1,6 @@
+{
+ "rsls:com/ishland/fabric/rsls/mixin/MixinSoundManager.class": {"methods": [["rsls$shouldRunOffthread", "()Z"]],
+   "name": "RSLS: rsls$shouldRunOffthread is RSLS's own test again (current thread != ISoundExecutor.getThread() of the sound executor), in place of the v29 forced false"},
+ "ixeris:me/decce/ixeris/IxerisMixinPlugin.class": {"methods": [["shouldApplyMixin", "(Ljava/lang/String;)Z"]],
+   "name": "Ixeris: IxerisMixinPlugin.shouldApplyMixin is Ixeris's own rule again (JAVA_SUPPORTED && enabled && MixinHelper.shouldApply: glfw/sdl backend, LWJGL version, flexible threading, macOS only on macOS), in place of the v29 enabled-only check"}
+}

@@ -1,0 +1,8 @@
+﻿ok   replacement present x1 in the built translator
+ok   1 140-jar list without the stand-ins: jar added
+ok   1 added bytes equal P1-preview\webcraft-awt-standins.jar (sha256 2deb14b3029b8099...)
+ok   1 log: [B93-10] Webcraft AWT stand-ins (webcraft-awt-standins.jar, sha256 2DEB14B3029B8099..., 73592 bytes) come with this build: PolyPlus's ported holder classes (webcraft/compat/statics/*, PolyPlusStatics) and the java.awt classes PolyCompose uses are in it
+ok   2 already installed: not added twice
+ok   3 installed but switched off in the mod list: respected
+ok   4 no mods at all: vanilla start stays vanilla
+ALL PASS

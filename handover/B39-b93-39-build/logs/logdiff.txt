@@ -1,0 +1,46 @@
+﻿== lithium lines 372 386 differing lines 22
+  -SPL1 split b34 lithium reapply C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B34S-b93-34-stage\tools\reapply.py mode weave 362 args
+  -weave tag: 313 of 367 recipes keyed, 14 neutral-listed left out
+  -stock 26.3.3-beta.93 ports 656 gpu relocations 56 recipes 367 cache tag wc-T
+  +SPL1 split b34 lithium reapply C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B34S-b93-34-stage\tools\reapply.py mode weave 366 args
+  +weave tag: 314 of 381 recipes keyed, 14 neutral-listed left out
+  +stock 26.3.3-beta.93 ports 656 gpu relocations 56 recipes 381 cache tag wc-T
+  +  ok   CD2-781a-wheel-from-now      boot:4                 exact x1 renamed {}
+  +  ok   CD2-781b-warm-boot-line      boot:4                 exact x1 renamed {}
+  +  ok   CD2-781b2-expect-warm-for-this-build boot:4                 exact x1 renamed {}
+  +  ok   CD2-781c-reload-retry-is-not-pass2 boot:4                 exact x1 renamed {}
+  +  ok   CD2-781d-record-lost-reload-time boot:4                 exact x1 renamed {}
+  +  ok   CD2-781e-history-in-this-kind boot:4                 exact x1 renamed {}
+  +  ok   CD2-781f-expect-lost-reload  boot:4                 exact x1 renamed {}
+  +  ok   CD2-781g-expect-lost-reload-later boot:4                 exact x1 renamed {}
+  +  ok   CD2-781h-done-box-css-hide   boot:4                 exact x1 renamed {}
+  +  ok   CD2-781i-box-back-for-new-text boot:4                 exact x1 renamed {}
+  +  ok   CD2-781j-speed-with-compile  boot:4                 exact x1 renamed {}
+  +  ok   CD2-781l-speed-prior         boot:4                 exact x1 renamed {}
+  +  ok   CD2-781k-faster-down-with-history boot:4                 exact x1 renamed {}
+  +  ok   SCN1-810-bel-same-thread-on-fibers jvm:js_translator.js   exact x1 renamed {}
+  -wrote C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\BX\build\webcraft-v31-preview-bX-lithium.html 134817244 version 26.3.3-beta.93 key 6bbaf340813e34a771ba33b3b1081f25_0f377e350fd60f37_sound
+  +wrote C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\BX\build\webcraft-v31-preview-bX-lithium.html 134818484 version 26.3.3-beta.93 key 6bbaf340813e34a771ba33b3b1081f25_3f78484bfadf5d96_sound
+== plain lines 372 386 differing lines 22
+  -SPL1 split b34 plain reapply C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B34S-b93-34-stage\tools\reapply.py mode weave 362 args
+  -weave tag: 313 of 367 recipes keyed, 14 neutral-listed left out
+  -stock 26.3.3-beta.93 ports 656 gpu relocations 56 recipes 367 cache tag wc-T
+  +SPL1 split b34 plain reapply C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B34S-b93-34-stage\tools\reapply.py mode weave 366 args
+  +weave tag: 314 of 381 recipes keyed, 14 neutral-listed left out
+  +stock 26.3.3-beta.93 ports 656 gpu relocations 56 recipes 381 cache tag wc-T
+  +  ok   CD2-781a-wheel-from-now      boot:4                 exact x1 renamed {}
+  +  ok   CD2-781b-warm-boot-line      boot:4                 exact x1 renamed {}
+  +  ok   CD2-781b2-expect-warm-for-this-build boot:4                 exact x1 renamed {}
+  +  ok   CD2-781c-reload-retry-is-not-pass2 boot:4                 exact x1 renamed {}
+  +  ok   CD2-781d-record-lost-reload-time boot:4                 exact x1 renamed {}
+  +  ok   CD2-781e-history-in-this-kind boot:4                 exact x1 renamed {}
+  +  ok   CD2-781f-expect-lost-reload  boot:4                 exact x1 renamed {}
+  +  ok   CD2-781g-expect-lost-reload-later boot:4                 exact x1 renamed {}
+  +  ok   CD2-781h-done-box-css-hide   boot:4                 exact x1 renamed {}
+  +  ok   CD2-781i-box-back-for-new-text boot:4                 exact x1 renamed {}
+  +  ok   CD2-781j-speed-with-compile  boot:4                 exact x1 renamed {}
+  +  ok   CD2-781l-speed-prior         boot:4                 exact x1 renamed {}
+  +  ok   CD2-781k-faster-down-with-history boot:4                 exact x1 renamed {}
+  +  ok   SCN1-810-bel-same-thread-on-fibers jvm:js_translator.js   exact x1 renamed {}
+  -wrote C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\BX\build\webcraft-v31-preview-bX.html 134817240 version 26.3.3-beta.93 key 6bbaf340813e34a771ba33b3b1081f25_bc87a79bd873abe2_sound
+  +wrote C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\BX\build\webcraft-v31-preview-bX.html 134818484 version 26.3.3-beta.93 key 6bbaf340813e34a771ba33b3b1081f25_c2f81366bfd33ae6_sound

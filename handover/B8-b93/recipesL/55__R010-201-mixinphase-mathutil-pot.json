@@ -1,0 +1,9 @@
+[
+ {
+  "id": "R010-201-mixinphase-mathutil-pot",
+  "target": "jvm:js_translator.js",
+  "anchor": "Y(\"org/lwjgl/system/MathUtil\",{staticMethods:Ec({\"mathHasZeroByte(I)Z\"(e){",
+  "replacement": "Y(\"org/lwjgl/system/MathUtil\",{staticMethods:Ec({\"mathIsPoT(I)Z\"(e){e|=0;return 0!==e&&0==(e&(e-1|0))?1:0},\"mathRoundPoT(I)I\"(e){e|=0;return 1<<32-Math.clz32(e-1|0)|0},\"mathHasZeroByte(I)Z\"(e){",
+  "_note": "R010: the translator's own LWJGL MathUtil (used while mod mixin plugins run, e.g. ImmediatelyFastMixinPlugin loading its config) had no mathIsPoT/mathRoundPoT, so they were soft-stubbed to false/0: ImmediatelyFast logged 'Font atlas size 1024 is not a power of two' and set font/map/sign atlas sizes to 0, and its font_atlas_resizing.MixinFontTexture then made a 0x0 FontTexture ('Minecraft construction failed: mipLevels must be at most 0 for a texture of width 0 and height 0', run r1). Same bodies as LWJGL 3.3 MathUtil and as js_bridge's game-phase MathUtil."
+ }
+]

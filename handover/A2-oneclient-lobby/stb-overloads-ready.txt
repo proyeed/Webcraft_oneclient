@@ -1,0 +1,10 @@
+﻿STB stand-in ready (A2, kirocrew-worker)
+time: 2026-12-25 3:54 PM PST
+jar: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A\standins\webcraft-awt-standins.jar
+size: 69577 bytes, 37 entries, written 2026-12-25 15:53:05 (temp name + rename)
+sha256: 554b11df7f58282d268745cdf421ecf8e4e00c6bcd7e6bd4fdd4ee6dffc54020
+stbrefs: 0 MISSING, 52 ok (copy of E-tools\stbrefs.py pointed at this jar: webcraft-A2\tools\stbrefs-A2.py; output webcraft-A2\logs\stbrefs-A2.txt)
+added STBTruetype overloads: stbtt_InitFont(info, ByteBuffer) = InitFont(info, data, 0); stbtt_GetFontVMetrics(info, IntBuffer x3); stbtt_GetCodepointHMetrics(info, int, IntBuffer x2); stbtt_GetCodepointBitmap(info, float, float, int, IntBuffer x4); stbtt_GetCodepointSDF(info, float, int, int, byte, float, IntBuffer x4). Results go to buf.position() without moving it; null buffers are skipped. stbtt_FreeBitmap / stbtt_FreeSDF were already present.
+also added (stbrefs listed them, ModernFix StbStitcher): STBRectPack.stbrp_init_target / stbrp_pack_rects (pure-Java port of stb_rect_pack.h skyline, default BL_sortHeight heuristic), STBRPContext.malloc/close, STBRPNode.malloc(I)/Buffer.close, STBRPRect.malloc(I), set(IIIIIZ), id/x/y/w/h/was_packed, Buffer.get(I)->Struct, iterator, close.
+desktop check: test\run_overloads.py on WalksyLib's sfpro_display / _bold / _medium .otf through the new IntBuffer entry points: 29/29 glyphs drawn as bitmap and SDF (test\otf\sfpro_display-ib-bitmap.png, -ib-sdf.png); rect pack 300/300 rects packed in 512x512, 0 overlaps. run_otf.py: all 6 .otf ok at 12 and 24 px.
+previous jar kept: webcraft-A\standins\x-standins-1525.jar.bak

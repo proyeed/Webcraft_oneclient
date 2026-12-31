@@ -1,0 +1,216 @@
+[
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/screen/ComposeSupport.class",
+  "tool": "PortComposeSupport",
+  "name": "PolyCompose: UI probe no longer requires desktop AWT (Webcraft AWT stand-ins supply the classes Compose uses)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/GpuBackend.class",
+  "tool": "PortGpuBackend",
+  "name": "PolyCompose: GPU backend reports a structural non-GL device (RenderPearl), so raw OpenGL paths are skipped"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/mixin/client/lobby/MixinInitialScreens.class",
+  "tool": "PortInitialScreens",
+  "args": [],
+  "name": "PolyPlus: accessibility-onboarding mask moved from Gui.addInitialScreens to Gui.buildInitialScreens HEAD/RETURN (Webcraft refuses multiplayerBan inside a transformed addInitialScreens)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/lobby/LobbyPipelines.class",
+  "tool": "PortCallFix",
+  "args": [
+   "precompile"
+  ],
+  "name": "PolyPlus: lobby pipelines count as usable without 26.2 GpuDevice.precompilePipeline (26.3 compiles on first use)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/blaze/BlazeBackdrop.class",
+  "tool": "PortCallFix",
+  "args": [
+   "precompile"
+  ],
+  "name": "PolyCompose: backdrop blur pipelines count as usable without 26.2 GpuDevice.precompilePipeline"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/platform/McWindow.class",
+  "tool": "PortCallFix",
+  "args": [
+   "refresh"
+  ],
+  "name": "PolyCompose: window refresh rate is 60 (26.3 Window has no getRefreshRate)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/utils/ClientPlatform.class",
+  "tool": "PortCallFix",
+  "args": [
+   "refresh"
+  ],
+  "name": "PolyPlus: window refresh rate is 60 (26.3 Window has no getRefreshRate)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/blaze/Recording.class",
+  "tool": "PortCallFix",
+  "args": [
+   "stacking"
+  ],
+  "name": "PolyCompose: GUI node stacking is skipped when GuiRenderState lacks the StackingGuiRenderState mixin interface (Recording)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/blaze/BlazeHud.class",
+  "tool": "PortCallFix",
+  "args": [
+   "stacking"
+  ],
+  "name": "PolyCompose: GUI node stacking is skipped when GuiRenderState lacks the StackingGuiRenderState mixin interface (BlazeHud)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/blaze/LayerOp.class",
+  "tool": "PortCallFix",
+  "args": [
+   "stacking"
+  ],
+  "name": "PolyCompose: GUI node stacking is skipped when GuiRenderState lacks the StackingGuiRenderState mixin interface (LayerOp)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/blaze/BlazeRendererKt.class",
+  "tool": "PortCallFix",
+  "args": [
+   "stacking"
+  ],
+  "name": "PolyCompose: GUI node stacking is skipped when GuiRenderState lacks the StackingGuiRenderState mixin interface (BlazeRendererKt)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/lobby/LobbyScene.class",
+  "tool": "PortCallFix",
+  "args": [
+   "chunkpacket,createplayer,extractcamera"
+  ],
+  "name": "PolyPlus: lobby scene uses 26.3 ClientChunkCache.replaceWithPacketData(x, z, data), createPlayer(..., ItemActivation) and extractCamera(DeltaTracker, float)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/lobby/LobbyRegistries$Companion.class",
+  "tool": "PortCallFix",
+  "args": [
+   "worldreg"
+  ],
+  "name": "PolyPlus: lobby registries read 26.3 RegistryDataLoader.WORLD_REGISTRIES (26.2 WORLDGEN_REGISTRIES)",
+  "stem": "LobbyRegistries-Companion"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/mixin/client/access/GameRendererAccessor.class",
+  "tool": "PortCallFix",
+  "args": [
+   "extractcamera"
+  ],
+  "name": "PolyPlus: GameRenderer extractCamera invoker uses the 26.3 (DeltaTracker, float) signature",
+  "stem": "PP-GameRendererAccessor"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/lobby/LobbySky.class",
+  "tool": "PortLobbySky",
+  "name": "PolyPlus: lobby sky/fog tint accepts 26.3 Vector3f colour attributes (26.2 packed ARGB ints)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/warmup/GpuWarmup.class",
+  "tool": "PortCallFix",
+  "args": [
+   "precompile"
+  ],
+  "name": "PolyCompose: GPU warmup steps skip 26.2 GpuDevice.precompilePipeline (26.3 compiles on first use)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/platform/HostEvents.class",
+  "tool": "PortHostEvents",
+  "name": "PolyCompose: delayed frame tasks are removed with ConcurrentLinkedQueue.remove (the browser JVM iterator.remove keeps them)"
+ },
+ {
+  "jar": "polycompose-26.2-fabric-3.0.10.jar",
+  "cls": "org/polyfrost/compose/minecraft/render/OffscreenTarget.class",
+  "tool": "PortCallFix",
+  "args": [
+   "texturetarget"
+  ],
+  "name": "PolyCompose: offscreen targets use the 26.3 TextureTarget(name, w, h, colour, depth) constructor"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/preview/PlayerPreviewRenderer.class",
+  "tool": "PortCallFix",
+  "args": [
+   "texturetarget"
+  ],
+  "name": "PolyPlus: player preview targets use the 26.3 TextureTarget constructor"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/mixin/client/MixinGameRenderer.class",
+  "tool": "PortCallFix",
+  "args": [
+   "renderhead"
+  ],
+  "name": "PolyPlus: player-preview hook fits 26.3 GameRenderer.render() (no arguments)",
+  "stem": "PP-MixinGameRenderer"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/lobbyshell/LobbyChromeKt.class",
+  "tool": "PortCallFix",
+  "args": [
+   "optionsscreen,links"
+  ],
+  "name": "PolyPlus: lobby Options button opens 26.3 OptionsScreen(Screen, Options)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/PolyPlusMainMenuScreen.class",
+  "tool": "PortCallFix",
+  "args": [
+   "optionsscreen,links"
+  ],
+  "name": "PolyPlus: main menu Options button opens 26.3 OptionsScreen(Screen, Options)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/screens/settings/SettingsPlatform.class",
+  "tool": "PortCallFix",
+  "args": [
+   "optionsscreen,links"
+  ],
+  "name": "PolyPlus: settings open 26.3 OptionsScreen(Screen, Options)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/screens/settings/InputSettingsPlatform.class",
+  "tool": "PortCallFix",
+  "args": [
+   "links"
+  ],
+  "name": "PolyPlus: settings links use 26.3 ConfirmLinkScreen(URI)"
+ },
+ {
+  "jar": "polyplus-2.4.1+26.2.jar",
+  "cls": "org/polyfrost/polyplus/client/gui/screens/settings/GeneralOptions.class",
+  "tool": "PortCallFix",
+  "args": [
+   "links"
+  ],
+  "name": "PolyPlus: privacy links use 26.3 PrivacyConfirmLinkScreen(URI)"
+ }
+]

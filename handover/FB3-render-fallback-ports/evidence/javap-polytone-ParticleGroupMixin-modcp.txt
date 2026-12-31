@@ -1,0 +1,137 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/polytone-ParticleGroupMixin-modcp.class
+  Last modified Dec 28, 2026; size 1144 bytes
+  SHA-256 checksum 322c529b76d508ba0afec2ce6367553378cb7bf504184a688c04e2c3f785c578
+  Compiled from "ParticleGroupMixin.java"
+public class net.mehvahdjukaar.polytone.mixins.ParticleGroupMixin
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #8                          // net/mehvahdjukaar/polytone/mixins/ParticleGroupMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 4, attributes: 2
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Float              50.0f
+   #8 = Class              #9             // net/mehvahdjukaar/polytone/mixins/ParticleGroupMixin
+   #9 = Utf8               net/mehvahdjukaar/polytone/mixins/ParticleGroupMixin
+  #10 = Utf8               Code
+  #11 = Utf8               LineNumberTable
+  #12 = Utf8               polytone$increaseEvictingQueueSize
+  #13 = Utf8               (I)I
+  #14 = Utf8               RuntimeVisibleAnnotations
+  #15 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyArg;
+  #16 = Utf8               method
+  #17 = Utf8               require
+  #18 = Integer            0
+  #19 = Utf8               at
+  #20 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #21 = Utf8               value
+  #22 = Utf8               INVOKE
+  #23 = Utf8               target
+  #24 = Utf8               Ljava/util/ArrayDeque;<init>(I)V
+  #25 = Utf8               polytone$increaseParticleLimit
+  #26 = Utf8               Lorg/spongepowered/asm/mixin/injection/ModifyConstant;
+  #27 = Utf8               add
+  #28 = Utf8               constant
+  #29 = Utf8               Lorg/spongepowered/asm/mixin/injection/Constant;
+  #30 = Utf8               intValue
+  #31 = Integer            16384
+  #32 = Integer            12288
+  #33 = Utf8               polytone$increaseParticleBand
+  #34 = Utf8               (F)F
+  #35 = Utf8               floatValue
+  #36 = Float              4096.0f
+  #37 = Utf8               SourceFile
+  #38 = Utf8               ParticleGroupMixin.java
+  #39 = Utf8               RuntimeInvisibleAnnotations
+  #40 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #41 = Utf8               Lnet/minecraft/client/particle/ParticleGroup;
+{
+  public net.mehvahdjukaar.polytone.mixins.ParticleGroupMixin();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 15: 0
+
+  private int polytone$increaseEvictingQueueSize(int);
+    descriptor: (I)I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_1
+         1: bipush        50
+         3: imul
+         4: ireturn
+      LineNumberTable:
+        line 18: 0
+    RuntimeVisibleAnnotations:
+      0: #15(#16=[s#5],#17=I#18,#19=[@#20(#21=s#22,#23=s#24)])
+        org.spongepowered.asm.mixin.injection.ModifyArg(
+          method=["<init>"]
+          require=0
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Ljava/util/ArrayDeque;<init>(I)V"
+          )]
+        )
+
+  private int polytone$increaseParticleLimit(int);
+    descriptor: (I)I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_1
+         1: bipush        50
+         3: imul
+         4: ireturn
+      LineNumberTable:
+        line 23: 0
+    RuntimeVisibleAnnotations:
+      0: #26(#16=[s#27],#17=I#18,#28=[@#29(#30=I#31),@#29(#30=I#32)])
+        org.spongepowered.asm.mixin.injection.ModifyConstant(
+          method=["add"]
+          require=0
+          constant=[@org.spongepowered.asm.mixin.injection.Constant(
+            intValue=16384
+          ),@org.spongepowered.asm.mixin.injection.Constant(
+            intValue=12288
+          )]
+        )
+
+  private float polytone$increaseParticleBand(float);
+    descriptor: (F)F
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: fload_1
+         1: ldc           #7                  // float 50.0f
+         3: fmul
+         4: freturn
+      LineNumberTable:
+        line 29: 0
+    RuntimeVisibleAnnotations:
+      0: #26(#16=[s#27],#17=I#18,#28=[@#29(#35=F#36)])
+        org.spongepowered.asm.mixin.injection.ModifyConstant(
+          method=["add"]
+          require=0
+          constant=[@org.spongepowered.asm.mixin.injection.Constant(
+            floatValue=4096.0f
+          )]
+        )
+}
+SourceFile: "ParticleGroupMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #40(#21=[c#41])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/particle/ParticleGroup;]
+    )

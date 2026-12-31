@@ -1,0 +1,2 @@
+insn net/minecraft/resources/RegistryFixedCodec create (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/RegistryFixedCodec; net/minecraft/core/registries/codec/RegistryFixedCodec create (Lnet/minecraft/resources/ResourceKey;)Lcom/mojang/serialization/Codec;
+require 1

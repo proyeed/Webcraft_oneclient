@@ -1,0 +1,29 @@
+{
+ "package": "org.polyfrost.polydium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true,
+  "requireAnnotations": true
+ },
+ "minVersion": "0.8",
+ "client": [
+  "client.perf.MixinInventoryClassPreload",
+  "client.perf.MixinInitialScreensProfile",
+  "client.perf.MinecraftProfileFutureAccessor",
+  "client.perf.MixinGlowSpectatorCache",
+  "client.perf.MixinSubmitPosePoolFrame",
+  "client.perf.MixinFpsLimitMinecraft",
+  "client.perf.MixinRenderThreadStackCapture",
+  "client.perf.vulkan.MixinMinecraftPresentThread",
+  "client.perf.vulkan.MixinAutoVulkan",
+  "client.MixinVulkanStartupProbe",
+  "client.perf.sodium.MixinOcclusionReset",
+  "client.perf.scalablelux.MixinClientLightBudgetTick",
+  "client.perf.particle_core.MixinParticleTickOverlapFrame",
+  "client.perf.gpuprofile.MixinGpuProfileFrame"
+ ]
+}

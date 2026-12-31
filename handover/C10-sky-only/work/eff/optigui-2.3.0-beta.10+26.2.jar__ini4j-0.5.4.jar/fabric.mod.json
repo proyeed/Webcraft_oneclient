@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "org_ini4j_ini4j",
+  "version": "0.5.4",
+  "name": "ini4j",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

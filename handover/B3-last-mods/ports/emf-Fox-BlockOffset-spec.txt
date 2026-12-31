@@ -1,0 +1,6 @@
+atset offsetBlock3 INVOKE Lcom/mojang/blaze3d/vertex/PoseStack;rotate(Lcom/mojang/math/Axis;F)V 0
+atset offsetBlock4 INVOKE Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V 0
+atset offsetBlock5 INVOKE Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V 1
+args offsetBlock3 (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/math/Axis;FLcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Z 0,1,3
+args offsetBlock4 (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/math/Axis;FLcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Z 0,1,3
+args offsetBlock5 (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/math/Axis;FLcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Z 0,1,3

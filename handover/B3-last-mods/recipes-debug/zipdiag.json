@@ -1,0 +1,20 @@
+[
+ {
+  "id": "b3-debug-lacks",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"object\"==typeof n&&void 0!==n.__e&&null!==t._engine&&(t._engine.lacks(n,i+a.d),",
+  "replacement": "if(\"object\"==typeof n&&void 0!==n.__e&&/zip\\/Zip/.test(String(r.name)+String(a.o))&&(globalThis.__wcZd1=(globalThis.__wcZd1|0)+1)<=8){try{var P=Object.getPrototypeOf(n)||{};console.error(\"[mods] [b3-zipdiag] \"+\"lacks cls=\"+r.name+\" owner=\"+a.o+\" call=\"+i+a.d+\" ncls=\"+n.__cls+\" as=\"+n.__wcAs+\" arg=\"+(n.__wcZipArg&&(n.__wcZipArg.__cls||typeof n.__wcZipArg))+\" own=\"+Object.keys(n).join(\",\")+\" proto=\"+Object.getOwnPropertyNames(P).slice(0,50).join(\",\"))}catch(x){console.error(\"[mods] [b3-zipdiag] \"+\"err1 \"+x)}}if(\"object\"==typeof n&&void 0!==n.__e&&null!==t._engine&&(t._engine.lacks(n,i+a.d),"
+ },
+ {
+  "id": "b3-debug-instanceof",
+  "target": "jvm:js_translator.js",
+  "anchor": "isInstanceOf(t,e){if(null==t)return!1;var a=this.resolveClassName(e);if(a===ac)return!0;",
+  "replacement": "isInstanceOf(t,e){if(null==t)return!1;var a=this.resolveClassName(e);if(a===ac)return!0;if(/zip\\/Zip(File|Entry)$/.test(a)&&(globalThis.__wcZd2=(globalThis.__wcZd2|0)+1)<=8){try{console.error(\"[mods] [b3-zipdiag] \"+\"instanceof \"+a+\" cls=\"+this._getClassName(t)+\" as=\"+t.__wcAs+\" e=\"+(void 0!==t.__e))}catch(x){}}"
+ },
+ {
+  "id": "b3-debug-alloc",
+  "target": "jvm:js_translator.js",
+  "anchor": "var e=this._engine.allocFor(i);if(null!==e)",
+  "replacement": "/zip\\/ZipFile$/.test(i.name)&&(globalThis.__wcZd3=(globalThis.__wcZd3|0)+1)<=4&&console.error(\"[mods] [b3-zipdiag] \"+\"allocFor \"+i.name+\" engine=\"+(null!==this._engine.allocFor(i)));var e=this._engine.allocFor(i);if(null!==e)"
+ }
+]

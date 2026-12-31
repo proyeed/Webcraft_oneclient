@@ -1,0 +1,31 @@
+READY for the integrator: S4 recipes (2026-12-26, S4 worker). Details: HANDOVER.md in this folder.
+
+Apply on top of the S3 set, in this order (S3 ready files: handover\S3-startup-speed\ready-compiled-calls-and-parent-reuse.txt and ready-bg-fairness.txt):
+  S2 080 + 081   C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes2\080-S2-semaphore-blocks.json, 081-S2-onspinwait-yields.json
+                 (they make C2ME's workers wait instead of spin; 150 needs 080's release() notify)
+  S3 100, 110    C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes3\
+  033, 130, 131  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\pinned\033-bg-threads-progress.json, recipes3\130-..., recipes3\131-...
+  140            C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes4\140-S4-engine-zipfile-entry-stream.json (sha256 43ADC77F...)
+                 needs pinned3 12-b3-zip-only.json and 13-047-c3-zip-engine.json (the B3/C3 zip view it extends)
+  150            C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes4\150-S4-semaphore-timed-tryacquire.json (sha256 B90C116A...)
+Build used: python C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\s3-build.py c7 --recipes <100> --recipes <110> --recipes <033> --recipes <130> --recipes <131> --recipes <140> --recipes <150>
+  -> C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\S1-c7.html. Every part applied exact x1, and the syntax check passed for 9 scripts.
+
+140: engine ZipFile.getEntry / getInputStream for mod code (Polydium's ZipPackIndex / FilePackResources path)
+- Without it, Webcraft's second resource reload (it adds the 4 __mcweb_mod_*_assets.zip packs of Sodium, Sodium Extra, Iris
+  and Shadowy Path Blocks) failed with ShaderManager NPE. Minecraft then dropped those packs and ran a third full reload.
+- Proven (4x, 140 jars, 3 starts on S1-c6.html): 2 reloads instead of 3. Menu to usable has a median of 256 s, against 459 s (c2)
+  and 526 s (c5). Records 96/42/4, 456 left-out lines, 0 violations.
+- Proven (unthrottled, s4a): the final pack selection includes the 4 packs, and all 12 atlases are rebuilt at full size. The
+  OneConfig save still lands.
+- Unit test: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\tools\t140.js (deflated and stored entries read back
+  byte for byte, missing -> null, directory lookup, null -> NPE).
+
+150: timed Semaphore.tryAcquire waits on a background fiber (Java semantics) instead of failing at once.
+- Only PolyPlus MinecraftLoginGate uses it in this pack.
+- Unit test: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\tools\t150.js, ALL PASS.
+- NOT yet run in a browser: browser tests are paused while JJ is online. Queue: one 140-jar start on S1-c7.html (lobby + join).
+
+Not in recipes (needs the Webcraft source build): select the already-extracted __mcweb_mod_* packs before the first resource load,
+so warm starts skip the remaining second reload (about 240 s at 4x). See HANDOVER.md section 2b.
+No mod code is changed, skipped or stubbed by 140 or 150.

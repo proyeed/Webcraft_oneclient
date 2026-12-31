@@ -1,0 +1,18 @@
+A6 part 2: 140-jar join, frame keeps drawing, pause screen, Disconnect back to the lobby (2026-12-26 06:50 PST)
+Build: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\A2-a6j1.html (a4-build-c6.py a6j1: C6 set + E030/032 + A2 + A3 092 + A4 093 + A6 094; ports A6-* and A5-EntityCulling (26.3 getBoundingBoxForCulling(Entity,F)) + X2 Screencapper)
+Run: a6j2, all 140 jars, steps C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-j4.json, RELAY_URL=ws://127.0.0.1:8765/socket/, server localhost:25599 (M1's, client only). Log C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\a6j2.log
+Log lines:
+  [INFO] minecraft - Connecting to localhost, 25599
+  [mods] A6: native renderItemInHand runs with its hooks (first frame)
+  [mods] A6: bobHurt inside renderItemInHand: Shake Tweaks disableHandDamageTilt -> call
+  [mods] A6: bobView inside renderItemInHand: Shake Tweaks disableHandBobbing -> call
+  frame 880 screen=LevelLoadingScreen ... -> frame 2171 screen=- level=true player=true conn=true (in world) -> frame 6141 screen=Screen (pause)
+  probe after Escape: screen=org/polyfrost/polyplus/client/gui/pausescreen/OneClientPauseScreen
+  after Disconnect: frame 6403 level=false conn=false; [mod:PolyPlus/Lobby] Lobby reveal: Focus pull; probe screen=org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen
+  counts: 'is not for mods' 0, 'frame attempt N failed' 0, 'Ticking entity' 0, 'Client disconnected' 0
+Shots:
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-join1.png, C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-join2.png  in world: HUD, hearts, hunger, hotbar, hand, crosshair drawn (frames keep presenting)
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-pause.png, C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-pause2.png  OneClientPauseScreen drawn: 'Relay Test, 1 online, 19 ms', Back to Game, Options, Advancements, Statistics, Mods, More, Disconnect, player avatar, 85 FPS
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-disc.png, C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j2-disc2.png  back in the PolyPlus lobby; PolyPlus's first-run tip card ('Where to change this later: Better Grass') is open over it
+  (a6j1: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6j1-join2.png death screen 'slain by Zombie' drawn live, same build)
+Open, not this cause: the world around the player draws black in join1/join2 (sky and terrain dark; night or chunk meshes) - for C7 / world rendering.

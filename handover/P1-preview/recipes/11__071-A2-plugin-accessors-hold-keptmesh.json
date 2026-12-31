@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A2-plugin-accessors-hold-keptmesh",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"server\"===Y.side&&Pu(n.server))for(var u of n.server)l.push(u);for(r of l){",
+  "replacement": "if(\"server\"===Y.side&&Pu(n.server))for(var u of n.server)l.push(u);if(\"string\"==typeof n.plugin&&n.plugin.trim())try{var __pp=n.plugin.trim().replace(/\\./g,\"/\")+\".class\",__pb=q.getResourceBytes(__pp)||(a&&a.dir&&a.dir.entries.has(__pp)?Vo(a.dir,a.dir.entries.get(__pp),!1):null),__pc=__pb?Qa(Ie(__pb,0<Mt.size,0<Tt.size)):null;if(__pc&&Pu(__pc.cp))for(var __ce of __pc.cp)if(__ce&&8===__ce.tag&&\"string\"==typeof __ce.value&&/^[A-Za-z_$][\\w$]*(\\.[A-Za-z_$][\\w$]*)*$/.test(__ce.value)&&l.indexOf(__ce.value)<0&&\"render.BufferBuilderAccessor\"!==__ce.value){var __cn=(i?i.endsWith(\"/\")?i:i+\"/\":\"\")+__ce.value.replace(/\\./g,\"/\")+\".class\";var __cb=q.getResourceBytes(__cn)||(a&&a.dir&&a.dir.entries.has(__cn)?Vo(a.dir,a.dir.entries.get(__cn),!1):null),__cc=__cb?Qa(Ie(__cb,0<Mt.size,0<Tt.size)):null;__cc&&0!=(512&__cc.accessFlags)&&l.push(__ce.value)}}catch(__e){}for(r of l){",
+  "count": 1
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "S6-180-stack-once-take",
+  "target": "js_all:runtime.js",
+  "anchor": "takeStackTrace(){var __E=new Error,",
+  "replacement": "takeStackTrace(__J){var __E=new Error;null!=__J&&(o.__s6p=__J,o.__s6e=__E);var ",
+  "count": 1
+ },
+ {
+  "id": "S6-180-stack-once-decorate",
+  "target": "js_all:runtime.js",
+  "anchor": "decorateException(e){new F(o,e)}",
+  "replacement": "decorateException(e){var __s=null!=e&&o.__s6p===e?o.__s6e:null;o.__s6p=o.__s6e=null,new F(o,e,__s)}",
+  "count": 1
+ },
+ {
+  "id": "S6-180-stack-once-javaerror",
+  "target": "js_all:runtime.js",
+  "anchor": "class F extends Error{#context;constructor(e,t){super(),this.#context=e,this[C]=t,e.exports[\"teavm.setJsException\"](t,this)}",
+  "replacement": "class F extends Error{#context;constructor(e,t,s){var L=Error.stackTraceLimit,K=null!=s&&\"number\"==typeof L;K&&(Error.stackTraceLimit=0);try{super()}finally{K&&(Error.stackTraceLimit=L)}K&&Object.defineProperty(this,\"stack\",{configurable:!0,enumerable:!1,get(){var x=String(s.stack),i=x.indexOf(\"\\n\"),m;try{m=this.message}catch(q){m=\"\"}return this.name+(m?\": \"+m:\"\")+(i<0?\"\":x.slice(i))},set(v){Object.defineProperty(this,\"stack\",{value:v,writable:!0,configurable:!0,enumerable:!1})}});this.#context=e,this[C]=t,e.exports[\"teavm.setJsException\"](t,this)}",
+  "count": 1
+ }
+]

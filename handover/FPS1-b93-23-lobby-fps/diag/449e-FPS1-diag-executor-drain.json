@@ -1,0 +1,23 @@
+[
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449e-diag-fa-enter",
+        "anchor":  "e._bgActiveFiber=null,bn=null;let o=e._bgNativeDepth=0;try{",
+        "replacement":  "globalThis.__fps1Rt=e,globalThis.__fps1Fa=(globalThis.__fps1Fa|0)+1,globalThis.__fps1FaFrom=r?\"fiber\"+r.id:e._bgSteppingInSpin?\"main-spin\":e._bgSteppingFromMain?\"main-wait\":\"main-top\",e._bgActiveFiber=null,bn=null;let o=e._bgNativeDepth=0;try{"
+    },
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449e-diag-fa-task",
+        "anchor":  "c\u0026\u0026c.r\u0026\u0026(o++,e.currentModId=c.modId,",
+        "replacement":  "c\u0026\u0026c.r\u0026\u0026(o++,\"function\"==typeof globalThis.__fps1Log\u0026\u0026globalThis.__fps1Log(c.r,globalThis.__fps1FaFrom,t),e.currentModId=c.modId,"
+    },
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449e-diag-fa-exit",
+        "anchor":  "}finally{e.currentModId=s,e._bgActiveFiber=r,bn=i",
+        "replacement":  "}finally{globalThis.__fps1Fa=(globalThis.__fps1Fa|0)-1,e.currentModId=s,e._bgActiveFiber=r,bn=i"
+    }
+]

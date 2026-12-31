@@ -1,0 +1,32 @@
+[
+ {
+  "id": "B88-139-native-safe-pack-mods",
+  "target": "jvm:js_translator.js",
+  "anchor": "new Set([\"distanthorizons\",\"distant-horizons\",\"bobby\",\"vivecraft\",",
+  "replacement": "new Set([\"polyplus\",\"gg-sona-eos\",\"oneconfig\",\"c2me-opts-natives-math\",\"smartsearch\",\"com-microsoft-onnxruntime-onnxruntime\",\"ai-djl-huggingface-tokenizers\",\"spark\",\"macos-input-fixes\",\"macos-input-fixes-helper\",\"voicechat\",\"simple-voice-chat\",\"distanthorizons\",\"distant-horizons\",\"bobby\",\"vivecraft\","
+ },
+ {
+  "id": "B88-139-voicechat-allowed",
+  "target": "jvm:js_translator.js",
+  "anchor": "[\"simple-voice-chat\",\"Simple Voice Chat needs raw UDP networking and desktop audio libraries that browsers block\"],[\"voicechat\",\"Simple Voice Chat needs raw UDP networking and desktop audio libraries that browsers block\"],",
+  "replacement": ""
+ },
+ {
+  "id": "B88-139-modrinth-native-safe-pack-mods",
+  "target": "js_all:js_modrinth.js",
+  "anchor": "={distanthorizons:!0,\"distant-horizons\":!0,bobby:!0,",
+  "replacement": "={\"polyplus\":!0,\"gg-sona-eos\":!0,\"oneconfig\":!0,\"c2me-opts-natives-math\":!0,\"smartsearch\":!0,\"com-microsoft-onnxruntime-onnxruntime\":!0,\"ai-djl-huggingface-tokenizers\":!0,\"spark\":!0,\"macos-input-fixes\":!0,\"macos-input-fixes-helper\":!0,\"voicechat\":!0,\"simple-voice-chat\":!0,distanthorizons:!0,\"distant-horizons\":!0,bobby:!0,"
+ },
+ {
+  "id": "B88-139-modrinth-voicechat-allowed",
+  "target": "js_all:js_modrinth.js",
+  "anchor": "\"simple-voice-chat\":\"Simple Voice Chat needs raw UDP networking and desktop audio libraries that browsers block\",voicechat:\"Simple Voice Chat needs raw UDP networking and desktop audio libraries that browsers block\",",
+  "replacement": ""
+ },
+ {
+  "id": "B88-139-modrinth-voicechat-project-allowed",
+  "target": "js_all:js_modrinth.js",
+  "anchor": "\"9eGKb6K1\":t[\"simple-voice-chat\"],",
+  "replacement": ""
+ }
+]

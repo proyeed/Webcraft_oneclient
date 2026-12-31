@@ -1,0 +1,90 @@
+[
+ {
+  "recipe_file": "010-S1-mixin-config-lenient.json",
+  "id": "S1-010-mixin-config-lenient",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "readMixinConfig: new parseMixinConfigLenient(s) (strict JSON.parse, else strip comments/trailing commas, rethrow original error) replaces JSON.parse."
+ },
+ {
+  "recipe_file": "020-S1-interp-field-ic.json",
+  "id": "S1-020-interp-field-ic-method",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "runtime method _s1GetFieldIC(ref,obj) added before getField; minified St/Ro/mc/en = coerceFieldDesc/defaultValueForDesc/_HOP/isReservedFieldKey."
+ },
+ {
+  "recipe_file": "020-S1-interp-field-ic.json",
+  "id": "S1-020-interp-field-ic-use",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "stepBgFiber case 0xB4 (getfield) calls rt._s1GetFieldIC(ref,obj)."
+ },
+ {
+  "recipe_file": "021-S1-interp-virtual-ic.json",
+  "id": "S1-021-interp-virtual-ic",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "stepBgFiber case 0xB6-0xB9, !handledDirect branch: ref.__s1v inline cache of rClsName/rCls/rName/found (lookupVirtualTarget), same validity checks."
+ },
+ {
+  "recipe_file": "021-S1-interp-virtual-ic.json",
+  "id": "S1-021-interp-desc-cache",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "stepBgFiber case 0xB6-0xB9: pd=ref.__s1jc||(ref.__s1jc=parseMethodDescriptor(ref.descriptor))."
+ },
+ {
+  "recipe_file": "022-S1-interp-clock-check.json",
+  "id": "S1-022-interp-clock-check",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "stepBgFiber loop: (ops&63) -> (ops&1023) before bgNowMs() deadline check."
+ },
+ {
+  "recipe_file": "023-S1-remap-scan-indexof.json",
+  "id": "S1-023-remap-scan-indexof",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "not-clean",
+  "note": "beta.84 has no such scan: anchor (Ie/remap262ClassBytes with cr(t,\"RedStoneWireBlock\") etc.) absent in x84 js_translator.js and in source; optional recipe, no source change."
+ },
+ {
+  "recipe_file": "030-S1-file-creation-time.json",
+  "id": "S1-030-file-creation-time",
+  "target": "jvm:js_bridge.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+  "status": "source-patch",
+  "note": "BasicFileAttributes.creationTime(): per-path stable time in globalThis.__s1CreationTimes Map."
+ },
+ {
+  "recipe_file": "031-S1-filechannel-open-dir.json",
+  "id": "S1-031-filechannel-open-dir",
+  "target": "jvm:js_bridge.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+  "status": "source-patch",
+  "note": "FileChannel open helper (before NoSuchFileException): read-only open of VFS.isDirectory(norm) returns empty channel (_ro: new Uint8Array(0))."
+ },
+ {
+  "recipe_file": "040-S1-first-menu-is-title.json",
+  "id": "S1-040-first-menu-is-title",
+  "target": "boot:4",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-shell.js",
+  "status": "source-patch",
+  "note": "onLogLine: new FIRST_MENU_RE; title when TITLE_RE or (!LOADING_SCREENS && FIRST_MENU_RE). boot:4 confirmed = minecraft-web-shell.js (slot4.bin has titleSeen)."
+ },
+ {
+  "recipe_file": "024-S1-loop-budget-working-loops.json",
+  "id": "S1-024-loop-budget-working-loops",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "_CH.stepTrip: budget x10 when el/steps >= 0.25 ms (added by S1 parent after the sub-agent run)"
+ }
+]

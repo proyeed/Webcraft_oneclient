@@ -1,0 +1,22 @@
+ready-kept-meshes (world-loading task E, E9), 2026-12-26 16:05 PST
+
+PASSED at 140 jars, PolyCompose kept-mesh mixins applied, E's 070 and no A2 071:
+  Run E9-k1 (15:51-16:00 PST, my harness, all 140 jars + A's stand-in jar seeded, lobby, probes, shots)
+  Build C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\E-a6e3.html
+    = C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\E-tools\mk-a6e.py a6e3: A6's a6j1 recipe/port set (C6 scoped Polydium
+      renames, A2 040/050/060/080, A3 092, A4 093, A6 094, B3 zip, C3 047, D relocations) with A2's 071 replaced by
+      E 070, plus E 030 (live), E 095, E 096 and E's PolyCompose port entries (E-tools\ports-e7) first.
+  Shot C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\E9-k1-lobby3.png (and -lobby2): "Welcome to ONECLIENT" card with
+    its text, links, page dots and Decline/Agree buttons.
+  Counts (C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\E-tools\E9-k1.out / E9-k1-console.log):
+    WebGL draws inside each GuiRenderer.draw(): 1 with KeptMeshes.byDraw 1 (was 0 with byDraw 1 before the fix);
+    probe-kept frame/pass 85 -> 233; "[E-096] GuiRenderer.executeDrawRange(...,boolean) of the port goes through the
+    mixin-changed executeDrawRange/executeDraw" once; mixins left out 116 (c6a 122; same harness on the a6j1 set E9-j1: 117);
+    NPE kinds: 14, none new against E9-j1 (a6j1 set, same harness).
+Recipes (E's, beta.70):
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-E\recipes\070-plugin-mixins-config.json
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-E\recipes\095-split-callers-of-changed.json
+  C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-E\recipes\096-guirenderer-port-range-through-mixins.json
+  ports C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\E-tools\ports-e7\E7-GlDeviceAccessor.json, E7-RenderTargetFbo.json
+beta.88 engine form: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\E-tools\beta88-patch\E9-hook-points-beta88.patch
+Later build E-a6e4.html = the same with 030's 16:00 dust fix; card path unchanged, not run (browser tests stopped 15:20).

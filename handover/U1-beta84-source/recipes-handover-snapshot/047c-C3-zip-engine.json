@@ -1,0 +1,33 @@
+[
+ {
+  "id": "c3-zip-engine-receiver",
+  "target": "jvm:js_translator.js",
+  "note": "(unchanged from B4) an engine ZipFile/JarFile (n.__e, call site owner java/util/zip/ZipFile or java/util/jar/JarFile) gets the same view as a mod-created one",
+  "anchor": "if(\"object\"==typeof n&&void 0!==n.__wcAs){var zv=",
+  "replacement": "if(\"object\"==typeof n&&(void 0!==n.__wcAs||void 0!==n.__e&&(\"java/util/zip/ZipFile\"===a.o||\"java/util/jar/JarFile\"===a.o||\"java/util/zip/ZipFile\"===r.name||\"java/util/jar/JarFile\"===r.name))){var zv="
+ },
+ {
+  "id": "c3-zip-engine-path",
+  "target": "jvm:js_translator.js",
+  "anchor": "{let e=an(l,a.nArgs,a.d);",
+  "replacement": "{let e=an(l,a.nArgs,a.d);if(\"getOrCreateZipFile\"===i&&0===a.nArgs&&\"object\"==typeof n&&void 0!==n.__e){let e0=e,tg=function(rc,o){if(!o||\"object\"!=typeof o||void 0===o.__e)return o;void 0===o.__wcAs&&(o.__wcAs=\"java/util/zip/ZipFile\");if(void 0===o.__wcZipArg)try{var f=t.getField(rc,\"net/minecraft/server/packs/FilePackResources$SharedZipFileAccess\",\"file\",\"Ljava/io/File;\");null!=f?(o.__wcZipArg=f,globalThis.__wcZipTagged||(globalThis.__wcZipTagged=1,console.info(\"[C3-zip] engine ZipFile tagged with its SharedZipFileAccess.file\"))):globalThis.__wcZipNoPath||(globalThis.__wcZipNoPath=1,console.warn(\"[C3-zip] SharedZipFileAccess.file is not readable\"))}catch(x){console.warn(\"[C3-zip] SharedZipFileAccess.file read failed:\",x&&x.message?x.message:x)}return o};e=function(rt,rc){return tg(rc,e0(rt,rc))}}",
+  "note": "archive path of an engine ZipFile, read inside the engine: when interpreted code (a mod, or a vanilla method body that a mixin made interpreted) gets a ZipFile from the engine's FilePackResources$SharedZipFileAccess.getOrCreateZipFile(), remember the File the engine opened it on (the holder's own file field) as __wcZipArg, which the B3 zip view reads first, and mark it as created as java.util.zip.ZipFile (__wcAs, read by B3's instanceof/checkcast recipe), so a mod that gets it through an invoker (quick-pack's SharedZipFileAccessAccessor.invokeGetOrCreateZipFile) can cast it. Hooked on both ways the translator dispatches an engine method (class-resolved invoker, and JS function on the object). Replaces B4's b4-zip-engine-path, which asked ZipFile.getName() through method lookup; the engine does not provide that method, so the path was lost and the view opened \"/\"."
+ },
+ {
+  "id": "c3-zip-engine-path-js",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"object\"==typeof n&&\"function\"==typeof n[i])return wa.kind=2,wa.jsFn=n[i],wa;",
+  "replacement": "if(\"object\"==typeof n&&\"function\"==typeof n[i]){if(\"getOrCreateZipFile\"===i&&void 0!==n.__e){var zf0=n[i],tg2=function(rc,o){if(!o||\"object\"!=typeof o||void 0===o.__e)return o;void 0===o.__wcAs&&(o.__wcAs=\"java/util/zip/ZipFile\");if(void 0===o.__wcZipArg)try{var f=t.getField(rc,\"net/minecraft/server/packs/FilePackResources$SharedZipFileAccess\",\"file\",\"Ljava/io/File;\");null!=f?(o.__wcZipArg=f,globalThis.__wcZipTagged||(globalThis.__wcZipTagged=1,console.info(\"[C3-zip] engine ZipFile tagged with its SharedZipFileAccess.file\"))):globalThis.__wcZipNoPath||(globalThis.__wcZipNoPath=1,console.warn(\"[C3-zip] SharedZipFileAccess.file is not readable\"))}catch(x){console.warn(\"[C3-zip] SharedZipFileAccess.file read failed:\",x&&x.message?x.message:x)}return o};return wa.kind=2,wa.jsFn=function(){var s=this&&\"object\"==typeof this&&void 0!==this.__e?this:n;return tg2(s,zf0.apply(this,arguments))},wa}return wa.kind=2,wa.jsFn=n[i],wa}",
+  "binds": {
+   "wa": "if(\"object\"==typeof n&&\"function\"==typeof n[i])return wa.kind=2,wa.jsFn=n[i],wa;"
+  },
+  "note": "second dispatch path of c3-zip-engine-path (same tag)"
+ },
+ {
+  "id": "c3-zip-engine-entry",
+  "target": "jvm:js_translator.js",
+  "note": "(unchanged from B4) each listed entry of an engine ZipFile is the engine's own getEntry(name), so FilePackResources' getInputStream(entry) and ZipEntry calls work on it",
+  "anchor": "if(\"function\"==typeof z.getEntry)try{en=z.getEntry(d.name)}catch(x){en=null}",
+  "replacement": "if(\"function\"==typeof z.getEntry)try{en=z.getEntry(d.name)}catch(x){en=null}else if(void 0!==z.__e)try{en=t.invokeVirtual(z,\"getEntry\",\"(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\",[d.name])}catch(x){en=null}"
+ }
+]

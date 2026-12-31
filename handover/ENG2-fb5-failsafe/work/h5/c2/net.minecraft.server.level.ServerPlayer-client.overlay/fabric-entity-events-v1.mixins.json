@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "package": "net.fabricmc.fabric.mixin.entity.event",
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "mixins": [
+  "ServerPlayerMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1,
+  "maxShiftBy": 3
+ }
+}

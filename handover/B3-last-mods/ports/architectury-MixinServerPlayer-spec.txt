@@ -1,0 +1,2 @@
+exact drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity; drop(Lnet/minecraft/world/item/ItemStack;ZLnet/minecraft/util/Prediction;)Lnet/minecraft/world/entity/item/ItemEntity;
+args dropItem (Lnet/minecraft/world/item/ItemStack;ZLnet/minecraft/util/Prediction;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V 0,1,-,3

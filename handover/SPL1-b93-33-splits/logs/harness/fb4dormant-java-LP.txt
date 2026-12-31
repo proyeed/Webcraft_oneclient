@@ -1,0 +1,9 @@
+﻿cmd: java -cp C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\INJ1-fabric-architectury\tools\mixin-classes-mf.jar;C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB4-modelmanager-port\tools\cls Dormant <class> <reload> [<web263Reload>]   (java: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin\java.exe)
+note: Dormant.java reads woven class files only, never the translator; same result for b33L and b33P by construction. Skips _callSites (its own shortcut comment).
+base (fallback): C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB4-modelmanager-port\work\h\ModelManager-client-base-out.class
+reload: fabric-model-loading handler calls=7 solelyFabric=true
+exit 0
+good (FB4): C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB4-modelmanager-port\work\h\ModelManager-client-good-out.class
+reload: fabric-model-loading handler calls=1 solelyFabric=true
+web263Reload: fabric-model-loading handler calls=6 solelyFabric=true
+exit 0

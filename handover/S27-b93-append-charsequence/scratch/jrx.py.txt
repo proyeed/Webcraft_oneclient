@@ -1,0 +1,30 @@
+# ---- translator: java/util/regex (the Java-regex engine that is in force: Te.__jrx, registered last) ----
+# I(e) turned the input CharSequence into text with toString(); Java's Matcher reads length()/charAt(). The one I() caller
+# that needs toString() (String.replace(CharSequence,CharSequence): target.toString(), replacement.toString()) keeps it.
+add('c-rx-input', TR, 'I=e=>{if(null==e)throw l();return"string"==typeof e?e:String(ie.jvmToString(e,o))}',
+    'I=e=>{if(null==e)throw l();return"string"==typeof e?e:ie._s27Chars(e)}')
+add('d-str-replace-cs', TR, 'var a=S(this),e=I(e),n=I(t);',
+    'var a=S(this),e=String(ie.jvmToString(e,"Ljava/lang/Object;")),n=String(ie.jvmToString(t,"Ljava/lang/Object;"));')
+# group(..) = text.subSequence(a,b).toString(); replaceAll/replaceFirst with no match = text.toString();
+# toMatchResult() keeps text.toString() (JDK 21 toMatchResult(text.toString())).
+add('e-rx-group', TR, 'function fe(e,t){var a=e._g[2*t],t=e._g[2*t+1];return-1===a||-1===t?null:w(e).substring(a,t)}',
+    'function fe(e,t){var a=e._g[2*t],t=e._g[2*t+1];return-1===a||-1===t?null:null!==e._cs&&ie._s27D(e._cs)?ie._s27Sub(e._cs,a,t):w(e).substring(a,t)}')
+add('f-rx-replaceall', TR, 'function _e(e,t){if(ce(e),!he(e))return w(e);',
+    'function _e(e,t){if(ce(e),!he(e))return null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,"Ljava/lang/Object;")):w(e);')
+add('g-rx-replacefirst-fn', TR, 'a.s+w(e).substring(e._lap)):w(e)}function je(e,t,a){if(null==t)throw l();if(ce(e),!he(e))return w(e);',
+    'a.s+w(e).substring(e._lap)):null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,"Ljava/lang/Object;")):w(e)}function je(e,t,a){if(null==t)throw l();if(ce(e),!he(e))return null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,"Ljava/lang/Object;")):w(e);')
+add('h-rx-tomatchresult', TR, '_t:0<=e._first?w(e):null',
+    '_t:0<=e._first?null!==e._cs&&ie._s27D(e._cs)?String(ie.jvmToString(e._cs,"Ljava/lang/Object;")):w(e):null')
+# Pattern.split / splitWithDelimiters / splitAsStream pieces = input.subSequence(a,b).toString(), no match = input.toString()
+for k, a in [('h5', 'T(Ie(this,I(e),0,!1))'), ('h6', 'T(Ie(this,I(e),0|t,!1))'), ('h7', 'T(Ie(this,I(e),0|t,!0))')]:
+    add(k + '-rx-split-call', TR, a, a.replace('!1))', '!1,e))').replace('!0))', '!0,e))'))
+YE = ('function Ie(e,t,a,n){return ye(oe(e,t),t,a,n)}function ye(e,t,a,n){let r=0,i=0;for(var l=0<a,s=[];he(e);)if(!l||r<a-1)0===i&&i===e._first&&e._first===e._last||(s.push(t.substring(i,e._first)),i=e._last,n&&s.push(t.substring(e._first,i)),++r);else if(r===a-1){s.push(t.substring(i)),i=e._last,++r;break}if(0===i)return[t];(!l||r<a)&&s.push(t.substring(i));')
+YN = ('function Ie(e,t,a,n,c){return ye(oe(e,t),t,a,n,void 0!==c&&ie._s27D(c)?c:null)}function ye(e,t,a,n,c){let P=(e,a)=>null!==c?ie._s27Sub(c,e,void 0===a?t.length:a):t.substring(e,a),r=0,i=0;for(var l=0<a,s=[];he(e);)if(!l||r<a-1)0===i&&i===e._first&&e._first===e._last||(s.push(P(i,e._first)),i=e._last,n&&s.push(P(e._first,i)),++r);else if(r===a-1){s.push(P(i)),i=e._last,++r;break}if(0===i)return[null!==c?String(ie.jvmToString(c,"Ljava/lang/Object;")):t];(!l||r<a)&&s.push(P(i));')
+add('i1-rx-split', TR, YE, YN)
+add('i2-rx-splitstream-head', TR, 'T(((e,t)=>{var a=[];if(0===t.length)return[""];let n=oe(e,t),r=0,i=0;for(;he(n);){var l=t.substring(r,n._first);',
+    'T(((e,t,c)=>{c=ie._s27D(c)?c:null;let P=(e,a)=>null!==c?ie._s27Sub(c,e,a):t.substring(e,a);var a=[];if(0===t.length)return[""];let n=oe(e,t),r=0,i=0;for(;he(n);){var l=P(r,n._first);')
+add('i3-rx-splitstream-tail', TR, 'e=t.substring(r);if(0<e.length){for(;0<i;i--)a.push("");a.push(e)}return a})(this,I(e)))',
+    'e=P(r,t.length);if(0<e.length){for(;0<i;i--)a.push("");a.push(e)}return a})(this,I(e),e))')
+# ---- translator: Integer/Long.parse*(CharSequence,int,int,int) read charAt (JDK 9+) ----
+add('i4-parse-cs-range', TR, 'e=Ha(e);if(t<0||a<t||a>e.length)throw $u(lc+"IndexOutOfBoundsException","Range ["',
+    'e=Zu._s27Chars(e);if(t<0||a<t||a>e.length)throw $u(lc+"IndexOutOfBoundsException","Range ["')

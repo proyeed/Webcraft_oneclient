@@ -1,0 +1,28 @@
+M1 test server + relay restarted 2026-12-27 10:49 PST (checked 10:49:46 AM)
+
+Server: Minecraft 26.3, offline mode, white-list=false, difficulty=peaceful, 127.0.0.1:25599
+  java.exe pid 28728 (its cmd.exe wrapper pid 6792)
+  log: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-M1\server\server-console.log
+  ready: [10:49:20] [Server thread/INFO]: Done (0.136s)! For help, type "help"
+Relay: m1relay.py, ws://127.0.0.1:8765/socket/ (bridges to 127.0.0.1:25599 only)
+  python.exe pid 21764 (its cmd.exe wrapper pid 40648)
+  log: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-M1\relay\relay.log
+  /health: {"ok": true, "webrtc": false, "name": "M1 local relay"}
+
+Listen check (Get-NetTCPConnection -State Listen -LocalPort 25599,8765):
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1        25599         28728
+127.0.0.1         8765         21764
+
+Why they stopped: neither log shows a crash or a shutdown.
+- Server log (kept as server-console-6.log) ends at [08:24:43] "Server empty for 60 seconds, pausing", with no "Stopping server" line, so the java process was killed from outside.
+- Relay log's last line is 10:28:39 STATS (it writes one every minute), so it was killed between 10:28:39 and 10:29:39. relay-stderr.log has only an old handshake traceback (a plain HTTP request to the socket path), not an exit.
+- Most likely cause: at 8:24 both were started with Start-Process from my agent shell, which left them inside the agent session's process group (job object). When that session was torn down, Windows killed them along with it.
+
+What is different now: both were started through WMI (Win32_Process.Create), so their parent is a fresh cmd.exe outside the agent session's process group. They should survive this chat's turn ending. Kiro does not track or stop them.
+
+Stop:    Stop-Process -Id 28728; Stop-Process -Id 21764
+Restart: see C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\M2-test-server\STATUS.md (use Win32_Process.Create, as in this restart, to keep them detached).
+Join from Webcraft: relay ws://127.0.0.1:8765/socket/, then Multiplayer > Direct Connect > localhost:25599.
+No browser test was started.

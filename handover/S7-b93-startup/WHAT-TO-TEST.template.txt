@@ -1,0 +1,56 @@
+Webcraft v31 preview b93-4 (Webcraft 26.3.3-beta.93, all 140 mods) - what to test
+Files: webcraft-v31-preview-b93-4.html and webcraft-v31-preview-b93-4-lithium.html (same, plus Lithium's fix recipe)
+b93-4 = b93-3 (@@B93_3_SUMMARY@@) + 3 start-up recipes from task S7 (210, 211, 212).
+Nothing in b93-4 turns a mod, mixin or port off. Static checks only: nobody has opened this file in a browser yet.
+
+WHY THE BAR WENT BACK TO 0 IN b93-2
+It was not a restart and not a second compile. Every start with mods (first start and after F5) runs TWO resource
+loads on Minecraft's loading screen. During the first one the game draws only about 15 frames, so that bar stops
+at about half. Then Webcraft starts the second load (for the mods' blocks and items) and the bar starts again at 0.
+b93-4 now writes a small note at the top of the screen that says which pass is running.
+
+FIRST CHECK: time from page open to the OneClient lobby, first start and after F5
+1. Press F12 > Console. In the Console settings (gear), tick "Preserve log". Keep the Console open.
+2. Open webcraft-v31-preview-b93-4-lithium.html (or the plain one) in a new tab. Note the clock time.
+3. Watch the Webcraft loader screen. Its text now names the step and the seconds since page open, for example:
+     "Compiling: preparing mods (Mixin setup) · 7 s"
+     "Compiling: 1348 game classes woven (0 from cache), starting Minecraft · 34 s"
+   Write down the last "Compiling" line and its seconds.
+4. When Minecraft's loading screen shows, a note at the top says:
+     "Loading resources, pass 1 (started .. s after page open)"
+     "Resources pass 1 done in .. s (.. s after page open); building the menu next"
+     "Loading resources again, pass 2: ... the loading bar starts over at 0. This is not a restart."
+     "Resources pass 2 done in .. s (.. s after page open)"
+   Write down when the OneClient lobby is on screen (seconds after page open, or the clock).
+5. Press F5 once (only once). Do steps 3-4 again. After F5 the loader should say "Compiling: mod engine from cache"
+   and "... woven (about 1050 from cache)". Write down the same times.
+6. In the Console filter box, type each of these words in turn and copy the lines it shows:
+     [minecraft-web] boot:          (one line per start: assets, engine, main, firstFrame, resourcesLoaded, title)
+     client mixin timing            (setup / apply ms and "reused N/M")
+     Reloading ResourceManager      (should be 2 per start; more than 2 is worth telling us)
+     Resource reload finished       (the length of each pass)
+     [S7-212]                       (when the mods' blocks and items were handed to the game)
+     [S7-211]                       (shows only when you switch files, see the next check)
+   Send these lines. They tell us how much the second pass costs on your PC and whether it can be folded into the first.
+
+Times from our own 140-mod runs on Kiro's PC (b90-4, full speed), for comparison:
+  first start: Compiling ends at 34 s, pass 1 = 39 s, menu build 97 s, pass 2 = 71 s, lobby at 297 s
+  after F5:    Compiling ends at 26 s, pass 1 = 37 s, menu build 63 s, pass 2 = 66 s, lobby at 231 s
+A Chromebook is about 4 times slower.
+
+SECOND CHECK: switching between the plain file and the Lithium file keeps the compile cache (recipe 211)
+1. After the first check, open the OTHER b93-4 file (plain <-> Lithium). Its first start is cold ("0 from cache"): normal.
+2. Then open the first file again. Before b93-4, every switch deleted the compile cache. Now the Console shows
+     [S7-211] kept the Mixin cache: this build was opened before
+   and the loader says "... woven (about 1050 from cache)". Expect the Compiling step to end about 8-10 s sooner (on Kiro's PC).
+
+IMPORTANT: DON'T RELOAD MORE THAN TWICE BEFORE THE MENU
+Webcraft counts every start that does not reach the menu. At 3 in a row, the next start runs WITHOUT mods
+("The mods did not start 3 times in a row, so the game started without them"). That start looks fast only because the
+mods were skipped. A reload during "Compiling" also throws away that step's work. Once the Console shows
+"client mixin timing", the work is saved and a reload continues from it.
+If it happened: open a new tab, F12 > Application > Local storage > file://, delete the keys that start with
+minecraft.webmods.engineTries, then open the file again.
+
+THEN: b93-3's checklist (below), unchanged.
+@@B93_3_CHECKLIST@@

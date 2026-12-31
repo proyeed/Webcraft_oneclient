@@ -1,0 +1,25 @@
+ready-card-140 (Polydium task, C5), 2026-12-26 02:40 PST. Read-only for other tasks.
+
+STATUS: NOT READY for full Polydium. The card with buttons draws at 140 jars only with Polydium's perf mixins switched
+off (as in the OneClient task's all21). The cause of the missing card in my full-Polydium builds is now found but not fixed:
+
+CAUSE: my GPU relocation file C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-C\gpu-relocations-C.json
+(D's relocations + 92 names com/mojang/blaze3d/{opengl,vulkan,util}/X -> com/mojang/renderpearl/backend/{...}/X, added
+in C2 for Polydium's opengl/vulkan mixins). It applies to every mod. Two 140-jar controls differing only in this file:
+ - diag-eallA2 (gpu-relocations-C.json): no card.  OUT\C2-diag-eallA2-all-s3-t2.png
+ - diag-g1 (D's gpu-relocations.json): card with Decline/Agree.  OUT\C2-diag-g1-all-s2-t3.png
+Both: all 373 Polydium switch-offs kept, same recipes, same ports, same stand-in jar.
+
+Card-drawing 140-jar set (diag-g1, OUT\C2-diag-g1.html), for reference only (it has Polydium's switch-offs ON):
+ - base OUT\D-webcraft-26.3.3-beta.70.html; recipes D 010-v29-hooks (tr-mixin-config-filter with C's Polydium clauses
+   removed), D 020-updater-off, C2 040-ctor-wrapop, 041-gameconfig-gamedata, 042-gameconfig-game-field, pinned
+   webcraft-A2\pinned\030-accessor-ifaces.E4-1838.json, A2 040, 050, 060, 071, B3 b3-zip-* (webcraft-C\recipes-extra\
+   b3-zip-only.json), C3 047-c3-zip-engine.json, A2 080, A3 092
+ - ports: webcraft-A2\ports (whole folder), C4-polydium-card\ports\C4-entries.json, B5 b5-entries.json,
+   C5-polydium-140\ports\C5-renderthreadstack.json, D's v29 ports (all 373 Polydium switch-offs kept)
+ - GPU relocations: D-beta70\gpu-relocations.json
+ - stand-in jar: webcraft-A\standins\webcraft-awt-standins.jar (73592 bytes, SHA-256
+   2DEB14B3029B80999A48E4AFF92242579CECD7426FE9DAF98408D686C4B760BF)
+
+Needed for full Polydium (next): the 92 added relocations scoped to Polydium's own classes only.
+Hand-over: C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\C5-polydium-140\HANDOVER.md

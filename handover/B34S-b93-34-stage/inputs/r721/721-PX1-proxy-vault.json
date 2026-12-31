@@ -1,0 +1,30 @@
+[
+ {
+  "id": "PX1-721-a-ingest-proxy-setting",
+  "target": "inline:webcraft-auth-vault-v1",
+  "why": "PX1: #px1=<proxy link> on the page URL stores the proxy setting (no rebuild), before the vault guard starts.",
+  "anchor": "/* CR1 crash-safe Console log (recipe 370).",
+  "replacement": "/* PX1 (recipe 721): JJ sets his proxy without a rebuild by opening the page once with #px1=https://<worker host>/?key=<PX1_KEY> (or #px1= to remove it). It is stored in localStorage \"webcraft.px1.proxy\" and removed from the address bar; the key is never printed. */\n(function(){try{var px1H=String(location.hash||\"\"),px1M=/[#&]px1=([^&]*)/.exec(px1H);if(!px1M)return;var px1V=decodeURIComponent(px1M[1]).trim();px1V?localStorage.setItem(\"webcraft.px1.proxy\",px1V):localStorage.removeItem(\"webcraft.px1.proxy\");var px1R=px1H.replace(/[#&]px1=[^&]*/,\"\").replace(/^&/,\"#\");history.replaceState(null,\"\",location.pathname+location.search+(px1R&&\"#\"!==px1R?px1R:\"\"));console.info(\"[PX1] proxy \"+(px1V?\"set to \"+px1V.replace(/[?#].*$/,\"\")+\" (key stored, not shown)\":\"removed\"))}catch(px1E){}})();\n/* CR1 crash-safe Console log (recipe 370)."
+ },
+ {
+  "id": "PX1-721-b-auth-rpc-to-proxy",
+  "target": "inline:webcraft-auth-vault-v1",
+  "why": "PX1: when a PX1 proxy is configured, the vault's relay auth RPC (Microsoft device sign-in, session refresh, joins, certificates, skin) goes to that one proxy (wss://<host>/socket/?token=<key>) instead of the selected game relay.",
+  "anchor": "function fi(r,s,e){if(!gr[s])return",
+  "replacement": "function px1Socket(){var px1V=String(In(y,\"webcraft.px1.proxy\")||\"\").trim(),px1M=/^(https|http):\\/\\/([a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)(:\\d{1,5})?\\/?\\?key=([A-Za-z0-9_-]{24,128})$/i.exec(px1V);if(!px1M)return\"\";var px1Ht=px1M[2].toLowerCase(),px1Pl=\"http\"===px1M[1].toLowerCase();if(px1Pl&&\"127.0.0.1\"!==px1Ht&&\"localhost\"!==px1Ht)return\"\";return(px1Pl?\"ws://\":\"wss://\")+px1Ht+(px1M[6]||\"\")+\"/socket/?token=\"+px1M[7]}function fi(r,s,e){var px1S=px1Socket();px1S&&(r=px1S);if(!gr[s])return"
+ },
+ {
+  "id": "PX1-721-c-trust-only-that-proxy",
+  "target": "inline:webcraft-auth-vault-v1",
+  "why": "PX1: the vault's relay-URL trust check accepts the configured proxy's host (the URL fi now uses); ws:// stays localhost-only.",
+  "anchor": "return Z(/^relay-\\d{1,3}\\.invalid$/,t)||(e=Yn())&&t===e||",
+  "replacement": "return Z(/^relay-\\d{1,3}\\.invalid$/,t)||!!px1S&&t===qn(px1S).host||(e=Yn())&&t===e||"
+ },
+ {
+  "id": "PX1-721-d-raw-join-without-game-relay",
+  "target": "inline:webcraft-auth-vault-v1",
+  "why": "PX1: PP2 360's raw session join (PolyPlus's sign-in) works with the PX1 proxy when no game relay is selected (Chromebook).",
+  "anchor": "var u=In(y,\"minecraft_web:relay.selected\")||\"\";if(!u)return G(re({ok:!1,status:0,error:\"No Relay selected -- pick the MSA1 relay in Relays\"}));",
+  "replacement": "var u=In(y,\"minecraft_web:relay.selected\")||\"\";if(!u&&!(u=px1Socket()))return G(re({ok:!1,status:0,error:\"No Relay selected -- pick the MSA1 relay in Relays, or set the PX1 proxy\"}));"
+ }
+]

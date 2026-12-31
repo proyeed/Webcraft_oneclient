@@ -1,0 +1,16 @@
+{
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "package": "org.polyfrost.oneconfig.internal.mixin",
+ "injectors": {
+  "maxShiftBy": 5
+ },
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "verbose": true,
+ "client": [
+  "events.Mixin_MouseInputEvent",
+  "events.Mixin_PlayerTurnEvent"
+ ]
+}

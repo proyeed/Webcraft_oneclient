@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "org_apache_commons_commons-text",
+  "version": "1.12.0",
+  "name": "commons-text",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

@@ -1,0 +1,1 @@
+insn net/minecraft/server/packs/VanillaPackResources asProvider ()Lnet/minecraft/server/packs/resources/ResourceProvider; net/minecraft/server/packs/VanillaPackResources asResourceManager ()Lnet/minecraft/server/packs/resources/ResourceManager;

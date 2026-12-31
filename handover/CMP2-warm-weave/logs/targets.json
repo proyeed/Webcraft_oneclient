@@ -1,0 +1,2528 @@
+{
+ "c2me-fixes-worldgen-threading-issues.mixins.json": {
+  "deadlocks.MixinDataFixerType": [
+   "com/mojang/datafixers/types/Type"
+  ],
+  "threading.MixinChunk": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "threading.MixinChunkRegion": [
+   "net/minecraft/server/level/WorldGenRegion"
+  ],
+  "threading.MixinDesertTempleGenerator": [
+   "net/minecraft/world/level/levelgen/structure/structures/DesertPyramidPiece"
+  ],
+  "threading.MixinJungleTempleGenerator": [
+   "net/minecraft/world/level/levelgen/structure/structures/JungleTemplePiece"
+  ],
+  "threading.MixinLightStorage": [
+   "net/minecraft/world/level/lighting/LayerLightSectionStorage"
+  ],
+  "threading.MixinMineshaftGeneratorMineshaftCorridor": [
+   "net/minecraft/world/level/levelgen/structure/structures/MineshaftPieces$MineShaftCorridor"
+  ],
+  "threading.MixinMineshaftGeneratorMineshaftRoom": [
+   "net/minecraft/world/level/levelgen/structure/structures/MineshaftPieces$MineShaftRoom"
+  ],
+  "threading.MixinNetherFortressGeneratorBridgePlatform": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$MonsterThrone"
+  ],
+  "threading.MixinNetherFortressGeneratorCorridorLeftTurn": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$CastleSmallCorridorLeftTurnPiece"
+  ],
+  "threading.MixinNetherFortressGeneratorCorridorRightTurn": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$CastleSmallCorridorRightTurnPiece"
+  ],
+  "threading.MixinNetherFortressGeneratorPiece": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$NetherBridgePiece"
+  ],
+  "threading.MixinNetherFortressGeneratorPieceData": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$PieceWeight"
+  ],
+  "threading.MixinNetherFortressGeneratorStart": [
+   "net/minecraft/world/level/levelgen/structure/structures/NetherFortressPieces$StartPiece"
+  ],
+  "threading.MixinNoiseChunkGenerator": [
+   "net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator"
+  ],
+  "threading.MixinOceanMonumentGeneratorBase": [
+   "net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$MonumentBuilding"
+  ],
+  "threading.MixinOceanMonumentGeneratorPieceSetting": [
+   "net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$RoomDefinition"
+  ],
+  "threading.MixinRandomizedIntBlockStateProvider": [
+   "net/minecraft/world/level/levelgen/feature/stateproviders/RandomizedIntStateProvider"
+  ],
+  "threading.MixinServerWorld": [
+   "net/minecraft/server/level/ServerLevel"
+  ],
+  "threading.MixinShiftableStructurePiece": [
+   "net/minecraft/world/level/levelgen/structure/ScatteredFeaturePiece"
+  ],
+  "threading.MixinStrongholdGenerator": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces"
+  ],
+  "threading.MixinStrongholdGeneratorChestCorridor": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$ChestCorridor"
+  ],
+  "threading.MixinStrongholdGeneratorPieceData": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PieceWeight"
+  ],
+  "threading.MixinStrongholdGeneratorPortalRoom": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$PortalRoom"
+  ],
+  "threading.MixinStrongholdGeneratorSpiralStaircase": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StairsDown"
+  ],
+  "threading.MixinStrongholdGeneratorStart": [
+   "net/minecraft/world/level/levelgen/structure/structures/StrongholdPieces$StartPiece"
+  ],
+  "threading.MixinStructure": [
+   "net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate"
+  ],
+  "threading.MixinStructureChecker": [
+   "net/minecraft/world/level/levelgen/structure/StructureCheck"
+  ],
+  "threading.MixinStructurePalettedBlockInfoList": [
+   "net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$Palette"
+  ],
+  "threading.MixinStructurePlacementData": [
+   "net/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings"
+  ],
+  "threading.MixinStructureStart": [
+   "net/minecraft/world/level/levelgen/structure/StructureStart"
+  ],
+  "threading.MixinSwampHutGenerator": [
+   "net/minecraft/world/level/levelgen/structure/structures/SwampHutPiece"
+  ],
+  "threading.MixinWoodlandMansionGeneratorGenerationPiece": [
+   "net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$PlacementData"
+  ],
+  "threading.MixinWoodlandMansionGeneratorMansionParameters": [
+   "net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$MansionGrid"
+  ],
+  "threading.math.MixinAffineTransformation": [
+   "com/mojang/math/Transformation"
+  ],
+  "threading_detections.random_instances.MixinWorld": [
+   "net/minecraft/world/level/Level"
+  ],
+  "threading_detections.readonly_protection.MixinChunkRegion": [
+   "net/minecraft/server/level/WorldGenRegion"
+  ]
+ },
+ "c2me-opts-allocs.mixins.json": {
+  "MixinIdentifier": [
+   "net/minecraft/resources/Identifier"
+  ],
+  "MixinNbtCompound": [
+   "net/minecraft/nbt/CompoundTag"
+  ],
+  "MixinNbtCompound1": [
+   "net/minecraft/nbt/CompoundTag$1"
+  ],
+  "MixinNbtList": [
+   "net/minecraft/nbt/ListTag"
+  ],
+  "MixinUtil": [
+   "net/minecraft/util/Util"
+  ],
+  "object_pooling_caching.MixinOreFeature": [
+   "net/minecraft/world/level/levelgen/feature/OreFeature"
+  ],
+  "predicates.MixinAllOfBlockPredicate": [
+   "net/minecraft/world/level/levelgen/blockpredicates/AllOfPredicate"
+  ],
+  "predicates.MixinAnyOfBlockPredicate": [
+   "net/minecraft/world/level/levelgen/blockpredicates/AnyOfPredicate"
+  ],
+  "predicates.MixinCombinedBlockPredicate": [
+   "net/minecraft/world/level/levelgen/blockpredicates/CombiningPredicate"
+  ],
+  "predicates.MixinOffsetPredicate": [
+   "net/minecraft/world/level/levelgen/blockpredicates/StateTestingPredicate"
+  ],
+  "surfacebuilder.MixinMaterialRulesSequenceBlockStateRule": [
+   "net/minecraft/world/level/levelgen/SurfaceRules$SequenceRule"
+  ],
+  "surfacebuilder.MixinMaterialRulesSequenceMaterialRule": [
+   "net/minecraft/world/level/levelgen/SurfaceRules$SequenceRuleSource"
+  ]
+ },
+ "mixins.crashpatch.json": {
+  "Mixin_AccessDisconnectReason": [
+   "net/minecraft/client/gui/screens/DisconnectedScreen"
+  ],
+  "Mixin_IdentifySuspiciousMod": [
+   "net/minecraft/CrashReport"
+  ],
+  "Mixin_WarnIfConnectionStuck": [
+   "net/minecraft/client/gui/screens/ConnectScreen"
+  ],
+  "Mixin_DebugRequestedCrash": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "Mixin_OverrideDisconnectedScreen": [
+   "net/minecraft/client/gui/Gui"
+  ],
+  "Mixin_PreInitializeCrashPatch": [
+   "net/minecraft/client/Minecraft"
+  ]
+ },
+ "modernfix-fabric.mixins.json": {
+  "perf.faster_command_suggestions.SuggestionsBuilderMixin": [
+   "com/mojang/brigadier/suggestion/SuggestionsBuilder"
+  ],
+  "core.MinecraftServerMixin": [
+   "net/minecraft/server/MinecraftServer"
+  ],
+  "core.ClientCommonPacketListenerImplMixin": [
+   "net/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl"
+  ],
+  "core.ClientMinecraftServerMixin": [
+   "net/minecraft/server/MinecraftServer"
+  ],
+  "core.MCMixin_Fabric": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "feature.measure_time.MinecraftMixin_Fabric": [
+   "net/minecraft/client/Minecraft"
+  ]
+ },
+ "modernfix-common.mixins.json": {
+  "bugfix.chunk_deadlock.EntityMixin": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "bugfix.chunk_deadlock.ChunkMapLoadMixin": [
+   "net/minecraft/world/level/chunk/status/ChunkStatusTasks"
+  ],
+  "bugfix.chunk_deadlock.ServerChunkCacheAccessor": [
+   "net/minecraft/server/level/ServerChunkCache"
+  ],
+  "bugfix.cofh_core_crash.FlagManagerMixin": [
+   "cofh/lib/util/flags/FlagManager"
+  ],
+  "bugfix.chunk_deadlock.ServerLevelMixin": [
+   "net/minecraft/server/level/ServerLevel"
+  ],
+  "bugfix.extra_experimental_screen.CreateWorldScreenMixin": [
+   "net/minecraft/client/gui/screens/worldselection/CreateWorldScreen"
+  ],
+  "bugfix.paper_chunk_patches.SortedArraySetMixin": [
+   "net/minecraft/util/SortedArraySet"
+  ],
+  "bugfix.restore_old_dragon_movement.EnderDragonMixin": [
+   "net/minecraft/world/entity/boss/enderdragon/EnderDragon"
+  ],
+  "bugfix.unsafe_modded_shape_caches.ShapeCacheCyclicMixin": [
+   "com/lothrazar/cyclic/block/cable/ShapeCache"
+  ],
+  "bugfix.unsafe_modded_shape_caches.ShapeCacheRSMixin": [
+   "com/refinedmods/refinedstorage/block/shape/ShapeCache"
+  ],
+  "core.BootstrapMixin": [
+   "net/minecraft/server/Bootstrap"
+  ],
+  "core.MinecraftServerMixin": [
+   "net/minecraft/server/MinecraftServer"
+  ],
+  "feature.blockentity_incorrect_thread.ChunkAccessMixin": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "feature.blockentity_incorrect_thread.LevelThreadAccessor": [
+   "net/minecraft/world/level/Level"
+  ],
+  "feature.cause_lag_by_disabling_threads.UtilMixin": [
+   "net/minecraft/util/Util"
+  ],
+  "feature.direct_stack_trace.CrashReportMixin": [
+   "net/minecraft/CrashReport"
+  ],
+  "feature.mcfunction_profiling.ServerFunctionManagerMixin": [
+   "net/minecraft/server/ServerFunctionManager"
+  ],
+  "feature.measure_time.BootstrapMixin": [
+   "net/minecraft/server/Bootstrap"
+  ],
+  "feature.measure_time.ProfiledReloadInstanceMixin": [
+   "net/minecraft/server/packs/resources/ProfiledReloadInstance"
+  ],
+  "feature.measure_time.SimpleReloadInstanceMixin": [
+   "net/minecraft/server/packs/resources/SimpleReloadInstance"
+  ],
+  "feature.measure_time.WorldLoaderMixin": [
+   "net/minecraft/server/WorldLoader"
+  ],
+  "feature.stalled_chunk_load_detection.ServerChunkCacheMixin": [
+   "net/minecraft/server/level/ServerChunkCache"
+  ],
+  "perf.cache_blockstate_cache_arrays.AbstractBlockStateCacheMixin": [
+   "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache"
+  ],
+  "perf.cache_strongholds.ChunkGeneratorMixin": [
+   "net/minecraft/world/level/chunk/ChunkGeneratorStructureState"
+  ],
+  "perf.cache_strongholds.ConcentricRingsStructurePlacementMixin": [
+   "net/minecraft/world/level/levelgen/structure/placement/ConcentricRingsStructurePlacement"
+  ],
+  "perf.cache_strongholds.ServerLevelMixin": [
+   "net/minecraft/server/level/ServerLevel"
+  ],
+  "perf.attribute_supplier_dedup.AttributeSupplierMixin": [
+   "net/minecraft/world/entity/ai/attributes/AttributeSupplier"
+  ],
+  "perf.compact_bit_storage.PalettedContainerMixin": [
+   "net/minecraft/world/level/chunk/PalettedContainer"
+  ],
+  "perf.compact_imposterprotochunks.ChunkAccessMixin": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "perf.compact_imposterprotochunks.ImposterProtoChunkMixin": [
+   "net/minecraft/world/level/chunk/ImposterProtoChunk"
+  ],
+  "perf.compact_mojang_registries.BlockStateDataMixin": [
+   "net/minecraft/util/datafix/fixes/BlockStateData"
+  ],
+  "perf.compact_mojang_registries.MappedRegistryMixin": [
+   "net/minecraft/core/MappedRegistry"
+  ],
+  "perf.compact_mojang_registries.VanillaRegistriesMixin": [
+   "net/minecraft/data/registries/VanillaRegistries"
+  ],
+  "perf.datapack_reload_exceptions.RecipeManagerMixin": [
+   "net/minecraft/world/item/crafting/RecipeManager"
+  ],
+  "perf.dedicated_reload_executor.MinecraftServerMixin": [
+   "net/minecraft/server/MinecraftServer"
+  ],
+  "perf.deduplicate_climate_parameters.ParameterMixin": [
+   "net/minecraft/world/level/biome/Climate$Parameter",
+   "net/minecraft/world/level/biome/Climate$ParameterPoint"
+  ],
+  "perf.deduplicate_location.MixinIdentifier": [
+   "net/minecraft/resources/Identifier"
+  ],
+  "perf.deduplicate_wall_shapes.WallBlockMixin": [
+   "net/minecraft/world/level/block/WallBlock"
+  ],
+  "perf.dynamic_dfu.DataFixersMixin": [
+   "net/minecraft/util/datafix/DataFixers"
+  ],
+  "perf.dynamic_dfu.DataFixTypesMixin": [
+   "net/minecraft/util/datafix/DataFixTypes"
+  ],
+  "perf.dynamic_structure_manager.StructureManagerMixin": [
+   "net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager"
+  ],
+  "perf.encoder_cache_leak.DataComponentsAccessor": [
+   "net/minecraft/core/component/DataComponents"
+  ],
+  "perf.encoder_cache_leak.EncoderCacheAccessor": [
+   "net/minecraft/util/EncoderCache"
+  ],
+  "perf.encoder_cache_leak.ReloadableServerResourcesMixin": [
+   "net/minecraft/server/ReloadableServerResources"
+  ],
+  "perf.mojang_registry_size.ResourceKeyInvoker": [
+   "net/minecraft/resources/ResourceKey"
+  ],
+  "perf.mojang_registry_size.ResourceKeyMixin": [
+   "net/minecraft/resources/ResourceKey"
+  ],
+  "perf.release_protochunks.GenerationChunkHolderAccessor": [
+   "net/minecraft/server/level/GenerationChunkHolder"
+  ],
+  "perf.release_protochunks.ChunkHolderMixin": [
+   "net/minecraft/server/level/ChunkHolder"
+  ],
+  "perf.release_protochunks.ChunkMapMixin": [
+   "net/minecraft/server/level/ChunkMap"
+  ],
+  "perf.release_protochunks.ImposterProtoChunkMixin": [
+   "net/minecraft/world/level/chunk/ImposterProtoChunk"
+  ],
+  "perf.resourcepacks.FilePackResourcesMixin": [
+   "net/minecraft/server/packs/FilePackResources"
+  ],
+  "perf.resourcepacks.SharedZipFileAccessAccessor": [
+   "net/minecraft/server/packs/FilePackResources$SharedZipFileAccess"
+  ],
+  "perf.resourcepacks.PathPackResourcesMixin": [
+   "net/minecraft/server/packs/PathPackResources"
+  ],
+  "perf.remove_biome_temperature_cache.BiomeMixin": [
+   "net/minecraft/world/level/biome/Biome"
+  ],
+  "perf.state_definition_construct.StateDefinitionMixin": [
+   "net/minecraft/world/level/block/state/StateDefinition"
+  ],
+  "perf.tag_id_caching.TagEntryMixin": [
+   "net/minecraft/tags/TagEntry"
+  ],
+  "perf.tag_id_caching.TagOrElementLocationMixin": [
+   "net/minecraft/util/ExtraCodecs$TagOrElementLocation"
+  ],
+  "perf.thread_priorities.UtilMixin": [
+   "net/minecraft/util/Util"
+  ],
+  "perf.ticking_chunk_alloc.BatMixin": [
+   "net/minecraft/world/entity/ambient/Bat"
+  ],
+  "perf.ticking_chunk_alloc.ChunkAccessMixin": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "perf.worldgen_allocation.NoiseChunkMixin": [
+   "net/minecraft/world/level/levelgen/NoiseChunk"
+  ],
+  "perf.worldgen_allocation.SequenceRuleMixin": [
+   "net/minecraft/world/level/levelgen/SurfaceRules$SequenceRule"
+  ],
+  "perf.worldgen_allocation.SurfaceRulesContextMixin": [
+   "net/minecraft/world/level/levelgen/SurfaceRules$Context"
+  ],
+  "bugfix.concurrency.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "bugfix.missing_block_entities.LevelChunkMixin": [
+   "net/minecraft/world/level/chunk/LevelChunk"
+  ],
+  "bugfix.world_leaks.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "bugfix.world_screen_skipped.WorldSelectionListMixin": [
+   "net/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry"
+  ],
+  "core.ClientPlayNetHandlerMixin": [
+   "net/minecraft/client/multiplayer/ClientPacketListener"
+  ],
+  "devenv.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "devenv.NarratorMixin": [
+   "net/minecraft/client/GameNarrator"
+  ],
+  "feature.branding.DebugScreenEntriesInvoker": [
+   "net/minecraft/client/gui/components/debug/DebugScreenEntries"
+  ],
+  "feature.branding.DebugScreenEntriesMixin": [
+   "net/minecraft/client/gui/components/debug/DebugScreenEntries"
+  ],
+  "feature.cause_lag_by_disabling_threads.ChunkRenderDispatcherMixin": [
+   "net/minecraft/client/renderer/chunk/SectionRenderDispatcher"
+  ],
+  "feature.measure_time.ConnectScreenMixin": [
+   "net/minecraft/client/gui/screens/ConnectScreen"
+  ],
+  "feature.measure_time.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "feature.suppress_narrator_stacktrace.GameNarratorMixin": [
+   "net/minecraft/client/GameNarrator"
+  ],
+  "feature.remove_chat_signing.ChatTrustLevelMixin": [
+   "net/minecraft/client/multiplayer/chat/ChatTrustLevel"
+  ],
+  "feature.remove_chat_signing.ProfileKeyPairManagerMixin": [
+   "net/minecraft/client/multiplayer/ProfileKeyPairManager"
+  ],
+  "feature.remove_telemetry.ClientTelemetryManagerMixin": [
+   "net/minecraft/client/telemetry/ClientTelemetryManager"
+  ],
+  "feature.remove_telemetry.MinecraftMixin_Telemetry": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "feature.spark_profile_world_join.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "feature.spark_profile_world_join.WorldLoaderMixin": [
+   "net/minecraft/server/WorldLoader"
+  ],
+  "perf.cache_profile_texture_url.SkinManagerMixin": [
+   "net/minecraft/client/resources/SkinManager$TextureCache"
+  ],
+  "perf.chunk_meshing.RebuildTaskMixin": [
+   "net/minecraft/client/renderer/chunk/SectionCompiler"
+  ],
+  "perf.compact_entity_models.CubeDefinitionMixin": [
+   "net/minecraft/client/model/geom/builders/CubeDefinition"
+  ],
+  "perf.compress_unihex_font.GlyphProviderTypeMixin": [
+   "net/minecraft/client/gui/font/providers/GlyphProviderType"
+  ],
+  "perf.compress_unihex_font.UnihexProviderByteContentsMixin": [
+   "net/minecraft/client/gui/font/providers/UnihexProvider$ByteContents"
+  ],
+  "perf.compress_unihex_font.UnihexProviderShortContentsMixin": [
+   "net/minecraft/client/gui/font/providers/UnihexProvider$ShortContents"
+  ],
+  "perf.dedicated_reload_executor.CreateWorldScreenMixin": [
+   "net/minecraft/client/gui/screens/worldselection/CreateWorldScreen"
+  ],
+  "perf.dedicated_reload_executor.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "perf.dedicated_reload_executor.WorldOpenFlowsMixin": [
+   "net/minecraft/client/gui/screens/worldselection/WorldOpenFlows"
+  ],
+  "perf.dynamic_entity_renderers.EntityRenderDispatcherMixin": [
+   "net/minecraft/client/renderer/entity/EntityRenderDispatcher"
+  ],
+  "perf.dynamic_entity_renderers.EntityRenderersMixin": [
+   "net/minecraft/client/renderer/entity/EntityRenderers"
+  ],
+  "perf.dynamic_languages.ClientLanguageMixin": [
+   "net/minecraft/client/resources/language/ClientLanguage"
+  ],
+  "perf.dynamic_resources.BlockStateDefinitionsAccessor": [
+   "net/minecraft/client/resources/model/BlockStateDefinitions"
+  ],
+  "perf.dynamic_resources.IdMapperAccessor": [
+   "net/minecraft/core/IdMapper"
+  ],
+  "perf.dynamic_resources.MixinBlockState": [
+   "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase"
+  ],
+  "perf.dynamic_resources.MixinBlockStateModelLoader": [
+   "net/minecraft/client/resources/model/BlockStateModelLoader"
+  ],
+  "perf.dynamic_resources.MixinClientItemInfoLoader": [
+   "net/minecraft/client/resources/model/ClientItemInfoLoader"
+  ],
+  "perf.dynamic_resources.MixinModelBakery": [
+   "net/minecraft/client/resources/model/ModelBakery"
+  ],
+  "perf.dynamic_resources.MixinModelManager": [
+   "net/minecraft/client/resources/model/ModelManager"
+  ],
+  "perf.dynamic_resources.MixinTextureSlots": [
+   "net/minecraft/client/resources/model/sprite/TextureSlots"
+  ],
+  "perf.dynamic_resources.ModelDiscoveryAccessor": [
+   "net/minecraft/client/resources/model/ModelDiscovery"
+  ],
+  "perf.dynamic_sounds.SoundBufferLibraryMixin": [
+   "net/minecraft/client/sounds/SoundBufferLibrary"
+  ],
+  "perf.encoder_cache_leak.ClientConfigurationPacketListenerImplMixin": [
+   "net/minecraft/client/multiplayer/ClientConfigurationPacketListenerImpl"
+  ],
+  "perf.encoder_cache_leak.MinecraftMixin": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "perf.faster_item_rendering.GameRendererMixin": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "perf.faster_item_rendering.ItemStackRenderStateAccessor": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState"
+  ],
+  "perf.faster_texture_stitching.StitcherMixin": [
+   "net/minecraft/client/renderer/texture/Stitcher"
+  ],
+  "bugfix.recipe_book_type_desync.RecipeBookSettingsMixin": [
+   "net/minecraft/stats/RecipeBookSettings"
+  ],
+  "perf.lazy_search_tree_registry.SessionSearchTreesMixin": [
+   "net/minecraft/client/multiplayer/SessionSearchTrees"
+  ],
+  "perf.memoize_creative_tab_build.CreativeModeTabMixin": [
+   "net/minecraft/world/item/CreativeModeTab"
+  ],
+  "perf.model_optimizations.PropertyMixin": [
+   "net/minecraft/world/level/block/state/properties/Property"
+  ],
+  "perf.model_optimizations.TransformationMatrixMixin": [
+   "com/mojang/math/Transformation"
+  ],
+  "perf.thread_priorities.IntegratedServerMixin": [
+   "net/minecraft/client/server/IntegratedServer"
+  ],
+  "safety.BlockColorsMixin": [
+   "net/minecraft/client/color/block/BlockColors"
+  ],
+  "safety.LivingEntityRendererMixin": [
+   "net/minecraft/client/renderer/entity/LivingEntityRenderer"
+  ]
+ },
+ "particle_core.mixins.json": {
+  "ClientLevelDecreaseMixin": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "FireworksSparkParticleMixin": [
+   "net/minecraft/client/particle/FireworkParticles$Starter"
+  ],
+  "FrustumAccessor": [
+   "net/minecraft/client/renderer/culling/Frustum"
+  ],
+  "LivingEntityMixin": [
+   "net/minecraft/world/entity/LivingEntity"
+  ],
+  "ParticleAccessor": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "ParticleBrightnessCacheMixin": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "ParticleCachePosMixin": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "ParticleEngineAsyncMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleEngineCachedLightMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleEngineCreatorMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleEngineFrustumMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleEngineRenderDistanceMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleEngineTypeMixin": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "ParticleFrustumBlacklistMixin": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "ParticleGroupAccessor": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "ParticleGroupBrightnessTickMixin": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "ParticleGroupCachedPosMixin": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "ParticleGroupFrustumMixin": [
+   "net/minecraft/client/particle/QuadParticleGroup"
+  ],
+  "ParticleGroupRenderDistanceMixin": [
+   "net/minecraft/client/particle/QuadParticleGroup"
+  ],
+  "ParticleGroupCountMixin": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "ParticleMoveAdjustMixin": [
+   "net/minecraft/client/particle/Particle"
+  ]
+ },
+ "mixins.polycompose.json": {
+  "fixes.Mixin_ComposeImageResources": [
+   "androidx/compose/ui/res/ImageResources_desktopKt"
+  ],
+  "fixes.Mixin_ComposePostDelayedDispatcher": [
+   "androidx/compose/ui/Actuals_desktopKt"
+  ],
+  "fixes.Mixin_ComposeStringHelpers": [
+   "androidx/compose/foundation/text/StringHelpers_skikoKt"
+  ],
+  "fixes.Mixin_ComposeSvgResources": [
+   "androidx/compose/ui/res/DesktopSvgResources_desktopKt"
+  ],
+  "render.Mixin_PreUiFrameHook": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ]
+ },
+ "mixins.polycompose.optional.json": {
+  "host.Mixin_HudDrawCounter": [
+   "com/mojang/blaze3d/vertex/BufferBuilder"
+  ],
+  "render.Mixin_PreviewNameTag": [
+   "net/minecraft/client/renderer/entity/LivingEntityRenderer"
+  ],
+  "screen.Mixin_ScreenGuard": [
+   "net/minecraft/client/gui/Gui"
+  ]
+ },
+ "polycrosshair.mixins.json": {
+  "CrosshairMixin": [
+   "net/minecraft/client/gui/Hud"
+  ],
+  "DebugCrosshairMixin": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "EntityCrosshairMixin": [
+   "tomeko/entitycrosshair/config/CrosshairRenderer"
+  ],
+  "MinecraftAccessor": [
+   "net/minecraft/client/Minecraft"
+  ]
+ },
+ "mixins.polydium.json": {
+  "client.perf.MixinPreciseFrameLimiter": [
+   "?missing"
+  ],
+  "client.perf.MixinYieldSkip": [
+   "?missing"
+  ],
+  "client.perf.MixinAnimateTickRandom": [
+   "?missing"
+  ],
+  "client.perf.MixinBufferGrowth": [
+   "com/mojang/blaze3d/vertex/ByteBufferBuilder"
+  ],
+  "client.perf.MixinCutoutTypeCache": [
+   "net/minecraft/client/renderer/rendertype/RenderTypes"
+  ],
+  "client.perf.MixinCutoutTypeCacheClear": [
+   "net/minecraft/client/renderer/extract/LevelExtractor"
+  ],
+  "client.perf.sodium.MixinModernFixModelCacheReset": [
+   "net/caffeinemc/mods/sodium/client/render/SodiumWorldRenderer"
+  ],
+  "client.perf.MixinTaskWakeCoalesce": [
+   "net/minecraft/util/thread/BlockableEventLoop"
+  ],
+  "client.perf.MixinUtilPlatformCache": [
+   "net/minecraft/util/Util"
+  ],
+  "client.perf.MixinDebugEntryCache": [
+   "net/minecraft/client/gui/components/DebugScreenOverlay"
+  ],
+  "client.perf.MixinDebugChartMerge": [
+   "net/minecraft/client/gui/components/debugchart/AbstractDebugChart"
+  ],
+  "client.perf.MixinDebugChartMergeState": [
+   "net/minecraft/client/renderer/state/gui/GuiRenderState"
+  ],
+  "client.perf.MixinNameTagSortPrimitive": [
+   "?missing"
+  ],
+  "client.perf.MixinGuiIntersectionIndexed": [
+   "net/minecraft/client/renderer/state/gui/GuiRenderState"
+  ],
+  "client.perf.MixinBatchPipelineSortModels": [
+   "?missing"
+  ],
+  "client.perf.MixinFullCubeShape": [
+   "net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase"
+  ],
+  "client.perf.MixinPaneCapCull": [
+   "net/minecraft/client/resources/model/cuboid/UnbakedCuboidGeometry"
+  ],
+  "client.perf.CameraNearPlaneAccessor": [
+   "net/minecraft/client/Camera$NearPlane"
+  ],
+  "client.perf.MixinSectionAirCount": [
+   "net/minecraft/world/level/chunk/LevelChunkSection"
+  ],
+  "client.perf.MixinSpriteMipUpscale": [
+   "net/minecraft/client/renderer/texture/SpriteLoader"
+  ],
+  "client.perf.SpriteContentsAccessor": [
+   "net/minecraft/client/renderer/texture/SpriteContents"
+  ],
+  "client.perf.MixinSpriteContentsUpscale": [
+   "net/minecraft/client/renderer/texture/SpriteContents"
+  ],
+  "client.perf.MixinItemModelUpscale": [
+   "net/minecraft/client/resources/model/cuboid/ItemModelGenerator"
+  ],
+  "client.perf.ItemBoundsLayerAccessor": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState"
+  ],
+  "client.perf.MixinBareArmorStand": [
+   "net/minecraft/client/renderer/entity/LivingEntityRenderer"
+  ],
+  "client.perf.MixinBlockEntityRendererCache": [
+   "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher"
+  ],
+  "client.perf.MixinBufferBuilderElements": [
+   "com/mojang/blaze3d/vertex/BufferBuilder"
+  ],
+  "client.perf.MixinBufferBuilderElementsFormat": [
+   "com/mojang/blaze3d/vertex/VertexFormat"
+  ],
+  "client.perf.MixinCameraFluidCache": [
+   "net/minecraft/client/Camera"
+  ],
+  "client.perf.MixinBlocksParallelCache": [
+   "net/minecraft/world/level/block/Blocks"
+  ],
+  "client.perf.MixinBootstrapParallelCache": [
+   "net/minecraft/server/Bootstrap"
+  ],
+  "client.perf.MixinFerriteCoreCacheLock": [
+   "malte0811/ferritecore/impl/BlockStateCacheImpl"
+  ],
+  "client.perf.MixinMainStartupBackground": [
+   "net/minecraft/client/main/Main"
+  ],
+  "client.perf.MixinInventoryClassPreload": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinInitialScreensProfile": [
+   "net/minecraft/client/gui/Gui"
+  ],
+  "client.perf.MinecraftProfileFutureAccessor": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinDebugEntrySet": [
+   "net/minecraft/client/gui/components/debug/DebugScreenEntryList"
+  ],
+  "client.perf.MixinDebugLineFastPath": [
+   "net/minecraft/client/renderer/feature/GizmoFeatureRenderer"
+  ],
+  "client.perf.MixinEntityRendererCache": [
+   "net/minecraft/client/renderer/entity/EntityRenderDispatcher"
+  ],
+  "client.perf.MixinEntityRendererCacheHolder": [
+   "net/minecraft/world/entity/EntityType",
+   "net/minecraft/world/level/block/entity/BlockEntityType"
+  ],
+  "client.perf.MixinEntityShadowBlockCache": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.MixinEnvironmentAttributeMemo": [
+   "net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe"
+  ],
+  "client.perf.MixinFeatureRendererList": [
+   "net/minecraft/client/renderer/feature/FeatureRendererMap"
+  ],
+  "client.perf.MixinFrustumBoxTest": [
+   "net/minecraft/client/renderer/culling/Frustum"
+  ],
+  "client.perf.MixinGlowSpectatorCache": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinWindowMinimizedPoll": [
+   "?missing"
+  ],
+  "client.perf.MixinExperimentalBorderless": [
+   "?missing"
+  ],
+  "client.perf.MixinMainPassExpose": [
+   "?missing"
+  ],
+  "client.perf.MixinUnboundKeyPoll": [
+   "com/mojang/blaze3d/platform/InputConstants"
+  ],
+  "client.perf.MixinItemBoundsCache": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState"
+  ],
+  "client.perf.MixinLtrTextFastPath": [
+   "net/minecraft/client/resources/language/FormattedBidiReorder"
+  ],
+  "client.perf.MixinMapColorTable": [
+   "net/minecraft/client/resources/MapTextureManager$MapInstance"
+  ],
+  "client.perf.MixinGradientRandomRoll": [
+   "net/minecraft/world/level/levelgen/SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition"
+  ],
+  "client.perf.MixinClimateSearchScratch": [
+   "net/minecraft/world/level/biome/Climate$RTree"
+  ],
+  "client.perf.c2me.MixinC2meSamplePoolKeep": [
+   "?missing"
+  ],
+  "client.perf.flashback.MixinReplayEntityTickets": [
+   "com/moulberry/flashback/playback/ReplayServer",
+   "com/moulberry/flashback/playback/ReplayGamePacketHandler"
+  ],
+  "client.perf.MixinDensityPoolContexts": [
+   "?missing"
+  ],
+  "client.perf.MixinSamplerContextCacheRelease": [
+   "?missing"
+  ],
+  "client.perf.XoroshiroPositionalFactoryAccessor": [
+   "net/minecraft/world/level/levelgen/XoroshiroRandomSource$XoroshiroPositionalRandomFactory"
+  ],
+  "client.perf.MixinModelPoseReset": [
+   "net/minecraft/client/model/Model"
+  ],
+  "client.perf.MixinParticleAirCollision": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "client.perf.EntityCollideShapesInvoker": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinParticleCollisionReach": [
+   "net/minecraft/world/level/chunk/PalettedContainer"
+  ],
+  "client.perf.MixinParticleCollisionReachSection": [
+   "net/minecraft/world/level/chunk/LevelChunkSection"
+  ],
+  "client.perf.MixinParticleCollisionReachChunk": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.MixinParticleCollisionReachViewRadius": [
+   "net/minecraft/client/multiplayer/ClientChunkCache"
+  ],
+  "client.perf.MixinParticleLightCache": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "client.perf.MixinParticleRotationReuse": [
+   "net/minecraft/client/particle/SingleQuadParticle"
+  ],
+  "client.perf.MixinPrecipitationCache": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.MixinPrecipitationCacheInvalidation": [
+   "net/minecraft/client/multiplayer/ClientChunkCache"
+  ],
+  "client.perf.MixinPrecipitationCacheWeather": [
+   "net/minecraft/client/renderer/WeatherEffectRenderer"
+  ],
+  "client.perf.MixinQuadParticleLayerCache": [
+   "net/minecraft/client/renderer/state/level/QuadParticleRenderState"
+  ],
+  "client.perf.MixinSpriteContentsTransparency": [
+   "?missing"
+  ],
+  "client.perf.MixinOpaqueSpriteParticle": [
+   "?missing"
+  ],
+  "client.perf.MixinOpaqueParticleRenderOrder": [
+   "?missing"
+  ],
+  "client.perf.MixinFaceCullCacheFix": [
+   "?missing"
+  ],
+  "client.perf.MixinOpaqueItemCutout": [
+   "?missing"
+  ],
+  "client.perf.ItemTintLayerAccessor": [
+   "?missing"
+  ],
+  "client.perf.MixinOpaqueItemCutoutModel": [
+   "?missing"
+  ],
+  "client.perf.MixinRainFogTickCache": [
+   "net/minecraft/client/renderer/fog/environment/AtmosphericFogEnvironment"
+  ],
+  "client.perf.BaseSpawnerSpinAccessor": [
+   "net/minecraft/world/level/BaseSpawner"
+  ],
+  "client.perf.ChestLidControllerAccessor": [
+   "net/minecraft/world/level/block/entity/ChestLidController"
+  ],
+  "client.perf.ChestLidHolderAccessor": [
+   "net/minecraft/world/level/block/entity/ChestBlockEntity"
+  ],
+  "client.perf.EnderChestLidHolderAccessor": [
+   "net/minecraft/world/level/block/entity/EnderChestBlockEntity"
+  ],
+  "client.perf.MixinIdleBlockEntityTick": [
+   "net/minecraft/world/level/chunk/LevelChunk$BoundTickingBlockEntity"
+  ],
+  "client.perf.MixinGuiSharedVertexMap": [
+   "?missing"
+  ],
+  "client.perf.MixinParticleTickCycle": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "client.perf.MixinParticleReservoirCap": [
+   "?missing"
+  ],
+  "client.perf.MixinOutlineScissorDraw": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$Draw"
+  ],
+  "client.perf.MixinOutlineScissorFrame": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame"
+  ],
+  "client.perf.MixinOutlineScissorGameRenderer": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "client.perf.MixinOutlineScissorGroup": [
+   "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group"
+  ],
+  "client.perf.MixinOutlineScissorLevelRenderer": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinOutlineScissorPostChain": [
+   "net/minecraft/client/renderer/PostChain"
+  ],
+  "client.perf.MixinOutlineScissorPostPass": [
+   "net/minecraft/client/renderer/PostPass"
+  ],
+  "client.perf.MixinOutlineScissorPreparedType": [
+   "net/minecraft/client/renderer/rendertype/PreparedRenderType"
+  ],
+  "client.perf.MixinOutlineScissorRenderTarget": [
+   "com/mojang/blaze3d/pipeline/RenderTarget"
+  ],
+  "client.perf.MixinOutlineScissorRenderType": [
+   "net/minecraft/client/renderer/rendertype/RenderType"
+  ],
+  "client.perf.OutlineScissorDispatcherAccessor": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher"
+  ],
+  "client.perf.OutlineScissorGroupAccessor": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup"
+  ],
+  "client.perf.OutlineScissorRendererAccessor": [
+   "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer"
+  ],
+  "client.perf.MixinRenderTypeEquality": [
+   "net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group"
+  ],
+  "client.perf.MixinSoundListenerThrottle": [
+   "net/minecraft/client/sounds/SoundEngine"
+  ],
+  "client.perf.MixinSubmitCollectionReuse": [
+   "net/minecraft/client/renderer/SubmitNodeStorage"
+  ],
+  "client.perf.MixinSubmitPosePool": [
+   "net/minecraft/client/renderer/SubmitNodeCollection"
+  ],
+  "client.perf.MixinSubmitPosePoolFrame": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinEtfSubmitDataPool": [
+   "net/minecraft/client/renderer/feature/ModelFeatureRenderer$Submit"
+  ],
+  "client.perf.etf.MixinEtfSubmitDataMap": [
+   "traben/entity_texture_features/features/state/ETFSubmitData"
+  ],
+  "client.perf.emf.MixinEmfTypeStringCache": [
+   "traben/entity_model_features/models/animation/state/EMFEntityRenderStateViaReference"
+  ],
+  "client.perf.MixinTransitionRefHolder": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinTransitionRefShare": [
+   "net/minecraft/client/renderer/entity/state/EntityRenderState"
+  ],
+  "client.perf.MixinEntityStateHolder": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinEntityStateReuse": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.MixinEntityStateReusePass": [
+   "net/minecraft/client/renderer/extract/LevelExtractor"
+  ],
+  "client.perf.MixinTransformDirectWrite": [
+   "net/minecraft/client/renderer/DynamicUniforms$Transform"
+  ],
+  "client.perf.MixinGlobalSettingsUniformRing": [
+   "net/minecraft/client/renderer/GlobalSettingsUniform"
+  ],
+  "client.perf.MixinLevelProjectionRing": [
+   "net/minecraft/client/renderer/ProjectionMatrixBuffer"
+  ],
+  "client.perf.MixinLevelProjectionRingOwner": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "client.perf.MixinTransformEquality": [
+   "net/minecraft/client/renderer/DynamicUniformStorage"
+  ],
+  "client.perf.MixinTransformSharedDefaults": [
+   "?missing"
+  ],
+  "client.perf.MixinTranslationTemplateCache": [
+   "net/minecraft/network/chat/contents/TranslatableContents"
+  ],
+  "client.perf.MixinTranslucentSortCentroids": [
+   "com/mojang/blaze3d/vertex/MeshData"
+  ],
+  "client.perf.MixinTranslucentModelSortKeys": [
+   "?missing"
+  ],
+  "client.perf.ParticleBufferBuilderAccessor": [
+   "com/mojang/blaze3d/vertex/BufferBuilder"
+  ],
+  "client.perf.QuadParticleStorageAccessor": [
+   "net/minecraft/client/renderer/state/level/QuadParticleRenderState$Storage"
+  ],
+  "client.perf.MixinStagedVertexBufferPool": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool"
+  ],
+  "client.perf.MixinPreparedFrameRecover": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher"
+  ],
+  "client.perf.PreparedFrameAccessor": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame"
+  ],
+  "client.perf.StagedVertexBufferAccessor": [
+   "net/minecraft/client/renderer/StagedVertexBuffer"
+  ],
+  "client.perf.iris.MixinClientLevelData": [
+   "net/minecraft/client/multiplayer/ClientLevel$ClientLevelData"
+  ],
+  "client.perf.iris.MixinFogRenderer": [
+   "net/minecraft/client/renderer/fog/FogRenderer"
+  ],
+  "client.perf.iris.MixinGlCommandEncoder": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.iris.MixinHandRenderer": [
+   "net/irisshaders/iris/pathways/HandRenderer"
+  ],
+  "client.perf.iris.MixinIrisOverrideBaseClose": [
+   "?missing"
+  ],
+  "client.perf.iris.MixinIrisRenderingPipeline": [
+   "?missing"
+  ],
+  "client.perf.iris.MixinIrisReloadWithoutPack": [
+   "net/irisshaders/iris/Iris"
+  ],
+  "client.perf.iris.MixinIrisTimeUniforms": [
+   "net/irisshaders/iris/uniforms/IrisTimeUniforms"
+  ],
+  "client.perf.iris.BufferSourceAccessor": [],
+  "client.perf.iris.MixinIrisShadowOutlineDrop": [],
+  "client.perf.iris.OutlineBufferSourceAccessor": [],
+  "client.perf.iris.MixinLevelRenderer": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.iris.MixinSkyRenderer": [
+   "net/minecraft/client/renderer/SkyRenderer"
+  ],
+  "client.perf.iris.MixinSpriteContents": [
+   "net/minecraft/client/renderer/texture/SpriteContents"
+  ],
+  "client.perf.iris.MixinVanillaRenderingPipeline": [
+   "net/irisshaders/iris/pipeline/VanillaRenderingPipeline"
+  ],
+  "client.perf.overflow.MixinAbstractRenderer": [
+   "org/polyfrost/overflowanimations/renderer/impl/AbstractRenderer"
+  ],
+  "client.perf.overflow.MixinLegacySkyRenderer": [
+   "org/polyfrost/overflowanimations/handler/rendering/LegacySkyRenderer"
+  ],
+  "client.perf.skyboxify.MixinEventManager": [
+   "btw/lowercase/skyboxify/events/EventManager"
+  ],
+  "client.perf.skyboxify.MixinSkyboxManager": [
+   "btw/lowercase/skyboxify/skybox/SkyboxManager"
+  ],
+  "client.perf.skyboxify.MixinSkyFeatureRenderer": [
+   "btw/lowercase/skyboxify/skybox/renderer/SkyFeatureRenderer"
+  ],
+  "client.perf.xaero.MixinMinimapFBORenderer": [
+   "?missing"
+  ],
+  "client.perf.xaero.MixinMinimapPipRenderer": [
+   "xaero/hud/minimap/render/MinimapPipRenderer"
+  ],
+  "client.perf.xaero.MixinRadarIconManager": [
+   "xaero/hud/minimap/radar/icon/RadarIconManager"
+  ],
+  "client.perf.xaero.MixinMapProcessor": [
+   "xaero/map/MapProcessor"
+  ],
+  "client.perf.sodium.MixinAnimatedSpriteMarksAnimationState": [
+   "net/minecraft/client/renderer/texture/SpriteContents$AnimationState"
+  ],
+  "client.perf.sodium.MixinAnimatedSpriteMarksManager": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager"
+  ],
+  "client.perf.sodium.MixinAnimatedSpriteMarksRegion": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion"
+  ],
+  "client.perf.sodium.MixinSpriteSetManager": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager"
+  ],
+  "client.perf.sodium.MixinSpriteSetRegion": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion"
+  ],
+  "client.perf.sodium.MixinSpriteSetSection": [
+   "?missing"
+  ],
+  "client.perf.sodium.v08.MixinAnimatedSpriteMarksRegion": [
+   "?missing"
+  ],
+  "client.perf.sodium.v08.MixinSpriteSetRegion": [
+   "?missing"
+  ],
+  "client.perf.sodium.v08.MixinSpriteSetSection": [
+   "?missing"
+  ],
+  "client.perf.sodium.MixinCuboidNormals": [
+   "net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer"
+  ],
+  "client.perf.sodium.MixinCullTaskTreePool": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/async/CullTask"
+  ],
+  "client.perf.sodium.MixinCullTreeArray": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/tree/Tree"
+  ],
+  "client.perf.sodium.MixinCullTreeRelease": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager"
+  ],
+  "client.perf.sodium.MixinDirectVertexCuboid": [
+   "net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer"
+  ],
+  "client.perf.sodium.MixinDirectVertexGlyph": [
+   "net/minecraft/client/gui/font/glyphs/BakedSheetGlyph"
+  ],
+  "client.perf.sodium.MixinDirectVertexItemQuad": [
+   "net/caffeinemc/mods/sodium/client/render/immediate/model/BakedModelEncoder"
+  ],
+  "client.perf.sodium.MixinSkinLayersBatchWrite": [
+   "dev/tr7zw/skinlayers/render/CustomizableModelPart"
+  ],
+  "client.perf.sodium.MixinTransitionVertexWrite": [
+   "dev/tr7zw/transition/mc/VertexConsumerUtil"
+  ],
+  "client.perf.sodium.MixinParticleSectionCull": [
+   "net/minecraft/client/particle/QuadParticleGroup"
+  ],
+  "client.perf.sodium.MixinSodiumVisibleChunkCount": [
+   "net/caffeinemc/mods/sodium/client/render/SodiumWorldRenderer"
+  ],
+  "client.perf.sodium.MixinParticleSectionTick": [
+   "net/minecraft/client/particle/SingleQuadParticle"
+  ],
+  "client.perf.sodium.MixinIndirectTerrainDraws": [
+   "net/caffeinemc/mods/sodium/client/gpu/device/backend/DrawBackend"
+  ],
+  "client.perf.sodium.MixinIndirectRingRotate": [
+   "net/caffeinemc/mods/sodium/client/gpu/device/context/VKIndirectContext"
+  ],
+  "client.perf.sodium.MixinGlIndirectTerrainBatch": [
+   "net/caffeinemc/mods/sodium/client/gpu/device/batch/GLDrawBatch"
+  ],
+  "client.perf.sodium.MixinGlIndirectTerrainPrepare": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/DefaultChunkRenderer"
+  ],
+  "client.perf.sodium.MixinGlIndirectTerrainQueue": [
+   "?missing"
+  ],
+  "client.perf.sodium.MixinSodiumIntelGlStaging": [
+   "net/caffeinemc/mods/sodium/client/gpu/arena/staging/MojangStagingBuffer"
+  ],
+  "client.perf.sodium.MixinGlRenderPassIrisTessellation": [
+   "com/mojang/blaze3d/opengl/GlRenderPass"
+  ],
+  "client.perf.sodium.MixinMatrixHelperSharedTrig": [
+   "net/caffeinemc/mods/sodium/api/math/MatrixHelper"
+  ],
+  "client.perf.sodium.MixinModelPartIdentity": [
+   "net/minecraft/client/model/geom/ModelPart"
+  ],
+  "client.perf.sodium.MixinQuadParticleBatchWrite": [
+   "net/minecraft/client/renderer/state/level/QuadParticleRenderState"
+  ],
+  "client.perf.sodium.MixinRegionList": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegionManager"
+  ],
+  "client.perf.sodium.MixinRegionPassArrays": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion"
+  ],
+  "client.perf.sodium.MixinSodiumBoxPredicate": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager"
+  ],
+  "client.perf.sodium.MixinSodiumPerFrameChecksEstimator": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/estimation/Estimator"
+  ],
+  "client.perf.sodium.MixinSortReuse": [
+   "net/caffeinemc/mods/sodium/client/util/sorting/VertexSorters$AbstractSorter"
+  ],
+  "client.perf.sodium.MixinTranslucentSortSmall": [
+   "net/caffeinemc/mods/sodium/client/util/sorting/RadixSort"
+  ],
+  "client.perf.sodium.MixinTerrainRgssSkip": [
+   "net/caffeinemc/mods/sodium/client/gl/shader/ShaderLoader"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendList": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinSodiumExtraMacReducedResolution": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinSodiumExtraMacWindow": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListRenderSystem": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListWindow": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVkInstanceDeviceExtensions": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListVertexAlign": [
+   "?missing"
+  ],
+  "client.perf.vulkan.MixinGlfwContextlessWindowInput": [
+   "org/lwjgl/glfw/GLFW"
+  ],
+  "client.perf.vulkan.backport.MixinGraphicsApiOption": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinIrisVulkanApiConfig": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinIrisVulkanConfig": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinIrisVulkanModMenu": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.GuiRendererDrawAccessor": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanOwoBlur": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinGraphicsApiOptionSodium": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanBufferStorage": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanChunkRendererInvoker": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanFrameEnd": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanGlBuffer": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanRenderAhead": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanRenderDevice": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanSodium08ChunkFades": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanSodium08ChunkRenderer": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanSodiumGuard": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanSodiumOptions": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanStagingBuffer": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinMinecraftPresentThreadBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListAsyncParticles": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListDistantHorizons": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListFlashbackExport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListGlState": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListImGui": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackendListLeakedPass": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackgroundDestroyBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBackgroundDestroyDrainBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBindSkipBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBufferMappingBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanBufferMappingUnmapBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanCommandEncoderPresentThreadBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinGpuProfileVulkanEncoderBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanCubesWithoutBorders": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDeferralBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanSampledAttachmentBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDescriptorPushSkipBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDescriptorWriteBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDhLightmap": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDynamicStateBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanDynamicStateResetBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanFancyMenu": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanFancyMenuScissor": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanGpuSurfacePresentThreadBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanImGui": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanJourneyMap": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanLazyTransientBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanLazyTransientEncoderAccessorBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanLazyTransientStageAccessorBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanLazyTransientSubmissionBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanModGl": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanPipelineCacheBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanPipelineCacheUseBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanQueuePresentDrainBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanReflex": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanRenderPassTexelViewBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanSemaphoreCounterReadBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanSubmissionPresentDrainBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanTexelViewCacheBackport": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanUniversalCraft": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanXaero": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanXaeroWorldMap": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanChunkRenderer": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanGlTexelBuffer": [
+   "?missing"
+  ],
+  "client.perf.sodium.vulkan.MixinVulkanGpuBufferHandle": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanOdin": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanOwoBraid": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanShine": [
+   "?missing"
+  ],
+  "client.perf.vulkan.backport.MixinVulkanStella": [
+   "?missing"
+  ],
+  "client.perf.vulkan.MixinStagedRecyclePoll": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool$PendingRecycle"
+  ],
+  "client.perf.vulkan.MixinVulkanBindSkip": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanBufferMapping": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct"
+  ],
+  "client.perf.vulkan.MixinVmaAllocatorPolicy": [
+   "com/mojang/blaze3d/vulkan/VulkanBackend"
+  ],
+  "client.perf.vulkan.MixinVmaBufferPolicy": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct"
+  ],
+  "client.perf.vulkan.MixinVmaImagePolicy": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuTexture"
+  ],
+  "client.perf.vulkan.MixinVulkanBufferMappingUnmap": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct$1"
+  ],
+  "client.perf.vulkan.MixinVulkanDynamicState": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanDynamicStateReset": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanFencePollAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder$1",
+   "com/mojang/blaze3d/opengl/GlFence"
+  ],
+  "client.perf.vulkan.MixinVulkanRenderPassTexelView": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanSemaphoreCounterRead": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanTexelViewCache": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuBuffer$Direct"
+  ],
+  "client.perf.MixinSodiumExtraFrameCounter": [
+   "me/flashyreese/mods/sodiumextra/client/FrameCounter"
+  ],
+  "client.perf.MixinFpsLimitOptions": [
+   "net/minecraft/client/Options"
+  ],
+  "client.perf.MixinFpsLimitDebugEntry": [
+   "net/minecraft/client/gui/components/debug/DebugEntryFps"
+  ],
+  "client.perf.MixinFpsLimitMinecraft": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinFpsLimitSodium": [
+   "net/caffeinemc/mods/sodium/client/gui/SodiumConfigBuilder",
+   "net/caffeinemc/mods/sodium/client/gui/SodiumGameOptionPages"
+  ],
+  "client.perf.MixinFpsLimitSodiumFormatter": [
+   "net/caffeinemc/mods/sodium/client/gui/options/control/ControlValueFormatterImpls"
+  ],
+  "client.perf.MixinFpsLimitSodiumFormatterInterface": [
+   "net/caffeinemc/mods/sodium/client/gui/options/control/ControlValueFormatter"
+  ],
+  "client.perf.MixinSparkBackgroundProfiler": [
+   "me/lucko/spark/common/sampler/BackgroundSamplerManager"
+  ],
+  "client.perf.MixinAnimateTickFluid": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.MixinBlockEntityRenderDistance": [
+   "net/minecraft/client/renderer/blockentity/BlockEntityRenderer"
+  ],
+  "client.perf.MixinBrushableBlockSkip": [
+   "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher"
+  ],
+  "client.perf.MixinDecalRotationCache": [
+   "com/mojang/blaze3d/vertex/SheetedDecalTextureGenerator"
+  ],
+  "client.perf.MixinEnchantmentEmptyIteration": [
+   "net/minecraft/world/item/enchantment/EnchantmentHelper"
+  ],
+  "client.perf.MixinEntityCullBoxReuse": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.MixinEntityCullBoxMemo": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.AABBAccessor": [
+   "net/minecraft/world/phys/AABB"
+  ],
+  "client.perf.MixinLeashHolderLookup": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.LeashDataAccessor": [
+   "net/minecraft/world/entity/Leashable$LeashData"
+  ],
+  "client.perf.MixinSyncedDataStore": [
+   "net/minecraft/network/syncher/SynchedEntityData"
+  ],
+  "client.perf.MixinEntitySyncedDataCopy": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinDisplayViewRange": [
+   "net/minecraft/world/entity/Display"
+  ],
+  "client.perf.MixinEquipmentCullingHead": [
+   "net/minecraft/world/entity/EntityEquipment"
+  ],
+  "client.perf.MixinLivingEntityCullingHead": [
+   "net/minecraft/world/entity/LivingEntity"
+  ],
+  "client.perf.MixinLivingRendererCullingHead": [
+   "net/minecraft/client/renderer/entity/LivingEntityRenderer"
+  ],
+  "client.perf.MixinItemLayersOnDemand": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState"
+  ],
+  "client.perf.MixinItemFrameRenderOffset": [
+   "net/minecraft/client/renderer/entity/ItemFrameRenderer"
+  ],
+  "client.perf.MixinItemFramePreparedModel": [
+   "net/minecraft/client/renderer/entity/ItemFrameRenderer"
+  ],
+  "client.perf.ItemFrameRenderStateAccessor": [
+   "net/minecraft/client/renderer/entity/state/ItemFrameRenderState"
+  ],
+  "client.perf.MixinBlockDisplaySharedModel": [
+   "net/minecraft/client/renderer/entity/DisplayRenderer$BlockDisplayRenderer"
+  ],
+  "client.perf.BlockDisplayRenderStateAccessor": [
+   "net/minecraft/client/renderer/entity/state/BlockDisplayEntityRenderState"
+  ],
+  "client.perf.BlockStateModelWrapperAccessor": [
+   "net/minecraft/client/renderer/block/model/BlockStateModelWrapper"
+  ],
+  "client.perf.MixinItemVertexBuilderReuse": [
+   "net/minecraft/client/renderer/feature/ItemFeatureRenderer"
+  ],
+  "client.perf.MixinParticleDrawMapPool": [
+   "net/minecraft/client/renderer/feature/QuadParticleFeatureRenderer"
+  ],
+  "client.perf.sodium.MixinModelCubeWrites": [
+   "net/minecraft/client/model/geom/ModelPart"
+  ],
+  "client.perf.MixinModelPartCallbackPool": [
+   "net/minecraft/client/model/geom/ModelPart"
+  ],
+  "client.perf.MixinRenderThreadStack": [
+   "org/lwjgl/system/MemoryStack"
+  ],
+  "client.perf.MixinRenderThreadStackCapture": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinEmptyFeaturePhase": [
+   "net/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase"
+  ],
+  "client.perf.MixinEmptyFeaturePhaseFrame": [
+   "net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame"
+  ],
+  "client.perf.MixinParticleOitFallback": [
+   "?missing"
+  ],
+  "client.perf.MixinOitlessRenderTypeFallback": [
+   "?missing"
+  ],
+  "client.perf.RenderTypeSetupAccessor": [
+   "?missing"
+  ],
+  "client.perf.RenderSetupOitAccessor": [
+   "?missing"
+  ],
+  "client.perf.MixinBatchPipelineSort": [
+   "net/minecraft/client/renderer/feature/phase/SimpleFeatureRenderPhase"
+  ],
+  "client.perf.MixinGizmoCollectorCache": [
+   "net/minecraft/gizmos/Gizmos"
+  ],
+  "client.perf.MixinGizmoCollectorCacheTemporary": [
+   "net/minecraft/gizmos/Gizmos$TemporaryCollection"
+  ],
+  "client.perf.DrawableGizmoPrimitivesAccessor": [
+   "net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives"
+  ],
+  "client.perf.MixinGizmoCollectionReuse": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinDefaultTextureMatrix": [
+   "net/minecraft/client/renderer/rendertype/RenderType"
+  ],
+  "client.perf.MixinRenderTypeTextures": [
+   "net/minecraft/client/renderer/rendertype/RenderSetup"
+  ],
+  "client.perf.MixinPreparedTextureBinding": [
+   "?missing"
+  ],
+  "client.perf.MixinRenderTypeTexturesVersion": [
+   "net/minecraft/client/renderer/texture/TextureManager"
+  ],
+  "client.perf.RenderSetupBindingAccessor": [
+   "net/minecraft/client/renderer/rendertype/RenderSetup$TextureBinding"
+  ],
+  "client.perf.MixinGuiTextureSetupReuse": [
+   "net/minecraft/client/gui/render/TextureSetup"
+  ],
+  "client.perf.MixinGuiGlyphMatrixReuse": [
+   "net/minecraft/client/renderer/state/gui/GlyphRenderState"
+  ],
+  "client.perf.MixinProjectionUploadSkip": [
+   "net/minecraft/client/renderer/ProjectionMatrixBuffer"
+  ],
+  "client.perf.MixinWholeBufferSlice": [
+   "?missing"
+  ],
+  "client.perf.MixinWholeBufferSliceHolder": [
+   "?missing"
+  ],
+  "client.perf.MixinSortCentroidPool": [
+   "net/minecraft/client/renderer/StagedVertexBuffer"
+  ],
+  "client.perf.MixinSortCentroidScope": [
+   "net/minecraft/client/renderer/MultiBufferSource$BufferSource"
+  ],
+  "client.perf.MixinSortSharedOrder": [
+   "com/mojang/blaze3d/vertex/MeshData$SortState"
+  ],
+  "client.perf.sodium.MixinUnusedRegionCache": [
+   "net/minecraft/client/renderer/extract/LevelExtractor"
+  ],
+  "client.perf.MixinDeferredSky": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinSkyFarPlane": [
+   "net/minecraft/client/renderer/SkyRenderer"
+  ],
+  "client.perf.MixinShaderSourcePatch": [
+   "net/minecraft/client/renderer/ShaderManager"
+  ],
+  "client.perf.cirrus.MixinCirrusSkyRenderer": [
+   "net/minecraft/client/renderer/SkyRenderer"
+  ],
+  "client.perf.cirrus.MixinCirrusVertexBuffer": [
+   "com/jvn/cirrus/client/render/CirrusVertexBuffer"
+  ],
+  "client.perf.nuit.MixinNuitRenderBackend": [
+   "me/flashyreese/mods/nuit/render/NuitRenderBackend"
+  ],
+  "client.perf.nuit.MixinNuitSkyDisc": [
+   "me/flashyreese/mods/nuit/SkyboxManager$1"
+  ],
+  "client.perf.voxy.MixinVoxyShaderLoader": [
+   "me/cortex/voxy/client/core/gl/shader/ShaderLoader"
+  ],
+  "client.perf.dh.MixinDhBlazeMetaRenderer": [
+   "com/seibel/distanthorizons/common/render/blaze/BlazeDhMetaRenderer"
+  ],
+  "client.perf.dh.MixinDhGlMetaRenderer": [
+   "com/seibel/distanthorizons/common/render/openGl/GlDhMetaRenderer"
+  ],
+  "client.perf.dh.MixinDhGlShader": [
+   "com/seibel/distanthorizons/common/render/openGl/glObject/shader/GlShader"
+  ],
+  "client.perf.sodium.MixinSectionCopyCacheCleanup": [
+   "net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSectionCache"
+  ],
+  "client.perf.sodium.MixinSharedStateUnpack": [
+   "net/caffeinemc/mods/sodium/client/world/LevelSlice"
+  ],
+  "client.perf.sodium.MixinSharedStateUnpackSection": [
+   "net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection"
+  ],
+  "client.perf.sodium.MixinSectionCacheSize": [
+   "net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSectionCache"
+  ],
+  "client.perf.sodium.MixinSectionCacheSizeBlockEntities": [
+   "net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection"
+  ],
+  "client.perf.sodium.MixinVanillaGraphSkip": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.vulkan.MixinFrontendRenderPassUniforms": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass",
+   "com/mojang/blaze3d/opengl/GlRenderPass"
+  ],
+  "client.perf.vulkan.MixinFrontendRenderPipelineUniforms": [
+   "?missing"
+  ],
+  "client.perf.vulkan.MixinVulkanDescriptorPushSkip": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanDescriptorWrite": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanClosedTextureSkip": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.VulkanTextureBindingAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass$TextureViewAndSampler"
+  ],
+  "client.perf.vulkan.MixinVulkanBindGroupLayoutSlots": [
+   "com/mojang/blaze3d/vulkan/VulkanBindGroupLayout"
+  ],
+  "client.perf.vulkan.MixinVulkanPushConstantCall": [
+   "?missing"
+  ],
+  "client.perf.GlBufferAccessor": [
+   "com/mojang/blaze3d/opengl/GlBuffer"
+  ],
+  "client.perf.GlBufferDirectAccessor": [
+   "com/mojang/blaze3d/opengl/GlBuffer$Direct"
+  ],
+  "client.perf.GizmoLineAccessor": [
+   "net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Line"
+  ],
+  "client.perf.DirectStateAccessInvoker": [
+   "com/mojang/blaze3d/opengl/DirectStateAccess"
+  ],
+  "client.perf.vulkan.MixinMappableRingBufferPersistentMap": [
+   "net/minecraft/client/renderer/MappableRingBuffer"
+  ],
+  "client.perf.vulkan.MixinDynamicGpuDataPersistentWrite": [
+   "net/minecraft/client/renderer/DynamicUniformStorage"
+  ],
+  "client.perf.vulkan.MixinStagedDrawAccessor": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$Draw"
+  ],
+  "client.perf.vulkan.MixinStagedPoolMappable": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool"
+  ],
+  "client.perf.vulkan.MixinStagedVertexDirectCopy": [
+   "net/minecraft/client/renderer/StagedVertexBuffer"
+  ],
+  "client.perf.vulkan.MixinLevelRendererVertexCopy": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.vulkan.MixinVulkanVertexCopyFinish": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanBackgroundDestroy": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanBackgroundDestroyDrain": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.vulkan.MixinVulkanDeferPipelineDestroy": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.vulkan.MixinVulkanPipelineCache": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.vulkan.MixinVulkanPipelineCacheUse": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPipeline"
+  ],
+  "client.perf.MixinSpirvCache": [
+   "com/mojang/blaze3d/vulkan/glsl/GlslCompiler"
+  ],
+  "client.perf.MixinShaderConfigsIncludesDigest": [
+   "net/minecraft/client/renderer/ShaderManager$Configs"
+  ],
+  "client.perf.MixinLazyPipelines": [
+   "net/minecraft/client/renderer/ShaderManager"
+  ],
+  "client.perf.PipelineCacheAccessor": [
+   "com/mojang/blaze3d/opengl/GlDevice",
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.RenderSystemPipelineCacheAccessor": [
+   "com/mojang/blaze3d/systems/GpuDevice"
+  ],
+  "client.perf.MixinShaderModuleBackgroundClose": [
+   "?missing"
+  ],
+  "client.perf.MixinUnifontCache": [
+   "net/minecraft/client/gui/font/providers/UnihexProvider$Definition"
+  ],
+  "client.perf.MixinPreparedLanguage": [
+   "net/minecraft/client/resources/language/LanguageManager"
+  ],
+  "client.perf.MixinPreparedLanguageReload": [
+   "net/minecraft/server/packs/resources/ResourceManagerReloadListener"
+  ],
+  "client.perf.MixinAudioDeviceReuse": [
+   "net/minecraft/client/sounds/SoundEngine"
+  ],
+  "client.perf.MixinAudioDeviceReuseLibrary": [
+   "com/mojang/blaze3d/audio/Library"
+  ],
+  "client.perf.MixinSoundChannelSpin": [
+   "net/minecraft/client/sounds/SoundEngine"
+  ],
+  "client.perf.MixinAtlasScratchView": [
+   "net/minecraft/client/renderer/texture/TextureAtlas"
+  ],
+  "client.perf.MixinModelWarningsBackground": [
+   "net/minecraft/client/resources/model/ModelManager"
+  ],
+  "client.perf.MixinZipPackIndex": [
+   "net/minecraft/server/packs/FilePackResources"
+  ],
+  "client.perf.MixinHideReloadOverlay": [
+   "net/minecraft/client/gui/screens/LoadingOverlay"
+  ],
+  "client.perf.MixinLevelLoadCloseDelay": [
+   "net/minecraft/client/multiplayer/LevelLoadTracker"
+  ],
+  "client.perf.MixinHideTitleFade": [
+   "net/minecraft/client/gui/screens/TitleScreen"
+  ],
+  "client.perf.vulkan.MixinGpuSurfaceDiscard": [
+   "com/mojang/blaze3d/systems/GpuSurface"
+  ],
+  "client.perf.vulkan.MixinMinecraftPresentThread": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.vulkan.MixinAutoVulkan": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.MixinGlSdlContextApi": [
+   "?missing"
+  ],
+  "client.perf.vulkan.MixinKeepVulkanOptions": [
+   "net/minecraft/client/Options"
+  ],
+  "client.perf.vulkan.MixinIrisUppercasePaths": [
+   "net/minecraft/resources/Identifier"
+  ],
+  "client.perf.vulkan.MixinTransientBlockRecycle": [
+   "com/mojang/blaze3d/util/TransientBlockAllocator"
+  ],
+  "client.perf.vulkan.MixinTransientHeapPlacement": [
+   "com/mojang/blaze3d/vulkan/VulkanTransientMemory"
+  ],
+  "client.perf.vulkan.MixinVulkanDepthBiasEnable": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPipeline"
+  ],
+  "client.perf.MixinEntityOutlineGate": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinItemLayerSharedQuads": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState"
+  ],
+  "client.perf.MixinCuboidItemSharedQuads": [
+   "net/minecraft/client/renderer/item/CuboidItemModelWrapper"
+  ],
+  "client.perf.MixinEntityCullPartialTick": [
+   "net/minecraft/client/renderer/extract/LevelExtractor"
+  ],
+  "client.perf.MixinHitboxCullPartialTick": [
+   "net/minecraft/client/renderer/debug/EntityHitboxDebugRenderer"
+  ],
+  "client.perf.MixinEntityCullLerp": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.MixinDisplayCullLerp": [
+   "net/minecraft/client/renderer/entity/DisplayRenderer"
+  ],
+  "client.perf.MixinScissorRenderAreaY": [
+   "com/mojang/blaze3d/systems/RenderPass"
+  ],
+  "client.perf.MixinUnfocusedFullscreenThrottle": [
+   "com/mojang/blaze3d/platform/FramerateLimitTracker"
+  ],
+  "client.perf.WindowExclusiveFullscreenAccessor": [
+   "com/mojang/blaze3d/platform/Window"
+  ],
+  "client.perf.MixinTranslucentFeatureStableSort": [
+   "net/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase"
+  ],
+  "client.perf.MixinWorldBorderInset": [
+   "net/minecraft/client/renderer/WorldBorderRenderer"
+  ],
+  "client.perf.MixinDecoratedPotSpriteCache": [
+   "net/minecraft/client/renderer/blockentity/DecoratedPotRenderer"
+  ],
+  "client.perf.MixinMaterialSpriteHandoff": [
+   "?missing"
+  ],
+  "client.perf.MixinFontProviderInvalidate": [
+   "net/minecraft/client/gui/font/FontManager$CachedFontProvider"
+  ],
+  "client.perf.opengl.MixinGlBufferStorageCoherent": [
+   "com/mojang/blaze3d/opengl/GlConst"
+  ],
+  "client.perf.opengl.MixinGlBufferMapFlags": [
+   "com/mojang/blaze3d/opengl/GlBuffer$Direct"
+  ],
+  "client.perf.opengl.MixinGlBufferNoUnmapFlush": [
+   "com/mojang/blaze3d/opengl/DirectStateAccess$Core",
+   "com/mojang/blaze3d/opengl/DirectStateAccess$Emulated"
+  ],
+  "client.perf.opengl.MixinGlBlendEnableIndexed": [
+   "com/mojang/blaze3d/opengl/GlStateManager"
+  ],
+  "client.perf.opengl.GlBooleanStateAccessor": [
+   "com/mojang/blaze3d/opengl/GlStateManager$BooleanState"
+  ],
+  "client.perf.opengl.MixinGlDrawSetupDedup": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.opengl.MixinGlRenderPassDirty": [
+   "com/mojang/blaze3d/opengl/GlRenderPass"
+  ],
+  "client.perf.opengl.MixinGlTexBufferCache": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.opengl.MixinGlFallbackCloseFree": [
+   "com/mojang/blaze3d/opengl/GlTransientMemory$Fallback"
+  ],
+  "client.perf.opengl.MixinGlColorReadBuffer": [
+   "?missing"
+  ],
+  "client.perf.opengl.MixinVertexArrayLookup": [
+   "com/mojang/blaze3d/opengl/VertexArrayCache$Separate",
+   "com/mojang/blaze3d/opengl/VertexArrayCache$Emulated"
+  ],
+  "client.perf.vulkan.MixinVulkanCommandEncoderPresentThread": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanGpuSurfacePresentThread": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuSurface"
+  ],
+  "client.perf.vulkan.MixinVulkanQueuePresentDrain": [
+   "com/mojang/blaze3d/vulkan/VulkanQueue"
+  ],
+  "client.perf.vulkan.MixinVulkanSubmissionPresentDrain": [
+   "com/mojang/blaze3d/vulkan/VulkanQueue$Submission"
+  ],
+  "client.perf.MixinSkipFirstMainClear": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "client.perf.vulkan.MixinVulkanDeferral": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanSampledAttachment": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanBlitLayout": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuSurface"
+  ],
+  "client.perf.vulkan.MixinVulkanTextureViewsAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuTexture"
+  ],
+  "client.perf.vulkan.MixinGraphicsApiTooltip": [
+   "net/minecraft/client/Options"
+  ],
+  "client.MixinVulkanStartupProbe": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.MixinLegacyCoreShaderFallback": [
+   "?missing"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyBindGroupLayout": [
+   "com/mojang/blaze3d/vulkan/VulkanBindGroupLayout"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyDescriptors": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyDevice": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.vulkan.MixinVulkanRawGl": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyEncoder": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyFeatures": [
+   "com/mojang/blaze3d/vulkan/VulkanBackend"
+  ],
+  "client.perf.vulkan.MixinVulkanCheckpointsOff": [
+   "com/mojang/blaze3d/vulkan/VulkanBackend"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyPipeline": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPipeline"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacyRenderPass": [
+   "com/mojang/blaze3d/vulkan/VulkanRenderPass"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacySubmission": [
+   "com/mojang/blaze3d/vulkan/VulkanQueue$Submission"
+  ],
+  "client.perf.vulkan.MixinVulkanLegacySurface": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuSurface"
+  ],
+  "client.perf.vulkan.MixinVulkanLazyTransient": [
+   "com/mojang/blaze3d/vulkan/VulkanTransientMemory"
+  ],
+  "client.perf.vulkan.MixinVulkanLazyTransientSubmission": [
+   "com/mojang/blaze3d/vulkan/VulkanQueue$Submission"
+  ],
+  "client.perf.vulkan.MixinVulkanLazyTransientStageAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanQueue$Submission$SubmitStage"
+  ],
+  "client.perf.vulkan.MixinVulkanLazyTransientEncoderAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.MixinOrderedRecyclePolling": [
+   "net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool"
+  ],
+  "client.perf.MixinOcclusionDepthCapture": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinGlSwapWaitMeter": [
+   "?missing"
+  ],
+  "client.perf.MixinFenceBatchFlush": [
+   "?missing"
+  ],
+  "client.perf.MixinImmediateDrawRing": [
+   "?missing"
+  ],
+  "client.perf.opengl.MixinImmediateDrawRingSeparate": [
+   "?missing"
+  ],
+  "client.perf.opengl.MixinImmediateDrawRingEmulated": [
+   "?missing"
+  ],
+  "client.perf.MixinImmediateDrawRingFrame": [
+   "?missing"
+  ],
+  "client.perf.MixinImmediateDrawRingClose": [
+   "?missing"
+  ],
+  "client.perf.MixinFenceBatchRingBuffer": [
+   "?missing"
+  ],
+  "client.perf.MixinGlPresentWaitMeter": [
+   "com/mojang/blaze3d/opengl/GlSurface"
+  ],
+  "client.perf.MixinGlRecycleSubmitIndex": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.MixinGlSubmitWaitMeter": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.opengl.MixinGlCreateBufferErrorSync": [
+   "com/mojang/blaze3d/opengl/GlDevice"
+  ],
+  "client.perf.sodium.MixinOcclusionCull": [
+   "?missing"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsBuffers": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildBuffers"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsConsumer": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/buffers/ChunkVertexConsumer"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsInfo": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/data/BuiltSectionInfo"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsSection": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/RenderSection"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsSprite": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsSpriteFluid": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer"
+  ],
+  "client.perf.sodium.MixinOcclusionBoundsVertex": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/vertex/builder/ChunkMeshBufferBuilder"
+  ],
+  "client.perf.sodium.MixinOcclusionListAccessor": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/lists/ChunkRenderList"
+  ],
+  "client.perf.sodium.MixinOcclusionRegion": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/region/RenderRegion"
+  ],
+  "client.perf.sodium.MixinOcclusionReset": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.sodium.MixinOcclusionSectionFilter": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/DefaultChunkRenderer"
+  ],
+  "client.perf.MixinBlockEntityCullBox": [
+   "net/minecraft/world/level/block/entity/BlockEntity"
+  ],
+  "client.perf.MixinBlockEntityLightCache": [
+   "net/minecraft/client/renderer/blockentity/state/BlockEntityRenderState"
+  ],
+  "client.perf.MixinBobbySkyFog": [
+   "net/minecraft/client/renderer/LevelRenderer"
+  ],
+  "client.perf.MixinBobbySkyFogUpdate": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "client.perf.MixinEntityCullingBlockEntityBox": [
+   "net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher"
+  ],
+  "client.perf.MixinEntityCullingPrefetch": [
+   "dev/tr7zw/entityculling/EntityCullingModBase"
+  ],
+  "client.perf.MixinEntityCullingPrefetchChunk": [
+   "net/minecraft/world/level/chunk/LevelChunk"
+  ],
+  "client.perf.MixinBlockEntityLightCacheChunks": [
+   "net/minecraft/client/multiplayer/ClientChunkCache"
+  ],
+  "client.perf.MixinBlockEntityLightCacheCombiner": [
+   "net/minecraft/client/renderer/blockentity/BrightnessCombiner"
+  ],
+  "client.perf.MixinBlockEntityLightCacheHolder": [
+   "net/minecraft/world/level/block/entity/BlockEntity"
+  ],
+  "client.perf.MixinBlockEntityLightCacheLevel": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.MixinFontGeneration": [
+   "net/minecraft/client/gui/font/FontManager"
+  ],
+  "client.perf.MixinFontrastConfig": [
+   "dev/isxander/yacl3/config/v2/impl/ConfigClassHandlerImpl"
+  ],
+  "client.perf.MixinTextWidthCache": [
+   "net/minecraft/client/gui/Font"
+  ],
+  "client.perf.MixinTextWidthCacheManager": [
+   "net/minecraft/client/gui/font/FontManager"
+  ],
+  "client.perf.MixinPreparedTextCache": [
+   "net/minecraft/client/gui/Font"
+  ],
+  "client.perf.MixinPreparedTextCacheManager": [
+   "net/minecraft/client/gui/font/FontManager"
+  ],
+  "client.perf.MixinGuiItemBake": [
+   "net/minecraft/client/gui/render/GuiRenderer"
+  ],
+  "client.perf.MixinGuiItemBakeModel": [
+   "net/minecraft/client/renderer/item/CuboidItemModelWrapper"
+  ],
+  "client.perf.MixinGuiItemBakeState": [
+   "net/minecraft/client/renderer/item/ItemStackRenderState"
+  ],
+  "client.perf.MixinGuiItemBakeTick": [
+   "net/minecraft/client/renderer/texture/TextureManager"
+  ],
+  "client.perf.MixinGuiItemBakeSlot": [
+   "net/minecraft/client/gui/render/DynamicAtlasAllocator$Slot"
+  ],
+  "client.perf.MixinGuiItemBakeAtlas": [
+   "net/minecraft/client/gui/render/GuiItemAtlas"
+  ],
+  "client.perf.MixinGuiItemAtlasReuse": [
+   "?missing"
+  ],
+  "client.perf.GuiAtlasPositionAccessor": [
+   "?missing"
+  ],
+  "client.perf.MixinSpriteMipRelease": [
+   "net/minecraft/client/renderer/texture/TextureAtlas"
+  ],
+  "client.perf.SpriteContentsMipAccessor": [
+   "net/minecraft/client/renderer/texture/SpriteContents"
+  ],
+  "client.perf.MixinTextEffectMerge": [
+   "net/minecraft/client/gui/Font$PreparedTextBuilder"
+  ],
+  "client.perf.MixinDynamicAtlasTreeFreeSpace": [
+   "?missing"
+  ],
+  "client.perf.MixinFontTextureNodeFreeSpace": [
+   "net/minecraft/client/gui/font/FontTexture$Node"
+  ],
+  "client.perf.MixinTextDisplaySplitter": [
+   "net/minecraft/client/renderer/entity/DisplayRenderer$TextDisplayRenderer"
+  ],
+  "client.perf.MixinEntityNameTagMemo": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinEntityNameStripMemo": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinPlayerPassengerCount": [
+   "net/minecraft/world/entity/Entity"
+  ],
+  "client.perf.MixinVillagerTextureCache": [
+   "net/minecraft/client/renderer/entity/layers/VillagerProfessionLayer"
+  ],
+  "client.perf.MixinEntityRendererNameTagMemo": [
+   "net/minecraft/client/renderer/entity/EntityRenderer"
+  ],
+  "client.perf.MixinAvatarScoreTextMemo": [
+   "?missing"
+  ],
+  "client.perf.MixinPlayerScoreTextMemo": [
+   "?missing"
+  ],
+  "client.perf.MixinNameTagWidthCache": [
+   "net/minecraft/client/renderer/SubmitNodeCollection"
+  ],
+  "client.perf.MixinEnclosedFluid": [
+   "net/minecraft/client/renderer/chunk/SectionCompiler"
+  ],
+  "client.perf.sodium.MixinSodiumEnclosedFluid": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/tasks/ChunkBuilderMeshingTask"
+  ],
+  "client.perf.sodium.MixinSodiumNearestPlaneOrder": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildBuffers"
+  ],
+  "client.perf.MixinAnimatedSpriteOrder": [
+   "net/minecraft/client/renderer/texture/TextureAtlas"
+  ],
+  "client.perf.MixinAnimatedSpriteOrderState": [
+   "net/minecraft/client/renderer/texture/SpriteContents$AnimationState"
+  ],
+  "client.perf.MixinAnimatedSpriteOrderTexture": [
+   "net/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture"
+  ],
+  "client.perf.BakedGlyphEffectAccessor": [
+   "?missing"
+  ],
+  "client.perf.MixinSinglePassTextShadow": [
+   "?missing"
+  ],
+  "client.perf.MixinSinglePassTextShadowOutput": [
+   "?missing"
+  ],
+  "client.perf.wwaypoints.MixinClientDimensionUtils": [
+   "com/wwaypoints/client/util/ClientDimensionUtils"
+  ],
+  "client.perf.wwaypoints.MixinHideWaypointCycle": [
+   "com/wwaypoints/client/HideWaypointCycle"
+  ],
+  "client.perf.wwaypoints.MixinSharingContextResolver": [
+   "com/wwaypoints/client/sharing/SharingContextResolver"
+  ],
+  "client.perf.wwaypoints.MixinEssentialSharingContextResolver": [
+   "com/wwaypoints/client/sharing/EssentialSharingContextResolver"
+  ],
+  "client.perf.punchy.MixinPunchyBlacklistCache": [
+   "punchy/config/PunchyConfig"
+  ],
+  "client.perf.tiertagger.MixinTierTaggerModeCache": [
+   "net/uku3lig/tiertagger/TierCache",
+   "com/kevin/tiertagger/TierCache"
+  ],
+  "client.perf.shieldstatus.MixinShieldStatusIdentityCheck": [
+   "net/minecraft/client/gui/render/GuiRenderer"
+  ],
+  "client.compat.mountopacity.MixinMountOpacityAlpha": [
+   "dev/microcontrollers/mountopacity/hook/EntityHook"
+  ],
+  "client.perf.immediatelyfast.MixinBatchableBufferSetPool": [
+   "net/raphimc/immediatelyfast/feature/core/BatchableBufferSource"
+  ],
+  "client.perf.polytone.MixinPolytoneTypelessMenu": [
+   "net/mehvahdjukaar/polytone/content/slotify/GuiModifierManager"
+  ],
+  "client.perf.MixinLinkFsExists": [
+   "net/minecraft/server/packs/VanillaPackResources"
+  ],
+  "client.perf.MixinLinkFsExistsPath": [
+   "net/minecraft/server/packs/linkfs/LinkFSPath"
+  ],
+  "client.perf.ixeris.MixinIxerisSdlEventReuse": [
+   "?missing"
+  ],
+  "client.perf.gammautils.MixinGammaOptionGate": [
+   "net/minecraft/client/OptionInstance"
+  ],
+  "client.perf.lambdynlights.MixinDynamicLightOptimisticRead": [
+   "dev/lambdaurora/lambdynlights/LambDynLights"
+  ],
+  "client.perf.lambdynlights.MixinLightSourceSetRemove": [
+   "dev/lambdaurora/lambdynlights/LambDynLights"
+  ],
+  "client.perf.lambdynlights.MixinLightEntryPosition": [
+   "dev/lambdaurora/lambdynlights/engine/lookup/SpatialLookupEntityEntry"
+  ],
+  "client.perf.cullfewerleaves.MixinLeafCullScratchPos": [
+   "dev/microcontrollers/cullfewerleaves/CullFewerLeaves"
+  ],
+  "client.perf.lambdabettergrass.MixinLayerAlternateScanSkip": [
+   "dev/lambdaurora/lambdabettergrass/metadata/layer/LBGCompiledLayerMetadata"
+  ],
+  "client.perf.lambdabettergrass.MixinLayerMatchLoop": [
+   "dev/lambdaurora/lambdabettergrass/metadata/layer/LBGLayerTypeData"
+  ],
+  "client.perf.TextureManagerAccessor": [
+   "net/minecraft/client/renderer/texture/TextureManager"
+  ],
+  "client.perf.HttpTextureAccessor": [
+   "?missing"
+  ],
+  "client.perf.skinlayers.MixinSkinTextureNoPackProbe": [
+   "dev/tr7zw/skinlayers/SkinUtil"
+  ],
+  "client.perf.scalablelux.MixinClientLightBudget": [
+   "ca/spottedleaf/starlight/common/light/StarLightInterface"
+  ],
+  "client.perf.scalablelux.MixinClientLightBudgetTick": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.scalablelux.MixinClientLightBudgetFlush": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.scalablelux.MixinSkyLightSourcesFallback": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "client.perf.scalablelux.MixinSkyLightSourcesUpdate": [
+   "net/minecraft/world/level/chunk/LevelChunk",
+   "net/minecraft/world/level/chunk/ProtoChunk"
+  ],
+  "client.perf.scalablelux.ChunkSkyLightSourcesAccessor": [
+   "net/minecraft/world/level/chunk/ChunkAccess"
+  ],
+  "client.perf.scalablelux.MixinChunkLoadDirtyOnce": [
+   "net/minecraft/client/multiplayer/ClientPacketListener"
+  ],
+  "client.perf.sodiumextra.MixinExpandedCylindricalGate": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/occlusion/OcclusionCuller"
+  ],
+  "client.perf.scalablelux.MixinLightNibbleView": [
+   "ca/spottedleaf/starlight/common/light/SWMRNibbleArray"
+  ],
+  "client.perf.sodium.MixinClonedLightView": [
+   "net/caffeinemc/mods/sodium/client/world/cloned/ClonedChunkSection"
+  ],
+  "client.perf.particle_core.MixinParticleCoreFinalizeCycle": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "client.perf.particle_core.MixinParticleCoreFinalizeDead": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "client.perf.particle_core.MixinParticleCoreLightCacheRead": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "client.perf.particle_core.MixinParticleTickOverlap": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "client.perf.particle_core.MixinParticleTickOverlapFrame": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.particle_core.MixinParticleExtractDefer": [
+   "net/minecraft/client/renderer/extract/LevelExtractor"
+  ],
+  "client.perf.particle_core.MixinParticleExtractDeferSubmit": [
+   "net/minecraft/client/renderer/state/level/ParticlesRenderState"
+  ],
+  "client.perf.particle_core.MixinParticleCoreAsyncThreshold": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "client.perf.particle_core.MixinParticleGroupVanillaOnly": [
+   "net/minecraft/client/particle/ParticleGroup"
+  ],
+  "client.perf.MixinParticleSoundClientThread": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "client.perf.lambdynlights.ParticleLightSourceInvoker": [
+   "dev/lambdaurora/lambdynlights/engine/source/ParticleLightSourceBehavior"
+  ],
+  "client.perf.lambdynlights.ParticleLevelAccessor": [
+   "net/minecraft/client/particle/Particle"
+  ],
+  "client.perf.lambdynlights.MixinParticleLightBatch": [
+   "dev/lambdaurora/lambdynlights/engine/source/ParticleLightSourceBehavior"
+  ],
+  "client.perf.lambdynlights.MixinParticleLightDrain": [
+   "net/minecraft/client/particle/ParticleEngine"
+  ],
+  "client.perf.sodium.MixinBlockRendererLambdaCache": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer"
+  ],
+  "client.perf.sodium.RegularTQuadAccessor": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/translucent_sorting/quad/RegularTQuad"
+  ],
+  "client.perf.sodium.MixinFullTQuadPackedVertices": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/translucent_sorting/quad/FullTQuad"
+  ],
+  "client.perf.sodium.BitArrayAccessor": [
+   "net/caffeinemc/mods/sodium/client/util/collections/BitArray"
+  ],
+  "client.perf.sodium.MixinVisGraphScratch": [
+   "net/caffeinemc/mods/sodium/client/render/chunk/occlusion/DirectionalVisGraph"
+  ],
+  "client.perf.sodium.MixinFluidDefaultDirect": [
+   "net/caffeinemc/mods/sodium/fabric/render/FluidRendererImpl"
+  ],
+  "client.perf.MixinBlockModelHookPrecheck": [
+   "net/minecraft/client/renderer/block/BlockStateModelSet"
+  ],
+  "client.perf.MixinPerfClockFrame": [
+   "net/minecraft/client/renderer/GameRenderer"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileGlSwap": [
+   "com/mojang/blaze3d/opengl/GlSurface"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileIrisComposite": [
+   "net/irisshaders/iris/pipeline/CompositeRenderer"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileIrisCompute": [
+   "net/irisshaders/iris/gl/program/ComputeProgram"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileFrame": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileFrontendPass": [
+   "com/mojang/blaze3d/systems/RenderPass"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileFrontendEncoder": [
+   "com/mojang/blaze3d/systems/CommandEncoder"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileVulkanSurface": [
+   "com/mojang/blaze3d/vulkan/VulkanGpuSurface"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileVulkanDevice": [
+   "com/mojang/blaze3d/vulkan/VulkanDevice"
+  ],
+  "client.perf.gpuprofile.VulkanQueryPoolAccessor": [
+   "com/mojang/blaze3d/vulkan/VulkanQueryPool"
+  ],
+  "client.perf.gpuprofile.VulkanCommandEncoderInvoker": [
+   "com/mojang/blaze3d/vulkan/VulkanCommandEncoder"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileSodiumGl": [
+   "?missing"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileSodiumPass": [
+   "?missing"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileGlPass": [
+   "?missing"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileGlEncoder": [
+   "com/mojang/blaze3d/opengl/GlCommandEncoder"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileLegacyDraw": [
+   "?missing"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileLegacyRenderType": [
+   "?missing"
+  ],
+  "client.perf.gpuprofile.MixinGpuProfileLegacyShader": [
+   "?missing"
+  ],
+  "client.perf.punchy.MixinPunchyAnimationMergeCache": [
+   "punchy/client/render/ToolTuning"
+  ],
+  "client.perf.punchy.MixinPunchyArmorArmCloneCache": [
+   "punchy/client/render/PunchyArmRenderer"
+  ],
+  "client.perf.punchy.MixinPunchyIrisHandRendererCache": [
+   "net/minecraft/client/renderer/ItemInHandRenderer"
+  ],
+  "client.perf.punchy.MixinPunchyIrisShaderPackCache": [
+   "punchy/compat/IrisShaderPackCompat"
+  ],
+  "client.perf.punchy.MixinPunchyMixOptionCache": [
+   "punchy/config/PunchyTuningConfig"
+  ],
+  "client.perf.punchy.MixinPunchySlimeCheckCache": [
+   "punchy/client/state/MovementStateMachine"
+  ],
+  "client.MixinAlertScreen": [
+   "net/minecraft/client/gui/screens/AlertScreen"
+  ]
+ },
+ "spark.mixins.json": {
+  "LevelAccessor": [
+   "net/minecraft/world/level/Level"
+  ],
+  "PersistentEntitySectionManagerAccessor": [
+   "net/minecraft/world/level/entity/PersistentEntitySectionManager"
+  ],
+  "ServerLevelAccessor": [
+   "net/minecraft/server/level/ServerLevel"
+  ],
+  "ClientLevelAccessor": [
+   "net/minecraft/client/multiplayer/ClientLevel"
+  ],
+  "MinecraftAccessor": [
+   "net/minecraft/client/Minecraft"
+  ],
+  "TransientEntitySectionManagerAccessor": [
+   "net/minecraft/world/level/entity/TransientEntitySectionManager"
+  ]
+ }
+}

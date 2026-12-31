@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "dev.tr7zw.transition.mixin",
+ "client": [
+  "ExtensionMixin",
+  "EntityAccessor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

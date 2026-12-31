@@ -1,0 +1,2 @@
+fieldnull rootPaths
+fieldnull pathsForType

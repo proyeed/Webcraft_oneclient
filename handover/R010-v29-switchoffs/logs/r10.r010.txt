@@ -1,0 +1,43 @@
+
+== left out / pruned / failed (Ixeris, RSLS, ImmediatelyFast), distinct
+(none)
+
+== filter lines (v29 style "in place of" / "disabled" / R010-DIAG)
+(none)
+
+== plugin mixin lists (E-070) for ixeris
+   10.2 info [E-070] ixeris.core.mixins.json: 9 mixin(s) from its plugin me.decce.ixeris.IxerisCoreMixinPlugin.getMixins(): sdl.threading.SDLErrorMixin, sdl.threading.SDLEventsMixin, sdl.threading.SDLInitMixin, sdl.threading.SDLKeyboardMixin, sdl.threading.SDLMessageBoxMixin, sdl.threading.SDLMouseMixin, sdl.threading.SDLVideoMixin, sdl.SDLInitMixin, sdl.SDLEventsMixin
+  354.8 info [E-070] ixeris.core.mixins.json: 9 mixin(s) from its plugin me.decce.ixeris.IxerisCoreMixinPlugin.getMixins(): sdl.threading.SDLErrorMixin, sdl.threading.SDLEventsMixin, sdl.threading.SDLInitMixin, sdl.threading.SDLKeyboardMixin, sdl.threading.SDLMessageBoxMixin, sdl.threading.SDLMouseMixin, sdl.threading.SDLVideoMixin, sdl.SDLInitMixin, sdl.SDLEventsMixin
+
+== R010 handler lines
+   82.7 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #1 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  223.0 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #100 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  417.3 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #1 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+  526.3 info [mod:RSLS] [R010] RSLS MixinSoundExecutor ran sound task #100 on ModMenu/Update Checker/Fabric Loader (executor thread ModMenu/Update Checker/Fabric Loader, shutdown=false)
+
+== run steps
+    2.1 seeded 141 jars
+    4.2 opened r10.html 26.3.3-beta.90
+  301.7 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  301.7 STARTUP first first-screens(s)={"GenericMessageScreen": 81.0, "Screen": 194.2} peak_tree_MB=5886 peak_renderer_MB=5235
+  303.0 PROBE "nbtac:partial iris:error polydium:partial sodium-extra:error sodium:error sspb:error"
+  303.6 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "rslsThread": "ModMenu/Update Checker/Fabric Loader", "rslsOffthread": 0, "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  309.5 clicked 499.0 418.0
+  318.2 clicked 142.0 547.0
+  327.0 clicked 574.0 646.0
+  332.4 key ShiftRight
+  338.4 PROBE {"screen": "org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen", "overlay": null, "level": false, "connection": false, "lt": null}
+  338.8 key Escape
+  342.9 PROBE {"screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "level": false, "connection": false, "lt": null}
+  342.9 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "rslsThread": "ModMenu/Update Checker/Fabric Loader", "rslsOffthread": 0, "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  349.6 reloaded
+  603.2 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  603.2 STARTUP reload first-screens(s)={"GenericMessageScreen": 70.0, "Screen": 151.4} peak_tree_MB=7243 peak_renderer_MB=6734
+  609.4 clicked 590.0 547.0
+  614.9 key ShiftRight
+  620.9 PROBE {"screen": "org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen", "overlay": null, "level": false, "connection": false, "lt": null}
+  621.3 PROBE {"sdlInit": 1, "glfwInit": 0, "mainThread": null, "handler": "me/decce/ixeris/core/sdl/SdlEventHandler", "rslsThread": "ModMenu/Update Checker/Fabric Loader", "rslsOffthread": 0, "inEarlyDisplay": 0, "isPoT1024": 1, "roundPoT1000": 1024, "ifCfgCls": "net/raphimc/immediatelyfast/feature/core/ImmediatelyFastConfig", "ifFont": 1024, "ifMap": 2048}
+  621.3 RESULT last=Screen errors=508 pruned=54 leftout=164 screens=["GenericMessageScreen", "Screen"]
+
+== frame loop
+frame attempts failed: 0; FRAME LOOP STOPPED: 0

@@ -1,0 +1,82 @@
+[
+ {
+  "recipe_file": "031-E-accessor-ifaces.json",
+  "id": "E-accessor-ifaces-early-classes",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "load(jars,options): IIFE inserted after mixins.arm() as ((V,q)=>{...})(mixins,rt); Qa -> parseClass, V -> mixins, ee -> rt; body kept verbatim (one line), placed after the E-bg-threads-progress block to match the patched build's order."
+ },
+ {
+  "recipe_file": "032-E-jso-null-functor.json",
+  "id": "E-jso-null-functor",
+  "target": "js_all:runtime.js",
+  "source_file": "gradle/web263/wasm-runtime-patch.gradle.kts",
+  "status": "source-patch",
+  "note": "runtime.js is TeaVM's generated wasm-gc runtime; added a step in patchRuntimeFiles() that inserts 'if (instance == null) return null;' at the top of asFunction(instance, propertyName), same idempotent/throw-on-change style as the createWeakRef null patch. Text matched against upstream TeaVM 0.12.1 runtime.js; the 0.12.1-browserport.1 fork's text was not checked (build throws if it differs)."
+ },
+ {
+  "recipe_file": "033-E-engine-mixin-field-inits.json",
+  "id": "E-engine-view-mixin-field-inits",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "Engine view ctorOf(c): result wrapped by new function withMixinFieldInits(base,c) right after it (B -> base, N -> c, z -> rt); _note kept as its doc comment."
+ },
+ {
+  "recipe_file": "033-E-engine-mixin-field-inits.json",
+  "id": "E-engine-view-mixin-field-inits-version",
+  "target": "jvm:js_bridge.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+  "status": "source-patch",
+  "note": "After nTgtInit._mixinFieldInits.push(addedFieldInitFn): globalThis.__wcMxInitVer bump (nt -> nTgtInit, xr -> ctx)."
+ },
+ {
+  "recipe_file": "034-E-bg-threads-progress.json",
+  "id": "E-bg-threads-progress",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "load(jars,options): IIFE inserted right after mixins.arm() as ((V,q)=>{...})(mixins,rt); no free short names besides V/ee."
+ },
+ {
+  "recipe_file": "040-A2-queue-iterator-remove.json",
+  "id": "A2-queue-iterator-remove",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "makeQueueMethods (installPhase3UniversalStdlib) iterator(): live iterator over ensure(this) (l -> ensure, sc -> _ITR, W -> _mEx, Ic -> _NSEE)."
+ },
+ {
+  "recipe_file": "050-A2-narrator-speech.json",
+  "id": "A2-narrator-speech-synthesis",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "installPhase3UniversalStdlib: regNew(webcraft/text2speech/WebSpeechNarrator) after the ConcurrentLinkedQueue regNew (Y -> regNew, Z -> rt, z -> _ni, G -> _js, _c -> _EA)."
+ },
+ {
+  "recipe_file": "060-A2-native-nbt-alloc-mixins.json",
+  "id": "A2-native-nbt-alloc-mixins",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "createEngineMixins filterMixinConfigJson(): two skip rules at the top of the per-mixin loop (s -> cfgName, i -> pkg, n -> mxName, l -> changed). The recipe's anchor (the rsls rule) comes from 010-D-v29-hooks tr-mixin-config-filter, which is not in source; this hunk overlaps that recipe's source edit, so merging both groups' patches may need a manual merge at this loop."
+ },
+ {
+  "recipe_file": "070-A2-plugin-mixins-targeting.json",
+  "id": "A2-plugin-mixins-targeting",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "createEngineMixins mixinsTargeting(): plugin constant-pool scan before the mixList loop (n -> cfgJson, i -> pkg, l -> mixList, a -> m, q -> rt, Vo -> extractZipEntry, Qa -> parseClass, Ie -> remap262ClassBytes, Mt -> INTERMEDIARY_CLASSES, Tt -> SRG_METHODS, Pu -> _IA)."
+ },
+ {
+  "recipe_file": "080-A2-collections-sequenced.json",
+  "id": "A2-collections-unmodifiable-sequenced",
+  "target": "jvm:js_translator.js",
+  "source_file": "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+  "status": "source-patch",
+  "note": "regStatics(COLS) Collections statics: three unmodifiableSequenced* identity methods after unmodifiableSet (the mkUV(US,s) one, not the line-12096 stub)."
+ }
+]

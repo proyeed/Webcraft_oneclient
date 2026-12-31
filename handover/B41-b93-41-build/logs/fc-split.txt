@@ -1,0 +1,41 @@
+﻿Comparing files split-b40.py and SPLIT-B41.PY
+***** split-b40.py
+# B40 copy of B39 split-b39.py: + B40\inputs\r811 (LATCH1 811, byte copy) after B39\inputs\r810; output B40\build as b93-40, ta
+g B93-40.
+***** SPLIT-B41.PY
+# B41 copy of B40 split-b40.py: B40\inputs\r811 (811 v2) -> B41\inputs\r811 (LATCH1 811 v3, byte copy, same name/id); output B4
+1\build as b93-41, tag B93-41.
+# B40 copy of B39 split-b39.py: + B40\inputs\r811 (LATCH1 811, byte copy) after B39\inputs\r810; output B40\build as b93-40, ta
+g B93-40.
+*****
+
+***** split-b40.py
+ 'B38-b93-38-build' / 'inputs' / 'r800', H / 'B38-b93-38-build' / 'inputs' / 'r801', H / 'B39-b93-39-build' / 'inputs' / 'r781'
+, H / 'B39-b93-39-build' / 'inputs' / 'r810', H / 'B40-b93-40-build' / 'inputs' / 'r811']
+for d in extra:
+***** SPLIT-B41.PY
+ 'B38-b93-38-build' / 'inputs' / 'r800', H / 'B38-b93-38-build' / 'inputs' / 'r801', H / 'B39-b93-39-build' / 'inputs' / 'r781'
+, H / 'B39-b93-39-build' / 'inputs' / 'r810', H / 'B41-b93-41-build' / 'inputs' / 'r811']
+for d in extra:
+*****
+
+***** split-b40.py
+    assert d.is_dir(), d
+out = str(H / 'B40-b93-40-build' / 'build' / ('webcraft-v31-preview-b93-%s%s.html' % ({'b34': '40'}.get(split, '33' + split), '
+' if kind == 'plain' else '-lithium')))
+***** SPLIT-B41.PY
+    assert d.is_dir(), d
+out = str(H / 'B41-b93-41-build' / 'build' / ('webcraft-v31-preview-b93-%s%s.html' % ({'b34': '41'}.get(split, '33' + split), '
+' if kind == 'plain' else '-lithium')))
+*****
+
+***** split-b40.py
+env = dict(os.environ, SRC3_STOCK=str(H / 'SRC3-b93-source-190' / 'build' / 'stock-b93-190-hybrid.html'),
+           REAPPLY_TAG_MODE=SPLITS['mode'], B90_TAG=('B93-40' if split == 'b34' else 'B93-33' + ('S' if split == 'all' else spl
+it.upper())) + ('' if kind == 'plain' else 'L'),
+***** SPLIT-B41.PY
+env = dict(os.environ, SRC3_STOCK=str(H / 'SRC3-b93-source-190' / 'build' / 'stock-b93-190-hybrid.html'),
+           REAPPLY_TAG_MODE=SPLITS['mode'], B90_TAG=('B93-41' if split == 'b34' else 'B93-33' + ('S' if split == 'all' else spl
+it.upper())) + ('' if kind == 'plain' else 'L'),
+*****
+

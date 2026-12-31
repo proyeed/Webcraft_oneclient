@@ -1,0 +1,110 @@
+{
+ "java/util/zip/ZipEntry.getName()Ljava/lang/String;": [
+  "ChatBlock-1.8.0-26.2+_fabric.jar :: tomeko/chatblock/plugins/MixinPlugin.class",
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "polycompose-26.2-fabric-3.0.10.jar :: org/polyfrost/compose/minecraft/font/McResourceFont.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/cosmetics/assets/AssetArchive.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/gui/panorama/CustomPanorama.class",
+  "quick-pack-fabric-1.5.2+26.2.jar :: me/drex/quickpack/QuickPack.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/ndarray/NDList.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ZipUtils.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/lucene-analysis-common-10.5.0.jar :: org/apache/lucene/analysis/synonym/word2vec/Dl4jModelReader.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipEntry.<init>(Ljava/lang/String;)V": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "UniLib-1.2.1+26.2-fabric.jar :: unilib/external/net/lenni0451/reflect/Agents.class",
+  "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar!META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar :: kotlinx/coroutines/internal/FastServiceLoader.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/resourcepack/SharedResourcePack.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/libs/coroutines/internal/FastServiceLoader.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/ndarray/NDList.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ZipUtils.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipEntry.isDirectory()Z": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/cosmetics/assets/AssetArchive.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/gui/panorama/CustomPanorama.class",
+  "quick-pack-fabric-1.5.2+26.2.jar :: me/drex/quickpack/QuickPack.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ZipUtils.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipFile.<init>(Ljava/io/File;)V": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "WalksyLib-2.0.7+26.2.jar :: main/walksy/lib/core/mods/remote/SupersededJars.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/lobby/LobbyPacks.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/FlashbackReplays.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/ReplayModReplays.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipFile.close()V": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "WalksyLib-2.0.7+26.2.jar :: main/walksy/lib/core/mods/remote/SupersededJars.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipFile.entries()Ljava/util/Enumeration;": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "polydium-1.4.25+26.2.jar :: org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "quick-pack-fabric-1.5.2+26.2.jar :: me/drex/quickpack/QuickPack.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipFile.getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;": [
+  "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar :: org/polyfrost/oneconfig/api/config/v1/ConfigManager.class",
+  "WalksyLib-2.0.7+26.2.jar :: main/walksy/lib/core/mods/remote/SupersededJars.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/lobby/LobbyPacks.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/FlashbackReplays.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/ReplayModReplays.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/zip/ZipFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;": [
+  "WalksyLib-2.0.7+26.2.jar :: main/walksy/lib/core/mods/remote/SupersededJars.class",
+  "modernfix-5.27.19-build.2.jar :: org/embeddedt/modernfix/resources/ZipPackIndex.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/lobby/LobbyPacks.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/FlashbackReplays.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/compat/replay/ReplayModReplays.class",
+  "quick-pack-fabric-1.5.2+26.2.jar :: me/drex/quickpack/mixin/FilePackResourcesMixin.class",
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ],
+ "java/util/jar/JarFile.<init>(Ljava/lang/String;Z)V": [
+  "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar!META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar :: kotlinx/coroutines/internal/FastServiceLoader.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/libs/coroutines/internal/FastServiceLoader.class"
+ ],
+ "java/util/jar/JarFile.close()V": [
+  "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar!META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar :: kotlinx/coroutines/internal/FastServiceLoader.class",
+  "modmenu-20.0.3.jar :: com/terraformersmc/modmenu/gui/ModsScreen.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/libs/coroutines/internal/FastServiceLoader.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ClassLoaderUtils.class"
+ ],
+ "java/util/jar/JarFile.getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;": [
+  "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar!META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar :: kotlinx/coroutines/internal/FastServiceLoader.class",
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/libs/coroutines/internal/FastServiceLoader.class"
+ ],
+ "java/util/jar/JarFile.<init>(Ljava/io/File;)V": [
+  "modmenu-20.0.3.jar :: com/terraformersmc/modmenu/gui/ModsScreen.class",
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ClassLoaderUtils.class"
+ ],
+ "java/util/jar/JarFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;": [
+  "modmenu-20.0.3.jar :: com/terraformersmc/modmenu/gui/ModsScreen.class"
+ ],
+ "java/util/zip/ZipEntry.setTime(J)V": [
+  "polyplus-2.4.1+26.2.jar :: org/polyfrost/polyplus/client/resourcepack/SharedResourcePack.class"
+ ],
+ "java/util/jar/JarEntry.getName()Ljava/lang/String;": [
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ClassLoaderUtils.class"
+ ],
+ "java/util/jar/JarFile.entries()Ljava/util/Enumeration;": [
+  "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar :: ai/djl/util/ClassLoaderUtils.class"
+ ],
+ "java/util/jar/JarEntry.<init>(Ljava/lang/String;)V": [
+  "spark-1.10.187-fabric.jar :: me/lucko/spark/lib/bytebuddy/agent/ByteBuddyAgent$AgentProvider$ForByteBuddyAgent.class",
+  "spark-1.10.187-fabric.jar :: me/lucko/spark/lib/bytebuddy/agent/ByteBuddyAgent.class"
+ ],
+ "java/util/zip/ZipFile.size()I": [
+  "wWaypoints 0.9.1 Fabric 26.2.jar :: com/wwaypoints/client/FullBackupArchive.class"
+ ]
+}

@@ -1,0 +1,11 @@
+== C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB2-server-fallback-ports\work\cls\ServerLevel-port.class (ClassInfo from the same bytes)
+insn 66 op 177: 17=blockInteraction 18=- 19=- 20=- 21=- 22=- 23=- 24=-
+insn 167 op 177: 17=- 18=- 19=- 20=- 21=- 22=- 23=- 24=-
+== C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB2-server-fallback-ports\work\cls\ServerLevel-mojang.class (ClassInfo from the same bytes)
+insn 152 op 177: 17=- 18=- 19=- 20=- 21=- 22=- 23=- 24=-
+== C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FB2-server-fallback-ports\work\out\ServerLevel-port-fb2.class (ClassInfo from the same bytes)
+insn 66 op 177: 17=blockInteraction 18=- 19=- 20=- 21=- 22=- 23=- 24=-
+insn 167 op 177: 17=blockInteraction 18=center 19=explosion 20=blockCount 21=explosionParticle 22=var22 23=- 24=-
+== port bytes, ClassInfo read with expanded frames
+insn 66 op 177: 17=blockInteraction 18=- 19=- 20=- 21=- 22=- 23=- 24=-
+insn 167 op 177: 17=blockInteraction 18=center 19=explosion 20=blockCount 21=explosionParticle 22=var22 23=var23 24=var24

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "S22-550a-site-ok-fn",
+  "target": "jvm:js_translator.js",
+  "anchor": "function Sa(l,t,F,V){",
+  "replacement": "function __s22ok(sc,se,e,k1,k2,two,n){if(!sc||se!==e)return!1;var m=sc[k1];return m===n||null===m&&two&&sc[k2]===n}function Sa(l,t,F,V){"
+ },
+ {
+  "id": "S22-550b-static-site",
+  "target": "jvm:js_translator.js",
+  "anchor": "else if(S){var C=l.loadClass(L.owner),w=l.resolveMemberAlias(L.owner,L.name);if(!(n=(n=l._lookupMethodHierarchy(C,w,L.descriptor,!1)||(w!==L.name?l._lookupMethodHierarchy(C,L.name,L.descriptor,!1):null))||!C.isNative||C.isStub?n:l._shadowStaticMethod(C,w,L.descriptor))){",
+  "replacement": "else if(S){var C,w,__z=L.__s22s,__ze=l._cacheEpoch;if(void 0!==__z&&__z.e===__ze&&!l._deferInvalidate&&2===__z.C.initState&&__z.C._scache===__z.sc)C=__z.C,w=__z.w,n=__z.n/*S22H1*/;else{C=l.loadClass(L.owner),w=l.resolveMemberAlias(L.owner,L.name);n=(n=l._lookupMethodHierarchy(C,w,L.descriptor,!1)||(w!==L.name?l._lookupMethodHierarchy(C,L.name,L.descriptor,!1):null))||!C.isNative||C.isStub?n:l._shadowStaticMethod(C,w,L.descriptor);n&&2===C.initState&&!l._deferInvalidate&&__ze===l._cacheEpoch&&__s22ok(C._scache,C._scacheEpoch,__ze,w+L.descriptor,L.name+L.descriptor,w!==L.name,n)&&(globalThis.__s22l||(globalThis.__s22l=1,console.info(\"[S22] background interpreter: invokestatic reuses the resolved target per call site while the cache epoch and the class memo are unchanged\")),L.__s22s={e:__ze,C:C,w:w,n:n,sc:C._scache})/*S22M1*/}if(!n){"
+ }
+]

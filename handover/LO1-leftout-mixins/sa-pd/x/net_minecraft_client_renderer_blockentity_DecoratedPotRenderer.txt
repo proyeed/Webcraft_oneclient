@@ -1,0 +1,706 @@
+﻿public class net.minecraft.client.renderer.blockentity.DecoratedPotRenderer implements net.minecraft.client.renderer.blockentity.BlockEntityRenderer<net.minecraft.world.level.block.entity.DecoratedPotBlockEntity, net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState> {
+  private static final java.util.Map<net.minecraft.core.Direction, com.mojang.math.Transformation> TRANSFORMATIONS;
+
+  private static final java.lang.String NECK;
+
+  private static final java.lang.String FRONT;
+
+  private static final java.lang.String BACK;
+
+  private static final java.lang.String LEFT;
+
+  private static final java.lang.String RIGHT;
+
+  private static final java.lang.String TOP;
+
+  private static final java.lang.String BOTTOM;
+
+  private final net.minecraft.client.resources.model.sprite.SpriteGetter sprites;
+
+  private net.minecraft.client.renderer.blockentity.DecoratedPotRenderer$SideSprite blankSide;
+
+  private final java.util.Map<net.minecraft.resources.Identifier, net.minecraft.client.renderer.blockentity.DecoratedPotRenderer$SideSprite> sideCache;
+
+  private final net.minecraft.client.model.geom.ModelPart neck;
+
+  private final net.minecraft.client.model.geom.ModelPart frontSide;
+
+  private final net.minecraft.client.model.geom.ModelPart backSide;
+
+  private final net.minecraft.client.model.geom.ModelPart leftSide;
+
+  private final net.minecraft.client.model.geom.ModelPart rightSide;
+
+  private final net.minecraft.client.model.geom.ModelPart top;
+
+  private final net.minecraft.client.model.geom.ModelPart bottom;
+
+  private static final float WOBBLE_AMPLITUDE;
+
+  public net.minecraft.client.renderer.blockentity.DecoratedPotRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #1                  // Method net/minecraft/client/renderer/blockentity/BlockEntityRendererProvider$Context.entityModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+         5: aload_1
+         6: invokevirtual #7                  // Method net/minecraft/client/renderer/blockentity/BlockEntityRendererProvider$Context.sprites:()Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+         9: invokespecial #11                 // Method "<init>":(Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;)V
+        12: return
+
+  public net.minecraft.client.renderer.blockentity.DecoratedPotRenderer(net.minecraft.client.renderer.special.SpecialModelRenderer$BakingContext);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokeinterface #17,  1           // InterfaceMethod net/minecraft/client/renderer/special/SpecialModelRenderer$BakingContext.entityModelSet:()Lnet/minecraft/client/model/geom/EntityModelSet;
+         7: aload_1
+         8: invokeinterface #20,  1           // InterfaceMethod net/minecraft/client/renderer/special/SpecialModelRenderer$BakingContext.sprites:()Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+        13: invokespecial #11                 // Method "<init>":(Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;)V
+        16: return
+
+  public net.minecraft.client.renderer.blockentity.DecoratedPotRenderer(net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.resources.model.sprite.SpriteGetter);
+    Code:
+         0: aload_0
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #26                 // class java/util/HashMap
+         8: dup
+         9: invokespecial #28                 // Method java/util/HashMap."<init>":()V
+        12: putfield      #29                 // Field sideCache:Ljava/util/Map;
+        15: aload_0
+        16: aload_2
+        17: putfield      #33                 // Field sprites:Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+        20: aload_1
+        21: getstatic     #36                 // Field net/minecraft/client/model/geom/ModelLayers.DECORATED_POT_BASE:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        24: invokevirtual #42                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        27: astore_3
+        28: aload_0
+        29: aload_3
+        30: ldc           #48                 // String neck
+        32: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        35: putfield      #56                 // Field neck:Lnet/minecraft/client/model/geom/ModelPart;
+        38: aload_0
+        39: aload_3
+        40: ldc           #59                 // String top
+        42: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        45: putfield      #61                 // Field top:Lnet/minecraft/client/model/geom/ModelPart;
+        48: aload_0
+        49: aload_3
+        50: ldc           #63                 // String bottom
+        52: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        55: putfield      #65                 // Field bottom:Lnet/minecraft/client/model/geom/ModelPart;
+        58: aload_1
+        59: getstatic     #67                 // Field net/minecraft/client/model/geom/ModelLayers.DECORATED_POT_SIDES:Lnet/minecraft/client/model/geom/ModelLayerLocation;
+        62: invokevirtual #42                 // Method net/minecraft/client/model/geom/EntityModelSet.bakeLayer:(Lnet/minecraft/client/model/geom/ModelLayerLocation;)Lnet/minecraft/client/model/geom/ModelPart;
+        65: astore        4
+        67: aload_0
+        68: aload         4
+        70: ldc           #70                 // String front
+        72: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        75: putfield      #72                 // Field frontSide:Lnet/minecraft/client/model/geom/ModelPart;
+        78: aload_0
+        79: aload         4
+        81: ldc           #75                 // String back
+        83: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        86: putfield      #77                 // Field backSide:Lnet/minecraft/client/model/geom/ModelPart;
+        89: aload_0
+        90: aload         4
+        92: ldc           #80                 // String left
+        94: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+        97: putfield      #82                 // Field leftSide:Lnet/minecraft/client/model/geom/ModelPart;
+       100: aload_0
+       101: aload         4
+       103: ldc           #85                 // String right
+       105: invokevirtual #50                 // Method net/minecraft/client/model/geom/ModelPart.getChild:(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;
+       108: putfield      #87                 // Field rightSide:Lnet/minecraft/client/model/geom/ModelPart;
+       111: return
+
+  public static net.minecraft.client.model.geom.builders.LayerDefinition createBaseLayer();
+    Code:
+         0: new           #90                 // class net/minecraft/client/model/geom/builders/MeshDefinition
+         3: dup
+         4: invokespecial #92                 // Method net/minecraft/client/model/geom/builders/MeshDefinition."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: invokevirtual #93                 // Method net/minecraft/client/model/geom/builders/MeshDefinition.getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        12: astore_1
+        13: new           #97                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+        16: dup
+        17: ldc           #99                 // float 0.2f
+        19: invokespecial #100                // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+        22: astore_2
+        23: new           #97                 // class net/minecraft/client/model/geom/builders/CubeDeformation
+        26: dup
+        27: ldc           #103                // float -0.1f
+        29: invokespecial #100                // Method net/minecraft/client/model/geom/builders/CubeDeformation."<init>":(F)V
+        32: astore_3
+        33: aload_1
+        34: ldc           #48                 // String neck
+        36: invokestatic  #104                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        39: iconst_0
+        40: iconst_0
+        41: invokevirtual #110                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        44: ldc           #114                // float 4.0f
+        46: ldc           #115                // float 17.0f
+        48: ldc           #114                // float 4.0f
+        50: ldc           #116                // float 8.0f
+        52: ldc           #117                // float 3.0f
+        54: ldc           #116                // float 8.0f
+        56: aload_3
+        57: invokevirtual #118                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        60: iconst_0
+        61: iconst_5
+        62: invokevirtual #110                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        65: ldc           #122                // float 5.0f
+        67: ldc           #123                // float 20.0f
+        69: ldc           #122                // float 5.0f
+        71: ldc           #124                // float 6.0f
+        73: fconst_1
+        74: ldc           #124                // float 6.0f
+        76: aload_2
+        77: invokevirtual #118                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        80: fconst_0
+        81: ldc           #125                // float 37.0f
+        83: ldc           #126                // float 16.0f
+        85: ldc           #129                // float 3.1415927f
+        87: fconst_0
+        88: fconst_0
+        89: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+        92: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        95: pop
+        96: invokestatic  #104                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        99: bipush        -14
+       101: bipush        13
+       103: invokevirtual #110                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       106: fconst_0
+       107: fconst_0
+       108: fconst_0
+       109: ldc           #142                // float 14.0f
+       111: fconst_0
+       112: ldc           #142                // float 14.0f
+       114: invokevirtual #143                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFF)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+       117: astore        4
+       119: aload_1
+       120: ldc           #59                 // String top
+       122: aload         4
+       124: fconst_1
+       125: ldc           #126                // float 16.0f
+       127: fconst_1
+       128: fconst_0
+       129: fconst_0
+       130: fconst_0
+       131: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       134: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       137: pop
+       138: aload_1
+       139: ldc           #63                 // String bottom
+       141: aload         4
+       143: fconst_1
+       144: fconst_0
+       145: fconst_1
+       146: fconst_0
+       147: fconst_0
+       148: fconst_0
+       149: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       152: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       155: pop
+       156: aload_0
+       157: bipush        32
+       159: bipush        32
+       161: invokestatic  #146                // Method net/minecraft/client/model/geom/builders/LayerDefinition.create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+       164: areturn
+
+  public static net.minecraft.client.model.geom.builders.LayerDefinition createSidesLayer();
+    Code:
+         0: new           #90                 // class net/minecraft/client/model/geom/builders/MeshDefinition
+         3: dup
+         4: invokespecial #92                 // Method net/minecraft/client/model/geom/builders/MeshDefinition."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: invokevirtual #93                 // Method net/minecraft/client/model/geom/builders/MeshDefinition.getRoot:()Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        12: astore_1
+        13: invokestatic  #104                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.create:()Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        16: iconst_1
+        17: iconst_0
+        18: invokevirtual #110                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.texOffs:(II)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        21: fconst_0
+        22: fconst_0
+        23: fconst_0
+        24: ldc           #142                // float 14.0f
+        26: ldc           #126                // float 16.0f
+        28: fconst_0
+        29: getstatic     #151                // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+        32: invokestatic  #157                // Method java/util/EnumSet.of:(Ljava/lang/Enum;)Ljava/util/EnumSet;
+        35: invokevirtual #163                // Method net/minecraft/client/model/geom/builders/CubeListBuilder.addBox:(FFFFFFLjava/util/Set;)Lnet/minecraft/client/model/geom/builders/CubeListBuilder;
+        38: astore_2
+        39: aload_1
+        40: ldc           #75                 // String back
+        42: aload_2
+        43: ldc           #166                // float 15.0f
+        45: ldc           #126                // float 16.0f
+        47: fconst_1
+        48: fconst_0
+        49: fconst_0
+        50: ldc           #129                // float 3.1415927f
+        52: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+        55: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        58: pop
+        59: aload_1
+        60: ldc           #80                 // String left
+        62: aload_2
+        63: fconst_1
+        64: ldc           #126                // float 16.0f
+        66: fconst_1
+        67: fconst_0
+        68: ldc           #167                // float -1.5707964f
+        70: ldc           #129                // float 3.1415927f
+        72: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+        75: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+        78: pop
+        79: aload_1
+        80: ldc           #85                 // String right
+        82: aload_2
+        83: ldc           #166                // float 15.0f
+        85: ldc           #126                // float 16.0f
+        87: ldc           #166                // float 15.0f
+        89: fconst_0
+        90: ldc           #168                // float 1.5707964f
+        92: ldc           #129                // float 3.1415927f
+        94: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+        97: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       100: pop
+       101: aload_1
+       102: ldc           #70                 // String front
+       104: aload_2
+       105: fconst_1
+       106: ldc           #126                // float 16.0f
+       108: ldc           #166                // float 15.0f
+       110: ldc           #129                // float 3.1415927f
+       112: fconst_0
+       113: fconst_0
+       114: invokestatic  #130                // Method net/minecraft/client/model/geom/PartPose.offsetAndRotation:(FFFFFF)Lnet/minecraft/client/model/geom/PartPose;
+       117: invokevirtual #136                // Method net/minecraft/client/model/geom/builders/PartDefinition.addOrReplaceChild:(Ljava/lang/String;Lnet/minecraft/client/model/geom/builders/CubeListBuilder;Lnet/minecraft/client/model/geom/PartPose;)Lnet/minecraft/client/model/geom/builders/PartDefinition;
+       120: pop
+       121: aload_0
+       122: bipush        16
+       124: bipush        16
+       126: invokestatic  #146                // Method net/minecraft/client/model/geom/builders/LayerDefinition.create:(Lnet/minecraft/client/model/geom/builders/MeshDefinition;II)Lnet/minecraft/client/model/geom/builders/LayerDefinition;
+       129: areturn
+
+  private net.minecraft.client.renderer.blockentity.DecoratedPotRenderer$SideSprite getSideSprite(java.util.Optional<? extends net.minecraft.world.item.ItemInstance>);
+    Code:
+         0: aload_1
+         1: invokevirtual #169                // Method java/util/Optional.isPresent:()Z
+         4: ifeq          61
+         7: aload_1
+         8: invokevirtual #175                // Method java/util/Optional.get:()Ljava/lang/Object;
+        11: checkcast     #179                // class net/minecraft/world/item/ItemInstance
+        14: getstatic     #181                // Field net/minecraft/core/component/DataComponents.PROVIDES_POTTERY_PATTERN:Lnet/minecraft/core/component/DataComponentType;
+        17: invokeinterface #187,  2          // InterfaceMethod net/minecraft/world/item/ItemInstance.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        22: checkcast     #190                // class net/minecraft/core/Holder
+        25: astore_2
+        26: aload_2
+        27: ifnull        61
+        30: aload_0
+        31: getfield      #29                 // Field sideCache:Ljava/util/Map;
+        34: aload_2
+        35: invokeinterface #192,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+        40: checkcast     #195                // class net/minecraft/world/level/block/entity/DecoratedPotPattern
+        43: invokevirtual #197                // Method net/minecraft/world/level/block/entity/DecoratedPotPattern.assetId:()Lnet/minecraft/resources/Identifier;
+        46: aload_0
+        47: invokedynamic #201,  0            // InvokeDynamic #0:apply:(Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer;)Ljava/util/function/Function;
+        52: invokeinterface #205,  3          // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        57: checkcast     #211                // class net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite
+        60: areturn
+        61: aload_0
+        62: getfield      #213                // Field blankSide:Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        65: ifnonnull     82
+        68: aload_0
+        69: aload_0
+        70: getfield      #33                 // Field sprites:Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+        73: getstatic     #217                // Field net/minecraft/client/renderer/Sheets.DECORATED_POT_SIDE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        76: invokestatic  #223                // Method net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.create:(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lnet/minecraft/client/resources/model/sprite/SpriteId;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        79: putfield      #213                // Field blankSide:Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        82: aload_0
+        83: getfield      #213                // Field blankSide:Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        86: areturn
+
+  public net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState createRenderState();
+    Code:
+         0: new           #226                // class net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState
+         3: dup
+         4: invokespecial #228                // Method net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState."<init>":()V
+         7: areturn
+
+  public void extractRenderState(net.minecraft.world.level.block.entity.DecoratedPotBlockEntity, net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState, float, net.minecraft.world.phys.Vec3, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: fload_3
+         4: aload         4
+         6: aload         5
+         8: invokespecial #229                // InterfaceMethod net/minecraft/client/renderer/blockentity/BlockEntityRenderer.extractRenderState:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+        11: aload_2
+        12: aload_1
+        13: invokevirtual #235                // Method net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.getDecorations:()Lnet/minecraft/world/level/block/entity/PotDecorations;
+        16: putfield      #241                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.decorations:Lnet/minecraft/world/level/block/entity/PotDecorations;
+        19: aload_2
+        20: aload_1
+        21: invokevirtual #245                // Method net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.getDirection:()Lnet/minecraft/core/Direction;
+        24: putfield      #249                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.direction:Lnet/minecraft/core/Direction;
+        27: aload_1
+        28: getfield      #252                // Field net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.lastWobbleStyle:Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity$WobbleStyle;
+        31: astore        6
+        33: aload         6
+        35: ifnull        74
+        38: aload_1
+        39: invokevirtual #256                // Method net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.getLevel:()Lnet/minecraft/world/level/Level;
+        42: ifnull        74
+        45: aload_2
+        46: aload_1
+        47: invokevirtual #256                // Method net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.getLevel:()Lnet/minecraft/world/level/Level;
+        50: invokevirtual #260                // Method net/minecraft/world/level/Level.getGameTime:()J
+        53: aload_1
+        54: getfield      #266                // Field net/minecraft/world/level/block/entity/DecoratedPotBlockEntity.wobbleStartedAtTick:J
+        57: lsub
+        58: l2f
+        59: fload_3
+        60: fadd
+        61: aload         6
+        63: getfield      #270                // Field net/minecraft/world/level/block/entity/DecoratedPotBlockEntity$WobbleStyle.duration:I
+        66: i2f
+        67: fdiv
+        68: putfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+        71: goto          79
+        74: aload_2
+        75: fconst_0
+        76: putfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+        79: return
+
+  public void submit(net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_2
+         1: invokevirtual #280                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+         4: aload_2
+         5: aload_1
+         6: getfield      #249                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.direction:Lnet/minecraft/core/Direction;
+         9: invokestatic  #285                // Method modelTransformation:(Lnet/minecraft/core/Direction;)Lcom/mojang/math/Transformation;
+        12: invokevirtual #289                // Method com/mojang/blaze3d/vertex/PoseStack.mulPose:(Lcom/mojang/math/Transformation;)V
+        15: aload_1
+        16: getfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+        19: fconst_0
+        20: fcmpl
+        21: iflt          197
+        24: aload_1
+        25: getfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+        28: fconst_1
+        29: fcmpg
+        30: ifgt          197
+        33: aload_1
+        34: getfield      #293                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleStyle:Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity$WobbleStyle;
+        37: getstatic     #296                // Field net/minecraft/world/level/block/entity/DecoratedPotBlockEntity$WobbleStyle.POSITIVE:Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity$WobbleStyle;
+        40: if_acmpne     144
+        43: ldc_w         #299                // float 0.015625f
+        46: fstore        5
+        48: aload_1
+        49: getfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+        52: ldc_w         #300                // float 6.2831855f
+        55: fmul
+        56: fstore        6
+        58: ldc_w         #301                // float -1.5f
+        61: fload         6
+        63: f2d
+        64: invokestatic  #302                // Method net/minecraft/util/Mth.cos:(D)F
+        67: ldc_w         #306                // float 0.5f
+        70: fadd
+        71: fmul
+        72: fload         6
+        74: fconst_2
+        75: fdiv
+        76: f2d
+        77: invokestatic  #307                // Method net/minecraft/util/Mth.sin:(D)F
+        80: fmul
+        81: fstore        7
+        83: aload_2
+        84: getstatic     #310                // Field com/mojang/math/Axis.XP:Lcom/mojang/math/Axis;
+        87: fload         7
+        89: ldc_w         #299                // float 0.015625f
+        92: fmul
+        93: invokeinterface #316,  2          // InterfaceMethod com/mojang/math/Axis.rotation:(F)Lorg/joml/Quaternionf;
+        98: ldc_w         #306                // float 0.5f
+       101: fconst_0
+       102: ldc_w         #306                // float 0.5f
+       105: invokevirtual #320                // Method com/mojang/blaze3d/vertex/PoseStack.rotateAround:(Lorg/joml/Quaternionfc;FFF)V
+       108: fload         6
+       110: f2d
+       111: invokestatic  #307                // Method net/minecraft/util/Mth.sin:(D)F
+       114: fstore        8
+       116: aload_2
+       117: getstatic     #324                // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+       120: fload         8
+       122: ldc_w         #299                // float 0.015625f
+       125: fmul
+       126: invokeinterface #316,  2          // InterfaceMethod com/mojang/math/Axis.rotation:(F)Lorg/joml/Quaternionf;
+       131: ldc_w         #306                // float 0.5f
+       134: fconst_0
+       135: ldc_w         #306                // float 0.5f
+       138: invokevirtual #320                // Method com/mojang/blaze3d/vertex/PoseStack.rotateAround:(Lorg/joml/Quaternionfc;FFF)V
+       141: goto          197
+       144: aload_1
+       145: getfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+       148: fneg
+       149: ldc           #117                // float 3.0f
+       151: fmul
+       152: ldc           #129                // float 3.1415927f
+       154: fmul
+       155: f2d
+       156: invokestatic  #307                // Method net/minecraft/util/Mth.sin:(D)F
+       159: ldc_w         #327                // float 0.125f
+       162: fmul
+       163: fstore        5
+       165: fconst_1
+       166: aload_1
+       167: getfield      #276                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.wobbleProgress:F
+       170: fsub
+       171: fstore        6
+       173: aload_2
+       174: getstatic     #328                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+       177: fload         5
+       179: fload         6
+       181: fmul
+       182: invokeinterface #316,  2          // InterfaceMethod com/mojang/math/Axis.rotation:(F)Lorg/joml/Quaternionf;
+       187: ldc_w         #306                // float 0.5f
+       190: fconst_0
+       191: ldc_w         #306                // float 0.5f
+       194: invokevirtual #320                // Method com/mojang/blaze3d/vertex/PoseStack.rotateAround:(Lorg/joml/Quaternionfc;FFF)V
+       197: aload_0
+       198: aload_2
+       199: aload_3
+       200: aload_1
+       201: getfield      #331                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.lightCoords:I
+       204: getstatic     #334                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       207: aload_1
+       208: getfield      #241                // Field net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState.decorations:Lnet/minecraft/world/level/block/entity/PotDecorations;
+       211: iconst_0
+       212: invokevirtual #341                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IILnet/minecraft/world/level/block/entity/PotDecorations;I)V
+       215: aload_2
+       216: invokevirtual #345                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       219: return
+
+  public static com.mojang.math.Transformation modelTransformation(net.minecraft.core.Direction);
+    Code:
+         0: getstatic     #348                // Field TRANSFORMATIONS:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #351,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #354                // class com/mojang/math/Transformation
+        12: areturn
+
+  private static com.mojang.math.Transformation createModelTransformation(net.minecraft.core.Direction);
+    Code:
+         0: new           #354                // class com/mojang/math/Transformation
+         3: dup
+         4: new           #356                // class org/joml/Matrix4f
+         7: dup
+         8: invokespecial #358                // Method org/joml/Matrix4f."<init>":()V
+        11: getstatic     #328                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        14: ldc_w         #359                // float 180.0f
+        17: aload_0
+        18: invokevirtual #360                // Method net/minecraft/core/Direction.toYRot:()F
+        21: fsub
+        22: invokeinterface #364,  2          // InterfaceMethod com/mojang/math/Axis.rotationDegrees:(F)Lorg/joml/Quaternionf;
+        27: ldc_w         #306                // float 0.5f
+        30: ldc_w         #306                // float 0.5f
+        33: ldc_w         #306                // float 0.5f
+        36: invokevirtual #367                // Method org/joml/Matrix4f.rotateAround:(Lorg/joml/Quaternionfc;FFF)Lorg/joml/Matrix4f;
+        39: invokespecial #370                // Method com/mojang/math/Transformation."<init>":(Lorg/joml/Matrix4fc;)V
+        42: areturn
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, net.minecraft.world.level.block.entity.PotDecorations, int);
+    Code:
+         0: getstatic     #373                // Field net/minecraft/client/renderer/Sheets.DECORATED_POT_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+         3: invokedynamic #375,  0            // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+         8: invokevirtual #378                // Method net/minecraft/client/resources/model/sprite/SpriteId.renderType:(Ljava/util/function/Function;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        11: astore        7
+        13: aload_0
+        14: getfield      #33                 // Field sprites:Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+        17: getstatic     #373                // Field net/minecraft/client/renderer/Sheets.DECORATED_POT_BASE:Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        20: invokeinterface #384,  2          // InterfaceMethod net/minecraft/client/resources/model/sprite/SpriteGetter.get:(Lnet/minecraft/client/resources/model/sprite/SpriteId;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        25: astore        8
+        27: aload_2
+        28: aload_0
+        29: getfield      #56                 // Field neck:Lnet/minecraft/client/model/geom/ModelPart;
+        32: aload_1
+        33: aload         7
+        35: iload_3
+        36: iload         4
+        38: aload         8
+        40: iconst_m1
+        41: iload         6
+        43: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+        48: aload_2
+        49: aload_0
+        50: getfield      #61                 // Field top:Lnet/minecraft/client/model/geom/ModelPart;
+        53: aload_1
+        54: aload         7
+        56: iload_3
+        57: iload         4
+        59: aload         8
+        61: iconst_m1
+        62: iload         6
+        64: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+        69: aload_2
+        70: aload_0
+        71: getfield      #65                 // Field bottom:Lnet/minecraft/client/model/geom/ModelPart;
+        74: aload_1
+        75: aload         7
+        77: iload_3
+        78: iload         4
+        80: aload         8
+        82: iconst_m1
+        83: iload         6
+        85: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+        90: aload_0
+        91: aload         5
+        93: invokevirtual #397                // Method net/minecraft/world/level/block/entity/PotDecorations.front:()Ljava/util/Optional;
+        96: invokevirtual #402                // Method getSideSprite:(Ljava/util/Optional;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        99: astore        9
+       101: aload_2
+       102: aload_0
+       103: getfield      #72                 // Field frontSide:Lnet/minecraft/client/model/geom/ModelPart;
+       106: aload_1
+       107: aload         9
+       109: getfield      #406                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       112: iload_3
+       113: iload         4
+       115: aload         9
+       117: getfield      #409                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.sprite:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       120: iconst_m1
+       121: iload         6
+       123: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+       128: aload_0
+       129: aload         5
+       131: invokevirtual #413                // Method net/minecraft/world/level/block/entity/PotDecorations.back:()Ljava/util/Optional;
+       134: invokevirtual #402                // Method getSideSprite:(Ljava/util/Optional;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+       137: astore        10
+       139: aload_2
+       140: aload_0
+       141: getfield      #77                 // Field backSide:Lnet/minecraft/client/model/geom/ModelPart;
+       144: aload_1
+       145: aload         10
+       147: getfield      #406                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       150: iload_3
+       151: iload         4
+       153: aload         10
+       155: getfield      #409                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.sprite:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       158: iconst_m1
+       159: iload         6
+       161: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+       166: aload_0
+       167: aload         5
+       169: invokevirtual #415                // Method net/minecraft/world/level/block/entity/PotDecorations.left:()Ljava/util/Optional;
+       172: invokevirtual #402                // Method getSideSprite:(Ljava/util/Optional;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+       175: astore        11
+       177: aload_2
+       178: aload_0
+       179: getfield      #82                 // Field leftSide:Lnet/minecraft/client/model/geom/ModelPart;
+       182: aload_1
+       183: aload         11
+       185: getfield      #406                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       188: iload_3
+       189: iload         4
+       191: aload         11
+       193: getfield      #409                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.sprite:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       196: iconst_m1
+       197: iload         6
+       199: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+       204: aload_0
+       205: aload         5
+       207: invokevirtual #417                // Method net/minecraft/world/level/block/entity/PotDecorations.right:()Ljava/util/Optional;
+       210: invokevirtual #402                // Method getSideSprite:(Ljava/util/Optional;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+       213: astore        12
+       215: aload_2
+       216: aload_0
+       217: getfield      #87                 // Field rightSide:Lnet/minecraft/client/model/geom/ModelPart;
+       220: aload_1
+       221: aload         12
+       223: getfield      #406                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.renderType:Lnet/minecraft/client/renderer/rendertype/RenderType;
+       226: iload_3
+       227: iload         4
+       229: aload         12
+       231: getfield      #409                // Field net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.sprite:Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+       234: iconst_m1
+       235: iload         6
+       237: invokeinterface #391,  9          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModelPart:(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IILnet/minecraft/client/renderer/texture/UvMapping;II)V
+       242: return
+
+  public void getExtents(java.util.function.Consumer<org.joml.Vector3fc>);
+    Code:
+         0: new           #281                // class com/mojang/blaze3d/vertex/PoseStack
+         3: dup
+         4: invokespecial #419                // Method com/mojang/blaze3d/vertex/PoseStack."<init>":()V
+         7: astore_2
+         8: aload_0
+         9: getfield      #56                 // Field neck:Lnet/minecraft/client/model/geom/ModelPart;
+        12: aload_2
+        13: aload_1
+        14: invokevirtual #420                // Method net/minecraft/client/model/geom/ModelPart.getExtentsForGui:(Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer;)V
+        17: aload_0
+        18: getfield      #61                 // Field top:Lnet/minecraft/client/model/geom/ModelPart;
+        21: aload_2
+        22: aload_1
+        23: invokevirtual #420                // Method net/minecraft/client/model/geom/ModelPart.getExtentsForGui:(Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer;)V
+        26: aload_0
+        27: getfield      #65                 // Field bottom:Lnet/minecraft/client/model/geom/ModelPart;
+        30: aload_2
+        31: aload_1
+        32: invokevirtual #420                // Method net/minecraft/client/model/geom/ModelPart.getExtentsForGui:(Lcom/mojang/blaze3d/vertex/PoseStack;Ljava/util/function/Consumer;)V
+        35: return
+
+  public void submit(net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #226                // class net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #424                // Method submit:(Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+  public void extractRenderState(net.minecraft.world.level.block.entity.BlockEntity, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState, float, net.minecraft.world.phys.Vec3, net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #236                // class net/minecraft/world/level/block/entity/DecoratedPotBlockEntity
+         5: aload_2
+         6: checkcast     #226                // class net/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState
+         9: fload_3
+        10: aload         4
+        12: aload         5
+        14: invokevirtual #427                // Method extractRenderState:(Lnet/minecraft/world/level/block/entity/DecoratedPotBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+        17: return
+
+  public net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState createRenderState();
+    Code:
+         0: aload_0
+         1: invokevirtual #430                // Method createRenderState:()Lnet/minecraft/client/renderer/blockentity/state/DecoratedPotRenderState;
+         4: areturn
+
+  private net.minecraft.client.renderer.blockentity.DecoratedPotRenderer$SideSprite lambda$getSideSprite$0(net.minecraft.resources.Identifier);
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field sprites:Lnet/minecraft/client/resources/model/sprite/SpriteGetter;
+         4: getstatic     #434                // Field net/minecraft/client/renderer/Sheets.DECORATED_POT_MAPPER:Lnet/minecraft/client/renderer/SpriteMapper;
+         7: aload_1
+         8: invokevirtual #438                // Method net/minecraft/client/renderer/SpriteMapper.apply:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/resources/model/sprite/SpriteId;
+        11: invokestatic  #223                // Method net/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite.create:(Lnet/minecraft/client/resources/model/sprite/SpriteGetter;Lnet/minecraft/client/resources/model/sprite/SpriteId;)Lnet/minecraft/client/renderer/blockentity/DecoratedPotRenderer$SideSprite;
+        14: areturn
+
+  static {};
+    Code:
+         0: ldc           #152                // class net/minecraft/core/Direction
+         2: invokedynamic #443,  0            // InvokeDynamic #2:apply:()Ljava/util/function/Function;
+         7: invokestatic  #444                // Method net/minecraft/util/Util.makeEnumMap:(Ljava/lang/Class;Ljava/util/function/Function;)Ljava/util/Map;
+        10: putstatic     #348                // Field TRANSFORMATIONS:Ljava/util/Map;
+        13: return
+}

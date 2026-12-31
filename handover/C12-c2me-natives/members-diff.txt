@@ -1,0 +1,25 @@
+== Bindings removed:
+== Bindings added:
+  private static final java.lang.invoke.MethodHandle MH_c2me_natives_end_islands_263_sample_ptr;
+  private static final java.lang.invoke.MethodHandle MH_c2me_natives_noise_stack_263_add_to_volume_ptr;
+  private static final java.lang.invoke.MethodHandle MH_c2me_natives_noise_stack_263_get_ptr;
+  public static float c2me_natives_end_islands_263_sample(long, int, int);
+  public static float c2me_natives_noise_stack_263_get(long, double, double, double);
+  public static void c2me_natives_noise_stack_263_add_to_volume(long, java.lang.foreign.MemorySegment, int, int, int, int, int, int, int, int, int, double, double, float, int);
+== BindingsTemplate removed:
+== BindingsTemplate added:
+  public static final int NOISE_STACK_263_KIND_PERLIN;
+  public static final int NOISE_STACK_263_KIND_SMEARED;
+  public static final java.lang.foreign.StructLayout end_islands_263;
+  public static final java.lang.foreign.StructLayout noise_stack_263;
+  public static final java.lang.foreign.StructLayout noise_stack_263_layer;
+  public static final java.lang.invoke.MethodHandle c2me_natives_end_islands_263_sample_ptr;
+  public static final java.lang.invoke.MethodHandle c2me_natives_noise_stack_263_add_to_volume_ptr;
+  public static final java.lang.invoke.MethodHandle c2me_natives_noise_stack_263_get_ptr;
+  public static final java.lang.invoke.VarHandle noise_stack_263$count;
+  public static final java.lang.invoke.VarHandle noise_stack_263$farlands;
+  public static final java.lang.invoke.VarHandle noise_stack_263$kind;
+  public static java.lang.foreign.MemorySegment end_islands_263$create(java.lang.foreign.Arena, byte[], double, double, double);
+  public static java.lang.foreign.MemorySegment noise_stack_263$create(java.lang.foreign.Arena, byte[][], double[], double[], double[], double[], float[], double[], int, boolean);
+== TrackingVH removed:
+== TrackingVH added:

@@ -1,0 +1,25 @@
+sleep:10
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S17-b93-25-lobby-build-freeze\t25tools\probe-ready.js:300
+click:499,418
+sleep:8
+click:142,547
+sleep:8
+click:574,646
+sleep:5
+shot:lobby
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S17-b93-25-lobby-build-freeze\t25tools\probe-screen.js
+eval:(()=>({url:location.href.slice(-80),webgpuFailed:(()=>{try{return sessionStorage.getItem('webgpuFailed')||localStorage.getItem('webgpuFailed')}catch(e){return String(e)}})(),gpu:!!navigator.gpu,canvases:[...document.querySelectorAll('canvas')].map(c=>{let k='?';try{k=c.getContext('webgpu')?'webgpu-ok':(c.getContext('webgl2')?'webgl2':'none')}catch(e){k='busy:'+String(e).slice(0,40)}return k})}))()
+click:220,61
+sleep:3
+needscreen:PolyPlusLobbyScreen
+key:ShiftRight
+sleep:5
+needscreen:OneConfigUIScreen
+shot:oc1
+key:Escape
+sleep:5
+needscreen:PolyPlusLobbyScreen
+stay:180:lobby
+shot:lobby3
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S17-b93-25-lobby-build-freeze\t25tools\probe-screen.js
+end

@@ -1,0 +1,22 @@
+sleep:1
+eval:(()=>{const rt=__minecraftEngineSite.engine.runtime;const out=[];for(const [c,m,d,a] of [['java/lang/Integer','parseInt','(Ljava/lang/String;)I',['x']],['java/util/Objects','requireNonNull','(Ljava/lang/Object;)Ljava/lang/Object;',[null]],['net/minecraft/resources/Identifier','parse','(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;',['BAD ID!']],['net/minecraft/util/Mth','getInt','(Ljava/lang/String;I)I',[null,1]]]){try{rt.invokeStatic(c,m,d,a);out.push('no throw')}catch(e){out.push({type:e===null?'null':typeof e,ctor:e&&e.constructor&&e.constructor.name,cls:e&&e.__cls,msg:String(e&&e.message||e).slice(0,120)})}}console.info('[FRZ2-nulltest] '+JSON.stringify(out));return out})()
+sleep:1
+shot:hidden0
+sleep:2
+shot:back1
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-screen.js
+sleep:8
+shot:back2
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-sections.js
+eval:(()=>{try{const rt=__minecraftEngineSite.engine.runtime;const C='org/polyfrost/polyplus/client/PolyPlusLobbyConfig',R='org/polyfrost/polyplus/client/lobby/LobbyReveal';const L=rt.getStatic?rt.getStatic(R,'LIGHT','L'+R+';'):rt.invokeStatic(R,'valueOf','(Ljava/lang/String;)L'+R+';',['LIGHT']);rt.invokeStatic(C,'setLobbyReveal','(L'+R+';)V',[L]);const I=rt.getStatic?rt.getStatic(C,'INSTANCE','L'+C+';'):null;let s='no-instance';if(I){try{rt.invokeVirtual(I,'save','()V',[]);s='saved'}catch(e){s='save-err '+String(e&&e.message||e).slice(0,120)}}return {ok:1,s,cur:String(rt.invokeStatic(C,'getLobbyReveal','()L'+R+';',[]))}}catch(e){return {err:String(e&&e.message||e).slice(0,200)}}})()
+sleep:5
+reload
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-showing.js:400
+bg:60
+sleep:3
+shot:back3
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-screen.js
+sleep:8
+shot:back4
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\FRZ2-b93-36-tab-return-freeze\tools\probe-sections.js
+

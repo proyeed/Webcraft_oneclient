@@ -1,0 +1,1 @@
+args onDropFile (JLjava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V 0,1,-,2

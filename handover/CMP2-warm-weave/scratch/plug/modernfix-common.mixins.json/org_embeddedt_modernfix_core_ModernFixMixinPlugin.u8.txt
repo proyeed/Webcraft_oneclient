@@ -1,0 +1,828 @@
+Compiled from "ModernFixMixinPlugin.java"
+public class org.embeddedt.modernfix.core.ModernFixMixinPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  private static final java.lang.String MIXIN_PACKAGE_ROOT;
+
+  public final org.apache.logging.log4j.Logger logger;
+
+  public org.embeddedt.modernfix.core.config.ModernFixEarlyConfig config;
+
+  public static org.embeddedt.modernfix.core.ModernFixMixinPlugin instance;
+
+  public org.embeddedt.modernfix.core.ModernFixMixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: ldc           #7                  // String ModernFix
+         7: invokestatic  #9                  // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+        10: putfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        13: aload_0
+        14: aconst_null
+        15: putfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+        18: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        21: invokeinterface #31,  1           // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.getCustomModOptions:()Lcom/google/common/collect/Multimap;
+        26: pop
+        27: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        30: ifnonnull     37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: istore_1
+        39: iload_1
+        40: ifeq          316
+        43: aload_0
+        44: putstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        47: aload_0
+        48: new           #39                 // class java/io/File
+        51: dup
+        52: ldc           #41                 // String ./config/modernfix-mixins.properties
+        54: invokespecial #43                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+        57: invokestatic  #46                 // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.load:(Ljava/io/File;)Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+        60: putfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+        63: goto          78
+        66: astore_2
+        67: new           #54                 // class java/lang/RuntimeException
+        70: dup
+        71: ldc           #56                 // String Could not load configuration file for ModernFix
+        73: aload_2
+        74: invokespecial #58                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        77: athrow
+        78: aload_0
+        79: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        82: ldc           #61                 // String Loaded configuration file for ModernFix {}: {} options available, {} override(s) found
+        84: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        87: invokeinterface #63,  1           // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.getVersionString:()Ljava/lang/String;
+        92: aload_0
+        93: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+        96: invokevirtual #67                 // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getOptionCount:()I
+        99: invokestatic  #71                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       102: aload_0
+       103: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+       106: invokevirtual #77                 // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getOptionOverrideCount:()I
+       109: invokestatic  #71                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       112: invokeinterface #80,  5           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+       117: invokestatic  #86                 // Method activeFeatureLevel:()Lorg/embeddedt/modernfix/annotation/FeatureLevel;
+       120: getstatic     #90                 // Field org/embeddedt/modernfix/annotation/FeatureLevel.GA:Lorg/embeddedt/modernfix/annotation/FeatureLevel;
+       123: if_acmpeq     140
+       126: aload_0
+       127: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       130: ldc           #96                 // String ModernFix stability level is set to {}. Features at this level may be unstable or cause crashes.
+       132: invokestatic  #86                 // Method activeFeatureLevel:()Lorg/embeddedt/modernfix/annotation/FeatureLevel;
+       135: invokeinterface #98,  3           // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;)V
+       140: aload_0
+       141: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+       144: invokevirtual #102                // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getOptionMap:()Ljava/util/Map;
+       147: invokeinterface #106,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       152: aload_0
+       153: invokedynamic #112,  0            // InvokeDynamic #0:accept:(Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;)Ljava/util/function/Consumer;
+       158: invokeinterface #116,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+       163: getstatic     #122                // Field org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.OPTIFINE_PRESENT:Z
+       166: ifeq          180
+       169: aload_0
+       170: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       173: ldc           #126                // String OptiFine detected. Use of ModernFix with OptiFine is not supported due to its impact on launch time and breakage of Forge features.
+       175: invokeinterface #128,  2          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;)V
+       180: ldc           #131                // String sun.misc.Unsafe
+       182: invokestatic  #133                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+       185: ldc           #139                // String defineAnonymousClass
+       187: iconst_3
+       188: anewarray     #134                // class java/lang/Class
+       191: dup
+       192: iconst_0
+       193: ldc           #134                // class java/lang/Class
+       195: aastore
+       196: dup
+       197: iconst_1
+       198: ldc           #141                // class "[B"
+       200: aastore
+       201: dup
+       202: iconst_2
+       203: ldc           #143                // class "[Ljava/lang/Object;"
+       205: aastore
+       206: invokevirtual #145                // Method java/lang/Class.getDeclaredMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+       209: pop
+       210: goto          249
+       213: astore_2
+       214: aload_0
+       215: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       218: ldc           #153                // String Applying Nashorn fix
+       220: invokeinterface #155,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       225: invokestatic  #157                // Method java/lang/System.getProperties:()Ljava/util/Properties;
+       228: astore_3
+       229: aload_3
+       230: ldc           #163                // String nashorn.args
+       232: aload_3
+       233: ldc           #163                // String nashorn.args
+       235: ldc           #165                // String
+       237: invokevirtual #167                // Method java/util/Properties.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       240: invokedynamic #173,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       245: invokevirtual #177                // Method java/util/Properties.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+       248: pop
+       249: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+       252: invokeinterface #181,  1          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.injectPlatformSpecificHacks:()V
+       257: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+       260: ldc           #184                // String feature.spam_thread_dump.ThreadDumper
+       262: invokevirtual #186                // Method isOptionEnabled:(Ljava/lang/String;)Z
+       265: ifeq          290
+       268: invokestatic  #190                // Method org/embeddedt/modernfix/world/ThreadDumper.obtainThreadDump:()Ljava/lang/String;
+       271: pop
+       272: new           #195                // class org/embeddedt/modernfix/core/ModernFixMixinPlugin$1
+       275: dup
+       276: aload_0
+       277: invokespecial #197                // Method org/embeddedt/modernfix/core/ModernFixMixinPlugin$1."<init>":(Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;)V
+       280: astore_2
+       281: aload_2
+       282: iconst_1
+       283: invokevirtual #200                // Method java/lang/Thread.setDaemon:(Z)V
+       286: aload_2
+       287: invokevirtual #206                // Method java/lang/Thread.start:()V
+       290: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+       293: invokeinterface #209,  1          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.isClient:()Z
+       298: ifeq          316
+       301: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+       304: ldc           #213                // String perf.thread_priorities.AdjustThreadCount
+       306: invokevirtual #186                // Method isOptionEnabled:(Ljava/lang/String;)Z
+       309: ifeq          316
+       312: aload_0
+       313: invokevirtual #215                // Method computeBetterThreadCount:()V
+       316: return
+      Exception table:
+         from    to  target type
+            47    63    66   Class java/lang/Exception
+           180   210   213   Class java/lang/ReflectiveOperationException
+           180   210   213   Class java/lang/NullPointerException
+
+  private void computeBetterThreadCount();
+    Code:
+         0: ldc           #218                // String max.bg.threads
+         2: invokestatic  #220                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         5: ifnull        9
+         8: return
+         9: iconst_3
+        10: istore_1
+        11: iconst_1
+        12: invokestatic  #222                // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+        15: invokevirtual #228                // Method java/lang/Runtime.availableProcessors:()I
+        18: iload_1
+        19: isub
+        20: invokestatic  #231                // Method java/lang/Math.max:(II)I
+        23: istore_2
+        24: aload_0
+        25: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        28: ldc           #237                // String Configuring Minecraft\'s max.bg.threads option with {} threads
+        30: iload_2
+        31: invokestatic  #71                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        34: invokeinterface #239,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+        39: ldc           #218                // String max.bg.threads
+        41: iload_2
+        42: invokestatic  #241                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+        45: invokestatic  #246                // Method java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        48: pop
+        49: return
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: return
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: ldc           #248                // String modernfix.refmap.json
+         2: areturn
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: aload_2
+         1: invokestatic  #250                // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.sanitize:(Ljava/lang/String;)Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: ldc           #253                // String org.embeddedt.modernfix.mixin.
+         8: invokevirtual #255                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        11: ifne          31
+        14: aload_0
+        15: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        18: ldc_w         #258                // String Expected mixin \'{}\' to start with package root \'{}\', treating as foreign and disabling!
+        21: aload_2
+        22: ldc           #253                // String org.embeddedt.modernfix.mixin.
+        24: invokeinterface #260,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        29: iconst_0
+        30: ireturn
+        31: aload_2
+        32: ldc           #253                // String org.embeddedt.modernfix.mixin.
+        34: invokevirtual #264                // Method java/lang/String.length:()I
+        37: invokevirtual #267                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        40: astore_3
+        41: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        44: aload_3
+        45: invokevirtual #186                // Method isOptionEnabled:(Ljava/lang/String;)Z
+        48: ifne          66
+        51: aload_0
+        52: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        55: ldc_w         #270                // String Skipping mixin {}: disabled by configuration
+        58: aload_3
+        59: invokeinterface #272,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        64: iconst_0
+        65: ireturn
+        66: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        69: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+        72: invokevirtual #275                // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getPermanentlyDisabledMixins:()Ljava/util/Map;
+        75: aload_3
+        76: invokeinterface #278,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        81: checkcast     #242                // class java/lang/String
+        84: astore        4
+        86: aload         4
+        88: ifnull        108
+        91: aload_0
+        92: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        95: ldc_w         #282                // String Skipping mixin {}: disabled for mod compat ({})
+        98: aload_3
+        99: aload         4
+       101: invokeinterface #284,  4          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       106: iconst_0
+       107: ireturn
+       108: aload_0
+       109: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       112: ldc_w         #286                // String Applying mixin {}
+       115: aload_3
+       116: invokeinterface #272,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+       121: iconst_1
+       122: ireturn
+
+  public boolean isOptionEnabled(java.lang.String);
+    Code:
+         0: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+         3: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+         6: aload_1
+         7: invokevirtual #288                // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getEffectiveOptionForMixin:(Ljava/lang/String;)Lorg/embeddedt/modernfix/core/config/Option;
+        10: astore_2
+        11: aload_2
+        12: ifnonnull     57
+        15: ldc_w         #292                // String No rules matched mixin \'{}\', treating as foreign and disabling!
+        18: astore_3
+        19: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        22: invokeinterface #294,  1          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.isDevEnv:()Z
+        27: ifeq          44
+        30: aload_0
+        31: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        34: aload_3
+        35: aload_1
+        36: invokeinterface #297,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+        41: goto          55
+        44: aload_0
+        45: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        48: aload_3
+        49: aload_1
+        50: invokeinterface #272,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        55: iconst_0
+        56: ireturn
+        57: aload_2
+        58: invokevirtual #299                // Method org/embeddedt/modernfix/core/config/Option.getType:()Lorg/embeddedt/modernfix/core/config/OptionType;
+        61: getstatic     #305                // Field org/embeddedt/modernfix/core/config/OptionType.BOOLEAN:Lorg/embeddedt/modernfix/core/config/OptionType;
+        64: if_acmpne     87
+        67: aload_2
+        68: invokevirtual #311                // Method org/embeddedt/modernfix/core/config/Option.asBoolean:()Lorg/embeddedt/modernfix/core/config/Option;
+        71: invokevirtual #315                // Method org/embeddedt/modernfix/core/config/Option.getValue:()Ljava/lang/Object;
+        74: checkcast     #319                // class java/lang/Boolean
+        77: invokevirtual #321                // Method java/lang/Boolean.booleanValue:()Z
+        80: ifeq          87
+        83: iconst_1
+        84: goto          88
+        87: iconst_0
+        88: ireturn
+
+  public <T> T getOptionValue(java.lang.String, java.lang.Class<T>);
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field config:Lorg/embeddedt/modernfix/core/config/ModernFixEarlyConfig;
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #324                // Method org/embeddedt/modernfix/core/config/ModernFixEarlyConfig.getOptionValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+         9: areturn
+
+  public static org.embeddedt.modernfix.annotation.FeatureLevel activeFeatureLevel();
+    Code:
+         0: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+         3: ldc_w         #330                // String stability_level
+         6: ldc           #91                 // class org/embeddedt/modernfix/annotation/FeatureLevel
+         8: invokevirtual #332                // Method getOptionValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+        11: checkcast     #91                 // class org/embeddedt/modernfix/annotation/FeatureLevel
+        14: areturn
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_3
+         1: ldc_w         #333                // String org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin
+         4: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+         7: ifeq          36
+        10: aload_0
+        11: aload_2
+        12: invokevirtual #339                // Method applyBlockStateCacheScan:(Lorg/objectweb/asm/tree/ClassNode;)V
+        15: goto          36
+        18: astore        5
+        20: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+        23: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        26: ldc_w         #343                // String Applying blockstate cache ASM patch failed
+        29: aload         5
+        31: invokeinterface #345,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        36: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        39: aload_3
+        40: aload_2
+        41: invokeinterface #347,  3          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.applyASMTransformers:(Ljava/lang/String;Lorg/objectweb/asm/tree/ClassNode;)V
+        46: return
+      Exception table:
+         from    to  target type
+            10    15    18   Class java/lang/RuntimeException
+
+  private void applyBlockStateCacheScan(org.objectweb.asm.tree.ClassNode);
+    Code:
+         0: ldc_w         #351                // String m_60611_
+         3: ldc_w         #353                // String func_215692_c
+         6: ldc_w         #355                // String method_26200
+         9: ldc_w         #357                // String initCache
+        12: invokestatic  #359                // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        15: astore_2
+        16: ldc_w         #365                // String getFluidState
+        19: ldc_w         #367                // String method_26227
+        22: ldc_w         #369                // String m_60819_
+        25: ldc_w         #371                // String func_204520_s
+        28: invokestatic  #359                // Method com/google/common/collect/ImmutableSet.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableSet;
+        31: astore_3
+        32: new           #373                // class java/util/HashMap
+        35: dup
+        36: invokespecial #375                // Method java/util/HashMap."<init>":()V
+        39: astore        4
+        41: new           #373                // class java/util/HashMap
+        44: dup
+        45: invokespecial #375                // Method java/util/HashMap."<init>":()V
+        48: astore        5
+        50: new           #373                // class java/util/HashMap
+        53: dup
+        54: invokespecial #375                // Method java/util/HashMap."<init>":()V
+        57: astore        6
+        59: ldc_w         #376                // class org/spongepowered/asm/mixin/transformer/meta/MixinMerged
+        62: invokestatic  #378                // Method org/objectweb/asm/Type.getDescriptor:(Ljava/lang/Class;)Ljava/lang/String;
+        65: astore        7
+        67: aload_1
+        68: getfield      #384                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+        71: invokeinterface #390,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        76: astore        8
+        78: aload         8
+        80: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        85: ifeq          414
+        88: aload         8
+        90: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        95: checkcast     #404                // class org/objectweb/asm/tree/MethodNode
+        98: astore        9
+       100: aload         9
+       102: getfield      #406                // Field org/objectweb/asm/tree/MethodNode.access:I
+       105: bipush        8
+       107: iand
+       108: ifeq          114
+       111: goto          78
+       114: aload         5
+       116: aload         9
+       118: getfield      #412                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       121: aload         9
+       123: invokeinterface #416,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       128: pop
+       129: new           #420                // class java/util/HashSet
+       132: dup
+       133: invokespecial #422                // Method java/util/HashSet."<init>":()V
+       136: astore        10
+       138: aload         9
+       140: getfield      #423                // Field org/objectweb/asm/tree/MethodNode.invisibleAnnotations:Ljava/util/List;
+       143: ifnull        206
+       146: aload         9
+       148: getfield      #423                // Field org/objectweb/asm/tree/MethodNode.invisibleAnnotations:Ljava/util/List;
+       151: invokeinterface #390,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       156: astore        11
+       158: aload         11
+       160: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       165: ifeq          206
+       168: aload         11
+       170: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       175: checkcast     #426                // class org/objectweb/asm/tree/AnnotationNode
+       178: astore        12
+       180: aload         12
+       182: getfield      #428                // Field org/objectweb/asm/tree/AnnotationNode.desc:Ljava/lang/String;
+       185: aload         7
+       187: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       190: ifeq          203
+       193: aload         10
+       195: aload         12
+       197: invokeinterface #431,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       202: pop
+       203: goto          158
+       206: aload         9
+       208: getfield      #436                // Field org/objectweb/asm/tree/MethodNode.visibleAnnotations:Ljava/util/List;
+       211: ifnull        274
+       214: aload         9
+       216: getfield      #436                // Field org/objectweb/asm/tree/MethodNode.visibleAnnotations:Ljava/util/List;
+       219: invokeinterface #390,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       224: astore        11
+       226: aload         11
+       228: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       233: ifeq          274
+       236: aload         11
+       238: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       243: checkcast     #426                // class org/objectweb/asm/tree/AnnotationNode
+       246: astore        12
+       248: aload         12
+       250: getfield      #428                // Field org/objectweb/asm/tree/AnnotationNode.desc:Ljava/lang/String;
+       253: aload         7
+       255: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       258: ifeq          271
+       261: aload         10
+       263: aload         12
+       265: invokeinterface #431,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       270: pop
+       271: goto          226
+       274: aload         10
+       276: invokeinterface #439,  1          // InterfaceMethod java/util/Set.size:()I
+       281: ifle          411
+       284: aload         4
+       286: aload         9
+       288: getfield      #412                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       291: aload         9
+       293: invokeinterface #416,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       298: pop
+       299: aload         10
+       301: invokeinterface #442,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       306: astore        11
+       308: aload         11
+       310: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       315: ifeq          411
+       318: aload         11
+       320: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       325: checkcast     #426                // class org/objectweb/asm/tree/AnnotationNode
+       328: astore        12
+       330: iconst_0
+       331: istore        13
+       333: iload         13
+       335: aload         12
+       337: getfield      #443                // Field org/objectweb/asm/tree/AnnotationNode.values:Ljava/util/List;
+       340: invokeinterface #445,  1          // InterfaceMethod java/util/List.size:()I
+       345: if_icmpge     408
+       348: aload         12
+       350: getfield      #443                // Field org/objectweb/asm/tree/AnnotationNode.values:Ljava/util/List;
+       353: iload         13
+       355: invokeinterface #446,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       360: ldc_w         #449                // String mixin
+       363: invokestatic  #451                // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+       366: ifeq          402
+       369: aload         6
+       371: aload         9
+       373: getfield      #412                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       376: aload         12
+       378: getfield      #443                // Field org/objectweb/asm/tree/AnnotationNode.values:Ljava/util/List;
+       381: iload         13
+       383: iconst_1
+       384: iadd
+       385: invokeinterface #446,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       390: checkcast     #242                // class java/lang/String
+       393: invokeinterface #416,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       398: pop
+       399: goto          408
+       402: iinc          13, 2
+       405: goto          333
+       408: goto          308
+       411: goto          78
+       414: new           #420                // class java/util/HashSet
+       417: dup
+       418: invokespecial #422                // Method java/util/HashSet."<init>":()V
+       421: astore        8
+       423: aload_1
+       424: getfield      #384                // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+       427: invokeinterface #390,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       432: astore        9
+       434: aload         9
+       436: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       441: ifeq          589
+       444: aload         9
+       446: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       451: checkcast     #404                // class org/objectweb/asm/tree/MethodNode
+       454: astore        10
+       456: aload         10
+       458: getfield      #406                // Field org/objectweb/asm/tree/MethodNode.access:I
+       461: bipush        8
+       463: iand
+       464: ifeq          470
+       467: goto          434
+       470: aload_2
+       471: aload         10
+       473: getfield      #412                // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+       476: invokeinterface #456,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       481: ifeq          586
+       484: aload         10
+       486: getfield      #459                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       489: invokevirtual #463                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+       492: astore        11
+       494: aload         11
+       496: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       501: ifeq          583
+       504: aload         11
+       506: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       511: checkcast     #468                // class org/objectweb/asm/tree/AbstractInsnNode
+       514: astore        12
+       516: aload         12
+       518: instanceof    #470                // class org/objectweb/asm/tree/MethodInsnNode
+       521: ifeq          580
+       524: aload         12
+       526: checkcast     #470                // class org/objectweb/asm/tree/MethodInsnNode
+       529: astore        13
+       531: aload         12
+       533: checkcast     #470                // class org/objectweb/asm/tree/MethodInsnNode
+       536: getfield      #472                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+       539: aload_1
+       540: getfield      #475                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       543: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       546: ifeq          580
+       549: aload         4
+       551: aload         12
+       553: checkcast     #470                // class org/objectweb/asm/tree/MethodInsnNode
+       556: getfield      #476                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+       559: invokeinterface #477,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       564: ifeq          580
+       567: aload         8
+       569: aload         13
+       571: getfield      #476                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+       574: invokeinterface #431,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       579: pop
+       580: goto          494
+       583: goto          589
+       586: goto          434
+       589: new           #420                // class java/util/HashSet
+       592: dup
+       593: invokespecial #422                // Method java/util/HashSet."<init>":()V
+       596: astore        9
+       598: new           #373                // class java/util/HashMap
+       601: dup
+       602: aload         4
+       604: invokespecial #480                // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+       607: astore        10
+       609: aload         10
+       611: invokeinterface #483,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       616: aload         8
+       618: invokeinterface #487,  2          // InterfaceMethod java/util/Set.retainAll:(Ljava/util/Collection;)Z
+       623: pop
+       624: iconst_0
+       625: istore        11
+       627: new           #420                // class java/util/HashSet
+       630: dup
+       631: invokespecial #422                // Method java/util/HashSet."<init>":()V
+       634: astore        12
+       636: aload         10
+       638: invokeinterface #491,  1          // InterfaceMethod java/util/Map.size:()I
+       643: iload         11
+       645: if_icmple     837
+       648: aload         10
+       650: invokeinterface #491,  1          // InterfaceMethod java/util/Map.size:()I
+       655: istore        11
+       657: new           #492                // class java/util/ArrayList
+       660: dup
+       661: aload         10
+       663: invokeinterface #483,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       668: invokespecial #494                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       671: astore        13
+       673: aload         13
+       675: invokeinterface #390,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       680: astore        14
+       682: aload         14
+       684: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       689: ifeq          834
+       692: aload         14
+       694: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       699: checkcast     #242                // class java/lang/String
+       702: astore        15
+       704: aload         12
+       706: aload         15
+       708: invokeinterface #431,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+       713: ifne          719
+       716: goto          682
+       719: aload         10
+       721: aload         15
+       723: invokeinterface #278,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       728: checkcast     #404                // class org/objectweb/asm/tree/MethodNode
+       731: getfield      #459                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       734: invokevirtual #463                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+       737: astore        16
+       739: aload         16
+       741: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       746: ifeq          831
+       749: aload         16
+       751: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       756: checkcast     #468                // class org/objectweb/asm/tree/AbstractInsnNode
+       759: astore        17
+       761: aload         17
+       763: instanceof    #470                // class org/objectweb/asm/tree/MethodInsnNode
+       766: ifeq          828
+       769: aload         17
+       771: checkcast     #470                // class org/objectweb/asm/tree/MethodInsnNode
+       774: astore        18
+       776: aload         18
+       778: getfield      #472                // Field org/objectweb/asm/tree/MethodInsnNode.owner:Ljava/lang/String;
+       781: aload_1
+       782: getfield      #475                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       785: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       788: ifeq          828
+       791: aload         5
+       793: aload         18
+       795: getfield      #476                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+       798: invokeinterface #278,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       803: checkcast     #404                // class org/objectweb/asm/tree/MethodNode
+       806: astore        19
+       808: aload         19
+       810: ifnull        828
+       813: aload         10
+       815: aload         18
+       817: getfield      #476                // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+       820: aload         19
+       822: invokeinterface #416,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       827: pop
+       828: goto          739
+       831: goto          682
+       834: goto          636
+       837: aload         10
+       839: aload_1
+       840: aload         9
+       842: invokedynamic #497,  0            // InvokeDynamic #2:accept:(Lorg/objectweb/asm/tree/ClassNode;Ljava/util/Set;)Ljava/util/function/BiConsumer;
+       847: invokeinterface #500,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+       852: aload         4
+       854: aload_3
+       855: aload         8
+       857: aload         9
+       859: aload         6
+       861: aload_1
+       862: invokedynamic #503,  0            // InvokeDynamic #3:accept:(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Lorg/objectweb/asm/tree/ClassNode;)Ljava/util/function/BiConsumer;
+       867: invokeinterface #500,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+       872: return
+
+  private static void lambda$applyBlockStateCacheScan$1(java.util.Set, java.util.Set, java.util.Set, java.util.Map, org.objectweb.asm.tree.ClassNode, java.lang.String, org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_0
+         1: aload         5
+         3: invokeinterface #456,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+         8: ifne          22
+        11: aload_1
+        12: aload         5
+        14: invokeinterface #456,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        19: ifeq          23
+        22: return
+        23: iconst_0
+        24: istore        7
+        26: aload         6
+        28: getfield      #459                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+        31: invokevirtual #463                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+        34: astore        8
+        36: aload         8
+        38: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        43: ifeq          107
+        46: aload         8
+        48: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        53: checkcast     #468                // class org/objectweb/asm/tree/AbstractInsnNode
+        56: astore        9
+        58: aload         9
+        60: instanceof    #506                // class org/objectweb/asm/tree/FieldInsnNode
+        63: ifeq          104
+        66: aload         9
+        68: checkcast     #506                // class org/objectweb/asm/tree/FieldInsnNode
+        71: astore        10
+        73: aload         10
+        75: invokevirtual #508                // Method org/objectweb/asm/tree/FieldInsnNode.getOpcode:()I
+        78: sipush        180
+        81: if_icmpne     104
+        84: aload_2
+        85: aload         10
+        87: getfield      #511                // Field org/objectweb/asm/tree/FieldInsnNode.name:Ljava/lang/String;
+        90: invokeinterface #456,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        95: ifeq          104
+        98: iconst_1
+        99: istore        7
+       101: goto          107
+       104: goto          36
+       107: iload         7
+       109: ifeq          199
+       112: getstatic     #35                 // Field instance:Lorg/embeddedt/modernfix/core/ModernFixMixinPlugin;
+       115: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+       118: ldc_w         #512                // String Injecting BlockStateBase cache population hook into {} from {}
+       121: aload         5
+       123: aload_3
+       124: aload         5
+       126: ldc_w         #514                // String [unknown mixin]
+       129: invokeinterface #516,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       134: invokeinterface #519,  4          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+       139: new           #464                // class org/objectweb/asm/tree/InsnList
+       142: dup
+       143: invokespecial #521                // Method org/objectweb/asm/tree/InsnList."<init>":()V
+       146: astore        8
+       148: aload         8
+       150: new           #522                // class org/objectweb/asm/tree/VarInsnNode
+       153: dup
+       154: bipush        25
+       156: iconst_0
+       157: invokespecial #524                // Method org/objectweb/asm/tree/VarInsnNode."<init>":(II)V
+       160: invokevirtual #527                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       163: aload         8
+       165: new           #470                // class org/objectweb/asm/tree/MethodInsnNode
+       168: dup
+       169: sipush        182
+       172: aload         4
+       174: getfield      #475                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+       177: ldc_w         #530                // String mfix$generateCache
+       180: ldc_w         #532                // String ()V
+       183: invokespecial #533                // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+       186: invokevirtual #527                // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       189: aload         6
+       191: getfield      #459                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       194: aload         8
+       196: invokevirtual #536                // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+       199: return
+
+  private static void lambda$applyBlockStateCacheScan$0(org.objectweb.asm.tree.ClassNode, java.util.Set, java.lang.String, org.objectweb.asm.tree.MethodNode);
+    Code:
+         0: aload_3
+         1: getfield      #459                // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+         4: invokevirtual #463                // Method org/objectweb/asm/tree/InsnList.iterator:()Ljava/util/ListIterator;
+         7: astore        4
+         9: aload         4
+        11: invokeinterface #396,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        16: ifeq          87
+        19: aload         4
+        21: invokeinterface #401,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        26: checkcast     #468                // class org/objectweb/asm/tree/AbstractInsnNode
+        29: astore        5
+        31: aload         5
+        33: instanceof    #506                // class org/objectweb/asm/tree/FieldInsnNode
+        36: ifeq          84
+        39: aload         5
+        41: checkcast     #506                // class org/objectweb/asm/tree/FieldInsnNode
+        44: astore        6
+        46: aload         6
+        48: invokevirtual #508                // Method org/objectweb/asm/tree/FieldInsnNode.getOpcode:()I
+        51: sipush        181
+        54: if_icmpne     84
+        57: aload         6
+        59: getfield      #540                // Field org/objectweb/asm/tree/FieldInsnNode.owner:Ljava/lang/String;
+        62: aload_0
+        63: getfield      #475                // Field org/objectweb/asm/tree/ClassNode.name:Ljava/lang/String;
+        66: invokevirtual #335                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        69: ifeq          84
+        72: aload_1
+        73: aload         6
+        75: getfield      #511                // Field org/objectweb/asm/tree/FieldInsnNode.name:Ljava/lang/String;
+        78: invokeinterface #431,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        83: pop
+        84: goto          9
+        87: return
+
+  private void lambda$new$0(org.embeddedt.modernfix.core.config.Option);
+    Code:
+         0: aload_1
+         1: invokevirtual #541                // Method org/embeddedt/modernfix/core/config/Option.isOverridden:()Z
+         4: ifeq          87
+         7: ldc_w         #544                // String [unknown]
+        10: astore_2
+        11: aload_1
+        12: invokevirtual #546                // Method org/embeddedt/modernfix/core/config/Option.isUserDefined:()Z
+        15: ifeq          25
+        18: ldc_w         #549                // String user configuration
+        21: astore_2
+        22: goto          66
+        25: getstatic     #25                 // Field org/embeddedt/modernfix/platform/ModernFixPlatformHooks.INSTANCE:Lorg/embeddedt/modernfix/platform/ModernFixPlatformHooks;
+        28: invokeinterface #551,  1          // InterfaceMethod org/embeddedt/modernfix/platform/ModernFixPlatformHooks.isEarlyLoadingNormally:()Z
+        33: ifne          43
+        36: ldc_w         #554                // String load error
+        39: astore_2
+        40: goto          66
+        43: aload_1
+        44: invokevirtual #556                // Method org/embeddedt/modernfix/core/config/Option.isModDefined:()Z
+        47: ifeq          66
+        50: ldc_w         #559                // String ,
+        53: aload_1
+        54: invokevirtual #561                // Method org/embeddedt/modernfix/core/config/Option.getDefiningMods:()Ljava/util/Collection;
+        57: invokestatic  #564                // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+        60: invokedynamic #568,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        65: astore_2
+        66: aload_0
+        67: getfield      #15                 // Field logger:Lorg/apache/logging/log4j/Logger;
+        70: ldc_w         #569                // String Option \'{}\' overriden (by {}) to \'{}\'
+        73: aload_1
+        74: invokevirtual #571                // Method org/embeddedt/modernfix/core/config/Option.getName:()Ljava/lang/String;
+        77: aload_2
+        78: aload_1
+        79: invokevirtual #315                // Method org/embeddedt/modernfix/core/config/Option.getValue:()Ljava/lang/Object;
+        82: invokeinterface #574,  5          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+        87: return
+}

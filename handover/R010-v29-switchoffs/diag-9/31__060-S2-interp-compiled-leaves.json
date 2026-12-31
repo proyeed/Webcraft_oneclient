@@ -1,0 +1,20 @@
+[
+ {
+  "id": "S2-060-interp-leaf-def",
+  "target": "jvm:js_translator.js",
+  "anchor": "function ha(l,t,F,V){",
+  "replacement": "function __s2Leaf(l,c,m,d){if(void 0!==m.__s2leaf)return m.__s2leaf;if(!m.code||!c||!c.cp||(m._weaves&&m._weaves.length)||5<(d=0|d))return!1;m.__s2leaf=!1;var ok=!0;try{var I=Ft(m.code,c.cp).insns,P=c.cp;for(var i=0;i<I.length&&ok;i++){var o=I[i],u=o.op,e;if(182===u||185===u||186===u){ok=!1;break}if(178===u||179===u||187===u){e=P[o.idx];var k=e&&l._resolveClassNoInit(178===u||179===u?e.owner:e.name);ok=!!k&&2===k.initState&&!k.isStub;continue}if(183===u||184===u){e=P[o.idx];if(!e||void 0!==e.strInit){ok=!1;break}var C=l._resolveClassNoInit(e.owner);if(!C||C.isStub||184===u&&2!==C.initState){ok=!1;break}var w=l.resolveMemberAlias(e.owner,e.name),f=184===u?l._lookupMethodHierarchy(C,w,e.descriptor,!1):\"<init>\"===w?l._getCompiledOrNativeMethod(C,\"<init>\",e.descriptor,null,null):l._lookupMethodHierarchy(C,w,e.descriptor,!0,null,null,!0);var F=f&&f.fn;if(!F){ok=!1;break}if(F.__isCompiled){ok=!!F.__methodDef&&!!F.__methodDef.code&&__s2Leaf(l,F.__clsObj,F.__methodDef,d+1)}else ok=!0!==F.__waits}}}catch(x){ok=!1}return m.__s2leaf=ok}function ha(l,t,F,V){"
+ },
+ {
+  "id": "S2-060-interp-leaf-use",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(E.__isCompiled&&E.__methodDef&&E.__methodDef.code&&(!E.__methodDef._weaves||!E.__methodDef._weaves.length)&&t.frames.length<96){",
+  "replacement": "if(E.__isCompiled&&E.__methodDef&&E.__methodDef.code&&(!E.__methodDef._weaves||!E.__methodDef._weaves.length)&&t.frames.length<96&&!__s2Leaf(l,E.__clsObj,E.__methodDef,0)){"
+ },
+ {
+  "id": "S2-060-interp-leaf-native-depth",
+  "target": "jvm:js_translator.js",
+  "anchor": "var Za=E.__isCompiled?l._callFound(n,S?void 0:y,I,L.descriptor):",
+  "replacement": "var Za=E.__isCompiled?(E.__methodDef&&!0===E.__methodDef.__s2leaf&&(l._bgNativeDepth=1),l._callFound(n,S?void 0:y,I,L.descriptor)):"
+ }
+]

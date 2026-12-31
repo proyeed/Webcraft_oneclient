@@ -1,0 +1,29 @@
+{
+ "package": "net.caffeinemc.mods.lithium.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "alloc.chunk_random.LevelMixin",
+  "entity.collisions.intersection.LevelMixin",
+  "entity.collisions.unpushable_cramming.LevelMixin",
+  "minimal_nonvanilla.collisions.empty_space.LevelMixin",
+  "util.accessors.LevelAccessor",
+  "util.block_entity_retrieval.LevelMixin",
+  "util.data_storage.LevelMixin",
+  "world.block_entity_ticking.chunk_tickable.LevelMixin",
+  "world.block_entity_ticking.sleeping.LevelMixin",
+  "world.chunk_access.LevelMixin",
+  "world.inline_block_access.LevelMixin",
+  "world.inline_height.LevelMixin"
+ ],
+ "client": []
+}

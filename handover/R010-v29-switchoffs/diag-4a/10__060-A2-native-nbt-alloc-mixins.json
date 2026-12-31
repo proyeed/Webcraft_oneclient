@@ -1,0 +1,10 @@
+[
+ {
+  "id": "A2-native-nbt-alloc-mixins",
+  "target": "jvm:js_translator.js",
+  "anchor": "var n=t[e];var r=(",
+  "replacement": "var n=t[e];if(s===\"lithium.mixins.json\"&&i===\"net/caffeinemc/mods/lithium/mixin\"&&(n===\"alloc.nbt.CompoundTagMixin\"||n===\"alloc.nbt.CompoundTagMixin$Type\")){l=!0;console.info(\"[mods] Lithium keeps Webcraft's native NBT tag storage in place of \"+n+\" (the browser's CompoundTag has no HashMap to replace)\");continue}if(s===\"c2me-opts-allocs.mixins.json\"&&i===\"com/ishland/c2me/opts/allocs/mixin\"&&(n===\"MixinNbtCompound\"||n===\"MixinNbtCompound1\"||n===\"MixinNbtList\")){l=!0;console.info(\"[mods] C2ME keeps Webcraft's native NBT tag storage in place of \"+n+\" (the browser's CompoundTag/ListTag have no HashMap/ArrayList to replace)\");continue}var r=(",
+  "binds": {},
+  "_note_R010": "R010: same rules as A2 060; anchor moved off v29 RSLS rule, which R010 010 filter no longer has."
+ }
+]

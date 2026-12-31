@@ -1,0 +1,21 @@
+{
+ "required": true,
+ "package": "org.polyfrost.overflowanimations.mixins",
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "client": [
+  "v1.general.camera.view_bobbing.MixinLivingEntity_ViewBobbingTilt",
+  "v1.entity.rotations.MixinLivingEntity",
+  "v1.entity.particles.MixinLivingEntity_Particles",
+  "v1.entity.items.MixinLivingEntity_SwingLock",
+  "v1.entity.items.MixinLivingEntity_LateUseSync",
+  "v1.entity.items.drop_swing.MixinLivingEntity",
+  "v1.entity.items.MixinLivingEntity_ItemSwing",
+  "accessor.LivingEntityAccessor"
+ ]
+}

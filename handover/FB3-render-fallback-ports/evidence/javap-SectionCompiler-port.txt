@@ -1,0 +1,561 @@
+public class net.minecraft.client.renderer.chunk.SectionCompiler {
+  private final boolean ambientOcclusion;
+
+  private final boolean cutoutLeaves;
+
+  private final net.minecraft.client.renderer.block.BlockStateModelSet blockModelSet;
+
+  private final net.minecraft.client.renderer.block.FluidStateModelSet fluidModelSet;
+
+  private final net.minecraft.client.color.block.BlockColors blockColors;
+
+  public net.minecraft.client.renderer.chunk.SectionCompiler(boolean, boolean, net.minecraft.client.renderer.block.BlockStateModelSet, net.minecraft.client.renderer.block.FluidStateModelSet, net.minecraft.client.color.block.BlockColors);
+    Code:
+         0: aload_0
+         1: invokespecial #62                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iload_1
+         6: putfield      #64                 // Field ambientOcclusion:Z
+         9: aload_0
+        10: iload_2
+        11: putfield      #66                 // Field cutoutLeaves:Z
+        14: aload_0
+        15: aload_3
+        16: putfield      #68                 // Field blockModelSet:Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+        19: aload_0
+        20: aload         4
+        22: putfield      #70                 // Field fluidModelSet:Lnet/minecraft/client/renderer/block/FluidStateModelSet;
+        25: aload_0
+        26: aload         5
+        28: putfield      #72                 // Field blockColors:Lnet/minecraft/client/color/block/BlockColors;
+        31: getstatic     #76                 // Field net/minecraft/client/renderer/chunk/Web263MeshOffload.translucentSortHook:Lnet/minecraft/client/renderer/chunk/Web263MeshOffload$TranslucentSortHook;
+        34: ifnonnull     45
+        37: invokedynamic #93,  0             // InvokeDynamic #0:wrap:()Lnet/minecraft/client/renderer/chunk/Web263MeshOffload$TranslucentSortHook;
+        42: putstatic     #76                 // Field net/minecraft/client/renderer/chunk/Web263MeshOffload.translucentSortHook:Lnet/minecraft/client/renderer/chunk/Web263MeshOffload$TranslucentSortHook;
+        45: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      46     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      46     1 ambientOcclusion   Z
+            0      46     2 cutoutLeaves   Z
+            0      46     3 blockModelSet   Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+            0      46     4 fluidModelSet   Lnet/minecraft/client/renderer/block/FluidStateModelSet;
+            0      46     5 blockColors   Lnet/minecraft/client/color/block/BlockColors;
+
+  public net.minecraft.client.renderer.chunk.SectionCompiler$Results compile(net.minecraft.core.SectionPos, net.minecraft.client.renderer.chunk.RenderSectionRegion, com.mojang.blaze3d.vertex.VertexSorting, net.minecraft.client.renderer.SectionBufferBuilderPack);
+    Code:
+         0: new           #7                  // class net/minecraft/client/renderer/chunk/SectionCompiler$Results
+         3: dup
+         4: invokespecial #104                // Method net/minecraft/client/renderer/chunk/SectionCompiler$Results."<init>":()V
+         7: astore        5
+         9: getstatic     #109                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.active:Z
+        12: putstatic     #112                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+        15: aload_0
+        16: aload         5
+        18: aload_1
+        19: aload_2
+        20: aload_3
+        21: aload         4
+        23: invokevirtual #116                // Method web263Compile:(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+        26: astore        6
+        28: iconst_0
+        29: putstatic     #112                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+        32: iconst_0
+        33: putstatic     #120                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+        36: aload         6
+        38: areturn
+        39: astore        7
+        41: iconst_0
+        42: putstatic     #112                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+        45: iconst_0
+        46: putstatic     #120                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+        49: aload         7
+        51: athrow
+      Exception table:
+         from    to  target type
+            15    28    39   any
+            39    41    39   any
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      52     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      52     1 sectionPos   Lnet/minecraft/core/SectionPos;
+            0      52     2 region   Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+            0      52     3 vertexSorting   Lcom/mojang/blaze3d/vertex/VertexSorting;
+            0      52     4 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            9      43     5 results   Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+
+  private com.mojang.blaze3d.vertex.BufferBuilder getOrBeginLayer(java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, com.mojang.blaze3d.vertex.BufferBuilder>, net.minecraft.client.renderer.SectionBufferBuilderPack, net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    Code:
+         0: aload_1
+         1: aload_3
+         2: invokeinterface #150,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #152                // class com/mojang/blaze3d/vertex/BufferBuilder
+        10: astore        4
+        12: aload         4
+        14: ifnonnull     52
+        17: aload_2
+        18: aload_3
+        19: invokevirtual #156                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.buffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+        22: astore        5
+        24: new           #152                // class com/mojang/blaze3d/vertex/BufferBuilder
+        27: dup
+        28: aload         5
+        30: getstatic     #162                // Field com/mojang/renderpearl/api/pipeline/PrimitiveTopology.QUADS:Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;
+        33: aload_3
+        34: invokevirtual #168                // Method net/minecraft/client/renderer/chunk/ChunkSectionLayer.vertexFormat:()Lcom/mojang/renderpearl/api/vertex/VertexFormat;
+        37: invokespecial #171                // Method com/mojang/blaze3d/vertex/BufferBuilder."<init>":(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;Lcom/mojang/renderpearl/api/vertex/VertexFormat;)V
+        40: astore        4
+        42: aload_1
+        43: aload_3
+        44: aload         4
+        46: invokeinterface #175,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        51: pop
+        52: aload         4
+        54: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           24      28     5 buffer   Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+            0      55     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      55     1 startedLayers   Ljava/util/Map;
+            0      55     2 buffers   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            0      55     3 layer   Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+           12      43     4 builder   Lcom/mojang/blaze3d/vertex/BufferBuilder;
+
+  private <E extends net.minecraft.world.level.block.entity.BlockEntity> void handleBlockEntity(net.minecraft.client.renderer.chunk.SectionCompiler$Results, E);
+    Code:
+         0: aload_1
+         1: getfield      #189                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.blockEntities:Ljava/util/List;
+         4: aload_2
+         5: invokeinterface #195,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        10: pop
+        11: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      12     1 results   Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+            0      12     2 blockEntity   Lnet/minecraft/world/level/block/entity/BlockEntity;
+
+  private static com.mojang.blaze3d.vertex.VertexSorting web263SortTranslucent(com.mojang.blaze3d.vertex.MeshData, com.mojang.blaze3d.vertex.VertexSorting);
+    Code:
+         0: aload_1
+         1: instanceof    #42                 // class net/minecraft/client/web/WebSimdKernels$DistanceVertexSorting
+         4: ifeq          57
+         7: aload_1
+         8: checkcast     #42                 // class net/minecraft/client/web/WebSimdKernels$DistanceVertexSorting
+        11: astore_2
+        12: aload_0
+        13: invokevirtual #201                // Method com/mojang/blaze3d/vertex/MeshData.vertexBuffer:()Ljava/nio/ByteBuffer;
+        16: aload_0
+        17: invokevirtual #205                // Method com/mojang/blaze3d/vertex/MeshData.drawState:()Lcom/mojang/blaze3d/vertex/MeshData$DrawState;
+        20: invokevirtual #209                // Method com/mojang/blaze3d/vertex/MeshData$DrawState.vertexCount:()I
+        23: aload_0
+        24: invokevirtual #205                // Method com/mojang/blaze3d/vertex/MeshData.drawState:()Lcom/mojang/blaze3d/vertex/MeshData$DrawState;
+        27: invokevirtual #212                // Method com/mojang/blaze3d/vertex/MeshData$DrawState.format:()Lcom/mojang/renderpearl/api/vertex/VertexFormat;
+        30: aload_2
+        31: getfield      #216                // Field net/minecraft/client/web/WebSimdKernels$DistanceVertexSorting.camX:F
+        34: aload_2
+        35: getfield      #219                // Field net/minecraft/client/web/WebSimdKernels$DistanceVertexSorting.camY:F
+        38: aload_2
+        39: getfield      #222                // Field net/minecraft/client/web/WebSimdKernels$DistanceVertexSorting.camZ:F
+        42: invokestatic  #226                // Method net/minecraft/client/web/WebSimdKernels.sortTranslucentQuadsOrder:(Ljava/nio/ByteBuffer;ILcom/mojang/renderpearl/api/vertex/VertexFormat;FFF)[I
+        45: astore_3
+        46: aload_3
+        47: ifnull        57
+        50: aload_3
+        51: invokedynamic #237,  0            // InvokeDynamic #1:sort:([I)Lcom/mojang/blaze3d/vertex/VertexSorting;
+        56: areturn
+        57: aload_1
+        58: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           46      11     3 simdOrder   [I
+           12      45     2    ds   Lnet/minecraft/client/web/WebSimdKernels$DistanceVertexSorting;
+            0      59     0  mesh   Lcom/mojang/blaze3d/vertex/MeshData;
+            0      59     1 vertexSorting   Lcom/mojang/blaze3d/vertex/VertexSorting;
+
+  private static int[] lambda$web263SortTranslucent$0(int[], com.mojang.blaze3d.vertex.CompactVectorArray);
+    Code:
+         0: aload_0
+         1: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       2     0 simdOrder   [I
+            0       2     1 points   Lcom/mojang/blaze3d/vertex/CompactVectorArray;
+
+  public boolean web263AmbientOcclusion();
+    Code:
+         0: aload_0
+         1: getfield      #64                 // Field ambientOcclusion:Z
+         4: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+
+  public boolean web263CutoutLeaves();
+    Code:
+         0: aload_0
+         1: getfield      #66                 // Field cutoutLeaves:Z
+         4: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+
+  public net.minecraft.client.renderer.block.BlockStateModelSet web263BlockModels();
+    Code:
+         0: aload_0
+         1: getfield      #68                 // Field blockModelSet:Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+
+  public net.minecraft.client.renderer.block.FluidStateModelSet web263FluidModels();
+    Code:
+         0: aload_0
+         1: getfield      #70                 // Field fluidModelSet:Lnet/minecraft/client/renderer/block/FluidStateModelSet;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+
+  public net.minecraft.client.color.block.BlockColors web263BlockColors();
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field blockColors:Lnet/minecraft/client/color/block/BlockColors;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+
+  private net.minecraft.client.renderer.chunk.SectionCompiler$Results web263Compile(net.minecraft.client.renderer.chunk.SectionCompiler$Results, net.minecraft.core.SectionPos, net.minecraft.client.renderer.chunk.RenderSectionRegion, com.mojang.blaze3d.vertex.VertexSorting, net.minecraft.client.renderer.SectionBufferBuilderPack);
+    Code:
+         0: aload_2
+         1: invokevirtual #258                // Method net/minecraft/core/SectionPos.origin:()Lnet/minecraft/core/BlockPos;
+         4: astore        6
+         6: aload         6
+         8: bipush        15
+        10: bipush        15
+        12: bipush        15
+        14: invokevirtual #264                // Method net/minecraft/core/BlockPos.offset:(III)Lnet/minecraft/core/BlockPos;
+        17: astore        7
+        19: new           #266                // class net/minecraft/client/renderer/chunk/VisGraph
+        22: dup
+        23: invokespecial #267                // Method net/minecraft/client/renderer/chunk/VisGraph."<init>":()V
+        26: astore        8
+        28: invokestatic  #272                // Method net/minecraft/client/renderer/block/BlockModelLighter.enableCaching:()V
+        31: new           #274                // class net/minecraft/client/renderer/block/ModelBlockRenderer
+        34: dup
+        35: aload_0
+        36: getfield      #64                 // Field ambientOcclusion:Z
+        39: iconst_1
+        40: aload_0
+        41: getfield      #72                 // Field blockColors:Lnet/minecraft/client/color/block/BlockColors;
+        44: invokespecial #277                // Method net/minecraft/client/renderer/block/ModelBlockRenderer."<init>":(ZZLnet/minecraft/client/color/block/BlockColors;)V
+        47: astore        9
+        49: new           #14                 // class net/minecraft/client/renderer/block/FluidRenderer
+        52: dup
+        53: aload_0
+        54: getfield      #70                 // Field fluidModelSet:Lnet/minecraft/client/renderer/block/FluidStateModelSet;
+        57: invokespecial #280                // Method net/minecraft/client/renderer/block/FluidRenderer."<init>":(Lnet/minecraft/client/renderer/block/FluidStateModelSet;)V
+        60: astore        10
+        62: new           #282                // class java/util/EnumMap
+        65: dup
+        66: ldc           #164                // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+        68: invokespecial #285                // Method java/util/EnumMap."<init>":(Ljava/lang/Class;)V
+        71: astore        11
+        73: aload_0
+        74: aload_1
+        75: aload         11
+        77: aload         5
+        79: invokedynamic #295,  0            // InvokeDynamic #2:put:(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+        84: astore        12
+        86: aload_0
+        87: aload_1
+        88: aload         11
+        90: aload         5
+        92: invokedynamic #300,  0            // InvokeDynamic #3:put:(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+        97: astore        13
+        99: new           #9                  // class net/minecraft/client/renderer/chunk/SectionCompiler$1
+       102: dup
+       103: aload_0
+       104: aload         11
+       106: aload         5
+       108: aload_1
+       109: invokespecial #303                // Method net/minecraft/client/renderer/chunk/SectionCompiler$1."<init>":(Lnet/minecraft/client/renderer/chunk/SectionCompiler;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;)V
+       112: astore        14
+       114: aload         6
+       116: aload         7
+       118: invokestatic  #307                // Method net/minecraft/core/BlockPos.betweenClosed:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+       121: invokeinterface #313,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+       126: astore        15
+       128: aload         15
+       130: invokeinterface #320,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       135: ifeq          400
+       138: aload         15
+       140: invokeinterface #324,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       145: checkcast     #260                // class net/minecraft/core/BlockPos
+       148: astore        16
+       150: aload_3
+       151: aload         16
+       153: invokevirtual #328                // Method net/minecraft/client/renderer/chunk/RenderSectionRegion.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       156: astore        17
+       158: aload         17
+       160: invokevirtual #333                // Method net/minecraft/world/level/block/state/BlockState.isAir:()Z
+       163: ifne          397
+       166: aload         17
+       168: invokevirtual #336                // Method net/minecraft/world/level/block/state/BlockState.isSolidRender:()Z
+       171: ifeq          181
+       174: aload         8
+       176: aload         16
+       178: invokevirtual #340                // Method net/minecraft/client/renderer/chunk/VisGraph.setOpaque:(Lnet/minecraft/core/BlockPos;)V
+       181: aload         17
+       183: invokevirtual #343                // Method net/minecraft/world/level/block/state/BlockState.hasBlockEntity:()Z
+       186: ifeq          209
+       189: aload_3
+       190: aload         16
+       192: invokevirtual #347                // Method net/minecraft/client/renderer/chunk/RenderSectionRegion.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+       195: astore        18
+       197: aload         18
+       199: ifnull        209
+       202: aload_0
+       203: aload_1
+       204: aload         18
+       206: invokevirtual #349                // Method handleBlockEntity:(Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;Lnet/minecraft/world/level/block/entity/BlockEntity;)V
+       209: aload         17
+       211: invokevirtual #353                // Method net/minecraft/world/level/block/state/BlockState.getFluidState:()Lnet/minecraft/world/level/material/FluidState;
+       214: astore        18
+       216: aload         18
+       218: invokevirtual #358                // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z
+       221: ifne          255
+       224: getstatic     #112                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+       227: ifeq          241
+       230: aload         18
+       232: invokevirtual #362                // Method net/minecraft/world/level/material/FluidState.createLegacyBlock:()Lnet/minecraft/world/level/block/state/BlockState;
+       235: invokestatic  #366                // Method net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor:(Lnet/minecraft/world/level/block/state/BlockState;)I
+       238: putstatic     #120                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+       241: aload         10
+       243: aload_3
+       244: aload         16
+       246: aload         14
+       248: aload         17
+       250: aload         18
+       252: invokevirtual #370                // Method net/minecraft/client/renderer/block/FluidRenderer.tesselate:(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;)V
+       255: aload         17
+       257: invokevirtual #374                // Method net/minecraft/world/level/block/state/BlockState.getRenderShape:()Lnet/minecraft/world/level/block/RenderShape;
+       260: getstatic     #380                // Field net/minecraft/world/level/block/RenderShape.MODEL:Lnet/minecraft/world/level/block/RenderShape;
+       263: if_acmpne     352
+       266: getstatic     #112                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.compiling:Z
+       269: ifeq          280
+       272: aload         17
+       274: invokestatic  #366                // Method net/minecraft/client/web/shaderpack/ShaderBlockIds.bitsFor:(Lnet/minecraft/world/level/block/state/BlockState;)I
+       277: putstatic     #120                // Field net/minecraft/client/web/shaderpack/ShaderBlockIds.current:I
+       280: aload         9
+       282: aload_0
+       283: getfield      #66                 // Field cutoutLeaves:Z
+       286: aload         17
+       288: invokestatic  #384                // Method net/minecraft/client/renderer/block/ModelBlockRenderer.forceOpaque:(ZLnet/minecraft/world/level/block/state/BlockState;)Z
+       291: ifeq          299
+       294: aload         13
+       296: goto          301
+       299: aload         12
+       301: aload         16
+       303: invokevirtual #387                // Method net/minecraft/core/BlockPos.getX:()I
+       306: invokestatic  #391                // Method net/minecraft/core/SectionPos.sectionRelative:(I)I
+       309: i2f
+       310: aload         16
+       312: invokevirtual #394                // Method net/minecraft/core/BlockPos.getY:()I
+       315: invokestatic  #391                // Method net/minecraft/core/SectionPos.sectionRelative:(I)I
+       318: i2f
+       319: aload         16
+       321: invokevirtual #397                // Method net/minecraft/core/BlockPos.getZ:()I
+       324: invokestatic  #391                // Method net/minecraft/core/SectionPos.sectionRelative:(I)I
+       327: i2f
+       328: aload_3
+       329: aload         16
+       331: aload         17
+       333: aload_0
+       334: getfield      #68                 // Field blockModelSet:Lnet/minecraft/client/renderer/block/BlockStateModelSet;
+       337: aload         17
+       339: invokevirtual #400                // Method net/minecraft/client/renderer/block/BlockStateModelSet.get:(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;
+       342: aload         17
+       344: aload         16
+       346: invokevirtual #404                // Method net/minecraft/world/level/block/state/BlockState.getSeed:(Lnet/minecraft/core/BlockPos;)J
+       349: invokevirtual #408                // Method net/minecraft/client/renderer/block/ModelBlockRenderer.tesselateBlock:(Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+       352: goto          397
+       355: astore        18
+       357: aload         18
+       359: ldc_w         #410                // String Tesselating block in world
+       362: invokestatic  #416                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+       365: astore        19
+       367: aload         19
+       369: ldc_w         #418                // String Block being tesselated
+       372: invokevirtual #422                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+       375: astore        20
+       377: aload         20
+       379: aload_3
+       380: aload         16
+       382: aload         17
+       384: invokestatic  #428                // Method net/minecraft/CrashReportCategory.populateBlockDetails:(Lnet/minecraft/CrashReportCategory;Lnet/minecraft/world/level/LevelHeightAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       387: new           #430                // class net/minecraft/ReportedException
+       390: dup
+       391: aload         19
+       393: invokespecial #433                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+       396: athrow
+       397: goto          128
+       400: aload         11
+       402: invokeinterface #437,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       407: invokeinterface #440,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       412: astore        15
+       414: aload         15
+       416: invokeinterface #320,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       421: ifeq          516
+       424: aload         15
+       426: invokeinterface #324,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       431: checkcast     #17                 // class java/util/Map$Entry
+       434: astore        16
+       436: aload         16
+       438: invokeinterface #443,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       443: checkcast     #164                // class net/minecraft/client/renderer/chunk/ChunkSectionLayer
+       446: astore        17
+       448: aload         16
+       450: invokeinterface #446,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       455: checkcast     #152                // class com/mojang/blaze3d/vertex/BufferBuilder
+       458: invokevirtual #450                // Method com/mojang/blaze3d/vertex/BufferBuilder.build:()Lcom/mojang/blaze3d/vertex/MeshData;
+       461: astore        18
+       463: aload         18
+       465: ifnull        513
+       468: aload         17
+       470: getstatic     #453                // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.TRANSLUCENT:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+       473: if_acmpne     499
+       476: aload_1
+       477: aload         18
+       479: aload         5
+       481: aload         17
+       483: invokevirtual #156                // Method net/minecraft/client/renderer/SectionBufferBuilderPack.buffer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+       486: aload         18
+       488: aload         4
+       490: invokestatic  #81                 // Method web263SortTranslucent:(Lcom/mojang/blaze3d/vertex/MeshData;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/VertexSorting;
+       493: invokevirtual #457                // Method com/mojang/blaze3d/vertex/MeshData.sortQuads:(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/MeshData$SortState;
+       496: putfield      #461                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.transparencyState:Lcom/mojang/blaze3d/vertex/MeshData$SortState;
+       499: aload_1
+       500: getfield      #464                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.renderedLayers:Ljava/util/Map;
+       503: aload         17
+       505: aload         18
+       507: invokeinterface #175,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       512: pop
+       513: goto          414
+       516: invokestatic  #467                // Method net/minecraft/client/renderer/block/BlockModelLighter.clearCache:()V
+       519: goto          530
+       522: astore        21
+       524: invokestatic  #467                // Method net/minecraft/client/renderer/block/BlockModelLighter.clearCache:()V
+       527: aload         21
+       529: athrow
+       530: aload_1
+       531: aload         8
+       533: invokevirtual #471                // Method net/minecraft/client/renderer/chunk/VisGraph.resolve:()Lnet/minecraft/client/renderer/chunk/VisibilitySet;
+       536: putfield      #475                // Field net/minecraft/client/renderer/chunk/SectionCompiler$Results.visibilitySet:Lnet/minecraft/client/renderer/chunk/VisibilitySet;
+       539: aload_1
+       540: areturn
+      Exception table:
+         from    to  target type
+           166   352   355   Class java/lang/Throwable
+            31   516   522   any
+           522   524   522   any
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+          197      12    18 blockEntity   Lnet/minecraft/world/level/block/entity/BlockEntity;
+          216     136    18 fluidState   Lnet/minecraft/world/level/material/FluidState;
+          367      30    19 report   Lnet/minecraft/CrashReport;
+          377      20    20 category   Lnet/minecraft/CrashReportCategory;
+          357      40    18 var21   Ljava/lang/Throwable;
+          158     239    17 blockState   Lnet/minecraft/world/level/block/state/BlockState;
+          150     247    16   pos   Lnet/minecraft/core/BlockPos;
+          448      65    17 layer   Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+          463      50    18  mesh   Lcom/mojang/blaze3d/vertex/MeshData;
+          436      77    16 entry   Ljava/util/Map$Entry;
+           49     467     9 blockRenderer   Lnet/minecraft/client/renderer/block/ModelBlockRenderer;
+           62     454    10 fluidRenderer   Lnet/minecraft/client/renderer/block/FluidRenderer;
+           73     443    11 startedLayers   Ljava/util/Map;
+           86     430    12 quadOutput   Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+           99     417    13 opaqueQuadOutput   Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+          114     402    14 fluidOutput   Lnet/minecraft/client/renderer/block/FluidRenderer$Output;
+            0     541     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0     541     1 results   Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+            0     541     2 sectionPos   Lnet/minecraft/core/SectionPos;
+            0     541     3 region   Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+            0     541     4 vertexSorting   Lcom/mojang/blaze3d/vertex/VertexSorting;
+            0     541     5 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            6     535     6 minPos   Lnet/minecraft/core/BlockPos;
+           19     522     7 maxPos   Lnet/minecraft/core/BlockPos;
+           28     513     8 visGraph   Lnet/minecraft/client/renderer/chunk/VisGraph;
+
+  private void lambda$web263Compile$0(net.minecraft.client.renderer.chunk.SectionCompiler$Results, java.util.Map, net.minecraft.client.renderer.SectionBufferBuilderPack, float, float, float, net.minecraft.client.resources.model.geometry.BakedQuad, com.mojang.blaze3d.vertex.QuadInstance);
+    Code:
+         0: aload_1
+         1: aload         7
+         3: invokevirtual #507                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+         6: invokevirtual #511                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         9: invokevirtual #515                // Method net/minecraft/client/renderer/chunk/SectionCompiler$Results.addAnimatedSprite:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+        12: aload_0
+        13: aload_2
+        14: aload_3
+        15: aload         7
+        17: invokevirtual #507                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+        20: invokevirtual #518                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.layer:()Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        23: invokevirtual #520                // Method getOrBeginLayer:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+        26: astore        9
+        28: aload         9
+        30: fload         4
+        32: fload         5
+        34: fload         6
+        36: aload         7
+        38: aload         8
+        40: invokevirtual #523                // Method com/mojang/blaze3d/vertex/BufferBuilder.putBlockBakedQuad:(FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V
+        43: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      44     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      44     1 results   Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+            0      44     2 startedLayers   Ljava/util/Map;
+            0      44     3 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            0      44     4     x   F
+            0      44     5     y   F
+            0      44     6     z   F
+            0      44     7  quad   Lnet/minecraft/client/resources/model/geometry/BakedQuad;
+            0      44     8 instance   Lcom/mojang/blaze3d/vertex/QuadInstance;
+           28      16     9 builder   Lcom/mojang/blaze3d/vertex/BufferBuilder;
+
+  private void lambda$web263Compile$1(net.minecraft.client.renderer.chunk.SectionCompiler$Results, java.util.Map, net.minecraft.client.renderer.SectionBufferBuilderPack, float, float, float, net.minecraft.client.resources.model.geometry.BakedQuad, com.mojang.blaze3d.vertex.QuadInstance);
+    Code:
+         0: aload_1
+         1: aload         7
+         3: invokevirtual #507                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+         6: invokevirtual #511                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+         9: invokevirtual #515                // Method net/minecraft/client/renderer/chunk/SectionCompiler$Results.addAnimatedSprite:(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+        12: aload_0
+        13: aload_2
+        14: aload_3
+        15: getstatic     #533                // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.SOLID:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+        18: invokevirtual #520                // Method getOrBeginLayer:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+        21: astore        9
+        23: aload         9
+        25: fload         4
+        27: fload         5
+        29: fload         6
+        31: aload         7
+        33: aload         8
+        35: invokevirtual #523                // Method com/mojang/blaze3d/vertex/BufferBuilder.putBlockBakedQuad:(FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V
+        38: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      39     0  this   Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+            0      39     1 results   Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;
+            0      39     2 startedLayers   Ljava/util/Map;
+            0      39     3 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            0      39     4     x   F
+            0      39     5     y   F
+            0      39     6     z   F
+            0      39     7  quad   Lnet/minecraft/client/resources/model/geometry/BakedQuad;
+            0      39     8 instance   Lcom/mojang/blaze3d/vertex/QuadInstance;
+           23      16     9 builder   Lcom/mojang/blaze3d/vertex/BufferBuilder;
+}

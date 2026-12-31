@@ -1,0 +1,1 @@
+str Lnet/minecraft/util/AbortableIterationConsumer$Continuation; Lnet/minecraft/util/Continuation;

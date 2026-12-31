@@ -1,0 +1,1809 @@
+public class net.minecraft.client.renderer.entity.EntityRenderDispatcher implements net.minecraft.server.packs.resources.ResourceManagerReloadListener, net.fabricmc.fabric.impl.resource.FabricResourceReloader {
+  private java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>> renderers;
+
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer>> playerRenderers;
+
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.entity.ClientMannequin>> mannequinRenderers;
+
+  public final net.minecraft.client.renderer.texture.TextureManager textureManager;
+
+  public net.minecraft.client.Camera camera;
+
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+
+  private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
+
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+
+  private final net.minecraft.client.gui.Font font;
+
+  public final net.minecraft.client.Options options;
+
+  private final java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet> entityModels;
+
+  private final net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+
+  private final net.minecraft.client.resources.palette.PalettedTextureManager palettedTextures;
+
+  private static final boolean WEB263_LAZY;
+
+  public static boolean web263SkipBlobShadows;
+
+  private net.minecraft.server.packs.resources.ResourceManager web263DeferredManager;
+
+  public static java.util.function.BiConsumer<net.minecraft.client.renderer.entity.EntityRendererProvider$Context, java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>>> webDynamicEntityRenderersHook;
+
+  private net.minecraft.client.renderer.entity.EntityRendererProvider$Context web263LastContext;
+
+  private net.minecraft.resources.Identifier fabric$id;
+
+  private static final java.lang.String RENDER_ETF;
+
+  private static final java.lang.String SHADOW_RENDER_ETF;
+
+  private org.embeddedt.modernfix.entity.EntityRendererMap mfix$dynamicRenderers;
+
+  public <E extends net.minecraft.world.entity.Entity> int getPackedLightCoords(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #95                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: aload_1
+         6: fload_2
+         7: invokevirtual #99                 // Method net/minecraft/client/renderer/entity/EntityRenderer.getPackedLightCoords:(Lnet/minecraft/world/entity/Entity;F)I
+        10: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      11     2 partialTickTime   F
+
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher(net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.block.BlockModelResolver, net.minecraft.client.renderer.item.ItemModelResolver, net.minecraft.client.renderer.MapRenderer, net.minecraft.client.resources.model.sprite.AtlasManager, net.minecraft.client.gui.Font, net.minecraft.client.Options, java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet>, net.minecraft.client.resources.model.EquipmentAssetManager, net.minecraft.client.renderer.PlayerSkinRenderCache, net.minecraft.client.resources.palette.PalettedTextureManager);
+    Code:
+         0: aload_0
+         1: invokespecial #108                // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #114                // Method com/google/common/collect/ImmutableMap.of:()Lcom/google/common/collect/ImmutableMap;
+         8: putfield      #116                // Field renderers:Ljava/util/Map;
+        11: aload_0
+        12: invokestatic  #121                // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+        15: putfield      #123                // Field playerRenderers:Ljava/util/Map;
+        18: aload_0
+        19: invokestatic  #121                // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+        22: putfield      #125                // Field mannequinRenderers:Ljava/util/Map;
+        25: aload_0
+        26: aload_1
+        27: putfield      #127                // Field textureManager:Lnet/minecraft/client/renderer/texture/TextureManager;
+        30: aload_0
+        31: aload_2
+        32: putfield      #129                // Field blockModelResolver:Lnet/minecraft/client/renderer/block/BlockModelResolver;
+        35: aload_0
+        36: aload_3
+        37: putfield      #131                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        40: aload_0
+        41: aload         4
+        43: putfield      #133                // Field mapRenderer:Lnet/minecraft/client/renderer/MapRenderer;
+        46: aload_0
+        47: aload         5
+        49: putfield      #135                // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        52: aload_0
+        53: aload         10
+        55: putfield      #137                // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        58: aload_0
+        59: aload         6
+        61: putfield      #139                // Field font:Lnet/minecraft/client/gui/Font;
+        64: aload_0
+        65: aload         7
+        67: putfield      #141                // Field options:Lnet/minecraft/client/Options;
+        70: aload_0
+        71: aload         8
+        73: putfield      #143                // Field entityModels:Ljava/util/function/Supplier;
+        76: aload_0
+        77: aload         9
+        79: putfield      #145                // Field equipmentAssets:Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+        82: aload_0
+        83: aload         11
+        85: putfield      #147                // Field palettedTextures:Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+        88: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      89     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      89     1 textureManager   Lnet/minecraft/client/renderer/texture/TextureManager;
+            0      89     2 blockModelResolver   Lnet/minecraft/client/renderer/block/BlockModelResolver;
+            0      89     3 itemModelResolver   Lnet/minecraft/client/renderer/item/ItemModelResolver;
+            0      89     4 mapRenderer   Lnet/minecraft/client/renderer/MapRenderer;
+            0      89     5 atlasManager   Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+            0      89     6  font   Lnet/minecraft/client/gui/Font;
+            0      89     7 options   Lnet/minecraft/client/Options;
+            0      89     8 entityModels   Ljava/util/function/Supplier;
+            0      89     9 equipmentAssets   Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+            0      89    10 playerSkinRenderCache   Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+            0      89    11 palettedTextures   Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+
+  public <T extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.EntityRenderer<? super T, ?> getRenderer(T);
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #153                // Method web263EnsureLoaded:()V
+        11: aload_1
+        12: dup
+        13: invokestatic  #159                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: pop
+        17: astore_2
+        18: iconst_0
+        19: istore_3
+        20: aload_2
+        21: iload_3
+        22: invokedynamic #175,  0            // InvokeDynamic #0:typeSwitch:(Lnet/minecraft/world/entity/Entity;I)I
+        27: lookupswitch  { // 2
+                       0: 52
+                       1: 71
+                 default: 90
+            }
+        52: aload_2
+        53: checkcast     #163                // class net/minecraft/client/player/AbstractClientPlayer
+        56: astore        4
+        58: aload_0
+        59: aload_0
+        60: getfield      #123                // Field playerRenderers:Ljava/util/Map;
+        63: aload         4
+        65: invokevirtual #179                // Method getAvatarRenderer:(Ljava/util/Map;Lnet/minecraft/world/entity/Avatar;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        68: goto          98
+        71: aload_2
+        72: checkcast     #165                // class net/minecraft/client/entity/ClientMannequin
+        75: astore        5
+        77: aload_0
+        78: aload_0
+        79: getfield      #125                // Field mannequinRenderers:Ljava/util/Map;
+        82: aload         5
+        84: invokevirtual #179                // Method getAvatarRenderer:(Ljava/util/Map;Lnet/minecraft/world/entity/Avatar;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        87: goto          98
+        90: aload_0
+        91: aload_1
+        92: invokevirtual #183                // Method net/minecraft/world/entity/Entity.getType:()Lnet/minecraft/world/entity/EntityType;
+        95: invokevirtual #187                // Method web263GetOrRefreshRenderer:(Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        98: dup
+        99: astore        6
+       101: new           #189                // class org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+       104: dup
+       105: ldc           #190                // String getRenderer
+       107: iconst_1
+       108: aload         6
+       110: invokespecial #193                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable."<init>":(Ljava/lang/String;ZLjava/lang/Object;)V
+       113: astore        6
+       115: aload_0
+       116: aload_1
+       117: aload         6
+       119: invokevirtual #197                // Method handler$zzd000$modernfix$checkNullnessFromEntity:(Lnet/minecraft/world/entity/Entity;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+       122: aload         6
+       124: invokevirtual #201                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.isCancelled:()Z
+       127: ifeq          139
+       130: aload         6
+       132: invokevirtual #205                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+       135: checkcast     #97                 // class net/minecraft/client/renderer/entity/EntityRenderer
+       138: areturn
+       139: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           58      13     4 player   Lnet/minecraft/client/player/AbstractClientPlayer;
+           77      13     5 mannequin   Lnet/minecraft/client/entity/ClientMannequin;
+            0     140     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     140     1 entity   Lnet/minecraft/world/entity/Entity;
+
+  private <T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> net.minecraft.client.renderer.entity.player.AvatarRenderer<T> getAvatarRenderer(java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>>, T);
+    Code:
+         0: aload_2
+         1: checkcast     #212                // class net/minecraft/client/entity/ClientAvatarEntity
+         4: invokeinterface #216,  1          // InterfaceMethod net/minecraft/client/entity/ClientAvatarEntity.getSkin:()Lnet/minecraft/world/entity/player/PlayerSkin;
+         9: invokevirtual #222                // Method net/minecraft/world/entity/player/PlayerSkin.model:()Lnet/minecraft/world/entity/player/PlayerModelType;
+        12: astore_3
+        13: aload_1
+        14: aload_3
+        15: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        20: checkcast     #227                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        23: astore        4
+        25: aload         4
+        27: ifnull        33
+        30: aload         4
+        32: areturn
+        33: aload_1
+        34: getstatic     #233                // Field net/minecraft/world/entity/player/PlayerModelType.WIDE:Lnet/minecraft/world/entity/player/PlayerModelType;
+        37: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        42: checkcast     #227                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        45: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      46     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      46     1 renderers   Ljava/util/Map;
+            0      46     2 entity   Lnet/minecraft/world/entity/Avatar;
+           13      33     3 model   Lnet/minecraft/world/entity/player/PlayerModelType;
+           25      21     4 playerRenderer   Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer<?> getRenderer(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #153                // Method web263EnsureLoaded:()V
+        11: aload_0
+        12: getfield      #123                // Field playerRenderers:Ljava/util/Map;
+        15: aload_1
+        16: getfield      #244                // Field net/minecraft/client/renderer/entity/state/AvatarRenderState.skin:Lnet/minecraft/world/entity/player/PlayerSkin;
+        19: invokevirtual #222                // Method net/minecraft/world/entity/player/PlayerSkin.model:()Lnet/minecraft/world/entity/player/PlayerModelType;
+        22: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #227                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        30: astore_2
+        31: aload_2
+        32: ifnull        39
+        35: aload_2
+        36: goto          54
+        39: aload_0
+        40: getfield      #123                // Field playerRenderers:Ljava/util/Map;
+        43: getstatic     #233                // Field net/minecraft/world/entity/player/PlayerModelType.WIDE:Lnet/minecraft/world/entity/player/PlayerModelType;
+        46: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        51: checkcast     #227                // class net/minecraft/client/renderer/entity/player/AvatarRenderer
+        54: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      55     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      55     1 state   Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;
+           31      24     2 playerRenderer   Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.client.renderer.entity.EntityRenderer<?, ? super S> getRenderer(S);
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: ifnull        11
+         7: aload_0
+         8: invokevirtual #153                // Method web263EnsureLoaded:()V
+        11: aload_1
+        12: instanceof    #240                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+        15: ifeq          31
+        18: aload_1
+        19: checkcast     #240                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+        22: astore_2
+        23: aload_0
+        24: aload_2
+        25: invokevirtual #250                // Method getRenderer:(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;
+        28: goto          39
+        31: aload_0
+        32: aload_1
+        33: getfield      #256                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.entityType:Lnet/minecraft/world/entity/EntityType;
+        36: invokevirtual #187                // Method web263GetOrRefreshRenderer:(Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        39: dup
+        40: astore_3
+        41: new           #189                // class org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+        44: dup
+        45: ldc           #190                // String getRenderer
+        47: iconst_1
+        48: aload_3
+        49: invokespecial #193                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable."<init>":(Ljava/lang/String;ZLjava/lang/Object;)V
+        52: astore_3
+        53: aload_0
+        54: aload_1
+        55: aload_3
+        56: invokevirtual #260                // Method handler$zzd000$modernfix$checkNullnessFromState:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+        59: aload_3
+        60: invokevirtual #201                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.isCancelled:()Z
+        63: ifeq          74
+        66: aload_3
+        67: invokevirtual #205                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+        70: checkcast     #97                 // class net/minecraft/client/renderer/entity/EntityRenderer
+        73: areturn
+        74: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           23       8     2 avatarRenderState   Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;
+            0      75     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      75     1 entityRenderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+
+  public void prepare(net.minecraft.client.Camera, net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #267                // Field camera:Lnet/minecraft/client/Camera;
+         5: aload_0
+         6: aload_2
+         7: putfield      #269                // Field crosshairPickEntity:Lnet/minecraft/world/entity/Entity;
+        10: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 camera   Lnet/minecraft/client/Camera;
+            0      11     2 crosshairPickEntity   Lnet/minecraft/world/entity/Entity;
+
+  public <E extends net.minecraft.world.entity.Entity> boolean shouldRender(E, net.minecraft.client.renderer.culling.Frustum, double, double, double, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #95                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: astore        10
+         7: aload         10
+         9: aload_1
+        10: aload_2
+        11: dload_3
+        12: dload         5
+        14: dload         7
+        16: fload         9
+        18: invokevirtual #274                // Method net/minecraft/client/renderer/entity/EntityRenderer.shouldRender:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDF)Z
+        21: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      22     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      22     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      22     2 culler   Lnet/minecraft/client/renderer/culling/Frustum;
+            0      22     3  camX   D
+            0      22     5  camY   D
+            0      22     7  camZ   D
+            0      22     9 partialTicks   F
+            7      15    10 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #95                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: astore_3
+         6: aload_3
+         7: aload_1
+         8: fload_2
+         9: invokevirtual #291                // Method net/minecraft/client/renderer/entity/EntityRenderer.createRenderState:(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+        12: areturn
+        13: astore        4
+        15: aload         4
+        17: ldc_w         #293                // String Extracting render state for an entity in world
+        20: invokestatic  #299                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+        23: astore        5
+        25: aload         5
+        27: ldc_w         #301                // String Entity being extracted
+        30: invokevirtual #305                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+        33: astore        6
+        35: aload_1
+        36: aload         6
+        38: invokevirtual #309                // Method net/minecraft/world/entity/Entity.fillCrashReportCategory:(Lnet/minecraft/CrashReportCategory;)V
+        41: aload_0
+        42: aload_3
+        43: aload         5
+        45: invokevirtual #313                // Method fillRendererDetails:(Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/CrashReport;)Lnet/minecraft/CrashReportCategory;
+        48: astore        7
+        50: aload         7
+        52: ldc_w         #315                // String Delta
+        55: fload_2
+        56: invokestatic  #321                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+        59: invokevirtual #327                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;
+        62: pop
+        63: new           #329                // class net/minecraft/ReportedException
+        66: dup
+        67: aload         5
+        69: invokespecial #332                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+        72: athrow
+      Exception table:
+         from    to  target type
+             6    12    13   Class java/lang/Throwable
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           25      48     5 report   Lnet/minecraft/CrashReport;
+           35      38     6 entityCat   Lnet/minecraft/CrashReportCategory;
+           50      23     7 rendererCategory   Lnet/minecraft/CrashReportCategory;
+           15      58     4     t   Ljava/lang/Throwable;
+            0      73     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      73     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      73     2 partialTicks   F
+            6      67     3 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(S, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: dload_3
+         4: dload         5
+         6: dload         7
+         8: aload         9
+        10: aload         10
+        12: aload_0
+        13: invokedynamic #360,  0            // InvokeDynamic #1:call:(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;)Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        18: invokevirtual #364                // Method wrapMethod$zze000$mountopacity$setEntityOpacity:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+        21: return
+
+  private <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.CrashReportCategory fillRendererDetails(net.minecraft.client.renderer.entity.EntityRenderer<?, S>, net.minecraft.CrashReport);
+    Code:
+         0: aload_2
+         1: ldc_w         #367                // String Renderer details
+         4: invokevirtual #305                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+         7: astore_3
+         8: aload_3
+         9: ldc_w         #369                // String Assigned renderer
+        12: aload_1
+        13: invokevirtual #327                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraft/CrashReportCategory;
+        16: pop
+        17: aload_3
+        18: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      19     1 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+            0      19     2 report   Lnet/minecraft/CrashReport;
+            8      11     3 category   Lnet/minecraft/CrashReportCategory;
+
+  public void resetCamera();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #267                // Field camera:Lnet/minecraft/client/Camera;
+         5: aload_0
+         6: aconst_null
+         7: putfield      #269                // Field crosshairPickEntity:Lnet/minecraft/world/entity/Entity;
+        10: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+
+  public double distanceToSqr(net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: getfield      #267                // Field camera:Lnet/minecraft/client/Camera;
+         4: invokevirtual #379                // Method net/minecraft/client/Camera.position:()Lnet/minecraft/world/phys/Vec3;
+         7: aload_1
+         8: invokevirtual #380                // Method net/minecraft/world/entity/Entity.position:()Lnet/minecraft/world/phys/Vec3;
+        11: invokevirtual #385                // Method net/minecraft/world/phys/Vec3.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D
+        14: dreturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      15     1 entity   Lnet/minecraft/world/entity/Entity;
+
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: getstatic     #389                // Field WEB263_LAZY:Z
+         3: ifeq          31
+         6: aload_0
+         7: getfield      #116                // Field renderers:Ljava/util/Map;
+        10: invokeinterface #392,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+        15: ifeq          31
+        18: aload_0
+        19: getfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        22: ifnonnull     31
+        25: aload_0
+        26: aload_1
+        27: putfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        30: return
+        31: aload_0
+        32: aconst_null
+        33: putfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        36: aload_0
+        37: aload_1
+        38: invokevirtual #395                // Method web263LoadRenderers:(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+        41: aload_0
+        42: aload_1
+        43: aconst_null
+        44: invokevirtual #399                // Method handler$zzf000$polydium$clearTypeCaches:(Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+        47: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      48     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      48     1 resourceManager   Lnet/minecraft/server/packs/resources/ResourceManager;
+
+  public void web263EnsureLoaded();
+    Code:
+         0: aload_0
+         1: getfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         4: astore_1
+         5: aload_1
+         6: ifnull        19
+         9: aload_0
+        10: aconst_null
+        11: putfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+        14: aload_0
+        15: aload_1
+        16: invokevirtual #395                // Method web263LoadRenderers:(Lnet/minecraft/server/packs/resources/ResourceManager;)V
+        19: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            5      15     1 manager   Lnet/minecraft/server/packs/resources/ResourceManager;
+
+  public void web263Cancel();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #150                // Field web263DeferredManager:Lnet/minecraft/server/packs/resources/ResourceManager;
+         5: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+
+  private net.minecraft.client.renderer.entity.EntityRenderer<?, ?> web263GetOrRefreshRenderer(net.minecraft.world.entity.EntityType<?>);
+    Code:
+         0: aload_0
+         1: getfield      #116                // Field renderers:Ljava/util/Map;
+         4: aload_1
+         5: astore        5
+         7: astore        4
+         9: aload_0
+        10: aload         4
+        12: aload         5
+        14: invokedynamic #412,  0            // InvokeDynamic #2:call:()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        19: astore        6
+        21: astore        5
+        23: astore        4
+        25: pop
+        26: aload_0
+        27: aload         4
+        29: aload         5
+        31: aload_0
+        32: aload         6
+        34: invokedynamic #420,  0            // InvokeDynamic #3:call:(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        39: invokevirtual #424                // Method wrapOperation$zzf000$polydium$cachedStateRenderer:(Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        42: checkcast     #97                 // class net/minecraft/client/renderer/entity/EntityRenderer
+        45: astore_2
+        46: aload_2
+        47: ifnonnull     148
+        50: getstatic     #426                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        53: ifnull        148
+        56: aload_0
+        57: getfield      #428                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        60: ifnull        148
+        63: aload_0
+        64: getfield      #116                // Field renderers:Ljava/util/Map;
+        67: astore_3
+        68: aload_3
+        69: instanceof    #110                // class com/google/common/collect/ImmutableMap
+        72: ifeq          84
+        75: new           #430                // class java/util/HashMap
+        78: dup
+        79: aload_3
+        80: invokespecial #433                // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+        83: astore_3
+        84: getstatic     #426                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        87: aload_0
+        88: getfield      #428                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        91: aload_3
+        92: invokeinterface #439,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+        97: aload_0
+        98: aload_3
+        99: putfield      #116                // Field renderers:Ljava/util/Map;
+       102: aload_0
+       103: getfield      #116                // Field renderers:Ljava/util/Map;
+       106: aload_1
+       107: astore        5
+       109: astore        4
+       111: aload_0
+       112: aload         4
+       114: aload         5
+       116: invokedynamic #444,  0            // InvokeDynamic #4:call:()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+       121: astore        6
+       123: astore        5
+       125: astore        4
+       127: pop
+       128: aload_0
+       129: aload         4
+       131: aload         5
+       133: aload_0
+       134: aload         6
+       136: invokedynamic #449,  0            // InvokeDynamic #5:call:(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+       141: invokevirtual #424                // Method wrapOperation$zzf000$polydium$cachedStateRenderer:(Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+       144: checkcast     #97                 // class net/minecraft/client/renderer/entity/EntityRenderer
+       147: astore_2
+       148: aload_2
+       149: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           84      64     3 mutable   Ljava/util/Map;
+            0     150     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     150     1  type   Lnet/minecraft/world/entity/EntityType;
+           46     104     2     r   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.world.phys.AABB getBoundingBoxForCulling(E, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #95                 // Method getRenderer:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+         5: aload_1
+         6: fload_2
+         7: invokevirtual #457                // Method net/minecraft/client/renderer/entity/EntityRenderer.getBoundingBoxForCulling:(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/world/phys/AABB;
+        10: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      11     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      11     2 partialTicks   F
+
+  private void web263LoadRenderers(net.minecraft.server.packs.resources.ResourceManager);
+    Code:
+         0: new           #12                 // class net/minecraft/client/renderer/entity/EntityRendererProvider$Context
+         3: dup
+         4: aload_0
+         5: aload_0
+         6: getfield      #129                // Field blockModelResolver:Lnet/minecraft/client/renderer/block/BlockModelResolver;
+         9: aload_0
+        10: getfield      #131                // Field itemModelResolver:Lnet/minecraft/client/renderer/item/ItemModelResolver;
+        13: aload_0
+        14: getfield      #133                // Field mapRenderer:Lnet/minecraft/client/renderer/MapRenderer;
+        17: aload_1
+        18: aload_0
+        19: getfield      #143                // Field entityModels:Ljava/util/function/Supplier;
+        22: invokeinterface #461,  1          // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+        27: checkcast     #463                // class net/minecraft/client/model/geom/EntityModelSet
+        30: aload_0
+        31: getfield      #145                // Field equipmentAssets:Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+        34: aload_0
+        35: getfield      #135                // Field atlasManager:Lnet/minecraft/client/resources/model/sprite/AtlasManager;
+        38: aload_0
+        39: getfield      #139                // Field font:Lnet/minecraft/client/gui/Font;
+        42: aload_0
+        43: getfield      #137                // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        46: aload_0
+        47: getfield      #147                // Field palettedTextures:Lnet/minecraft/client/resources/palette/PalettedTextureManager;
+        50: invokespecial #466                // Method net/minecraft/client/renderer/entity/EntityRendererProvider$Context."<init>":(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lnet/minecraft/client/renderer/block/BlockModelResolver;Lnet/minecraft/client/renderer/item/ItemModelResolver;Lnet/minecraft/client/renderer/MapRenderer;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/resources/model/EquipmentAssetManager;Lnet/minecraft/client/resources/model/sprite/AtlasManager;Lnet/minecraft/client/gui/Font;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/resources/palette/PalettedTextureManager;)V
+        53: astore_2
+        54: aload_0
+        55: aload_2
+        56: putfield      #428                // Field web263LastContext:Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+        59: aload_2
+        60: invokestatic  #472                // Method net/minecraft/client/renderer/entity/EntityRenderers.createEntityRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+        63: astore_3
+        64: aload_3
+        65: instanceof    #110                // class com/google/common/collect/ImmutableMap
+        68: ifeq          80
+        71: new           #430                // class java/util/HashMap
+        74: dup
+        75: aload_3
+        76: invokespecial #433                // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+        79: astore_3
+        80: getstatic     #426                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        83: ifnull        96
+        86: getstatic     #426                // Field webDynamicEntityRenderersHook:Ljava/util/function/BiConsumer;
+        89: aload_2
+        90: aload_3
+        91: invokeinterface #439,  3          // InterfaceMethod java/util/function/BiConsumer.accept:(Ljava/lang/Object;Ljava/lang/Object;)V
+        96: aload_0
+        97: aload_3
+        98: astore        4
+       100: aload_0
+       101: swap
+       102: aload         4
+       104: invokevirtual #476                // Method redirect$zzd000$modernfix$setRendererField:(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Ljava/util/Map;)V
+       107: aload_0
+       108: aload_2
+       109: invokestatic  #479                // Method net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+       112: putfield      #123                // Field playerRenderers:Ljava/util/Map;
+       115: aload_0
+       116: aload_2
+       117: invokestatic  #479                // Method net/minecraft/client/renderer/entity/EntityRenderers.createAvatarRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Ljava/util/Map;
+       120: putfield      #125                // Field mannequinRenderers:Ljava/util/Map;
+       123: aload_0
+       124: aload_1
+       125: aconst_null
+       126: aload_2
+       127: invokevirtual #483                // Method "handler$zza000$fabric-rendering-v1$createArmorRenderers":(Lnet/minecraft/server/packs/resources/ResourceManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V
+       130: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     131     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     131     1 resourceManager   Lnet/minecraft/server/packs/resources/ResourceManager;
+           54      77     2 context   Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+           80      51     3 loaded   Ljava/util/Map;
+
+  static {};
+    Code:
+         0: ldc_w         #488                // String true
+         3: ldc_w         #490                // String web263.lazyModels
+         6: invokestatic  #496                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+         9: invokevirtual #502                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        12: putstatic     #389                // Field WEB263_LAZY:Z
+        15: return
+
+  private void handler$zza000$fabric-rendering-v1$createArmorRenderers(net.minecraft.server.packs.resources.ResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo, net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+    Code:
+         0: aload_3
+         1: invokestatic  #509                // Method net/fabricmc/fabric/impl/client/rendering/ArmorRendererRegistryImpl.createArmorRenderers:(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V
+         4: return
+      LineNumberTable:
+        line 535: 0
+        line 536: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0       5     1 manager   Lnet/minecraft/server/packs/resources/ResourceManager;
+            0       5     2    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0       5     3 context   Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;
+
+  public net.minecraft.resources.Identifier fabric$getId();
+    Code:
+         0: aload_0
+         1: getfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+         4: ifnonnull     323
+         7: aload_0
+         8: astore_1
+         9: aload_1
+        10: instanceof    #517                // class net/minecraft/client/resources/model/sprite/AtlasManager
+        13: ifeq          26
+        16: aload_0
+        17: getstatic     #522                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.ATLAS:Lnet/minecraft/resources/Identifier;
+        20: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+        23: goto          323
+        26: aload_1
+        27: instanceof    #524                // class net/minecraft/client/resources/model/ModelManager
+        30: ifeq          43
+        33: aload_0
+        34: getstatic     #527                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.MODELS:Lnet/minecraft/resources/Identifier;
+        37: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+        40: goto          323
+        43: aload_1
+        44: instanceof    #529                // class net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher
+        47: ifeq          60
+        50: aload_0
+        51: getstatic     #532                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.BLOCK_ENTITY_RENDER_DISPATCHER:Lnet/minecraft/resources/Identifier;
+        54: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+        57: goto          323
+        60: aload_1
+        61: instanceof    #534                // class net/minecraft/client/renderer/CloudRenderer
+        64: ifeq          77
+        67: aload_0
+        68: getstatic     #537                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.CLOUD_RENDERER:Lnet/minecraft/resources/Identifier;
+        71: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+        74: goto          323
+        77: aload_1
+        78: instanceof    #539                // class net/minecraft/client/resources/DryFoliageColorReloadListener
+        81: ifeq          94
+        84: aload_0
+        85: getstatic     #542                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.DRY_FOLIAGE_COLOR:Lnet/minecraft/resources/Identifier;
+        88: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+        91: goto          323
+        94: aload_1
+        95: instanceof    #544                // class net/minecraft/client/resources/model/EquipmentAssetManager
+        98: ifeq          111
+       101: aload_0
+       102: getstatic     #547                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.EQUIPMENT_ASSETS:Lnet/minecraft/resources/Identifier;
+       105: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       108: goto          323
+       111: aload_1
+       112: instanceof    #2                  // class net/minecraft/client/renderer/entity/EntityRenderDispatcher
+       115: ifeq          128
+       118: aload_0
+       119: getstatic     #550                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.ENTITY_RENDER_DISPATCHER:Lnet/minecraft/resources/Identifier;
+       122: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       125: goto          323
+       128: aload_1
+       129: instanceof    #552                // class net/minecraft/client/gui/font/FontManager
+       132: ifeq          145
+       135: aload_0
+       136: getstatic     #555                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.FONTS:Lnet/minecraft/resources/Identifier;
+       139: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       142: goto          323
+       145: aload_1
+       146: instanceof    #557                // class net/minecraft/client/resources/FoliageColorReloadListener
+       149: ifeq          162
+       152: aload_0
+       153: getstatic     #560                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.FOLIAGE_COLOR:Lnet/minecraft/resources/Identifier;
+       156: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       159: goto          323
+       162: aload_1
+       163: instanceof    #562                // class net/minecraft/client/resources/GrassColorReloadListener
+       166: ifeq          179
+       169: aload_0
+       170: getstatic     #565                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.GRASS_COLOR:Lnet/minecraft/resources/Identifier;
+       173: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       176: goto          323
+       179: aload_1
+       180: instanceof    #567                // class net/minecraft/client/resources/language/LanguageManager
+       183: ifeq          196
+       186: aload_0
+       187: getstatic     #570                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.LANGUAGES:Lnet/minecraft/resources/Identifier;
+       190: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       193: goto          323
+       196: aload_1
+       197: instanceof    #572                // class net/minecraft/client/particle/ParticleResources
+       200: ifeq          213
+       203: aload_0
+       204: getstatic     #575                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.PARTICLES:Lnet/minecraft/resources/Identifier;
+       207: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       210: goto          323
+       213: aload_1
+       214: instanceof    #577                // class net/minecraft/client/renderer/ShaderManager
+       217: ifeq          230
+       220: aload_0
+       221: getstatic     #580                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.SHADERS:Lnet/minecraft/resources/Identifier;
+       224: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       227: goto          323
+       230: aload_1
+       231: instanceof    #582                // class net/minecraft/client/resources/SplashManager
+       234: ifeq          247
+       237: aload_0
+       238: getstatic     #585                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.SPLASH_TEXTS:Lnet/minecraft/resources/Identifier;
+       241: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       244: goto          323
+       247: aload_1
+       248: instanceof    #587                // class net/minecraft/client/sounds/SoundManager
+       251: ifeq          264
+       254: aload_0
+       255: getstatic     #590                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.SOUNDS:Lnet/minecraft/resources/Identifier;
+       258: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       261: goto          323
+       264: aload_1
+       265: instanceof    #592                // class net/minecraft/client/renderer/texture/TextureManager
+       268: ifeq          281
+       271: aload_0
+       272: getstatic     #595                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.TEXTURES:Lnet/minecraft/resources/Identifier;
+       275: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       278: goto          323
+       281: aload_1
+       282: instanceof    #597                // class net/minecraft/client/resources/WaypointStyleManager
+       285: ifeq          298
+       288: aload_0
+       289: getstatic     #600                // Field net/fabricmc/fabric/api/resource/v1/reloader/ResourceReloaderKeys$Client.WAYPOINT_STYLE:Lnet/minecraft/resources/Identifier;
+       292: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       295: goto          323
+       298: aload_0
+       299: aload_1
+       300: invokevirtual #604                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       303: invokevirtual #610                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+       306: getstatic     #616                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+       309: invokevirtual #620                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       312: invokedynamic #631,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       317: invokestatic  #637                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       320: putfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       323: aload_0
+       324: getfield      #515                // Field fabric$id:Lnet/minecraft/resources/Identifier;
+       327: areturn
+      LineNumberTable:
+        line 1079: 0
+        line 1080: 7
+        line 1082: 9
+        line 1083: 16
+        line 1084: 26
+        line 1085: 33
+        line 1086: 43
+        line 1087: 50
+        line 1088: 60
+        line 1089: 67
+        line 1090: 77
+        line 1091: 84
+        line 1092: 94
+        line 1093: 101
+        line 1094: 111
+        line 1095: 118
+        line 1096: 128
+        line 1097: 135
+        line 1098: 145
+        line 1099: 152
+        line 1100: 162
+        line 1101: 169
+        line 1102: 179
+        line 1103: 186
+        line 1104: 196
+        line 1105: 203
+        line 1106: 213
+        line 1107: 220
+        line 1108: 230
+        line 1109: 237
+        line 1110: 247
+        line 1111: 254
+        line 1112: 264
+        line 1113: 271
+        line 1114: 281
+        line 1115: 288
+        line 1117: 298
+        line 1121: 323
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            9     314     1  self   Ljava/lang/Object;
+            0     328     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+
+  private void handler$zzb000$entity_model_features$emf$endOfRender(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, net.minecraft.client.renderer.entity.state.EntityRenderState);
+    Code:
+         0: aload_2
+         1: invokestatic  #647                // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.from:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+         4: astore_3
+         5: getstatic     #652                // Field traben/entity_model_features/models/animation/state/EMFState.announceModels:Z
+         8: ifeq          15
+        11: aload_3
+        12: invokestatic  #656                // Method traben/entity_model_features/models/animation/state/EMFState.anounceModels:(Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;)V
+        15: return
+      LineNumberTable:
+        line 1550: 0
+        line 1556: 5
+        line 1557: 11
+        line 1559: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      16     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      16     2 state   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            5      11     3 emfState   Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+
+  private void handler$zzb000$entity_model_features$postSubmitTweaks(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, net.minecraft.client.renderer.entity.EntityRenderer, net.minecraft.client.renderer.entity.state.EntityRenderState);
+    Code:
+         0: aload_3
+         1: invokestatic  #647                // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.from:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+         4: astore        4
+         6: aload         4
+         8: ifnonnull     12
+        11: return
+        12: aload         4
+        14: invokestatic  #666                // Method traben/entity_texture_features/features/state/ETFState.stackVerify:(Ltraben/entity_texture_features/features/state/ETFEntityRenderState;)V
+        17: aload         4
+        19: invokeinterface #669,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.needsToModifyShadow:()Z
+        24: ifeq          161
+        27: aload_3
+        28: getfield      #672                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.x:D
+        31: dstore        5
+        33: aload_3
+        34: getfield      #675                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.z:D
+        37: dstore        7
+        39: aload         4
+        41: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        46: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        49: ifne          56
+        52: iconst_1
+        53: goto          57
+        56: iconst_0
+        57: istore        9
+        59: aload         4
+        61: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        66: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        69: ifne          76
+        72: iconst_1
+        73: goto          77
+        76: iconst_0
+        77: istore        10
+        79: iload         9
+        81: ifeq          101
+        84: aload_3
+        85: dup
+        86: getfield      #672                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.x:D
+        89: aload         4
+        91: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        96: f2d
+        97: dadd
+        98: putfield      #672                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.x:D
+       101: iload         10
+       103: ifeq          123
+       106: aload_3
+       107: dup
+       108: getfield      #675                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.z:D
+       111: aload         4
+       113: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+       118: f2d
+       119: dadd
+       120: putfield      #675                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.z:D
+       123: aload_2
+       124: aload_3
+       125: invokestatic  #692                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+       128: invokestatic  #695                // Method traben/entity_model_features/models/animation/state/EMFState.state:()Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+       131: invokeinterface #699,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.world:()Lnet/minecraft/world/level/Level;
+       136: invokevirtual #703                // Method net/minecraft/client/renderer/entity/EntityRenderer.extractShadow:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/level/Level;)V
+       139: iload         9
+       141: ifeq          150
+       144: aload_3
+       145: dload         5
+       147: putfield      #672                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.x:D
+       150: iload         10
+       152: ifeq          161
+       155: aload_3
+       156: dload         7
+       158: putfield      #675                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.z:D
+       161: return
+      LineNumberTable:
+        line 1589: 0
+        line 1590: 6
+        line 1592: 12
+        line 1594: 17
+        line 1595: 27
+        line 1596: 33
+        line 1597: 39
+        line 1598: 59
+        line 1599: 79
+        line 1600: 101
+        line 1606: 123
+        line 1608: 139
+        line 1609: 150
+        line 1611: 161
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           33     128     5     x   D
+           39     122     7     z   D
+           59     102     9 useShadowX   Z
+           79      82    10 useShadowZ   Z
+            0     162     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     162     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0     162     2 entityRenderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+            0     162     3 ogState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            6     156     4 state   Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+
+  private void handler$zzb000$entity_model_features$preShadow(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState);
+    Code:
+         0: aload_3
+         1: invokestatic  #647                // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.from:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+         4: astore        4
+         6: aload         4
+         8: ifnull        37
+        11: aload         4
+        13: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        18: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        21: ifeq          38
+        24: aload         4
+        26: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        31: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        34: ifeq          38
+        37: return
+        38: aload_2
+        39: aload         4
+        41: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        46: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        49: ifeq          56
+        52: fconst_0
+        53: goto          63
+        56: aload         4
+        58: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        63: fconst_0
+        64: aload         4
+        66: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        71: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        74: ifeq          81
+        77: fconst_0
+        78: goto          88
+        81: aload         4
+        83: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        88: invokevirtual #719                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        91: return
+      LineNumberTable:
+        line 1616: 0
+        line 1617: 6
+        line 1619: 38
+        line 1620: 91
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      92     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      92     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      92     2 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      92     3 ogState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            6      86     4 state   Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+
+  private void handler$zzb000$entity_model_features$postShadow(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.state.EntityRenderState);
+    Code:
+         0: aload_3
+         1: invokestatic  #647                // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.from:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+         4: astore        4
+         6: aload         4
+         8: ifnull        37
+        11: aload         4
+        13: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        18: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        21: ifeq          38
+        24: aload         4
+        26: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        31: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        34: ifeq          38
+        37: return
+        38: aload_2
+        39: aload         4
+        41: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        46: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        49: ifeq          56
+        52: fconst_0
+        53: goto          64
+        56: aload         4
+        58: invokeinterface #679,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowX:()F
+        63: fneg
+        64: fconst_0
+        65: aload         4
+        67: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        72: invokestatic  #683                // Method java/lang/Float.isNaN:(F)Z
+        75: ifeq          82
+        78: fconst_0
+        79: goto          90
+        82: aload         4
+        84: invokeinterface #686,  1          // InterfaceMethod traben/entity_model_features/models/animation/state/EMFEntityRenderState.shadowZ:()F
+        89: fneg
+        90: invokevirtual #719                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        93: return
+      LineNumberTable:
+        line 1625: 0
+        line 1626: 6
+        line 1628: 38
+        line 1629: 93
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      94     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      94     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      94     2 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      94     3 ogState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            6      88     4 state   Ltraben/entity_model_features/models/animation/state/EMFEntityRenderState;
+
+  private void handler$zzc000$entity_texture_features$etf$grabContext(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, net.minecraft.client.renderer.entity.state.EntityRenderState, com.llamalad7.mixinextras.sugar.ref.LocalRef);
+    Code:
+         0: aload_2
+         1: checkcast     #727                // class traben/entity_texture_features/features/state/HoldsETFRenderState
+         4: invokeinterface #731,  1          // InterfaceMethod traben/entity_texture_features/features/state/HoldsETFRenderState.etf$getState:()Ltraben/entity_texture_features/features/state/ETFEntityRenderState;
+         9: astore        4
+        11: aload         4
+        13: ifnull        21
+        16: aload         4
+        18: invokestatic  #734                // Method traben/entity_texture_features/features/state/ETFState.mount:(Ltraben/entity_texture_features/features/state/ETFEntityRenderState;)V
+        21: aload_3
+        22: aload         4
+        24: invokeinterface #742,  2          // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+        29: return
+      LineNumberTable:
+        line 2030: 0
+        line 2031: 11
+        line 2032: 16
+        line 2034: 21
+        line 2035: 29
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      30     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      30     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      30     2 state   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            0      30     3 stateRef   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+           11      19     4   etf   Ltraben/entity_texture_features/features/state/ETFEntityRenderState;
+
+  private void handler$zzc000$entity_texture_features$etf$clearContext(org.spongepowered.asm.mixin.injection.callback.CallbackInfo, com.llamalad7.mixinextras.sugar.ref.LocalRef);
+    Code:
+         0: aload_2
+         1: invokeinterface #749,  1          // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+         6: ifnull        24
+         9: aload_2
+        10: invokeinterface #749,  1          // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+        15: checkcast     #736                // class traben/entity_texture_features/features/state/ETFEntityRenderState
+        18: invokestatic  #666                // Method traben/entity_texture_features/features/state/ETFState.stackVerify:(Ltraben/entity_texture_features/features/state/ETFEntityRenderState;)V
+        21: invokestatic  #752                // Method traben/entity_texture_features/features/state/ETFState.unMount:()V
+        24: return
+      LineNumberTable:
+        line 2058: 0
+        line 2059: 9
+        line 2060: 21
+        line 2062: 24
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      25     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      25     1    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      25     2 stateRef   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+
+  private void handler$zzd000$modernfix$checkNullnessFromEntity(net.minecraft.world.entity.Entity, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable);
+    Code:
+         0: aload_2
+         1: invokevirtual #205                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+         4: ifnonnull     29
+         7: aload_0
+         8: getfield      #754                // Field mfix$dynamicRenderers:Lorg/embeddedt/modernfix/entity/EntityRendererMap;
+        11: ifnull        29
+        14: aload_2
+        15: aload_0
+        16: getfield      #754                // Field mfix$dynamicRenderers:Lorg/embeddedt/modernfix/entity/EntityRendererMap;
+        19: aload_1
+        20: invokevirtual #183                // Method net/minecraft/world/entity/Entity.getType:()Lnet/minecraft/world/entity/EntityType;
+        23: invokevirtual #759                // Method org/embeddedt/modernfix/entity/EntityRendererMap.get:(Ljava/lang/Object;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        26: invokevirtual #762                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+        29: return
+      LineNumberTable:
+        line 2530: 0
+        line 2531: 14
+        line 2532: 29
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      30     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      30     1 entity   Lnet/minecraft/world/entity/Entity;
+            0      30     2   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+
+  private void handler$zzd000$modernfix$checkNullnessFromState(net.minecraft.client.renderer.entity.state.EntityRenderState, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable);
+    Code:
+         0: aload_2
+         1: invokevirtual #205                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+         4: ifnonnull     29
+         7: aload_0
+         8: getfield      #754                // Field mfix$dynamicRenderers:Lorg/embeddedt/modernfix/entity/EntityRendererMap;
+        11: ifnull        29
+        14: aload_2
+        15: aload_0
+        16: getfield      #754                // Field mfix$dynamicRenderers:Lorg/embeddedt/modernfix/entity/EntityRendererMap;
+        19: aload_1
+        20: getfield      #256                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.entityType:Lnet/minecraft/world/entity/EntityType;
+        23: invokevirtual #759                // Method org/embeddedt/modernfix/entity/EntityRendererMap.get:(Ljava/lang/Object;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        26: invokevirtual #762                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+        29: return
+      LineNumberTable:
+        line 2537: 0
+        line 2538: 14
+        line 2539: 29
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      30     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      30     1 renderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            0      30     2   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+
+  private void redirect$zzd000$modernfix$setRendererField(net.minecraft.client.renderer.entity.EntityRenderDispatcher, java.util.Map);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: putfield      #116                // Field renderers:Ljava/util/Map;
+         5: aload_0
+         6: aload_2
+         7: checkcast     #756                // class org/embeddedt/modernfix/entity/EntityRendererMap
+        10: putfield      #754                // Field mfix$dynamicRenderers:Lorg/embeddedt/modernfix/entity/EntityRendererMap;
+        13: return
+      LineNumberTable:
+        line 2543: 0
+        line 2544: 5
+        line 2545: 13
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      14     1 instance   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      14     2 incomingMap   Ljava/util/Map;
+
+  public void wrapMethod$zze000$mountopacity$setEntityOpacity(net.minecraft.client.renderer.entity.state.EntityRenderState, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: getstatic     #774                // Field dev/microcontrollers/mountopacity/config/MountOpacityConfig.CONFIG:Ldev/isxander/yacl3/config/v2/api/ConfigClassHandler;
+         3: invokeinterface #778,  1          // InterfaceMethod dev/isxander/yacl3/config/v2/api/ConfigClassHandler.instance:()Ljava/lang/Object;
+         8: checkcast     #770                // class dev/microcontrollers/mountopacity/config/MountOpacityConfig
+        11: getfield      #781                // Field dev/microcontrollers/mountopacity/config/MountOpacityConfig.enabled:Z
+        14: ifne          73
+        17: aload         11
+        19: bipush        7
+        21: anewarray     #5                  // class java/lang/Object
+        24: dup
+        25: iconst_0
+        26: aload_1
+        27: aastore
+        28: dup
+        29: iconst_1
+        30: aload_2
+        31: aastore
+        32: dup
+        33: iconst_2
+        34: dload_3
+        35: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        38: aastore
+        39: dup
+        40: iconst_3
+        41: dload         5
+        43: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        46: aastore
+        47: dup
+        48: iconst_4
+        49: dload         7
+        51: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        54: aastore
+        55: dup
+        56: iconst_5
+        57: aload         9
+        59: aastore
+        60: dup
+        61: bipush        6
+        63: aload         10
+        65: aastore
+        66: invokeinterface #790,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        71: pop
+        72: return
+        73: aload_1
+        74: invokestatic  #796                // Method dev/microcontrollers/mountopacity/hook/EntityHook.setOpacity:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
+        77: aload         11
+        79: bipush        7
+        81: anewarray     #5                  // class java/lang/Object
+        84: dup
+        85: iconst_0
+        86: aload_1
+        87: aastore
+        88: dup
+        89: iconst_1
+        90: aload_2
+        91: aastore
+        92: dup
+        93: iconst_2
+        94: dload_3
+        95: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+        98: aastore
+        99: dup
+       100: iconst_3
+       101: dload         5
+       103: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       106: aastore
+       107: dup
+       108: iconst_4
+       109: dload         7
+       111: invokestatic  #786                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+       114: aastore
+       115: dup
+       116: iconst_5
+       117: aload         9
+       119: aastore
+       120: dup
+       121: bipush        6
+       123: aload         10
+       125: aastore
+       126: invokeinterface #790,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+       131: pop
+       132: invokestatic  #799                // Method dev/microcontrollers/mountopacity/hook/EntityHook.resetOpacity:()V
+       135: return
+      LineNumberTable:
+        line 3018: 0
+        line 3019: 17
+        line 3020: 72
+        line 3023: 73
+        line 3024: 77
+        line 3025: 132
+        line 3026: 135
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     136     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0     136     1 renderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            0     136     2 camera   Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+            0     136     3     x   D
+            0     136     5     y   D
+            0     136     7     z   D
+            0     136     9 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0     136    10 submitNodeCollector   Lnet/minecraft/client/renderer/SubmitNodeCollector;
+            0     136    11 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+
+  private java.lang.Object wrapOperation$zzf000$polydium$cachedRenderer(java.util.Map, java.lang.Object, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #116                // Field renderers:Ljava/util/Map;
+         5: if_acmpne     15
+         8: aload_2
+         9: instanceof    #809                // class net/minecraft/world/entity/EntityType
+        12: ifne          34
+        15: aload_3
+        16: iconst_2
+        17: anewarray     #5                  // class java/lang/Object
+        20: dup
+        21: iconst_0
+        22: aload_1
+        23: aastore
+        24: dup
+        25: iconst_1
+        26: aload_2
+        27: aastore
+        28: invokeinterface #790,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        33: areturn
+        34: aload_2
+        35: aload_1
+        36: aload_2
+        37: aload_3
+        38: invokestatic  #815                // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        41: areturn
+      LineNumberTable:
+        line 3530: 0
+        line 3531: 15
+        line 3533: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      42     1   map   Ljava/util/Map;
+            0      42     2  type   Ljava/lang/Object;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+
+  private java.lang.Object wrapOperation$zzf000$polydium$cachedStateRenderer(java.util.Map, java.lang.Object, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #116                // Field renderers:Ljava/util/Map;
+         5: if_acmpne     15
+         8: aload_2
+         9: instanceof    #809                // class net/minecraft/world/entity/EntityType
+        12: ifne          34
+        15: aload_3
+        16: iconst_2
+        17: anewarray     #5                  // class java/lang/Object
+        20: dup
+        21: iconst_0
+        22: aload_1
+        23: aastore
+        24: dup
+        25: iconst_1
+        26: aload_2
+        27: aastore
+        28: invokeinterface #790,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        33: areturn
+        34: aload_2
+        35: aload_1
+        36: aload_2
+        37: aload_3
+        38: invokestatic  #815                // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.lookup:(Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        41: areturn
+      LineNumberTable:
+        line 3543: 0
+        line 3544: 15
+        line 3546: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      42     1   map   Ljava/util/Map;
+            0      42     2  type   Ljava/lang/Object;
+            0      42     3 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+
+  private void handler$zzf000$polydium$clearTypeCaches(net.minecraft.server.packs.resources.ResourceManager, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: getstatic     #822                // Field net/minecraft/core/registries/BuiltInRegistries.ENTITY_TYPE:Lnet/minecraft/core/DefaultedRegistry;
+         3: invokeinterface #828,  1          // InterfaceMethod net/minecraft/core/DefaultedRegistry.iterator:()Ljava/util/Iterator;
+         8: astore_3
+         9: aload_3
+        10: invokeinterface #833,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          43
+        18: aload_3
+        19: invokeinterface #836,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #809                // class net/minecraft/world/entity/EntityType
+        27: astore        4
+        29: aload         4
+        31: checkcast     #811                // class org/polyfrost/polydium/client/perf/EntityRendererCacheHolder
+        34: aconst_null
+        35: invokeinterface #840,  2          // InterfaceMethod org/polyfrost/polydium/client/perf/EntityRendererCacheHolder.polydium$setRendererCache:(Lorg/polyfrost/polydium/client/perf/EntityRendererCacheHolder$Entry;)V
+        40: goto          9
+        43: return
+      LineNumberTable:
+        line 3552: 0
+        line 3553: 29
+        line 3554: 43
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           29      11     4  type   Lnet/minecraft/world/entity/EntityType;
+            0      44     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      44     1 manager   Lnet/minecraft/server/packs/resources/ResourceManager;
+            0      44     2    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+
+  private void handler$zzg000$polytone$onSubmit(net.minecraft.client.renderer.entity.state.EntityRenderState, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, org.spongepowered.asm.mixin.injection.callback.CallbackInfo, net.minecraft.client.renderer.entity.EntityRenderer);
+    Code:
+         0: getstatic     #849                // Field net/mehvahdjukaar/polytone/Polytone.ENTITY_MODIFIERS:Lnet/mehvahdjukaar/polytone/content/entity/EntityModifiersManager;
+         3: aload_2
+         4: aload         12
+         6: invokevirtual #855                // Method net/mehvahdjukaar/polytone/content/entity/EntityModifiersManager.captureRenderStates:(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/renderer/entity/EntityRenderer;)V
+         9: return
+      LineNumberTable:
+        line 4028: 0
+        line 4029: 9
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+            0      10     1 renderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+            0      10     2 camera   Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+            0      10     3     x   D
+            0      10     5     y   D
+            0      10     7     z   D
+            0      10     9 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+            0      10    10 submitNodeCollector   Lnet/minecraft/client/renderer/SubmitNodeCollector;
+            0      10    11    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+            0      10    12 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  private static java.lang.Object mixinextras$bridge$get$36(java.lang.Object[]);
+    Code:
+         0: aload_0
+         1: bipush        2
+         3: ldc_w         #857                // String [java.util.Map, java.lang.Object]
+         6: invokestatic  #863                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: dup
+        11: bipush        0
+        13: aaload
+        14: checkcast     #118                // class java/util/Map
+        17: swap
+        18: dup
+        19: bipush        1
+        21: aaload
+        22: checkcast     #5                  // class java/lang/Object
+        25: swap
+        26: pop
+        27: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        32: areturn
+
+  private static java.lang.Object mixinextras$bridge$get$37(java.lang.Object[]);
+    Code:
+         0: aload_0
+         1: bipush        2
+         3: ldc_w         #857                // String [java.util.Map, java.lang.Object]
+         6: invokestatic  #863                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: dup
+        11: bipush        0
+        13: aaload
+        14: checkcast     #118                // class java/util/Map
+        17: swap
+        18: dup
+        19: bipush        1
+        21: aaload
+        22: checkcast     #5                  // class java/lang/Object
+        25: swap
+        26: pop
+        27: invokeinterface #225,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        32: areturn
+
+  private java.lang.Object mixinextras$bridge$wrapOperation$zzf000$polydium$cachedRenderer$38(com.llamalad7.mixinextras.injector.wrapoperation.Operation, java.lang.Object[]);
+    Code:
+         0: aload_2
+         1: bipush        2
+         3: ldc_w         #857                // String [java.util.Map, java.lang.Object]
+         6: invokestatic  #863                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: aload_2
+        11: dup
+        12: bipush        0
+        14: aaload
+        15: checkcast     #118                // class java/util/Map
+        18: swap
+        19: dup
+        20: bipush        1
+        22: aaload
+        23: checkcast     #5                  // class java/lang/Object
+        26: swap
+        27: pop
+        28: aload_1
+        29: invokevirtual #865                // Method wrapOperation$zzf000$polydium$cachedRenderer:(Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        32: areturn
+
+  private java.lang.Object mixinextras$bridge$wrapOperation$zzf000$polydium$cachedRenderer$39(com.llamalad7.mixinextras.injector.wrapoperation.Operation, java.lang.Object[]);
+    Code:
+         0: aload_2
+         1: bipush        2
+         3: ldc_w         #857                // String [java.util.Map, java.lang.Object]
+         6: invokestatic  #863                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: aload_2
+        11: dup
+        12: bipush        0
+        14: aaload
+        15: checkcast     #118                // class java/util/Map
+        18: swap
+        19: dup
+        20: bipush        1
+        22: aaload
+        23: checkcast     #5                  // class java/lang/Object
+        26: swap
+        27: pop
+        28: aload_1
+        29: invokevirtual #865                // Method wrapOperation$zzf000$polydium$cachedRenderer:(Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/lang/Object;
+        32: areturn
+
+  private void submit$mixinextras$wrapped$40(net.minecraft.client.renderer.entity.state.EntityRenderState, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+    Code:
+         0: new           #868                // class com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl
+         3: dup
+         4: invokespecial #869                // Method com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl."<init>":()V
+         7: astore        19
+         9: aload         19
+        11: aconst_null
+        12: invokevirtual #872                // Method com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalRefImpl.init:(Ljava/lang/Object;)V
+        15: aload_0
+        16: aconst_null
+        17: aload_1
+        18: aload         19
+        20: invokevirtual #874                // Method handler$zzc000$entity_texture_features$etf$grabContext:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+        23: aload_0
+        24: aload_1
+        25: invokevirtual #876                // Method getRenderer:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/client/renderer/entity/EntityRenderer;
+        28: astore        11
+        30: aload         11
+        32: aload_1
+        33: aload_0
+        34: aload_1
+        35: aload_2
+        36: dload_3
+        37: dload         5
+        39: dload         7
+        41: aload         9
+        43: aload         10
+        45: aconst_null
+        46: aload         11
+        48: invokevirtual #878                // Method handler$zzg000$polytone$onSubmit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRenderer;)V
+        51: invokevirtual #882                // Method net/minecraft/client/renderer/entity/EntityRenderer.getRenderOffset:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)Lnet/minecraft/world/phys/Vec3;
+        54: astore        12
+        56: dload_3
+        57: aload         12
+        59: invokevirtual #885                // Method net/minecraft/world/phys/Vec3.x:()D
+        62: dadd
+        63: dstore        13
+        65: dload         5
+        67: aload         12
+        69: invokevirtual #887                // Method net/minecraft/world/phys/Vec3.y:()D
+        72: dadd
+        73: dstore        15
+        75: dload         7
+        77: aload         12
+        79: invokevirtual #889                // Method net/minecraft/world/phys/Vec3.z:()D
+        82: dadd
+        83: dstore        17
+        85: aload         9
+        87: invokevirtual #892                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        90: aload         9
+        92: dload         13
+        94: dload         15
+        96: dload         17
+        98: invokevirtual #895                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       101: aload         11
+       103: aload_1
+       104: aload         9
+       106: aload         10
+       108: aload_2
+       109: invokevirtual #898                // Method net/minecraft/client/renderer/entity/EntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+       112: aload_0
+       113: aconst_null
+       114: aload         11
+       116: aload_1
+       117: invokevirtual #900                // Method handler$zzb000$entity_model_features$postSubmitTweaks:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
+       120: aload_1
+       121: getfield      #903                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.displayFireAnimation:Z
+       124: ifeq          154
+       127: aload         10
+       129: aload         9
+       131: aload_1
+       132: getstatic     #909                // Field net/minecraft/util/Mth.Y_AXIS:Lorg/joml/Vector3fc;
+       135: aload_2
+       136: getfield      #915                // Field net/minecraft/client/renderer/state/level/CameraRenderState.orientation:Lorg/joml/Quaternionf;
+       139: new           #917                // class org/joml/Quaternionf
+       142: dup
+       143: invokespecial #918                // Method org/joml/Quaternionf."<init>":()V
+       146: invokestatic  #922                // Method net/minecraft/util/Mth.rotationAroundAxis:(Lorg/joml/Vector3fc;Lorg/joml/Quaternionf;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+       149: invokeinterface #928,  4          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitFlame:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lorg/joml/Quaternionf;)V
+       154: aload_1
+       155: instanceof    #240                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+       158: ifeq          184
+       161: aload         9
+       163: aload         12
+       165: invokevirtual #885                // Method net/minecraft/world/phys/Vec3.x:()D
+       168: dneg
+       169: aload         12
+       171: invokevirtual #887                // Method net/minecraft/world/phys/Vec3.y:()D
+       174: dneg
+       175: aload         12
+       177: invokevirtual #889                // Method net/minecraft/world/phys/Vec3.z:()D
+       180: dneg
+       181: invokevirtual #895                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       184: getstatic     #930                // Field web263SkipBlobShadows:Z
+       187: ifne          235
+       190: aload_1
+       191: getfield      #934                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowPieces:Ljava/util/List;
+       194: invokeinterface #937,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       199: ifne          235
+       202: aload         10
+       204: aload         9
+       206: aload_1
+       207: getfield      #940                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowRadius:F
+       210: aload_1
+       211: getfield      #934                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.shadowPieces:Ljava/util/List;
+       214: aload_0
+       215: aconst_null
+       216: aload         9
+       218: aload_1
+       219: invokevirtual #942                // Method handler$zzb000$entity_model_features$preShadow:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
+       222: invokeinterface #946,  4          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitShadow:(Lcom/mojang/blaze3d/vertex/PoseStack;FLjava/util/List;)V
+       227: aload_0
+       228: aconst_null
+       229: aload         9
+       231: aload_1
+       232: invokevirtual #948                // Method handler$zzb000$entity_model_features$postShadow:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
+       235: aload_1
+       236: instanceof    #240                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+       239: ifne          265
+       242: aload         9
+       244: aload         12
+       246: invokevirtual #885                // Method net/minecraft/world/phys/Vec3.x:()D
+       249: dneg
+       250: aload         12
+       252: invokevirtual #887                // Method net/minecraft/world/phys/Vec3.y:()D
+       255: dneg
+       256: aload         12
+       258: invokevirtual #889                // Method net/minecraft/world/phys/Vec3.z:()D
+       261: dneg
+       262: invokevirtual #895                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(DDD)V
+       265: aload         9
+       267: invokevirtual #951                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       270: goto          320
+       273: astore        12
+       275: aload         12
+       277: ldc_w         #953                // String Rendering entity in world
+       280: invokestatic  #299                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+       283: astore        13
+       285: aload         13
+       287: ldc_w         #955                // String EntityRenderState being rendered
+       290: invokevirtual #305                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+       293: astore        14
+       295: aload_1
+       296: aload         14
+       298: invokevirtual #956                // Method net/minecraft/client/renderer/entity/state/EntityRenderState.fillCrashReportCategory:(Lnet/minecraft/CrashReportCategory;)V
+       301: aload_0
+       302: aload         11
+       304: aload         13
+       306: invokevirtual #313                // Method fillRendererDetails:(Lnet/minecraft/client/renderer/entity/EntityRenderer;Lnet/minecraft/CrashReport;)Lnet/minecraft/CrashReportCategory;
+       309: pop
+       310: new           #329                // class net/minecraft/ReportedException
+       313: dup
+       314: aload         13
+       316: invokespecial #332                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+       319: athrow
+       320: aload_0
+       321: aconst_null
+       322: aload_1
+       323: invokevirtual #958                // Method handler$zzb000$entity_model_features$emf$endOfRender:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
+       326: aload_0
+       327: aconst_null
+       328: aload         19
+       330: invokevirtual #960                // Method handler$zzc000$entity_texture_features$etf$clearContext:(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+       333: return
+      Exception table:
+         from    to  target type
+            30   270   273   Class java/lang/Throwable
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           56     214    12   pos   Lnet/minecraft/world/phys/Vec3;
+           65     205    13 relativeX   D
+           75     195    15 relativeY   D
+           85     185    17 relativeZ   D
+          285      35    13 report   Lnet/minecraft/CrashReport;
+          295      25    14 entityCat   Lnet/minecraft/CrashReportCategory;
+          275      45    12 var19   Ljava/lang/Throwable;
+           23     311     0  this   Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+           23     311     1 renderState   Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+           23     311     2 camera   Lnet/minecraft/client/renderer/state/level/CameraRenderState;
+           23     311     3     x   D
+           23     311     5     y   D
+           23     311     7     z   D
+           23     311     9 poseStack   Lcom/mojang/blaze3d/vertex/PoseStack;
+           23     311    10 submitNodeCollector   Lnet/minecraft/client/renderer/SubmitNodeCollector;
+           30     304    11 renderer   Lnet/minecraft/client/renderer/entity/EntityRenderer;
+
+  private java.lang.Void mixinextras$bridge$submit$mixinextras$wrapped$40$41(java.lang.Object[]);
+    Code:
+         0: aload_1
+         1: bipush        7
+         3: ldc_w         #968                // String [net.minecraft.client.renderer.entity.state.EntityRenderState, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector]
+         6: invokestatic  #863                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: aload_1
+        11: dup
+        12: bipush        0
+        14: aaload
+        15: checkcast     #252                // class net/minecraft/client/renderer/entity/state/EntityRenderState
+        18: swap
+        19: dup
+        20: bipush        1
+        22: aaload
+        23: checkcast     #911                // class net/minecraft/client/renderer/state/level/CameraRenderState
+        26: swap
+        27: dup
+        28: bipush        2
+        30: aaload
+        31: checkcast     #783                // class java/lang/Double
+        34: invokevirtual #971                // Method java/lang/Double.doubleValue:()D
+        37: dup2_x1
+        38: pop2
+        39: dup
+        40: bipush        3
+        42: aaload
+        43: checkcast     #783                // class java/lang/Double
+        46: invokevirtual #971                // Method java/lang/Double.doubleValue:()D
+        49: dup2_x1
+        50: pop2
+        51: dup
+        52: bipush        4
+        54: aaload
+        55: checkcast     #783                // class java/lang/Double
+        58: invokevirtual #971                // Method java/lang/Double.doubleValue:()D
+        61: dup2_x1
+        62: pop2
+        63: dup
+        64: bipush        5
+        66: aaload
+        67: checkcast     #715                // class com/mojang/blaze3d/vertex/PoseStack
+        70: swap
+        71: dup
+        72: bipush        6
+        74: aaload
+        75: checkcast     #924                // class net/minecraft/client/renderer/SubmitNodeCollector
+        78: swap
+        79: pop
+        80: invokespecial #973                // Method submit$mixinextras$wrapped$40:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lnet/minecraft/client/renderer/state/level/CameraRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
+        83: aconst_null
+        84: checkcast     #975                // class java/lang/Void
+        87: areturn
+}

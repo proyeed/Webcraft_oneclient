@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S20-530a-modjar-kind-first",
+  "target": "jvm:js_bridge.js",
+  "anchor": "isDirectory(e){e=Dr(e);return g?!M(e)&&2===g.kind(e):!!b()[e]},isFile(e){e=Dr(e);return g?!M(e)&&1===g.kind(e):null!==O(e)},exists(e){e=Dr(e);return g?!M(e)&&0!==g.kind(e):null!==O(e)||!!b()[e]}",
+  "replacement": "isDirectory(e){e=Dr(e);return g?(e.startsWith(\"/_modjar\")&&(8===e.length||47===e.charCodeAt(8))?2===g.kind(e)&&!M(e):!M(e)&&2===g.kind(e)):!!b()[e]},isFile(e){e=Dr(e);return g?(e.startsWith(\"/_modjar\")&&(8===e.length||47===e.charCodeAt(8))?1===g.kind(e)&&!M(e):!M(e)&&1===g.kind(e)):null!==O(e)},exists(e){e=Dr(e);return g?(e.startsWith(\"/_modjar\")&&(8===e.length||47===e.charCodeAt(8))?0!==g.kind(e)&&!M(e):!M(e)&&0!==g.kind(e)):null!==O(e)||!!b()[e]}"
+ },
+ {
+  "id": "S20-530b-path-resolve-no-op-replace",
+  "target": "jvm:js_bridge.js",
+  "anchor": "R.resolve=function(e){var t=!(!e||\"object\"!=typeof e||void 0===e._path),r=t?String(e._path||\"\"):Zm(e).replace(/\\\\/g,\"/\");return r&&\".\"!==r?t&&e._relative||\"/\"!==r.charAt(0)?(e=(t=2<(t=this._path||(this._relative?\"\":\"/\")).length&&\"/.\"===t.slice(-2)?t.slice(0,-2):t)?t+\"/\"+r:r,(this._relative?T:L)(e)):L(r):this},",
+  "replacement": "R.resolve=function(e){var t=!(!e||\"object\"!=typeof e||void 0===e._path),r=t?String(e._path||\"\"):(r=Zm(e),r.indexOf(\"\\\\\")<0?r:r.replace(/\\\\/g,\"/\"));return r&&\".\"!==r?t&&e._relative||\"/\"!==r.charAt(0)?(e=(t=2<(t=this._path||(this._relative?\"\":\"/\")).length&&46===t.charCodeAt(t.length-1)&&47===t.charCodeAt(t.length-2)?t.slice(0,-2):t)?t+\"/\"+r:r,(this._relative?T:L)(e)):L(r):this},"
+ },
+ {
+  "id": "S20-530c-modjar-parse-no-op-strip",
+  "target": "jvm:js_bridge.js",
+  "anchor": "rel:e.replace(/^\\/+|\\/+$/g,\"\")}:null;\"string\"==typeof k&&(ae.__k=k",
+  "replacement": "rel:47===e.charCodeAt(0)||47===e.charCodeAt(e.length-1)?e.replace(/^\\/+|\\/+$/g,\"\"):e}:null;\"string\"==typeof k&&(ae.__k=k"
+ },
+ {
+  "id": "S20-530d-log-line",
+  "target": "jvm:js_bridge.js",
+  "anchor": "attachEngine(e){if(g=e||null){",
+  "replacement": "attachEngine(e){if(g=e||null){console.info(\"[S20] path chain: /_modjar exists/isFile/isDirectory ask the engine kind before the vault-name test, Path.resolve and the /_modjar parse skip no-op replaces\");"
+ }
+]

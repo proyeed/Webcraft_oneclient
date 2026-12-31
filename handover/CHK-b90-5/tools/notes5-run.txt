@@ -1,0 +1,8 @@
+KIRO RAN THIS FILE overnight (run lo6, 6:47 AM) in its own test Chrome with
+all 140 mods plus the stand-ins file, from an empty browser profile:
+- OneClient lobby after about 5 minutes; again after F5.
+- Agree, Skip setup, Skip tour, then Right Shift: OneConfig opened, before
+  and after F5. Escape went back to the lobby.
+- No mod held back, no "failed to load - restarting", no failed frame.
+- It never went into a world or a server (no time left before you were back),
+  so singleplayer, servers and in-world are untested in b90-5.

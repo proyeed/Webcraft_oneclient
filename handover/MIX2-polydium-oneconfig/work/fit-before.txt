@@ -1,0 +1,5 @@
+### FitCheck fc-before.jar (eng93, gpu-relocations B90)
+OK       perf/MixinSkipFirstMainClear net/minecraft/client/renderer/GameRenderer [port] | 
+NEITHER  perf/vulkan/MixinVulkanDeferral com/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder | shadow field checkpointStorage Lcom/mojang/blaze3d/vulkan/checkpoints/CheckpointExtension$CheckpointStorage;
+OK       perf/vulkan/MixinVulkanLegacyDevice com/mojang/renderpearl/backend/vulkan/VulkanDevice | 
+NEITHER  perf/vulkan/MixinVulkanLegacyPipeline com/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline | shadow method layout()Lcom/mojang/blaze3d/vulkan/VulkanBindGroupLayout;

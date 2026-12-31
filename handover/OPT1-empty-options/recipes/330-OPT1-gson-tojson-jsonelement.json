@@ -1,0 +1,18 @@
+[
+ {
+  "id": "OPT1-330a-resolver-gson-tojson",
+  "target": "jvm:js_translator.js",
+  "count": 1,
+  "_note": "Inline-cache resolver: before the lacks line, answer engine Gson.toJson(JsonElement) (Options$3.lambda$process$1 wrote 'key:' with an empty value for every OptionInstance because the stub returned \"\").",
+  "anchor": "var zv=t._wcZipView(n,i+a.d);if(zv)return Ba.kind=2,Ba.jsFn=zv,Ba}if(\"object\"==typeof n&&void 0!==n.__e&&null!==t._engine&&(t._engine.lacks(n,i+a.d),",
+  "replacement": "var zv=t._wcZipView(n,i+a.d);if(zv)return Ba.kind=2,Ba.jsFn=zv,Ba}var gv=t._wcGsonGap(n,r.name,i+a.d);if(gv)return Ba.kind=2,Ba.jsFn=gv,Ba;if(\"object\"==typeof n&&void 0!==n.__e&&null!==t._engine&&(t._engine.lacks(n,i+a.d),"
+ },
+ {
+  "id": "OPT1-330b-stubreturn-gson-tojson",
+  "target": "jvm:js_translator.js",
+  "count": 1,
+  "_note": "Adds translator method _wcGsonGap and asks it first in _stubReturn (interpreter, method handle and lambda paths). Must apply after P90-197b.",
+  "anchor": "_stubReturn(e,t,a,n,r){if(\"<init>\"!==a){var i=\"string\"==typeof n?n:\"()V\",l=t+\".\"+a+i;if(null!=e&&\"object\"==typeof e&&void 0!==e.__e&&(\"java/util/zip/ZipFile\"===e.__wcAs",
+  "replacement": "_wcGsonGap(n,c,sig){if(\"toJson(Lcom/google/gson/JsonElement;)Ljava/lang/String;\"!==sig||null==n||\"object\"!=typeof n||void 0===n.__e||\"com/google/gson/Gson\"!==c&&\"com.google.gson.Gson\"!==c)return null;var T=this;return function(el){if(null==el)return\"null\";var s=null;try{s=T.invokeVirtual(el,\"toString\",\"()Ljava/lang/String;\",[])}catch(x){s=null}if(\"string\"!=typeof s||0===s.indexOf(\"[Stub:\")){var p=null;try{p=T.invokeVirtual(el,\"isJsonPrimitive\",\"()Z\",[])?T.invokeVirtual(el,\"getAsJsonPrimitive\",\"()Lcom/google/gson/JsonPrimitive;\",[]):null}catch(x){p=null}if(null==p)throw T.makeException(\"java/lang/IllegalStateException\",\"[OPT1] no JsonElement.toString on the engine for Gson.toJson\");var v=T.invokeVirtual(p,\"getAsString\",\"()Ljava/lang/String;\",[]);s=T.invokeVirtual(p,\"isString\",\"()Z\",[])?JSON.stringify(String(v)).replace(/[\\u2028\\u2029]/g,function(ch){return\"\\\\u\"+ch.charCodeAt(0).toString(16)}):String(v)}s=s.replace(/[<>&=']/g,function(ch){return\"\\\\u00\"+ch.charCodeAt(0).toString(16)});globalThis.__opt1Gson||(globalThis.__opt1Gson=1,console.info(\"[OPT1] engine Gson.toJson(JsonElement) for mods answered by JsonElement.toString with Gson html-safe escapes (first value \"+s+\")\"));return s}},_stubReturn(e,t,a,n,r){if(\"<init>\"!==a){var i=\"string\"==typeof n?n:\"()V\",l=t+\".\"+a+i;var gv0=this._wcGsonGap(e,t,a+i);if(gv0)return gv0.apply(e,r||[]);if(null!=e&&\"object\"==typeof e&&void 0!==e.__e&&(\"java/util/zip/ZipFile\"===e.__wcAs"
+ }
+]

@@ -1,0 +1,7 @@
+﻿diff --git "a/logs\\dump-synth-old.txt" "b/logs\\dump-synth-brokenCount.txt"
+index 86f040f..af4f52e 100644
+--- "a/logs\\dump-synth-old.txt"
++++ "b/logs\\dump-synth-brokenCount.txt"
+@@ -116 +116 @@ registry lookups 0
+-  props 0 {}
++  props 1 {innerbs:b={facing=[north, south], lit=[false, true]}}

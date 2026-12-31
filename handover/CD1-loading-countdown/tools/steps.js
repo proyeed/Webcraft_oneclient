@@ -1,0 +1,6 @@
+const fs=require('fs');const H='C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\';
+const P=/screen=(GenericMessageScreen|ConnectScreen|LevelLoadingScreen|ReceivingLevelScreen|ProgressScreen)|overlay=LoadingOverlay/,Z=/ screen=TitleScreen overlay=- /;
+for(const f of ['T25-b93-25-test\\logs\\t25L','T25-b93-25-test\\logs\\t25P','T29-b93-29-test\\logs\\t29L','T29-b93-29-test\\logs\\t29P']){let pg=[],cur=null;
+for(const line of fs.readFileSync(H+f+'.console.log','utf8').split(/\r?\n/)){const m=/^\s*(\d+\.\d)\s+(\S+)\s(.*)$/.exec(line);if(!m)continue;if(m[2]==='navigated'){cur={t0:+m[1],k:{}};pg.push(cur);continue}if(!cur)continue;const t=+m[1]-cur.t0,e=m[3],k=cur.k;
+if(k.c==null&&e.indexOf('[mods] client mixin timing:')==0)k.c=t;else if(k.r==null&&e.indexOf('Reloading ResourceManager:')>=0)k.r=t;else if(k.f==null&&e.indexOf('Resource reload finished')>=0)k.f=t;else if(k.f!=null&&k.t==null&&e.indexOf('[26.3-web] frame ')>=0&&e.indexOf(' screen=')>=0&&(Z.test(e)||!P.test(e)&&/ screen=(?!-[ ]|WebModErrorsScreen[ ])\S+ overlay=- /.test(e)))k.t=t;}
+pg.forEach((p,i)=>{const k=p.k;console.log(f.split('\\').pop(),i?'F5  ':'cold','compile',k.c.toFixed(1),'start',(k.r-k.c).toFixed(1),'pass1',(k.f-k.r).toFixed(1),'menu',(k.t-k.f).toFixed(1),'total',k.t.toFixed(1))})}

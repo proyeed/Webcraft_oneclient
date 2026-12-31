@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "webcraft_awt_standins",
+  "version": "0.1.0",
+  "name": "Webcraft AWT Stand-ins",
+  "description": "Pure-Java stand-ins for the java.awt / java.text / java.util classes that PolyCompose uses at runtime and Webcraft's in-browser Java runtime does not provide.",
+  "environment": "client",
+  "depends": {}
+}

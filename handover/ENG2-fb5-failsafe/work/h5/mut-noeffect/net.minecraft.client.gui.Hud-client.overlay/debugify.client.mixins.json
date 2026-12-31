@@ -1,0 +1,17 @@
+{
+ "required": true,
+ "package": "dev.isxander.debugify.client.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "client": [
+  "basic.mc118740.HudMixin",
+  "basic.mc215531.HudMixin",
+  "basic.mc268420.HudMixin"
+ ],
+ "mixins": []
+}

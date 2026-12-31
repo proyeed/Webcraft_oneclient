@@ -1,0 +1,17 @@
+version:4671
+ao:true
+biomeBlendRadius:70
+enableVsync:true
+fov:70
+gamma:0.5
+graphicsMode:"fancy"
+preferredGraphicsBackend:"opengl"
+guiScale:70
+renderDistance:70
+maxFps:120
+soundCategory_master:1.0
+mouseSensitivity:0.5
+chatLinks:false
+lang:en_us
+resourcePacks:["vanilla","file/__mcweb_mod_x.zip",3]
+key_key.attack:key.mouse.left

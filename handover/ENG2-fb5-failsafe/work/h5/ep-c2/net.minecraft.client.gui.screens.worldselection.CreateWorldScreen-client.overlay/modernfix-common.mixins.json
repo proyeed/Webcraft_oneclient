@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.embeddedt.modernfix.common.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [
+  "bugfix.extra_experimental_screen.CreateWorldScreenMixin"
+ ],
+ "client": [
+  "perf.dedicated_reload_executor.CreateWorldScreenMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

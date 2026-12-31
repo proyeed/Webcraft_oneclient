@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SRC3-397-rld1-sig-list",
+  "target": "boot:6",
+  "anchor": "var S=[35,237,148,10,65,172,2,78,13,1,35,134,147,5,65,2,72,13,1];",
+  "replacement": "var SS=[[35,237,148,10,65,172,2,78,13,1,35,134,147,5,65,2,72,13,1],[35,252,155,10,65,172,2,78,13,1,35,221,241,4,65,2,72,13,1]],S=SS[0];function findAny(u,v){for(var j=0;j<SS.length;j++){S=SS[j];var r=find(u,v);if(r>=0)return r}return -1}",
+  "count": 1
+ },
+ {
+  "id": "SRC3-397-rld1-find-unpatched",
+  "target": "boot:6",
+  "anchor": "var at=find(u,[0xac,0x02]);",
+  "replacement": "var at=findAny(u,[0xac,0x02]);",
+  "count": 1
+ },
+ {
+  "id": "SRC3-397-rld1-find-patched",
+  "target": "boot:6",
+  "anchor": "at=find(u,[0x80,0]);",
+  "replacement": "at=findAny(u,[0x80,0]);",
+  "count": 1
+ }
+]

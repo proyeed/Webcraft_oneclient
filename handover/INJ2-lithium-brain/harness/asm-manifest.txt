@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+
+Name: org/objectweb/asm/
+Implementation-Title: ASM
+Implementation-Version: 9.10.1
+

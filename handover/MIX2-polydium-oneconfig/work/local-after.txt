@@ -1,0 +1,27 @@
+### AFTER: MIX2
+== MixinSkipFirstMainClear -> [net/minecraft/client/renderer/GameRenderer]
+  (no @Local(argsOnly) parameters)
+  verify: ok (CheckClassAdapter, all 2 methods)
+== MixinVulkanDeferral -> [com/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder]
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearOfTexture in target writeToTexture(Lcom/mojang/renderpearl/api/textures/GpuTexture;Ljava/nio/ByteBuffer;IIIIII)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearOfTexture in target copyBufferToTexture(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;IIIILcom/mojang/renderpearl/api/textures/GpuTexture;IIIIII)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearOfTexture in target copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;I)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearOfTexture in target copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;IIIII)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearsOfCopy in target copyTextureToTexture(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/textures/GpuTexture;IIIIIII)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$flushClearsOfCopy in target copyTextureToTexture(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/textures/GpuTexture;IIIIIII)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$generalForClear in target clearColorTextureUnsynced(Lorg/lwjgl/system/MemoryStack;Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/textures/GpuTexture; of polydium$generalForClear in target clearDepthTextureUnsynced(Lorg/lwjgl/system/MemoryStack;Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/api/commands/RenderPassDescriptor; of polydium$attachmentLayouts in target createRenderPass(Lcom/mojang/renderpearl/api/commands/RenderPassDescriptor;)Lcom/mojang/renderpearl/backend/api/RenderPassBackend;
+  verify: ok (CheckClassAdapter, all 38 methods)
+== MixinVulkanLegacyDevice -> [com/mojang/renderpearl/backend/vulkan/VulkanDevice]
+  (no @Local(argsOnly) parameters)
+  verify: ok (CheckClassAdapter, all 6 methods)
+== MixinVulkanLegacyPipeline -> [com/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline]
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/backend/vulkan/VulkanDevice; of polydium$useRenderPass in target compile(Lcom/mojang/renderpearl/backend/vulkan/VulkanDevice;Lcom/mojang/renderpearl/backend/api/BackendRenderPipeline$CreateInfo;)Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline;
+  verify: ok (CheckClassAdapter, all 3 methods)
+== VulkanDeferral -> []
+  (no @Local(argsOnly) parameters)
+  verify: ok (CheckClassAdapter, all 45 methods)
+== VulkanDeferral$Host -> []
+  (no @Local(argsOnly) parameters)
+  verify: ok (CheckClassAdapter, all 13 methods)

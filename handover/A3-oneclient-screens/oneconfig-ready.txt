@@ -1,0 +1,35 @@
+﻿A3 OneConfig config screen, ready for integration (2026-12-25 23:37 PST). The 140-jar recheck all21 is still running; see HANDOVER.md.
+
+To add to a build (stock OUT\D-webcraft-26.3.3-beta.70.html, reapply.py, in this order):
+  recipes: D 010-v29-hooks, D 020-updater-off,
+           E 030-accessor-ifaces, the released version (sha256 DFDD929132749491ECCE3E413F8A76F26559BCE22E75DCE134BF3826A9CB583C,
+             copy at WORK\webcraft-A2\pinned\030-accessor-ifaces.E4-1838.json),
+           A2 040, 050, 060,
+           071-A2-plugin-accessors-hold-keptmesh.json (sha256 4E1B95B9D3D73E60F8F7D0D8A2D4E5EEE67846DF1F7E833993FDAF381F9F0739;
+             interim: switch to 070 when the world-loading task's early-class injector fix lands),
+           080
+  ports:   WORK\webcraft-A2\ports-b5pre (before D), D ports, WORK\webcraft-A2\ports
+           (includes A2-KeysImpl.json sha256 BA17097197688081689C941798D9229323B72D84D4A6BCC8FC93547D5413DC6C
+            and A2-ProfilerKeybind.json sha256 B18260ECD7C63EA2AA468017B98D95287759406BA53C600D2B4C9004D6EF2FF3)
+  stand-in jar: WORK\webcraft-A\standins\webcraft-awt-standins.jar, 73592 bytes, sha256 2DEB14B3029B80999A48E4AFF92242579CECD7426FE9DAF98408D686C4B760BF
+  never:   recipes-diag\099-*, recipes-dropped\*
+
+What each piece does:
+  071  OneConfigUIScreen's frame uses PolyCompose's plugin-declared PostChainAccessor. Without 071 every frame threw
+       "PostChain cannot be cast to PostChainAccessor" (run c1). 071 is 070 without render.BufferBuilderAccessor.
+  A2-KeysImpl  fixes OneConfig key names: "Press key.keyboard.344" now shows the 26.3 KEYBOARD name of the GLFW code
+       (Right Shift). Only the name lookup changes; key matching is the same.
+  A2-ProfilerKeybind  typing 'b' in a Compose text field no longer opens the PolyCompose profiler. GLFW 66 ('B') was read
+       as SDL 66 (F9).
+
+Evidence (WORK\webcraft-A2\logs and shots):
+  a3c3 (6 jars, OUT\A2-a3c3.html): Right Shift on the OneClient lobby opens OneConfigUIScreen. The Mods page and
+       sidebar draw, a mod card opens "Screens (OneClient)", and Escape closes it.
+  a3c5 (6 jars, RELOADS=1): Screens > Settings switched Off->On is still On after a page reload (shots\a3c5-r-screens.png).
+  a3k1 (6 jars + Ixeris, macos-input-fixes, Controlling, Searchables, confirmresetkeys): Right Shift opens OneConfigUIScreen.
+  a3m2 (6 jars): Ctrl+A selects all in a Compose text field. No profiler after typing "Webcraft Test".
+  all20 (140 jars): modded boot. The lobby falls back to the vanilla TitleScreen (A2's lithium / early-class repro).
+       There Right Shift does nothing, by OneConfig's own rule: OneConfig.openFromKeybind opens only with no screen
+       and a level loaded (or on TitleScreen in dev mode). On the OneClient lobby, PolyPlus opens it.
+  all21 (140 jars + C4 Polydium entries + recipe 092): OneClient logo, Right Shift, a setting toggle, then a reload.
+       Results in HANDOVER.md.

@@ -1,0 +1,3 @@
+type net/minecraft/client/renderer/ItemInHandRenderer net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer
+str Lcom/mojang/blaze3d/vertex/PoseStack;mulPose(Lorg/joml/Quaternionfc;)V Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V
+args removeHandSway (Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/math/Axis;F)Z 0,-

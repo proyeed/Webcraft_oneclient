@@ -1,0 +1,11 @@
+### BEFORE: jar bytes remapped (SkipFirstMainClear) / C6 bytes (LegacyDevice, LegacyPipeline)
+== MixinSkipFirstMainClear -> [net/minecraft/client/renderer/GameRenderer]
+  MISSING @Local(argsOnly) Z of polydium$skipClearBeforeLevel in target render()V
+  MISSING @Local(argsOnly) Z of polydium$skipClearBeforeLevel in target render()V
+  verify: ok (CheckClassAdapter, all 2 methods)
+== MixinVulkanLegacyDevice -> [com/mojang/renderpearl/backend/vulkan/VulkanDevice]
+  MISSING @Local(argsOnly) Ljava/util/Set; of polydium$detectExtensions in target <init>(Lcom/mojang/renderpearl/backend/vulkan/VulkanInstance;Lcom/mojang/renderpearl/backend/vulkan/VulkanPhysicalDevice;Lcom/mojang/renderpearl/backend/vulkan/init/FeatureSet;Lorg/lwjgl/vulkan/VkDevice;JLcom/mojang/renderpearl/backend/vulkan/checkpoints/CheckpointExtension;)V
+  verify: ok (CheckClassAdapter, all 6 methods)
+== MixinVulkanLegacyPipeline -> [com/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline]
+  OK      @Local(argsOnly) Lcom/mojang/renderpearl/backend/vulkan/VulkanDevice; of polydium$useRenderPass in target compile(Lcom/mojang/renderpearl/backend/vulkan/VulkanDevice;Lcom/mojang/renderpearl/backend/api/BackendRenderPipeline$CreateInfo;)Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPipeline;
+  verify: ok (CheckClassAdapter, all 4 methods)

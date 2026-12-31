@@ -1,0 +1,10 @@
+# S29 recipe 600: natives allowed in a proof that reads a field of a bound object (see HANDOVER section 3).
+# One "Class.method(desc)" per line (for a bound receiver: the receiver's runtime class). Each body was read with
+# tools\natsrc.js on the b93-30 + 570 + 590 translator and bridge: no Java object field write, no call back into Java, no wait.
+java/lang/Object.<init>()V
+java/util/LinkedHashMap.isEmpty()Z
+java/util/Objects.checkIndex(II)I
+java/lang/Math.multiplyExact(II)I
+java/lang/System.arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+java/lang/String.charAt(I)C
+java/lang/String.length()I

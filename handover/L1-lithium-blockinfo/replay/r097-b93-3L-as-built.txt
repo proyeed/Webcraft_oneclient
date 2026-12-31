@@ -1,0 +1,9 @@
+== b93-3-lithium as built (before L1): call is (D,ee,sn); third argument handed in: an object (window stand-in (the translator's module parameter))
+  real parser, Lithium handler annotation: type=Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation; values.method=["<init>"]
+  Mixin transform calls: 0; redirect calls: []
+  added: []
+  info: []
+  warn: []
+PASS nothing woven, nothing logged (the silent no-op seen in every Lithium build)
+PASS PathfindingContext keeps Mojang's constructor, which throws for a null mob
+ALL PASS

@@ -1,0 +1,65 @@
+page entry 0 Particle Core: ParticleGroupCountMixin.particle_core_modifyP | entries with this original x 1 | bytes 1938 | sha256 02E41CFB25376F889930BF09473EA53DD639CBC7AAA04B7F449630FBDAE0A78E | == RULE1 class file True
+page entry 1 Polytone: ParticleGroupMixin shipped exactly as in polytone- | entries with this original x 1 | bytes 925 | sha256 52D9DE98222292E67BE0FA09D4E8948A680303B86569F156D67C9CF7F9F5AEEE | == RULE1 class file True
+== pc ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== rule1 ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== b33s ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== mut-b4 ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== mut-no256 ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== mut-257 ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== mut-only256 ParticleGroup configs ['lambdynlights.mixins.json', 'mixins.polydium.json', 'particle_core.mixins.json', 'polytone-common.mixins.json'] exit 0
+   [result] transformed=true failures=0 restored=null
+== pc | polytone handlers merged: ['increaseEvictingQueueSize'] | polytone call sites: 0
+   ok   cfg=16384 lowmem=False capacity=16384   cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   ok   cfg=16384 lowmem=True  capacity=16384   cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   ok   cfg=2000  lowmem=False capacity=2000    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   ok   cfg=2000  lowmem=True  capacity=2000    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+RESULT pc expect pc PASS
+exit 0 (pc)
+== rule1 | polytone handlers merged: ['increaseEvictingQueueSize'] | polytone call sites: 0
+   ok   cfg=16384 lowmem=False capacity=16384   cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   ok   cfg=16384 lowmem=True  capacity=16384   cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=0
+   ok   cfg=2000  lowmem=False capacity=2000    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   ok   cfg=2000  lowmem=True  capacity=2000    cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=0
+RESULT rule1 expect rule1 PASS
+exit 0 (rule1)
+== b33s | polytone handlers merged: ['increaseParticleBand', 'increaseParticleLimit', 'increaseEvictingQueueSize'] | polytone call sites: 1
+   FAIL cfg=16384 lowmem=False capacity=819200  cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=1
+   FAIL cfg=16384 lowmem=True  capacity=12800   cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=1
+   FAIL cfg=2000  lowmem=False capacity=100000  cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=1
+   FAIL cfg=2000  lowmem=True  capacity=12800   cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=1
+RESULT b33s expect rule1 FAIL
+exit 1 (b33s)
+== mut-b4 | polytone handlers merged: ['increaseParticleBand', 'increaseParticleLimit', 'increaseEvictingQueueSize'] | polytone call sites: 1
+   FAIL cfg=16384 lowmem=False capacity=819200  cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=1
+   FAIL cfg=16384 lowmem=True  capacity=819200  cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=1
+   FAIL cfg=2000  lowmem=False capacity=100000  cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=1
+   FAIL cfg=2000  lowmem=True  capacity=100000  cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=1
+RESULT mut-b4 expect rule1 FAIL
+exit 1 (mut-b4)
+== mut-no256 | polytone handlers merged: ['increaseEvictingQueueSize'] | polytone call sites: 0
+   ok   cfg=16384 lowmem=False capacity=16384   cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   FAIL cfg=16384 lowmem=True  capacity=256     cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=0
+   ok   cfg=2000  lowmem=False capacity=2000    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   FAIL cfg=2000  lowmem=True  capacity=256     cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=0
+RESULT mut-no256 expect rule1 FAIL
+exit 1 (mut-no256)
+== mut-257 | polytone handlers merged: ['increaseEvictingQueueSize'] | polytone call sites: 0
+   ok   cfg=16384 lowmem=False capacity=16384   cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   FAIL cfg=16384 lowmem=True  capacity=256     cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=0
+   ok   cfg=2000  lowmem=False capacity=2000    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=1 polytone calls=0
+   FAIL cfg=2000  lowmem=True  capacity=256     cap=1024    reservoir_start=768     band=256.0    particle_core calls=0 polytone calls=0
+RESULT mut-257 expect rule1 FAIL
+exit 1 (mut-257)
+== mut-only256 | polytone handlers merged: ['increaseEvictingQueueSize'] | polytone call sites: 0
+   FAIL cfg=16384 lowmem=False capacity=1024    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=0 polytone calls=0
+   ok   cfg=16384 lowmem=True  capacity=16384   cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=0
+   FAIL cfg=2000  lowmem=False capacity=1024    cap=16384   reservoir_start=12288   band=4096.0   particle_core calls=0 polytone calls=0
+   ok   cfg=2000  lowmem=True  capacity=2000    cap=1024    reservoir_start=768     band=256.0    particle_core calls=1 polytone calls=0
+RESULT mut-only256 expect rule1 FAIL
+exit 1 (mut-only256)

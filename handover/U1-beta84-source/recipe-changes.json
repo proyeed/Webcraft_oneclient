@@ -1,0 +1,52 @@
+[
+ [
+  "010-D-v29-hooks.json",
+  "boot-defer-teavm-load",
+  "dropped: fixed upstream by 6e790a5 (#104, beta.71): TeaVM.wasmGC.load now runs after the asset globals are published"
+ ],
+ [
+  "010-D-v29-hooks.json",
+  "boot-asset-snapshot",
+  "re-anchored: only the snapshot part is kept (the deferred load is upstream); anchor ends before the main() check, which beta.84 moved"
+ ],
+ [
+  "041-C2-ctor-wrapop.json",
+  "c2-ctor-wrapop-4",
+  "re-anchored: the beta.84 translator emits \"return Tl(...),c.push(u?176:177)\", so the anchor starts at c.push"
+ ],
+ [
+  "047c-C3-zip-engine.json",
+  "*",
+  "not in the build: C3 hand-over is work in progress; B4 047 is used"
+ ],
+ [
+  "051-X2-members.json",
+  "x2-member-ports",
+  "binds added: the replacement used Ka (ACC_PUBLIC=1 in beta.70); beta.84 renamed it to en and reuses Ka for an Object.freeze([...]) array, so accessFlags would be an array"
+ ],
+ [
+  "051-X2-members.json",
+  "x2-static-field-ports",
+  "binds added: the replacement used mc (Object.prototype.hasOwnProperty in beta.70); beta.84 renamed it to Mc and mc is now the string \"java/time/\", which caused \"mc.call is not a function\" in run U1-all-a1"
+ ],
+ [
+  "061-X3-members.json",
+  "x3-member-ports",
+  "binds added: the replacement used Ka (ACC_PUBLIC=1 in beta.70); beta.84 renamed it to en and reuses Ka for an Object.freeze([...]) array, so accessFlags would be an array"
+ ],
+ [
+  "061-X3-members.json",
+  "x3-static-field-ports",
+  "binds added: the replacement used mc (Object.prototype.hasOwnProperty in beta.70); beta.84 renamed it to Mc and mc is now the string \"java/time/\", which caused \"mc.call is not a function\" in run U1-all-a1"
+ ],
+ [
+  "070-A2-plugin-mixins-targeting.json",
+  "A2-plugin-mixins-targeting",
+  "re-anchored + binds: beta.84 (dccf8bb/#128) adds a 4th mixin-config loop, so the anchor now includes the loop head and body start; binds for Qa/Ie/Pu/Vo/Mt/Tt/q (beta.84 names nn/Qe/tc/Vo/Mt/Tt/q)"
+ ],
+ [
+  "071-X4-text2speech.json",
+  "x4-plugin-mixins-polynametag",
+  "binds added: anchor still matches, but the replacement called Qa/Ie/Pu, which beta.84 renamed to nn/Qe/tc (stale names would call other functions)"
+ ]
+]

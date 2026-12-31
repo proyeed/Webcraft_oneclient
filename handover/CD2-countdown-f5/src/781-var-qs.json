@@ -1,0 +1,80 @@
+[
+ {
+  "id": "CD2-781a-wheel-from-now",
+  "target": "boot:4",
+  "anchor": "V=R&&null!=R.shown?R.shown:60*+m[2]+ +m[3]",
+  "replacement": "V=R&&null!=R.shown?Math.max(0,R.shown-(R.lastT&&!R.done?(now-R.lastT)/1e3:0)):60*+m[2]+ +m[3]"
+ },
+ {
+  "id": "CD2-781b-warm-boot-line",
+  "target": "boot:4",
+  "anchor": "if(S.step===0&&0===e.indexOf(\"[mods] client mixin timing:\"))",
+  "replacement": "if(S.step===0&&0<=e.indexOf(\"warm-boot mod engine hit\"))S.cold=!1;else if(S.step===0&&0===e.indexOf(\"[mods] client mixin timing:\"))"
+ },
+ {
+  "id": "CD2-781b2-expect-warm-for-this-build",
+  "target": "boot:4",
+  "anchor": "S.src=mine?\"this build\"",
+  "replacement": "S.cold=!mine;S.src=mine?\"this build\""
+ },
+ {
+  "id": "CD2-781c-reload-retry-is-not-pass2",
+  "target": "boot:4",
+  "anchor": "else if(0<=e.indexOf(\"Reloading ResourceManager:\")){S.pass++;",
+  "replacement": "else if(0<=e.indexOf(\"Resource reload failed\")){S.rfl=1}else if(0<=e.indexOf(\"Reloading ResourceManager:\")){if(S.rfl&&S.pass){var tr=performance.now();S.rfl=0;S.rf=(S.rf||0)+tr-S.stepT;S.stepT=tr;S.stepL=0;S.sm=[];return}S.pass++;"
+ },
+ {
+  "id": "CD2-781d-record-lost-reload-time",
+  "target": "boot:4",
+  "anchor": "r={ms:S.ms,ln:S.ln,cv:S.cv,p2:S.p2,om:S.om,cold:S.cold}",
+  "replacement": "r={ms:S.ms,ln:S.ln,cv:S.cv,p2:S.p2,om:S.om,cold:S.cold,rf:S.rf||0}"
+ },
+ {
+  "id": "CD2-781e-history-in-this-kind",
+  "target": "boot:4",
+  "anchor": "B[s]=h&&h.ms&&h.ms[s]>0?h.ms[s]:R[s]*(hs>0?hs/rs:1)}",
+  "replacement": "B[s]=h&&h.ms&&h.ms[s]>0?h.ms[s]*(null==h.cold||h.cold===S.cold?1:R[s]/__s10REF[h.cold?\"cold\":\"warm\"][s]):R[s]*(hs>0?hs/rs:1)}var X=h&&h.rf>0&&!S.rf?h.rf:0;"
+ },
+ {
+  "id": "CD2-781f-expect-lost-reload",
+  "target": "boot:4",
+  "anchor": "var el=t-S.stepT,E=B[cur]*k,rc=Math.max(0,E-el),kf=el>E?Math.min(6,(a+el)/(b+B[cur])):k,L=h&&h.ln&&h.ln[cur]||0;\nif(L>50&&S.stepL>0&&el>3e3){",
+  "replacement": "var Xc=\"pass1\"===cur?X:0,el=t-S.stepT,E=(B[cur]+Xc)*k,rc=Math.max(0,E-el),kf=el>E?Math.min(6,(a+el)/(b+B[cur]+Xc)):k,L=h&&h.ln&&h.ln[cur]||0;\nif(L>50&&S.stepL>0&&el>3e3&&!Xc){"
+ },
+ {
+  "id": "CD2-781g-expect-lost-reload-later",
+  "target": "boot:4",
+  "anchor": "for(i=S.step+1;i<st.length;i++)rc+=B[st[i]]*kf;",
+  "replacement": "for(i=S.step+1;i<st.length;i++)rc+=(B[st[i]]+(\"pass1\"===st[i]?X:0))*kf;"
+ },
+ {
+  "id": "CD2-781h-done-box-css-hide",
+  "target": "boot:4",
+  "anchor": "S.line=\"Start-up took \"+__s10fmt(t/1e3);__s10show();",
+  "replacement": "S.line=\"Start-up took \"+__s10fmt(t/1e3);__s10show();try{var d=__s7s.el;if(d){if(!S.ks){S.ks=1;var y=document.createElement(\"style\");y.textContent=\"@keyframes s10gone{to{opacity:0}}\";(document.head||document.documentElement).appendChild(y)}S.hb=S.base||\"\";d.style.animation=\"s10gone .3s linear 8s forwards\"}}catch(x){}"
+ },
+ {
+  "id": "CD2-781i-box-back-for-new-text",
+  "target": "boot:4",
+  "anchor": "S.base=t;var l=S.line;",
+  "replacement": "S.hb!=null&&t&&t!==S.hb&&(S.hb=null,__s7s.el&&(__s7s.el.style.animation=\"\"));S.base=t;var l=S.line;"
+ },
+ {
+  "id": "CD2-781k-faster-down",
+  "target": "boot:4",
+  "anchor": "v=T<v?v-(v-T)*.35:v+Math.min(3,(T-v)*.35)",
+  "replacement": "v=T<v?v-(v-T)*.6:v+Math.min(3,(T-v)*.35)"
+ },
+ {
+  "id": "CD2-781j-speed-with-compile",
+  "target": "boot:4",
+  "anchor": "S.ms[s]>0&&(\"compile\"!==s||!h||h.cold===S.cold)&&(a+=S.ms[s],b+=B[s])",
+  "replacement": "S.ms[s]>0&&(a+=S.ms[s],b+=B[s])"
+ },
+ {
+  "id": "CD2-781l-speed-prior",
+  "target": "boot:4",
+  "anchor": "var k=b>0?a/b:1;h&&b<5e3&&(k=1);",
+  "replacement": "var k=b>0?h?(a+B[st[0]])/(b+B[st[0]]):a/b:1;h&&b<5e3&&(k=1);"
+ }
+]

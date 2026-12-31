@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "dev.jfronny.respackopts.mixin",
+ "compatibilityLevel": "JAVA_8",
+ "mixins": [
+  "FolderRepositorySourceMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

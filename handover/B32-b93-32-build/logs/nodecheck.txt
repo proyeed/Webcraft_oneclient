@@ -1,0 +1,5 @@
+b32L jvm_js_bridge.js node --check exit 0
+b32L jvm_js_translator.js node --check exit 0
+b32P jvm_js_bridge.js node --check exit 0
+b32P jvm_js_translator.js node --check exit 0
+(KiroCrew.exe, ELECTRON_RUN_AS_NODE=1, 2026-12-28 ~10:38 AM PST)

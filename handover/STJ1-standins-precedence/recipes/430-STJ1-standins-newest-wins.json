@@ -1,0 +1,16 @@
+[
+ {
+  "id": "STJ1-430a-standins-keep-going",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(L.some(function(x){return/^webcraft[-_]awt[-_]stand-?ins/i.test(String(x.filename||\"\"))})||p.has(F)&&!L.some(function(x){return x.filename===F}))return;",
+  "replacement": "var Q=L.filter(function(x){return/^webcraft[-_]awt[-_]stand-?ins/i.test(String(x.filename||\"\"))});if(!Q.length&&p.has(F)&&!L.some(function(x){return x.filename===F}))return;",
+  "count": 1
+ },
+ {
+  "id": "STJ1-430b-standins-newest-wins",
+  "target": "jvm:js_translator.js",
+  "anchor": "u[i]=a.charCodeAt(i);L.push({filename:F,bytes:u});p.add(F);globalThis.__b9310Said",
+  "replacement": "u[i]=a.charCodeAt(i);if(Q.length){var EV=1,ver=function(b){var k,t=\"\",m;if(b.length===u.length){for(k=0;k<b.length&&b[k]===u[k];k++);if(k===b.length)return-1}for(k=0;k<b.length;k+=8192)t+=String.fromCharCode.apply(null,b.subarray(k,k+8192));m=/META-INF\\/webcraft-standins\\/version-(\\d+)/.exec(t);return m?+m[1]:0},msg=[];Q.forEach(function(q){var v=ver(q.bytes);if(v<0)msg.push(q.filename+\" is the same as this build's copy\");else if(v<EV){msg.push(q.filename+\" (\"+q.bytes.length+\" bytes, stand-ins version \"+v+\") is older than this build's copy (version \"+EV+\", \"+u.length+\" bytes): this build's copy is loaded in its place, the stored file is not changed\");q.bytes=u}else msg.push(q.filename+\" (stand-ins version \"+v+\") is the same version or newer than this build's (\"+EV+\"): the stored copy is loaded\")});globalThis.__stj1Said||(globalThis.__stj1Said=1,\"undefined\"!=typeof console&&console.info&&console.info(\"[STJ1] stand-ins jar in mods storage: \"+msg.join(\" | \")));return}L.push({filename:F,bytes:u});p.add(F);globalThis.__b9310Said",
+  "count": 1
+ }
+]

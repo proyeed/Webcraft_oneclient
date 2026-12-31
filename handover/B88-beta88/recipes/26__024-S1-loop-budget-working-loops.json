@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S1-024-loop-budget-working-loops",
+  "target": "jvm:js_translator.js",
+  "anchor": "if((l?100:0<e.loopBudgetMs?e.loopBudgetMs:12e3)<a||l&&65536<t)",
+  "replacement": "if((l?100:(0<e.loopBudgetMs?e.loopBudgetMs:12e3)*(0<t&&a/t>=.25?10:1))<a||l&&65536<t)"
+ }
+]

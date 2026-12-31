@@ -1,0 +1,28 @@
+S2 ready: background-thread fixes (01:40 PST Dec 26)
+
+Folder: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes2\   (reasons: ..\tools\mkrecipes2.py)
+Add after the S1 recipes and 050, in this order:
+  060-S2-interp-compiled-leaves.json  (3 entries) a call from an interpreted background frame into a compiled method that can
+                                      provably never suspend runs as compiled JS (same `_callFound` path the interpreter uses past
+                                      96 frames). Decided once per method from its bytecode: no virtual/interface/dynamic invokes,
+                                      static/new only on initialized classes, static/special calls only to such methods or to
+                                      non-waiting natives; the call runs with _bgNativeDepth=1 like a native call.
+                                      Cold SmartSearch index build 97 s -> 61 s, OneConfig glyphs 5.6 s -> 3.4 s (unthrottled).
+  070-S2-lazy-stack-trace.json        js_all:runtime.js: TeaVM takeStackTrace keeps the Error and formats/parses it only when
+                                      getStack() is called (same frames, same prepareStackTrace).
+  080-S2-semaphore-blocks.json        (2 entries) java.util.concurrent.Semaphore.acquire*/acquireUninterruptibly now BLOCK a
+                                      background thread until release() (Webcraft's own fiber wait, as its ReentrantLock does);
+                                      before, they only decremented. The main thread keeps the old non-blocking behaviour (blocking
+                                      it froze the page at C2ME init in my first try). C2ME/W3 tasks: this is what kept
+                                      flowsched's UrgentWorkerThread spinning.
+  081-S2-onspinwait-yields.json       Thread.onSpinWait() ends the fiber's time slice (as Thread.yield() does in Webcraft)
+                                      instead of nothing (flowsched WorkerThread spins with it between tasks).
+All anchors apply exactly on beta.70 (after D/E/A2 + S1) and on beta.84 (080 by its Z bind).
+Evidence (140 jars, unthrottled, logs in C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\logs):
+  - fiber sampler (test-only recipes-test\991): before 080/081, C2ME flowsched BucketTaskPriorityQueue.dequeue and
+    UrgentWorkerThread.run took the bulk of interpreted time (a10s-0). After: gone (a14t-0); the remaining interpreted work
+    is Lucene stored-field reads (LZ4.decompress, SmartSearch snapshotEntries) and STB glyph rasterizing.
+  - usable (unthrottled): S1-a8 class ~246-256 s -> a13s warm 224.5 s, a14s warm 232.8 s, cold 240.8-242 s; warm menu
+    94.6-101.3 s (was 112-114 s).
+  - records unchanged: 96 active / 42 partial / 4 error, 478 left-out lines in every run (a10, a12, a13s, a14s).
+4x numbers: see HANDOVER.md (t4a14 runs).

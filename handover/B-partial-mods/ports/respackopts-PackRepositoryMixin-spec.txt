@@ -1,0 +1,2 @@
+insn dev/jfronny/respackopts/mixin/CompositePackResourcesAccessor getPrimaryPackResources ()Lnet/minecraft/server/packs/PackResources; dev/jfronny/respackopts/mixin/CompositePackResourcesAccessor getPrimaryPackMetadataResources ()Lnet/minecraft/server/packs/PackResources;
+callarg dev/jfronny/respackopts/mixin/CompositePackResourcesAccessor getPrimaryPackMetadataResources ()Lnet/minecraft/server/packs/PackResources; ()Lnet/minecraft/server/packs/PackMetadataResources; cast:net/minecraft/server/packs/PackResources

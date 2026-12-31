@@ -1,0 +1,1 @@
+str Lnet/minecraft/world/entity/player/Player;getAttackAnim(F)F Lnet/minecraft/world/entity/player/Player;getSwingAnimation(F)F

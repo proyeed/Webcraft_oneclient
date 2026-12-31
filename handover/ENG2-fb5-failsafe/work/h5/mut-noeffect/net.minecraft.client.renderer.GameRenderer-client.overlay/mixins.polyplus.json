@@ -1,0 +1,21 @@
+{
+ "package": "org.polyfrost.polyplus.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true,
+  "requireAnnotations": true
+ },
+ "minVersion": "0.8",
+ "client": [
+  "client.MixinGameRendererShellScene",
+  "client.MixinGameRenderer",
+  "client.access.GameRendererAccessor",
+  "client.lobby.MixinGameRenderer",
+  "client.pause.MixinPauseRenderer"
+ ],
+ "mixins": []
+}

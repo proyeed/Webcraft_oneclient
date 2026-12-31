@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "com.ishland.vmp.mixins",
+ "compatibilityLevel": "JAVA_16",
+ "mixinPriority": 1050,
+ "mixins": [
+  "entity.move_zero_velocity.MixinEntity"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

@@ -1,0 +1,2 @@
+insn net/minecraft/core/RegistryCodecs homogeneousList (Lnet/minecraft/resources/ResourceKey;)Lcom/mojang/serialization/Codec; net/minecraft/core/registries/codec/RegistryCodecs holderSet (Lnet/minecraft/resources/ResourceKey;)Lcom/mojang/serialization/Codec;
+require 1

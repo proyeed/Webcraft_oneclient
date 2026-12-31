@@ -1,0 +1,16 @@
+wait:TitleScreen:400
+sleep:5
+click:500,285
+wait:SelectWorldScreen:30
+sleep:10
+click:450,135
+sleep:1
+click:342,595
+wait:LevelLoadingScreen:200
+wait:-:600
+sleep:20
+key:Escape
+sleep:5
+dumpsave:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\W-worldgen\saves\m-t2-zfn-heldback-open-k
+records
+quit

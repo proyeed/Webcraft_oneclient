@@ -1,0 +1,8 @@
+[
+ {
+  "id": "c2-gameconfig-game-field",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"org/lwjgl/sdl/SDLMouse\"===A.name&&z.__bridgeCtx){",
+  "replacement": "if(\"net/minecraft/client/main/GameConfig\"===A.name){ne.set(A.name+\".game:Lnet/minecraft/client/main/GameConfig$GameData;\",function(t){var g=\"net/minecraft/client/main/GameConfig$GameData\",b=z.__bridgeCtx,o=b&&\"function\"==typeof b.makeObj?b.makeObj(g,null):{__cls:g,__class:g,$class:g};return o.demo=0,o.launchVersion=\"26.3\",o.disableMultiplayer=0,o.disableChat=0,o.captureTracyImages=0,o.renderDebugLabels=0,o.offlineDeveloperMode=0,o.vulkanValidation=0,o.forcedGraphicsApi=null,o})}if(\"org/lwjgl/sdl/SDLMouse\"===A.name&&z.__bridgeCtx){"
+ }
+]

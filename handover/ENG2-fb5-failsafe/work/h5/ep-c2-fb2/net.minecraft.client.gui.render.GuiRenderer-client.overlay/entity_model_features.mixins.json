@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "traben.entity_model_features.mixin.mixins",
+ "compatibilityLevel": "JAVA_17",
+ "minVersion": "0.8",
+ "client": [
+  "accessor.Mixin_GuiEntityTester"
+ ],
+ "mixins": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

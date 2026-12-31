@@ -1,0 +1,16 @@
+[
+ {
+  "id": "RLD1-395-fiber-monitor-count",
+  "target": "jvm:js_translator.js",
+  "anchor": "case 194:var en=c.pop();l._monEnter(en),s.idx++;break;case 195:var tn=c.pop();l._monExit(tn),s.idx++;break;",
+  "replacement": "case 194:var en=c.pop();l._monEnter(en),t._monHeld=(t._monHeld|0)+1,s.idx++;break;case 195:var tn=c.pop();l._monExit(tn),0<t._monHeld&&t._monHeld--,s.idx++;break;",
+  "count": 1
+ },
+ {
+  "id": "RLD1-395-fiber-no-preempt-in-monitor",
+  "target": "jvm:js_translator.js",
+  "anchor": "for(;0<t.frames.length&&a<F;){if(0==(1023&a)&&0<a&&Sn()>=V)return a;",
+  "replacement": "for(;0<t.frames.length&&(a<F||0<t._monHeld&&a<F+4e6);){if(0==(1023&a)&&0<a&&Sn()>=V){var __rm=globalThis.__rld1m||(globalThis.__rld1m={held:0,forced:0});if(!(0<t._monHeld))return a;if(Sn()>=V+200)return __rm.forced++,a;__rm.held++}",
+  "count": 1
+ }
+]

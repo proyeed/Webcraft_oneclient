@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "btw.lowercase.skyboxify.mixins",
+ "compatibilityLevel": "JAVA_21",
+ "client": [
+  "MixinLevelRenderer_SkyEvents"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": [
+  "MixinLevelRenderer_SkyEvents"
+ ]
+}

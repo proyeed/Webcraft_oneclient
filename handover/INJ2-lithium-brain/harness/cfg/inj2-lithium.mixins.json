@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "net.caffeinemc.mods.lithium.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixinextras": {"minVersion": "0.5.3"},
+  "injectors": {"defaultRequire": 1},
+  "overwrites": {"conformVisibility": true},
+  "mixins": [
+    "ai.task.launch.BrainMixin",
+    "ai.task.memory_changes.BrainMixin",
+    "ai.useless_behaviors.BrainMixin",
+    "ai.useless_sensors.BrainAccessor",
+    "collections.brain.BrainMixin",
+    "chunk.no_validation.SimpleBitStorageMixin",
+    "chunk.serialization.SimpleBitStorageMixin"
+  ]
+}

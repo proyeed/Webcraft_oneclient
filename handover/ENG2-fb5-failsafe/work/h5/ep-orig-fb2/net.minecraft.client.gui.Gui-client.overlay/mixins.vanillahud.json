@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.polyfrost.vanillahud.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1,
+  "maxShiftBy": 5
+ },
+ "client": [
+  "CaptureSwapMixin"
+ ]
+}

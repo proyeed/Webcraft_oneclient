@@ -1,0 +1,18 @@
+{
+ "package": "net.caffeinemc.mods.lithium.fabric.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true
+ },
+ "mixins": [
+  "util.initialization.FuelValuesMixin"
+ ],
+ "client": []
+}

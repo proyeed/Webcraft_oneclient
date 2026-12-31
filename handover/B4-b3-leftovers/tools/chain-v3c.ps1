@@ -1,0 +1,4 @@
+$ErrorActionPreference='Continue'
+$env:LOCK_WAIT='9000'
+powershell -NoProfile -File "C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B4-b3-leftovers\tools\run-full-html.ps1" "C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\B4-v3.html" B4-v3-all
+powershell -NoProfile -File "C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B4-b3-leftovers\tools\run-html.ps1" "C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\B4-v3.html" "C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-C\trio.json" B4-v3-trio -Steps "wait:WebModErrorsScreen:300|sleep:5|shot:errors|records|goto:C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\B4-v3.html|sleep:60|wait:WebModErrorsScreen:300|sleep:10|click:858,641|sleep:3|click:858,641|wait:TitleScreen:120|sleep:10|shot:title|chord:F3,T|sleep:45|shot:f3t|tail:80"

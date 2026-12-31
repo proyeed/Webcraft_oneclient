@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "dev.microcontrollers.confirmdisconnect.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": [
+  "PauseScreenAccessor",
+  "PauseScreenMixin"
+ ]
+}

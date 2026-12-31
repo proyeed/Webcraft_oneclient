@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "me.wesley1808.servercore.mixin",
+ "compatibilityLevel": "JAVA_16",
+ "mixins": [
+  "features.activation_range.ServerLevelMixin",
+  "optimizations.ticking.chunk.random.ServerLevelMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

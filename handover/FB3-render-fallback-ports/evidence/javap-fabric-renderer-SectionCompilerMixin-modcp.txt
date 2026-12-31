@@ -1,0 +1,424 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/fabric-renderer-SectionCompilerMixin-modcp.class
+  Last modified Dec 28, 2026; size 8743 bytes
+  SHA-256 checksum 68ce1ce88a540d5fc02a85fae29fbb659902cb4a715c7d2e85af4e8dc366e0e1
+  Compiled from "SectionCompilerMixin.java"
+abstract class net.fabricmc.fabric.mixin.client.renderer.block.render.SectionCompilerMixin
+  minor version: 0
+  major version: 69
+  flags: (0x0420) ACC_SUPER, ACC_ABSTRACT
+  this_class: #14                         // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 5, attributes: 4
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = InterfaceMethodref #8.#9         // net/fabricmc/fabric/api/client/renderer/v1/Renderer.get:()Lnet/fabricmc/fabric/api/client/renderer/v1/Renderer;
+    #8 = Class              #10           // net/fabricmc/fabric/api/client/renderer/v1/Renderer
+    #9 = NameAndType        #11:#12       // get:()Lnet/fabricmc/fabric/api/client/renderer/v1/Renderer;
+   #10 = Utf8               net/fabricmc/fabric/api/client/renderer/v1/Renderer
+   #11 = Utf8               get
+   #12 = Utf8               ()Lnet/fabricmc/fabric/api/client/renderer/v1/Renderer;
+   #13 = Fieldref           #14.#15       // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.ambientOcclusion:Z
+   #14 = Class              #16           // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin
+   #15 = NameAndType        #17:#18       // ambientOcclusion:Z
+   #16 = Utf8               net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin
+   #17 = Utf8               ambientOcclusion
+   #18 = Utf8               Z
+   #19 = Fieldref           #14.#20       // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.blockColors:Lnet/minecraft/client/color/block/BlockColors;
+   #20 = NameAndType        #21:#22       // blockColors:Lnet/minecraft/client/color/block/BlockColors;
+   #21 = Utf8               blockColors
+   #22 = Utf8               Lnet/minecraft/client/color/block/BlockColors;
+   #23 = InterfaceMethodref #8.#24        // net/fabricmc/fabric/api/client/renderer/v1/Renderer.altModelBlockRenderer:(ZZLnet/minecraft/client/color/block/BlockColors;)Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;
+   #24 = NameAndType        #25:#26       // altModelBlockRenderer:(ZZLnet/minecraft/client/color/block/BlockColors;)Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;
+   #25 = Utf8               altModelBlockRenderer
+   #26 = Utf8               (ZZLnet/minecraft/client/color/block/BlockColors;)Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;
+   #27 = InterfaceMethodref #28.#29       // com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+   #28 = Class              #30           // com/llamalad7/mixinextras/sugar/ref/LocalRef
+   #29 = NameAndType        #31:#32       // set:(Ljava/lang/Object;)V
+   #30 = Utf8               com/llamalad7/mixinextras/sugar/ref/LocalRef
+   #31 = Utf8               set
+   #32 = Utf8               (Ljava/lang/Object;)V
+   #33 = InvokeDynamic      #0:#34        // #0:accept:(Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Ljava/util/function/Consumer;
+   #34 = NameAndType        #35:#36       // accept:(Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Ljava/util/function/Consumer;
+   #35 = Utf8               accept
+   #36 = Utf8               (Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Ljava/util/function/Consumer;
+   #37 = InterfaceMethodref #8.#38        // net/fabricmc/fabric/api/client/renderer/v1/Renderer.quadEmitter:(Ljava/util/function/Consumer;)Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;
+   #38 = NameAndType        #39:#40       // quadEmitter:(Ljava/util/function/Consumer;)Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;
+   #39 = Utf8               quadEmitter
+   #40 = Utf8               (Ljava/util/function/Consumer;)Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;
+   #41 = InterfaceMethodref #28.#42       // com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+   #42 = NameAndType        #11:#43       // get:()Ljava/lang/Object;
+   #43 = Utf8               ()Ljava/lang/Object;
+   #44 = Class              #45           // net/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer
+   #45 = Utf8               net/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer
+   #46 = Class              #47           // net/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter
+   #47 = Utf8               net/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter
+   #48 = InterfaceMethodref #44.#49       // net/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer.tesselateBlock:(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+   #49 = NameAndType        #50:#51       // tesselateBlock:(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+   #50 = Utf8               tesselateBlock
+   #51 = Utf8               (Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+   #52 = InterfaceMethodref #53.#54       // net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView.chunkLayer:()Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+   #53 = Class              #55           // net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView
+   #54 = NameAndType        #56:#57       // chunkLayer:()Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+   #55 = Utf8               net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView
+   #56 = Utf8               chunkLayer
+   #57 = Utf8               ()Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+   #58 = Methodref          #14.#59       // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.getOrBeginLayer:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+   #59 = NameAndType        #60:#61       // getOrBeginLayer:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+   #60 = Utf8               getOrBeginLayer
+   #61 = Utf8               (Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+   #62 = Fieldref           #63.#64       // net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+   #63 = Class              #65           // net/minecraft/client/renderer/texture/OverlayTexture
+   #64 = NameAndType        #66:#67       // NO_OVERLAY:I
+   #65 = Utf8               net/minecraft/client/renderer/texture/OverlayTexture
+   #66 = Utf8               NO_OVERLAY
+   #67 = Utf8               I
+   #68 = InterfaceMethodref #53.#69       // net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView.buffer:(ILcom/mojang/blaze3d/vertex/VertexConsumer;)V
+   #69 = NameAndType        #70:#71       // buffer:(ILcom/mojang/blaze3d/vertex/VertexConsumer;)V
+   #70 = Utf8               buffer
+   #71 = Utf8               (ILcom/mojang/blaze3d/vertex/VertexConsumer;)V
+   #72 = Utf8               RuntimeVisibleAnnotations
+   #73 = Utf8               Lorg/spongepowered/asm/mixin/Shadow;
+   #74 = Utf8               Lorg/spongepowered/asm/mixin/Final;
+   #75 = Utf8               Code
+   #76 = Utf8               LineNumberTable
+   #77 = Utf8               LocalVariableTable
+   #78 = Utf8               this
+   #79 = Utf8               Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;
+   #80 = Utf8               Signature
+   #81 = Utf8               (Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+   #82 = Utf8               beforeLoopCompile
+   #83 = Utf8               (Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/Map;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+   #84 = Utf8               sectionPos
+   #85 = Utf8               Lnet/minecraft/core/SectionPos;
+   #86 = Utf8               region
+   #87 = Utf8               Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+   #88 = Utf8               vertexSorting
+   #89 = Utf8               Lcom/mojang/blaze3d/vertex/VertexSorting;
+   #90 = Utf8               builders
+   #91 = Utf8               Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+   #92 = Utf8               cir
+   #93 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+   #94 = Utf8               startedLayers
+   #95 = Utf8               Ljava/util/Map;
+   #96 = Utf8               altBlockRenderer
+   #97 = Utf8               Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+   #98 = Utf8               altQuadOutput
+   #99 = Utf8               LocalVariableTypeTable
+  #100 = Utf8               Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;>;
+  #101 = Utf8               Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;
+  #102 = Utf8               Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;
+  #103 = Utf8               Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;
+  #104 = Utf8               (Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;>;Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;)V
+  #105 = Utf8               Lorg/spongepowered/asm/mixin/injection/Inject;
+  #106 = Utf8               method
+  #107 = Utf8               compile
+  #108 = Utf8               at
+  #109 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #110 = Utf8               value
+  #111 = Utf8               INVOKE
+  #112 = Utf8               target
+  #113 = Utf8               Lnet/minecraft/core/BlockPos;betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;
+  #114 = Utf8               RuntimeInvisibleParameterAnnotations
+  #115 = Utf8               Lcom/llamalad7/mixinextras/sugar/Local;
+  #116 = Utf8               name
+  #117 = Utf8               Lcom/llamalad7/mixinextras/sugar/Share;
+  #118 = Utf8               tesselateBlockProxy
+  #119 = Utf8               (Lnet/minecraft/client/renderer/block/ModelBlockRenderer;Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JLcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+  #120 = Utf8               blockRenderer
+  #121 = Utf8               Lnet/minecraft/client/renderer/block/ModelBlockRenderer;
+  #122 = Utf8               output
+  #123 = Utf8               Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+  #124 = Utf8               x
+  #125 = Utf8               F
+  #126 = Utf8               y
+  #127 = Utf8               z
+  #128 = Utf8               level
+  #129 = Utf8               Lnet/minecraft/client/renderer/block/BlockAndTintGetter;
+  #130 = Utf8               pos
+  #131 = Utf8               Lnet/minecraft/core/BlockPos;
+  #132 = Utf8               blockState
+  #133 = Utf8               Lnet/minecraft/world/level/block/state/BlockState;
+  #134 = Utf8               model
+  #135 = Utf8               Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;
+  #136 = Utf8               seed
+  #137 = Utf8               J
+  #138 = Utf8               (Lnet/minecraft/client/renderer/block/ModelBlockRenderer;Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JLcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;)V
+  #139 = Utf8               Lorg/spongepowered/asm/mixin/injection/Redirect;
+  #140 = Utf8               net/minecraft/client/renderer/block/ModelBlockRenderer.tesselateBlock(Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+  #141 = Utf8               lambda$beforeLoopCompile$0
+  #142 = Utf8               (Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #143 = Utf8               quad
+  #144 = Utf8               Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;
+  #145 = Utf8               builder
+  #146 = Utf8               Lcom/mojang/blaze3d/vertex/BufferBuilder;
+  #147 = Utf8               SourceFile
+  #148 = Utf8               SectionCompilerMixin.java
+  #149 = Utf8               RuntimeInvisibleAnnotations
+  #150 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+  #151 = Utf8               Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+  #152 = Utf8               BootstrapMethods
+  #153 = MethodType         #32           //  (Ljava/lang/Object;)V
+  #154 = MethodHandle       5:#155        // REF_invokeVirtual net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.lambda$beforeLoopCompile$0:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #155 = Methodref          #14.#156      // net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.lambda$beforeLoopCompile$0:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #156 = NameAndType        #141:#142     // lambda$beforeLoopCompile$0:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #157 = MethodType         #158          //  (Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #158 = Utf8               (Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+  #159 = MethodHandle       6:#160        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #160 = Methodref          #161.#162     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #161 = Class              #163          // java/lang/invoke/LambdaMetafactory
+  #162 = NameAndType        #164:#165     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #163 = Utf8               java/lang/invoke/LambdaMetafactory
+  #164 = Utf8               metafactory
+  #165 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #166 = Utf8               InnerClasses
+  #167 = Class              #168          // net/minecraft/client/renderer/chunk/SectionCompiler$Results
+  #168 = Utf8               net/minecraft/client/renderer/chunk/SectionCompiler$Results
+  #169 = Class              #170          // net/minecraft/client/renderer/chunk/SectionCompiler
+  #170 = Utf8               net/minecraft/client/renderer/chunk/SectionCompiler
+  #171 = Utf8               Results
+  #172 = Class              #173          // java/lang/invoke/MethodHandles$Lookup
+  #173 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #174 = Class              #175          // java/lang/invoke/MethodHandles
+  #175 = Utf8               java/lang/invoke/MethodHandles
+  #176 = Utf8               Lookup
+{
+  private boolean ambientOcclusion;
+    descriptor: Z
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #73()
+        org.spongepowered.asm.mixin.Shadow
+      1: #74()
+        org.spongepowered.asm.mixin.Final
+
+  private net.minecraft.client.color.block.BlockColors blockColors;
+    descriptor: Lnet/minecraft/client/color/block/BlockColors;
+    flags: (0x0002) ACC_PRIVATE
+    RuntimeVisibleAnnotations:
+      0: #73()
+        org.spongepowered.asm.mixin.Shadow
+      1: #74()
+        org.spongepowered.asm.mixin.Final
+
+  net.fabricmc.fabric.mixin.client.renderer.block.render.SectionCompilerMixin();
+    descriptor: ()V
+    flags: (0x0000)
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 53: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;
+
+  protected abstract com.mojang.blaze3d.vertex.BufferBuilder getOrBeginLayer(java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, com.mojang.blaze3d.vertex.BufferBuilder>, net.minecraft.client.renderer.SectionBufferBuilderPack, net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+    descriptor: (Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+    flags: (0x0404) ACC_PROTECTED, ACC_ABSTRACT
+    Signature: #81                          // (Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+    RuntimeVisibleAnnotations:
+      0: #73()
+        org.spongepowered.asm.mixin.Shadow
+
+  private void beforeLoopCompile(net.minecraft.core.SectionPos, net.minecraft.client.renderer.chunk.RenderSectionRegion, com.mojang.blaze3d.vertex.VertexSorting, net.minecraft.client.renderer.SectionBufferBuilderPack, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.client.renderer.chunk.SectionCompiler$Results>, java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, com.mojang.blaze3d.vertex.BufferBuilder>, com.llamalad7.mixinextras.sugar.ref.LocalRef<net.fabricmc.fabric.api.client.renderer.v1.render.AltModelBlockRenderer>, com.llamalad7.mixinextras.sugar.ref.LocalRef<net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter>);
+    descriptor: (Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/Map;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=9, args_size=9
+         0: aload         7
+         2: invokestatic  #7                  // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/Renderer.get:()Lnet/fabricmc/fabric/api/client/renderer/v1/Renderer;
+         5: aload_0
+         6: getfield      #13                 // Field ambientOcclusion:Z
+         9: iconst_1
+        10: aload_0
+        11: getfield      #19                 // Field blockColors:Lnet/minecraft/client/color/block/BlockColors;
+        14: invokeinterface #23,  4           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/Renderer.altModelBlockRenderer:(ZZLnet/minecraft/client/color/block/BlockColors;)Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;
+        19: invokeinterface #27,  2           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+        24: aload         8
+        26: invokestatic  #7                  // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/Renderer.get:()Lnet/fabricmc/fabric/api/client/renderer/v1/Renderer;
+        29: aload_0
+        30: aload         6
+        32: aload         4
+        34: invokedynamic #33,  0             // InvokeDynamic #0:accept:(Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Ljava/util/function/Consumer;
+        39: invokeinterface #37,  2           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/Renderer.quadEmitter:(Ljava/util/function/Consumer;)Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;
+        44: invokeinterface #27,  2           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+        49: return
+      LineNumberTable:
+        line 70: 0
+        line 71: 24
+        line 75: 49
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0  this   Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;
+            0      50     1 sectionPos   Lnet/minecraft/core/SectionPos;
+            0      50     2 region   Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;
+            0      50     3 vertexSorting   Lcom/mojang/blaze3d/vertex/VertexSorting;
+            0      50     4 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            0      50     5   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+            0      50     6 startedLayers   Ljava/util/Map;
+            0      50     7 altBlockRenderer   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+            0      50     8 altQuadOutput   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      50     5   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;>;
+            0      50     6 startedLayers   Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;
+            0      50     7 altBlockRenderer   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;
+            0      50     8 altQuadOutput   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;
+    Signature: #104                         // (Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;>;Ljava/util/Map<Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;Lcom/mojang/blaze3d/vertex/BufferBuilder;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;)V
+    RuntimeVisibleAnnotations:
+      0: #105(#106=[s#107],#108=[@#109(#110=s#111,#112=s#113)])
+        org.spongepowered.asm.mixin.injection.Inject(
+          method=["compile"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/core/BlockPos;betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;"
+          )]
+        )
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+      parameter 2:
+      parameter 3:
+      parameter 4:
+      parameter 5:
+        0: #115(#116=[s#94])
+          com.llamalad7.mixinextras.sugar.Local(
+            name=["startedLayers"]
+          )
+      parameter 6:
+        0: #117(#110=s#96)
+          com.llamalad7.mixinextras.sugar.Share(
+            value="altBlockRenderer"
+          )
+      parameter 7:
+        0: #117(#110=s#98)
+          com.llamalad7.mixinextras.sugar.Share(
+            value="altQuadOutput"
+          )
+
+  private void tesselateBlockProxy(net.minecraft.client.renderer.block.ModelBlockRenderer, net.minecraft.client.renderer.block.BlockQuadOutput, float, float, float, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.client.renderer.block.dispatch.BlockStateModel, long, com.llamalad7.mixinextras.sugar.ref.LocalRef<net.fabricmc.fabric.api.client.renderer.v1.render.AltModelBlockRenderer>, com.llamalad7.mixinextras.sugar.ref.LocalRef<net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter>);
+    descriptor: (Lnet/minecraft/client/renderer/block/ModelBlockRenderer;Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JLcom/llamalad7/mixinextras/sugar/ref/LocalRef;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=11, locals=14, args_size=13
+         0: aload         12
+         2: invokeinterface #41,  1           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+         7: checkcast     #44                 // class net/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer
+        10: aload         13
+        12: invokeinterface #41,  1           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+        17: checkcast     #46                 // class net/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter
+        20: fload_3
+        21: fload         4
+        23: fload         5
+        25: aload         6
+        27: aload         7
+        29: aload         8
+        31: aload         9
+        33: lload         10
+        35: invokeinterface #48,  11          // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer.tesselateBlock:(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V
+        40: return
+      LineNumberTable:
+        line 79: 0
+        line 80: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;
+            0      41     1 blockRenderer   Lnet/minecraft/client/renderer/block/ModelBlockRenderer;
+            0      41     2 output   Lnet/minecraft/client/renderer/block/BlockQuadOutput;
+            0      41     3     x   F
+            0      41     4     y   F
+            0      41     5     z   F
+            0      41     6 level   Lnet/minecraft/client/renderer/block/BlockAndTintGetter;
+            0      41     7   pos   Lnet/minecraft/core/BlockPos;
+            0      41     8 blockState   Lnet/minecraft/world/level/block/state/BlockState;
+            0      41     9 model   Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;
+            0      41    10  seed   J
+            0      41    12 altBlockRenderer   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+            0      41    13 altQuadOutput   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      41    12 altBlockRenderer   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;
+            0      41    13 altQuadOutput   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;
+    Signature: #138                         // (Lnet/minecraft/client/renderer/block/ModelBlockRenderer;Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;JLcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/render/AltModelBlockRenderer;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;>;)V
+    RuntimeVisibleAnnotations:
+      0: #139(#106=[s#107],#108=@#109(#110=s#111,#112=s#140))
+        org.spongepowered.asm.mixin.injection.Redirect(
+          method=["compile"]
+          at=@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="net/minecraft/client/renderer/block/ModelBlockRenderer.tesselateBlock(Lnet/minecraft/client/renderer/block/BlockQuadOutput;FFFLnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/client/renderer/block/dispatch/BlockStateModel;J)V"
+          )
+        )
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+      parameter 2:
+      parameter 3:
+      parameter 4:
+      parameter 5:
+      parameter 6:
+      parameter 7:
+      parameter 8:
+      parameter 9:
+      parameter 10:
+        0: #117(#110=s#96)
+          com.llamalad7.mixinextras.sugar.Share(
+            value="altBlockRenderer"
+          )
+      parameter 11:
+        0: #117(#110=s#98)
+          com.llamalad7.mixinextras.sugar.Share(
+            value="altQuadOutput"
+          )
+
+  private void lambda$beforeLoopCompile$0(java.util.Map, net.minecraft.client.renderer.SectionBufferBuilderPack, net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView);
+    descriptor: (Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+    flags: (0x1002) ACC_PRIVATE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=5, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: invokeinterface #52,  1           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView.chunkLayer:()Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+         9: invokevirtual #58                 // Method getOrBeginLayer:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/BufferBuilder;
+        12: astore        4
+        14: aload_3
+        15: getstatic     #62                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        18: aload         4
+        20: invokeinterface #68,  3           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView.buffer:(ILcom/mojang/blaze3d/vertex/VertexConsumer;)V
+        25: return
+      LineNumberTable:
+        line 72: 0
+        line 73: 14
+        line 74: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lnet/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin;
+            0      26     1 startedLayers   Ljava/util/Map;
+            0      26     2 builders   Lnet/minecraft/client/renderer/SectionBufferBuilderPack;
+            0      26     3  quad   Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;
+           14      12     4 builder   Lcom/mojang/blaze3d/vertex/BufferBuilder;
+}
+SourceFile: "SectionCompilerMixin.java"
+RuntimeInvisibleAnnotations:
+  0: #150(#110=[c#151])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/chunk/SectionCompiler;]
+    )
+BootstrapMethods:
+  0: #159 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #153 (Ljava/lang/Object;)V
+      #154 REF_invokeVirtual net/fabricmc/fabric/mixin/client/renderer/block/render/SectionCompilerMixin.lambda$beforeLoopCompile$0:(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+      #157 (Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;)V
+InnerClasses:
+  public static final #171= #167 of #169; // Results=class net/minecraft/client/renderer/chunk/SectionCompiler$Results of class net/minecraft/client/renderer/chunk/SectionCompiler
+  public static final #176= #172 of #174; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles

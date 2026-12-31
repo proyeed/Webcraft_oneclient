@@ -1,0 +1,17 @@
+{
+ "required": true,
+ "package": "dev.isxander.debugify.client.mixins",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.3"
+ },
+ "client": [
+  "basic.mc122477.MinecraftMixin",
+  "basic.mc35361.MinecraftMixin",
+  "basic.mc46766.MinecraftMixin"
+ ],
+ "mixins": []
+}

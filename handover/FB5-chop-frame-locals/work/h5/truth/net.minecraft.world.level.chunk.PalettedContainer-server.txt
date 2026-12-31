@@ -1,0 +1,36 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=SERVER
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[FB5 truth] ClassInfo from expanded frames
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 2] Method overwrite conflict for acquire in lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium, previously written by malte0811.ferritecore.mixin.threaddetec.PalettedContainerMixin. Skipping method.
+[log 2] Method overwrite conflict for release in lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium, previously written by malte0811.ferritecore.mixin.threaddetec.PalettedContainerMixin. Skipping method.
+[log 4] lithium.mixins.json:chunk.serialization.PalettedContainerMixin from mod lithium->@Inject::fastForEachAndCancelMethod(Lnet/minecraft/world/level/chunk/PalettedContainer$CountConsumer;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V does use it's CallbackInfo
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] ferritecore.threaddetec.mixin.json:PalettedContainerMixin from mod ferritecore->@Inject::redirectBuildThreadingDetector(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lithium.mixins.json:chunk.no_locking.PalettedContainerMixin from mod lithium->@Inject::removeLockHelper(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] modernfix-common.mixins.json:perf.compact_bit_storage.PalettedContainerMixin from mod modernfix->@Inject::validateData(Lnet/minecraft/network/FriendlyByteBuf;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V doesn't use it's CallbackInfo
+[log 4] modernfix-common.mixins.json:perf.compact_bit_storage.PalettedContainerMixin from mod modernfix->@Inject::validateData(Lnet/minecraft/network/FriendlyByteBuf;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V has 0 override(s) in child classes
+[log 4] modernfix-common.mixins.json:perf.compact_bit_storage.PalettedContainerMixin from mod modernfix->@Inject::validateData(Lnet/minecraft/network/FriendlyByteBuf;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;I)V won't be passed a CallbackInfo as a result
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

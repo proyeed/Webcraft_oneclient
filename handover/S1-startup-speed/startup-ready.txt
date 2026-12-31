@@ -1,0 +1,23 @@
+S1 start-up recipes, ready for other tasks' builds (22:25 PST Dec 25)
+
+Folder: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes\  (generator: ..\tools\mkrecipes.py, comments there)
+Add AFTER your existing recipe list, in this order (reapply.py --recipes <file> ...):
+  010-S1-mixin-config-lenient.json      Mixin configs with // comments or trailing commas (6 of the 140 jars: blockhighlight x2, chattweaks,
+                                        polydium, polyplus, polytone) are read leniently like Gson, so the client Mixin cache saves:
+                                        a warm start reuses 817/1270 transformed classes (was 0/1270). Side effect: "mixins left out"
+                                        140 -> 139 and 2 more Polydium perf mixins get their injectors pruned+applied instead of being left
+                                        out (Polydium/C task: please look).
+  020-S1-interp-field-ic.json           (2 entries) inline cache for getfield in the background-thread interpreter
+  021-S1-interp-virtual-ic.json         (2 entries) inline cache for invokevirtual/invokeinterface + descriptor cache in the interpreter
+  022-S1-interp-clock-check.json        interpreter time-slice clock read every 1024 instead of 64 instructions
+  023-S1-remap-scan-indexof.json        optional; beta.70 only (beta.84 has no such scan)
+  024-S1-loop-budget-working-loops.json IMPORTANT for Chromebook speed: without it the mods never start at 4x CPU slowdown
+                                        (MixinProcessor.prepareConfigs trips the 12 s loop watchdog, Webcraft falls back to vanilla)
+  030-S1-file-creation-time.json        BasicFileAttributes.creationTime() stable per path (Lucene's lock check)
+  031-S1-filechannel-open-dir.json      FileChannel.open(<dir>, READ) works (Lucene fsyncs its index directory)
+  040-S1-first-menu-is-title.json       see engine-tries-ready.txt (proof run pending)
+All apply exactly on stock beta.70 + D 010/020 and on beta.84 (023 skips there). Source patch for beta.84:
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S1-startup-speed\source\S1.patch (+ S1.json), git apply --check clean on b6238a8.
+Checked: same mod records cold vs warm (96 active / 42 partial / 4 error on the A2-all15 list), same 478 left-out lines.
+Pinned inputs I build from (E's live 030 leaves 373 mixins out since 21:01): C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\pinned\
+Build script: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\s1-build.py

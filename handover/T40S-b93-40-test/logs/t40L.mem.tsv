@@ -1,0 +1,72 @@
+STARTUP first first-screens(s)={"GenericMessageScreen": 48.3, "Screen": 100.2} peak_tree_MB=7143 peak_renderer_MB=6275
+09:32:08	143	idle	heapMB=179	totalHeapMB=179	rendererMB=6380	treeMB=7456	raf=853	screen=Screen	errors=285	pruned=4	leftout=13	
+09:32:40	174	idle	heapMB=179	totalHeapMB=179	rendererMB=5842	treeMB=6972	raf=1236	screen=Screen	errors=306	pruned=4	leftout=13	
+09:33:23	217	idle	heapMB=179	totalHeapMB=179	rendererMB=5868	treeMB=6987	raf=1261	screen=Screen	errors=306	pruned=4	leftout=14	
+09:34:04	259	idle	heapMB=179	totalHeapMB=179	rendererMB=5780	treeMB=6878	raf=1322	screen=OptionsScreen	errors=316	pruned=4	leftout=14	
+09:34:34	289	idle	heapMB=179	totalHeapMB=179	rendererMB=5900	treeMB=7026	raf=2656	screen=OptionsScreen	errors=322	pruned=4	leftout=14	
+09:35:07	321	idle	heapMB=179	totalHeapMB=179	rendererMB=5803	treeMB=6934	raf=4120	screen=VideoSettingsScreen	errors=325	pruned=4	leftout=14	
+09:35:38	352	idle	heapMB=179	totalHeapMB=179	rendererMB=6007	treeMB=7157	raf=5575	screen=OptionsScreen	errors=325	pruned=4	leftout=14	
+09:36:08	383	idle	heapMB=179	totalHeapMB=179	rendererMB=5670	treeMB=6779	raf=6377	screen=OptionsScreen	errors=325	pruned=4	leftout=14	
+09:36:44	419	lobby	heapMB=179	totalHeapMB=179	rendererMB=5733	treeMB=6865	raf=6420	screen=Screen	errors=331	pruned=4	leftout=14	
+09:36:44	RAF-FPS	1.0
+09:37:14	449	lobby	heapMB=179	totalHeapMB=179	rendererMB=5747	treeMB=6890	raf=7040	screen=Screen	errors=335	pruned=4	leftout=14	
+09:37:14	RAF-FPS	20.6
+09:37:44	479	lobby	heapMB=179	totalHeapMB=179	rendererMB=5567	treeMB=6692	raf=8250	screen=Screen	errors=335	pruned=4	leftout=14	
+09:37:44	RAF-FPS	40.3
+09:38:14	509	lobby	heapMB=179	totalHeapMB=179	rendererMB=5620	treeMB=6754	raf=9899	screen=Screen	errors=339	pruned=4	leftout=14	
+09:38:14	RAF-FPS	54.9
+09:38:44	539	lobby	heapMB=179	totalHeapMB=179	rendererMB=5643	treeMB=6805	raf=11458	screen=Screen	errors=339	pruned=4	leftout=14	
+09:38:44	RAF-FPS	51.9
+09:39:14	569	lobby	heapMB=179	totalHeapMB=179	rendererMB=5674	treeMB=6872	raf=13189	screen=Screen	errors=343	pruned=4	leftout=14	
+09:39:14	RAF-FPS	57.6
+09:39:44	599	lobby	heapMB=179	totalHeapMB=179	rendererMB=5673	treeMB=6798	raf=14723	screen=Screen	errors=346	pruned=4	leftout=14	
+09:39:44	RAF-FPS	51.1
+09:40:14	629	lobby	heapMB=179	totalHeapMB=179	rendererMB=5676	treeMB=6835	raf=16422	screen=Screen	errors=350	pruned=4	leftout=14	
+09:40:14	RAF-FPS	56.6
+09:40:44	659	lobby	heapMB=179	totalHeapMB=179	rendererMB=5678	treeMB=6869	raf=18025	screen=Screen	errors=350	pruned=4	leftout=14	
+09:40:44	RAF-FPS	53.4
+09:41:14	689	lobby	heapMB=179	totalHeapMB=179	rendererMB=5695	treeMB=6919	raf=19600	screen=Screen	errors=354	pruned=4	leftout=14	
+09:41:14	RAF-FPS	52.9
+09:41:44	719	lobby	heapMB=179	totalHeapMB=179	rendererMB=5701	treeMB=6834	raf=21240	screen=Screen	errors=354	pruned=4	leftout=14	
+09:41:44	RAF-FPS	53.9
+09:42:14	749	lobby	heapMB=179	totalHeapMB=179	rendererMB=5703	treeMB=6864	raf=22836	screen=Screen	errors=358	pruned=4	leftout=14	
+09:42:14	RAF-FPS	53.2
+09:42:45	779	lobby	heapMB=179	totalHeapMB=179	rendererMB=5705	treeMB=6899	raf=24417	screen=Screen	errors=358	pruned=4	leftout=14	
+09:42:45	RAF-FPS	52.6
+09:43:15	809	lobby	heapMB=179	totalHeapMB=179	rendererMB=5709	treeMB=6936	raf=26099	screen=Screen	errors=358	pruned=4	leftout=14	
+09:43:15	RAF-FPS	56.0
+09:43:45	839	lobby	heapMB=179	totalHeapMB=179	rendererMB=5695	treeMB=6849	raf=27734	screen=Screen	errors=362	pruned=4	leftout=14	
+09:43:45	RAF-FPS	54.4
+09:44:15	869	lobby	heapMB=179	totalHeapMB=179	rendererMB=5705	treeMB=6867	raf=29390	screen=Screen	errors=362	pruned=4	leftout=14	
+09:44:15	RAF-FPS	55.1
+09:44:45	899	lobby	heapMB=179	totalHeapMB=179	rendererMB=5709	treeMB=6907	raf=31131	screen=Screen	errors=369	pruned=4	leftout=14	
+09:44:45	RAF-FPS	57.9
+09:45:15	929	lobby	heapMB=179	totalHeapMB=179	rendererMB=5707	treeMB=6824	raf=32728	screen=Screen	errors=369	pruned=4	leftout=14	
+09:45:15	RAF-FPS	53.2
+09:45:45	959	lobby	heapMB=179	totalHeapMB=179	rendererMB=5708	treeMB=6852	raf=34378	screen=Screen	errors=373	pruned=4	leftout=14	
+09:45:45	RAF-FPS	54.9
+09:46:14	989	lobby	heapMB=179	totalHeapMB=179	rendererMB=5710	treeMB=6888	raf=35991	screen=Screen	errors=373	pruned=4	leftout=14	
+09:46:14	RAF-FPS	54.4
+09:48:53	1148	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5748	treeMB=6943	raf=41774	screen=Screen	errors=385	pruned=4	leftout=14	
+09:48:53	RAF-FPS	57.7
+09:49:23	1178	afterbg	heapMB=179	totalHeapMB=179	rendererMB=5714	treeMB=6831	raf=43316	screen=Screen	errors=385	pruned=4	leftout=14	
+09:49:23	RAF-FPS	51.3
+09:49:53	1208	afterbg	heapMB=3185	totalHeapMB=3376	rendererMB=5715	treeMB=6861	raf=44997	screen=Screen	errors=392	pruned=4	leftout=14	
+09:49:53	RAF-FPS	56.2
+STARTUP reload first-screens(s)={"GenericMessageScreen": 53.1, "Screen": 118.0} peak_tree_MB=8037 peak_renderer_MB=7397
+09:53:39	1434	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5911	treeMB=6895	raf=2054	screen=Screen	errors=711	pruned=8	leftout=28	
+09:54:17	1472	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5889	treeMB=6914	raf=3119	screen=Screen	errors=721	pruned=8	leftout=28	
+09:54:47	1502	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5567	treeMB=6541	raf=4201	screen=Screen	errors=721	pruned=8	leftout=28	
+09:55:25	1540	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5598	treeMB=6607	raf=5589	screen=Screen	errors=729	pruned=8	leftout=28	
+09:55:57	1571	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5683	treeMB=6717	raf=6389	screen=-	errors=738	pruned=8	leftout=28	
+09:56:27	1602	idle	heapMB=3185	totalHeapMB=3376	rendererMB=5669	treeMB=6638	raf=7375	screen=-	errors=741	pruned=8	leftout=28	
+09:56:32	1606	soak	heapMB=3185	totalHeapMB=3376	rendererMB=5691	treeMB=6661	raf=7517	screen=-	errors=741	pruned=8	leftout=28	
+09:56:32	FPS	27.0
+09:57:33	1667	soak	heapMB=3185	totalHeapMB=3376	rendererMB=5686	treeMB=6709	raf=9322	screen=-	errors=741	pruned=8	leftout=28	
+09:57:33	FPS	29.5
+09:58:37	1732	soak	heapMB=3185	totalHeapMB=3376	rendererMB=5733	treeMB=6806	raf=11042	screen=-	errors=741	pruned=8	leftout=28	
+09:58:37	FPS	26.8
+09:59:32	1787	soak	heapMB=3185	totalHeapMB=3376	rendererMB=5830	treeMB=6948	raf=12633	screen=-	errors=741	pruned=8	leftout=28	
+09:59:32	FPS	28.9
+10:00:36	1851	soak	heapMB=3185	totalHeapMB=3376	rendererMB=5990	treeMB=7146	raf=14508	screen=-	errors=741	pruned=8	leftout=28	
+10:00:36	FPS	29.0

@@ -1,0 +1,249 @@
+﻿Compiled from "ScreenPlatformImpl.java"
+public class org.polyfrost.oneconfig.api.platform.v1.internal.ScreenPlatformImpl implements org.polyfrost.oneconfig.api.platform.v1.ScreenPlatform {
+  public org.polyfrost.oneconfig.api.platform.v1.internal.ScreenPlatformImpl();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void runOnUiThread(java.lang.Runnable);
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: astore_2
+         4: aload_2
+         5: ifnull        15
+         8: aload_2
+         9: invokevirtual #13                 // Method net/minecraft/client/Minecraft.isSameThread:()Z
+        12: ifeq          24
+        15: aload_1
+        16: invokeinterface #17,  1           // InterfaceMethod java/lang/Runnable.run:()V
+        21: goto          29
+        24: aload_2
+        25: aload_1
+        26: invokevirtual #22                 // Method net/minecraft/client/Minecraft.execute:(Ljava/lang/Runnable;)V
+        29: return
+
+  public boolean supportsBackdropGlass();
+    Code:
+         0: getstatic     #26                 // Field org/polyfrost/compose/minecraft/render/gl/GlHost.vanillaPipeline:Z
+         3: ifne          10
+         6: iconst_1
+         7: goto          11
+        10: iconst_0
+        11: ireturn
+
+  public int viewportWidth();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #36                 // Method com/mojang/blaze3d/platform/Window.getWidth:()I
+         9: ireturn
+
+  public int viewportHeight();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #42                 // Method com/mojang/blaze3d/platform/Window.getHeight:()I
+         9: ireturn
+
+  public int windowWidth();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #45                 // Method com/mojang/blaze3d/platform/Window.getScreenWidth:()I
+         9: ireturn
+
+  public int windowHeight();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #48                 // Method com/mojang/blaze3d/platform/Window.getScreenHeight:()I
+         9: ireturn
+
+  public int guiWidth();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #51                 // Method com/mojang/blaze3d/platform/Window.getGuiScaledWidth:()I
+         9: ireturn
+
+  public int guiHeight();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #32                 // Method net/minecraft/client/Minecraft.getWindow:()Lcom/mojang/blaze3d/platform/Window;
+         6: invokevirtual #54                 // Method com/mojang/blaze3d/platform/Window.getGuiScaledHeight:()I
+         9: ireturn
+
+  public float pixelRatio();
+    Code:
+         0: aload_0
+         1: invokevirtual #57                 // Method windowWidth:()I
+         4: istore_1
+         5: iload_1
+         6: ifle          18
+         9: aload_0
+        10: invokevirtual #62                 // Method viewportWidth:()I
+        13: i2f
+        14: iload_1
+        15: i2f
+        16: fdiv
+        17: freturn
+        18: fconst_1
+        19: freturn
+
+  public void display(java.lang.Object, int);
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: invokevirtual #13                 // Method net/minecraft/client/Minecraft.isSameThread:()Z
+         6: ifne          24
+         9: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        12: aload_0
+        13: aload_1
+        14: iload_2
+        15: invokedynamic #65,  0             // InvokeDynamic #0:run:(Lorg/polyfrost/oneconfig/api/platform/v1/internal/ScreenPlatformImpl;Ljava/lang/Object;I)Ljava/lang/Runnable;
+        20: invokevirtual #68                 // Method net/minecraft/client/Minecraft.schedule:(Ljava/lang/Runnable;)V
+        23: return
+        24: aload_1
+        25: instanceof    #71                 // class org/polyfrost/compose/minecraft/screen/ComposeScreen
+        28: ifeq          40
+        31: getstatic     #73                 // Field org/polyfrost/compose/minecraft/screen/ComposeSupport.INSTANCE:Lorg/polyfrost/compose/minecraft/screen/ComposeSupport;
+        34: invokevirtual #79                 // Method org/polyfrost/compose/minecraft/screen/ComposeSupport.unavailableReason:()Ljava/lang/String;
+        37: goto          41
+        40: aconst_null
+        41: astore_3
+        42: aload_3
+        43: ifnull        52
+        46: aload_0
+        47: aload_3
+        48: invokevirtual #83                 // Method showMessage:(Ljava/lang/String;)V
+        51: return
+        52: iload_2
+        53: iconst_1
+        54: if_icmpge     73
+        57: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        60: getfield      #87                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        63: aload_1
+        64: checkcast     #91                 // class net/minecraft/client/gui/screens/Screen
+        67: invokevirtual #93                 // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        70: goto          85
+        73: ldc           #99                 // class org/polyfrost/oneconfig/api/event/v1/events/FramebufferRenderEvent$End
+        75: iload_2
+        76: aload_1
+        77: invokedynamic #101,  0            // InvokeDynamic #1:run:(Ljava/lang/Object;)Ljava/lang/Runnable;
+        82: invokestatic  #104                // Method org/polyfrost/oneconfig/api/event/v1/EventDelay.of:(Ljava/lang/Class;ILjava/lang/Runnable;)V
+        85: return
+
+  public void showMessage(java.lang.String);
+    Code:
+         0: aload_1
+         1: ifnull        11
+         4: aload_1
+         5: invokevirtual #110                // Method java/lang/String.isEmpty:()Z
+         8: ifeq          12
+        11: return
+        12: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        15: invokevirtual #13                 // Method net/minecraft/client/Minecraft.isSameThread:()Z
+        18: ifne          35
+        21: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        24: aload_0
+        25: aload_1
+        26: invokedynamic #115,  0            // InvokeDynamic #2:run:(Lorg/polyfrost/oneconfig/api/platform/v1/internal/ScreenPlatformImpl;Ljava/lang/String;)Ljava/lang/Runnable;
+        31: invokevirtual #68                 // Method net/minecraft/client/Minecraft.schedule:(Ljava/lang/Runnable;)V
+        34: return
+        35: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        38: getfield      #87                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        41: ifnonnull     45
+        44: return
+        45: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        48: getfield      #87                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        51: getfield      #118                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        54: invokevirtual #122                // Method net/minecraft/client/gui/Hud.getChat:()Lnet/minecraft/client/gui/components/ChatComponent;
+        57: astore_2
+        58: aload_2
+        59: ifnonnull     63
+        62: return
+        63: aload_2
+        64: aload_1
+        65: invokestatic  #128                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        68: getstatic     #134                // Field net/minecraft/ChatFormatting.RED:Lnet/minecraft/ChatFormatting;
+        71: invokevirtual #140                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        74: invokevirtual #146                // Method net/minecraft/client/gui/components/ChatComponent.addClientSystemMessage:(Lnet/minecraft/network/chat/Component;)V
+        77: return
+
+  public boolean narratorActive();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: astore_1
+         4: aload_1
+         5: invokevirtual #152                // Method net/minecraft/client/Minecraft.getNarrator:()Lnet/minecraft/client/GameNarrator;
+         8: invokevirtual #156                // Method net/minecraft/client/GameNarrator.isActive:()Z
+        11: ifeq          37
+        14: aload_1
+        15: getfield      #161                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        18: invokevirtual #165                // Method net/minecraft/client/Options.narrator:()Lnet/minecraft/client/OptionInstance;
+        21: invokevirtual #171                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        24: checkcast     #177                // class net/minecraft/client/NarratorStatus
+        27: invokevirtual #179                // Method net/minecraft/client/NarratorStatus.shouldNarrateSystem:()Z
+        30: ifeq          37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: ireturn
+
+  public void narrate(java.lang.String, boolean);
+    Code:
+         0: aload_1
+         1: ifnull        18
+         4: aload_1
+         5: invokevirtual #182                // Method java/lang/String.isBlank:()Z
+         8: ifne          18
+        11: aload_0
+        12: invokevirtual #185                // Method narratorActive:()Z
+        15: ifne          19
+        18: return
+        19: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        22: invokevirtual #152                // Method net/minecraft/client/Minecraft.getNarrator:()Lnet/minecraft/client/GameNarrator;
+        25: astore_3
+        26: iload_2
+        27: ifeq          38
+        30: aload_3
+        31: aload_1
+        32: invokevirtual #188                // Method net/minecraft/client/GameNarrator.saySystemNow:(Ljava/lang/String;)V
+        35: goto          46
+        38: aload_3
+        39: aload_1
+        40: invokestatic  #128                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        43: invokevirtual #191                // Method net/minecraft/client/GameNarrator.saySystemQueued:(Lnet/minecraft/network/chat/Component;)V
+        46: return
+
+  public <T> T current();
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #87                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         6: invokevirtual #194                // Method net/minecraft/client/gui/Gui.screen:()Lnet/minecraft/client/gui/screens/Screen;
+         9: areturn
+
+  private void lambda$showMessage$0(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #83                 // Method showMessage:(Ljava/lang/String;)V
+         5: return
+
+  private static void lambda$display$1(java.lang.Object);
+    Code:
+         0: invokestatic  #7                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #87                 // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+         6: aload_0
+         7: checkcast     #91                 // class net/minecraft/client/gui/screens/Screen
+        10: invokevirtual #93                 // Method net/minecraft/client/gui/Gui.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+        13: return
+
+  private void lambda$display$0(java.lang.Object, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokevirtual #198                // Method display:(Ljava/lang/Object;I)V
+         6: return
+}

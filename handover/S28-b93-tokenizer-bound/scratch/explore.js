@@ -1,0 +1,15 @@
+﻿const fs=require('fs'),path=require('path');
+const S26='C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/S26-b93-lucene-bg-compiled';
+const T=require(path.resolve('scratch/tr-dbg.js'));const B=require(path.resolve('src/s26L/jvm_js_bridge.js'));
+const rt=T.createRuntime({});B.install(rt,{side:'client'});
+for(const j of ['lucene-core-10.5.0.jar','lucene-analysis-common-10.5.0.jar'])T.loadJar(j,new Uint8Array(fs.readFileSync(S26+'/scratch/'+j)),{runtime:rt});
+const C=rt._resolveClassNoInit('org/apache/lucene/analysis/standard/StandardTokenizerImpl');
+console.log(Object.keys(C).join(' '));
+const ms=C.parsed.methods; console.log(Object.keys(C.parsed).join(' '));
+const m=ms.find(x=>x.name==='zzRefill'); console.log(Object.keys(m).join(' '), Object.keys(m.code).join(' '));
+const I=globalThis.__s28Wt(m.code,C.parsed.cp||C.cp).insns; console.log(I.slice(54,64).map(o=>JSON.stringify(o)).join('\n'));
+const g=ms.find(x=>x.name==='getNextToken'); console.log(JSON.stringify(g.code.exceptionTable||g.code.exceptions), g.accessFlags);
+const f=rt._lookupMethodHierarchy(C,'getNextToken','()I',true); console.log(Object.keys(f).join(' '), f.fn&&f.fn.__isCompiled, f.fn.__methodDef===g, f.fn.__clsObj===C);
+const R=rt._resolveClassNoInit('org/apache/lucene/analysis/ReusableStringReader'); console.log('R',R.isNative,R._eng,R.superName,Object.keys(R).length);
+const Rd=rt._resolveClassNoInit('java/io/Reader'); console.log('Reader', Rd.isNative, Rd.isInterface, Rd.superName);
+console.log('cpref', JSON.stringify(C.cp[I[60].idx]||C.parsed.cp[I[60].idx]));

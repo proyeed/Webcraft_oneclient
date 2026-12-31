@@ -1,0 +1,4 @@
+atset servercore$redirectTickCount INVOKE Lnet/minecraft/world/entity/Entity;commonTick()V
+args servercore$redirectTickCount (Lnet/minecraft/world/entity/Entity;)V 0,-
+prepend servercore$redirectTickCount decfield 1 net/minecraft/world/entity/Entity tickCount
+prepend servercore$redirectTickCount call 1 net/minecraft/world/entity/Entity commonTick ()V

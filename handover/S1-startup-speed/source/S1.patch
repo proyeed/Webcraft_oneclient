@@ -1,0 +1,183 @@
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
+index 2a8c899..3aa0b6d 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js
+@@ -6897,7 +6897,11 @@ isOther:RET_FALSE,
+ size(){return makeLong(ctx,this._size||0);},
+ lastModifiedTime(){return _O(_JN+"file/attribute/FileTime",{_ms:this._ms||Date.now()});},
+ lastAccessTime(){return _O(_JN+"file/attribute/FileTime",{_ms:this._ms||Date.now()});},
+-creationTime(){return _O(_JN+"file/attribute/FileTime",{_ms:this._ms||Date.now()});},
++// A file's creation time must be stable (Lucene's NativeFSLock.ensureValid checks write.lock's creation time):
++// the first time seen for a path in this session (or its recorded time) is kept for that path.
++creationTime(){var times=globalThis.__s1CreationTimes||(globalThis.__s1CreationTimes=new Map()),path=String(this._path||"/"),t=times.get(path);
++if(t===undefined){t=this._ms||Date.now();times.set(path,t);}
++return _O(_JN+"file/attribute/FileTime",{_ms:t});},
+ fileKey(){return this._path||"/";}}});
+ _R(_JN+"file/attribute/FileAttributeView",{isInterface:true,methods:{name(){return this._name||"basic";}}});
+ _R(_JN+"file/attribute/BasicFileAttributeView",{isInterface:true,interfaces:[_JN+"file/attribute/FileAttributeView"],methods:{readAttributes(){return _O(_JN+"file/attribute/BasicFileAttributes",{_path:this._path||"/",_isDir:VFS.isDirectory(this._path||"/"),_size:0,_ms:Date.now()});},setTimes:NOOP_FN}});
+@@ -7141,6 +7145,9 @@ if(jar!==null){
+ if(o.write){throw rt.makeException(_JN+"file/ReadOnlyFileSystemException",null);}
+ ro=jar;
+ }else{
++// Linux opens a directory for READ; Lucene's IOUtils.fsync(dir, true) relies on it after every commit.
++// A read-only open of an existing directory returns an empty channel (writes stay refused).
++if(!o.write&&VFS.isDirectory(norm)){return _O(_JN+"channels/FileChannel",{_path:norm,_pos:0,_append:false,_closed:false,_read:true,_write:false,_del:false,_ro:new Uint8Array(0)});}
+ if(!o.write||!(o.create||o.createNew)){throw rt.makeException(_JN+"file/NoSuchFileException",norm);}
+ VFS.writeBytes(norm,new Uint8Array(0),false);}}
+ var initPos=0;
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index a43815e..963f1fe 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -7076,7 +7076,8 @@ const topF=fiber.frames[fiber.frames.length-1];
+ if(topF&&topF.idx>0)topF.idx--;
+ if(!bgUnwindException(rt,fiber,rt.makeException(_JL+"InterruptedException",intMsg)))return 0;}
+ while(fiber.frames.length>0&&ops<maxOps){
+-if((ops&63)===0&&ops>0&&bgNowMs()>=deadlineMs){
++// Clock read every 1024 instructions instead of 64 (8-10 s of 112 s in profiles); the slice overruns by microseconds at most.
++if((ops&1023)===0&&ops>0&&bgNowMs()>=deadlineMs){
+ return ops;}
+ const frame=fiber.frames[fiber.frames.length-1];
+ if(frame.idx<0||frame.idx>=frame.insns.length){
+@@ -7290,7 +7291,7 @@ break;}
+ case 0xB4:{
+ const ref=cp[insn.idx];
+ const obj=S.pop();
+-const v=rt.getField(obj,ref.owner,ref.name,ref.descriptor);
++const v=rt._s1GetFieldIC(ref,obj);
+ bgPushRet(S,ref.descriptor,v);
+ frame.idx++;
+ break;}
+@@ -7304,7 +7305,8 @@ frame.idx++;
+ break;}
+ case 0xB6:case 0xB7:case 0xB8:case 0xB9:{
+ const ref=cp[insn.idx];
+-const pd=parseMethodDescriptor(ref.descriptor);
++// Parsed descriptor cached on the constant-pool entry.
++const pd=ref.__s1jc||(ref.__s1jc=parseMethodDescriptor(ref.descriptor));
+ const isStatic=op===0xB8;
+ const args=bgPopArgs(S,pd.params);
+ const recv=isStatic?undefined:S.pop();
+@@ -7386,9 +7388,14 @@ return ops;}
+ frame.idx=preIdx;
+ throw e;}finally{rt._bgNativeDepth=0;}}
+ if(!handledDirect){
+-const rClsName=rt._getClassName(recv);
+-const rCls=rt._resolveClassNoInit(rClsName);
+-const rName=rt.resolveMemberAliasInHierarchy(ref.owner||rClsName,ref.name,ref.descriptor);
++// Per-call-site inline cache of the receiver class, member alias and resolved target for invokevirtual /
++// invokeinterface: valid only for the same receiver class and calling class while _cacheEpoch is unchanged and
++// no invalidation is deferred. On a miss the lookups below run unchanged.
++const icv=ref.__s1v,icEpoch=rt._cacheEpoch;
++const icHit=icv!==undefined&&recv!=null&&typeof recv==="object"&&recv.__cls===icv.c&&icv.e===icEpoch&&icv.k===frame.cls.name&&!rt._deferInvalidate;
++const rClsName=icHit?icv.r:rt._getClassName(recv);
++const rCls=icHit?icv.M:rt._resolveClassNoInit(rClsName);
++const rName=icHit?icv.T:rt.resolveMemberAliasInHierarchy(ref.owner||rClsName,ref.name,ref.descriptor);
+ if(rCls.name===_JLI+"MethodHandle"&&(rName==="invoke"||rName==="invokeExact")){
+ frame.idx++;
+ try{
+@@ -7401,9 +7408,12 @@ return ops;}
+ frame.idx=preIdx;
+ throw e;}
+ }else{
++if(icHit){found=icv.n;}else{
+ found=lookupVirtualTarget(rt,rCls,ref.owner,ref.name,ref.descriptor,rName,op===0xB9,frame.cls.name,null);
+ if(found&&found.fn&&found.fn.__abstractMethodTrap&&(rCls.isStub||rCls.isNative||rt._hasStubAncestor(rCls))){
+ found=null;}
++if(found&&recv!=null&&typeof recv==="object"&&typeof recv.__cls==="string"&&!rt._deferInvalidate&&icEpoch===rt._cacheEpoch){
++ref.__s1v={c:recv.__cls,e:icEpoch,k:frame.cls.name,r:rClsName,M:rCls,T:rName,n:found};}}
+ if(!found){
+ if(typeof recv==="object"&&typeof recv[rName]==="function"){
+ frame.idx++;
+@@ -7953,7 +7963,10 @@ const hard=rt.stepLimit||DEFAULT_STEP_LIMIT;
+ if(steps>hard){if(sd!==undefined)_CH.sd=sd;throw _CH.stepLimitError();}
+ const el=_CH.nowMs()-t0;
+ const poisoned=!!(meta&&meta.poison);
+-const budget=poisoned?LOOP_POISON_MS:((rt.loopBudgetMs>0)?rt.loopBudgetMs:LOOP_BUDGET_MS);
++// S1: a loop whose iterations each do real work (>= 0.25 ms per back-edge on average) is making progress, not
++// spinning; at Chromebook speed Mixin's prepareConfigs over 140 mods needs ~25 s. Give it 10x the budget.
++// Tight loops (the infinite-loop case) keep the normal budget; poisoned sites keep theirs.
++const budget=poisoned?LOOP_POISON_MS:((rt.loopBudgetMs>0)?rt.loopBudgetMs:LOOP_BUDGET_MS)*((steps>0&&el/steps>=0.25)?10:1);
+ if(el>budget||(poisoned&&steps>LOOP_POISON_STEPS)){
+ if(sd!==undefined)_CH.sd=sd;
+ throw _CH.loopBudgetError(rt,meta,el,steps);}
+@@ -54796,6 +54809,27 @@ if(anc.instanceFieldDefs[i].name===fieldName)return putSlot(fieldName+"\0"+declC
+ if(anc.isNative&&anc.fields&&_HOP.call(anc.fields,fieldName))return putSlot(fieldName+"\0"+declCls.name);
+ anc=anc.superName?this._resolveClassNoInit(anc.superName):null;}
+ return putSlot(fieldName);},
++// Background-thread getfield (stepBgFiber) resolved class name, member alias and field slot by name on every
++// execution. Per-constant-pool-entry inline cache of exactly those lookups, valid only while _cacheEpoch /
++// _fieldLayoutEpoch are unchanged, no invalidation is deferred, and for the same receiver class. On a miss
++// (or any other case) the plain getField runs unchanged.
++_s1GetFieldIC(ref,obj){
++const c=ref.__s1f;
++if(c!==undefined&&obj!=null&&typeof obj==="object"&&obj.__cls===c.c&&c.ce===this._cacheEpoch&&c.fe===this._fieldLayoutEpoch&&!this._deferInvalidate){
++const s=c.s;
++if(c.k===1){
++const sv=s in obj?obj[s]:undefined;
++return sv!==undefined?coerceFieldDesc(sv,ref.descriptor):defaultValueForDesc(ref.descriptor);}
++if(!(obj.__fields&&_HOP.call(obj.__fields,s))&&s in obj&&typeof obj[s]!=="function")return coerceFieldDesc(obj[s],ref.descriptor);}
++if(obj!=null&&typeof obj==="object"&&typeof obj.__cls==="string"&&!this._deferInvalidate){
++const ce=this._cacheEpoch,fe=this._fieldLayoutEpoch,owner=ref.owner,name=ref.name,desc=ref.descriptor;
++const clsName=this._getClassName(obj);
++const rName=this.resolveMemberAliasInHierarchy(owner||clsName,name,desc);
++const slotKey=this._resolveFieldSlot(owner||clsName,rName,desc,clsName);
++if(slotKey!==rName)ref.__s1f={c:obj.__cls,ce:ce,fe:fe,k:1,s:slotKey};
++else if(rName===name&&!isReservedFieldKey(rName)&&!this._hasFieldTraps(this._resolveClassNoInit(clsName)))ref.__s1f={c:obj.__cls,ce:ce,fe:fe,k:2,s:rName};
++else ref.__s1f=undefined;}
++return this.getField(obj,ref.owner,ref.name,ref.descriptor);},
+ getField(obj,owner,name,desc){
+ if(obj==null){
+ throw this.makeException(_NPE,"Cannot read field "+name+" on null");}
+@@ -81404,10 +81438,26 @@ else if(op>=0x1A&&op<=0x2D){if(((op-0x1A)&3)>=minSlot)return true;}
+ else if(op>=0x3B&&op<=0x4E){if(((op-0x3B)&3)>=minSlot)return true;}
+ else if(op===0xC4){const sub=codeBytes[p+1];if((sub>=0x15&&sub<=0x19)||(sub>=0x36&&sub<=0x3A)||sub===0x84||sub===0xA9){if(u2At(codeBytes,p+2)>=minSlot)return true;}}}
+ return false;}
++// Gson (which Mixin uses) reads mixin configs leniently: // and /* */ comments and trailing commas are accepted.
++// A strict JSON.parse threw on some mods' configs ("Could not inspect prepared mixins for caching"), so the client
++// Mixin cache was never saved. Strict parse first; on failure strip comments (outside strings) and trailing commas.
++function parseMixinConfigLenient(s){
++try{return JSON.parse(s);}catch(err){
++let out="",i=0,quote=0;
++const n=s.length;
++for(;i<n;i++){
++const ch=s[i];
++if(quote){out+=ch;if(ch==="\\"){out+=s[++i]||"";}else if(ch===quote)quote=0;continue;}
++if(ch==="\""||ch==="'"){quote=ch;out+=ch;continue;}
++if(ch==="/"&&s[i+1]==="/"){while(i<n&&s[i]!=="\n")i++;out+="\n";continue;}
++if(ch==="/"&&s[i+1]==="*"){i+=2;while(i<n&&!(s[i]==="*"&&s[i+1]==="/"))i++;i++;continue;}
++out+=ch;}
++out=out.replace(/,(\s*[}\]])/g,"$1");
++try{return JSON.parse(out);}catch(_err2){throw err;}}}
+ function readMixinConfig(c){
+ if(c.json!==undefined)return c.json;
+ const m=c.mod,b=rt.getResourceBytes(c.name)||(m&&m.dir&&m.dir.entries.has(c.name)?extractZipEntry(m.dir,m.dir.entries.get(c.name),false):null);
+-return c.json=b?JSON.parse(decodeUtf8Bytes(b)):null;}
++return c.json=b?parseMixinConfigLenient(decodeUtf8Bytes(b)):null;}
+ // A plugin can initialize mod state, add mixins or change its decisions between launches.
+ // Even a plugin scoped to one config can affect a class shared with other configs.
+ function pluginFree(){
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-shell.js b/target_teavm_263/wasm-gc/minecraft-web-shell.js
+index e8ee1fd..cc47df1 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-shell.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-shell.js
+@@ -483,6 +483,10 @@
+ 
+ 	var LOADING_SCREENS = /screen=(GenericMessageScreen|ConnectScreen|LevelLoadingScreen|ReceivingLevelScreen|ProgressScreen)|overlay=LoadingOverlay/;
+ 	var TITLE_RE = / screen=TitleScreen overlay=- /;
++	// A mod may replace TitleScreen with its own menu (logged as screen=Screen). The first frame line that shows a
++	// menu (a screen set, no LoadingOverlay, not a loading screen, not WebModErrorsScreen) also counts as the title,
++	// so engineTries is reset and the other 'title' listeners run. A crash before any menu still counts as a failed try.
++	var FIRST_MENU_RE = / screen=(?!-[ ]|WebModErrorsScreen[ ])\S+ overlay=- /;
+ 	var IN_WORLD_RE = / level=true player=true/;
+ 	var SCREEN_RE = / screen=(\S+)/;
+ 	var loading = true;
+@@ -500,7 +504,7 @@
+ 
+ 	function onLogLine(text) {
+ 		if (text.indexOf("[26.3-web] frame ") >= 0 && text.indexOf(" screen=") >= 0) {
+-			if (!T.titleSeen && TITLE_RE.test(text)) { T.titleSeen = true; T.mark("title"); }
++			if (!T.titleSeen && (TITLE_RE.test(text) || !LOADING_SCREENS.test(text) && FIRST_MENU_RE.test(text))) { T.titleSeen = true; T.mark("title"); }
+ 			loading = LOADING_SCREENS.test(text);
+ 			T.inWorld = IN_WORLD_RE.test(text);
+ 			var screen = SCREEN_RE.exec(text);

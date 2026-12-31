@@ -1,0 +1,4 @@
+end of file: 0 unclosed bracket(s) (0 = lexer stayed in sync)
+offset 16367497: 6 open blocks, innermost at 16350263,16363156,16363240
+sn: 7 declaration(s); visible here: none
+cn: 9 declaration(s); visible here: function@12461258 (depth 1) "cn(e){let ue=oe(e),t=null,ce=0;function he(){if(ce>=ue.length)throw ne"

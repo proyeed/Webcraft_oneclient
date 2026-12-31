@@ -1,0 +1,4 @@
+fb3lithium node --check jvm_js_bridge.js exit 0
+fb3lithium node --check jvm_js_translator.js exit 0
+fb3plain node --check jvm_js_bridge.js exit 0
+fb3plain node --check jvm_js_translator.js exit 0

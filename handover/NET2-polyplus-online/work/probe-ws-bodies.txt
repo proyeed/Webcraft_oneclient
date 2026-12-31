@@ -1,0 +1,17 @@
+WS 401 bodies, 2026-12-28T10:36:25.5128426-08:00, curl.exe
+none -> Authorization header was missing [HTTP 401]
+
+bearer -> Authorization header was invalid [HTTP 401]
+
+basic -> Authorization header was invalid [HTTP 401]
+
+basic-tokenuser -> Authorization header was invalid [HTTP 401]
+
+query-token -> Authorization header was missing [HTTP 401]
+
+query-authorization -> Authorization header was missing [HTTP 401]
+
+subprotocol -> Authorization header was missing [HTTP 401]
+
+cookie -> Authorization header was missing [HTTP 401]
+

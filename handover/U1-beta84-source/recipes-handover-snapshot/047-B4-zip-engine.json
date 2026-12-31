@@ -1,0 +1,23 @@
+[
+ {
+  "id": "b4-zip-engine-receiver",
+  "target": "jvm:js_translator.js",
+  "note": "an engine ZipFile/JarFile (n.__e, call site owner java/util/zip/ZipFile or java/util/jar/JarFile) gets the same view as a mod-created one",
+  "anchor": "if(\"object\"==typeof n&&void 0!==n.__wcAs){var zv=",
+  "replacement": "if(\"object\"==typeof n&&(void 0!==n.__wcAs||void 0!==n.__e&&(\"java/util/zip/ZipFile\"===a.o||\"java/util/jar/JarFile\"===a.o||\"java/util/zip/ZipFile\"===r.name||\"java/util/jar/JarFile\"===r.name))){var zv="
+ },
+ {
+  "id": "b4-zip-engine-path",
+  "target": "jvm:js_translator.js",
+  "note": "archive path of an engine ZipFile: its own getName() (java.util.zip.ZipFile.getName returns the path it was opened on)",
+  "anchor": "else if(\"function\"==typeof z.getName)p=z.getName();",
+  "replacement": "else if(\"function\"==typeof z.getName)p=z.getName();else if(void 0!==z.__e)try{p=t.invokeVirtual(z,\"getName\",\"()Ljava/lang/String;\",[]),\"string\"!=typeof p&&null!=p&&(p=String(p))}catch(x){p=null}"
+ },
+ {
+  "id": "b4-zip-engine-entry",
+  "target": "jvm:js_translator.js",
+  "note": "each listed entry of an engine ZipFile is the engine's own getEntry(name), so FilePackResources' getInputStream(entry) and ZipEntry calls work on it",
+  "anchor": "if(\"function\"==typeof z.getEntry)try{en=z.getEntry(d.name)}catch(x){en=null}",
+  "replacement": "if(\"function\"==typeof z.getEntry)try{en=z.getEntry(d.name)}catch(x){en=null}else if(void 0!==z.__e)try{en=t.invokeVirtual(z,\"getEntry\",\"(Ljava/lang/String;)Ljava/util/zip/ZipEntry;\",[d.name])}catch(x){en=null}"
+ }
+]

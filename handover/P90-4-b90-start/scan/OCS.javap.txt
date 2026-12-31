@@ -1,0 +1,794 @@
+﻿Compiled from "OneConfigComposeScreen.kt"
+public abstract class org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen extends org.polyfrost.compose.minecraft.screen.ComposeScreen {
+  private static final org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen$Companion Companion;
+
+  private final net.minecraft.client.gui.screens.Screen previous;
+
+  private final net.minecraft.network.chat.Component screenTitle;
+
+  private long openedAt;
+
+  public static final int $stable;
+
+  public static final long BLUR_FADE_MS;
+
+  public org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen(net.minecraft.network.chat.Component, net.minecraft.client.gui.screens.Screen, org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen$RenderMode);
+    Code:
+         0: aload_1
+         1: ldc           #10                 // String title
+         3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_3
+         7: ldc           #18                 // String renderMode
+         9: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+        12: aload_0
+        13: getstatic     #22                 // Field Companion:Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$Companion;
+        16: aload_3
+        17: invokevirtual #28                 // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$Companion.internal:(Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$RenderMode;)Lorg/polyfrost/compose/minecraft/screen/ComposeScreen$RenderMode;
+        20: getstatic     #34                 // Field org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeOptions.INSTANCE:Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeOptions;
+        23: checkcast     #36                 // class org/polyfrost/compose/host/ComposeOptions
+        26: invokespecial #39                 // Method org/polyfrost/compose/minecraft/screen/ComposeScreen."<init>":(Lorg/polyfrost/compose/minecraft/screen/ComposeScreen$RenderMode;Lorg/polyfrost/compose/host/ComposeOptions;)V
+        29: aload_0
+        30: aload_2
+        31: putfield      #43                 // Field previous:Lnet/minecraft/client/gui/screens/Screen;
+        34: aload_0
+        35: aload_1
+        36: putfield      #47                 // Field screenTitle:Lnet/minecraft/network/chat/Component;
+        39: nop
+        40: invokestatic  #53                 // Method org/polyfrost/oneconfig/api/ui/v1/OneConfigUI.ensureInitialized:()V
+        43: nop
+        44: return
+
+  public org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen(net.minecraft.network.chat.Component, net.minecraft.client.gui.screens.Screen, org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen$RenderMode, int, kotlin.jvm.internal.DefaultConstructorMarker);
+    Code:
+         0: iload         4
+         2: iconst_1
+         3: iand
+         4: ifeq          20
+         7: invokestatic  #63                 // InterfaceMethod net/minecraft/network/chat/Component.empty:()Lnet/minecraft/network/chat/MutableComponent;
+        10: dup
+        11: ldc           #65                 // String empty(...)
+        13: invokestatic  #68                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+        16: checkcast     #59                 // class net/minecraft/network/chat/Component
+        19: astore_1
+        20: iload         4
+        22: iconst_2
+        23: iand
+        24: ifeq          31
+        27: invokestatic  #74                 // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigScreens.current:()Lnet/minecraft/client/gui/screens/Screen;
+        30: astore_2
+        31: iload         4
+        33: iconst_4
+        34: iand
+        35: ifeq          42
+        38: getstatic     #79                 // Field org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$RenderMode.OnDemand:Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$RenderMode;
+        41: astore_3
+        42: aload_0
+        43: aload_1
+        44: aload_2
+        45: aload_3
+        46: invokespecial #81                 // Method "<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$RenderMode;)V
+        49: return
+
+  public final net.minecraft.client.gui.screens.Screen getPrevious();
+    Code:
+         0: aload_0
+         1: getfield      #43                 // Field previous:Lnet/minecraft/client/gui/screens/Screen;
+         4: areturn
+
+  public boolean getBlurBackground();
+    Code:
+         0: invokestatic  #89                 // Method org/polyfrost/oneconfig/api/ui/v1/OneConfigPrefs.getBackgroundBlur:()Z
+         3: ireturn
+
+  public boolean getCloseOnEscape();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public boolean getPanoramaBackground();
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public boolean getDimBackground();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public boolean getPausesGame();
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public float getUiScale();
+    Code:
+         0: fconst_1
+         1: freturn
+
+  public abstract void Content(androidx.compose.runtime.Composer, int);
+
+  public void onClosed();
+    Code:
+         0: return
+
+  public final void dismiss();
+    Code:
+         0: invokestatic  #74                 // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigScreens.current:()Lnet/minecraft/client/gui/screens/Screen;
+         3: aload_0
+         4: if_acmpeq     8
+         7: return
+         8: aload_0
+         9: getfield      #43                 // Field previous:Lnet/minecraft/client/gui/screens/Screen;
+        12: invokestatic  #111                // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigScreens.display:(Lnet/minecraft/client/gui/screens/Screen;)V
+        15: return
+
+  public final void compose(androidx.compose.runtime.Composer, int);
+    Code:
+         0: aload_1
+         1: ldc           #116                // int -1381244678
+         3: invokeinterface #124,  2          // InterfaceMethod androidx/compose/runtime/Composer.startRestartGroup:(I)Landroidx/compose/runtime/Composer;
+         8: astore_1
+         9: aload_1
+        10: ldc           #126                // String C(compose)76@2411L507,76@2389L529:OneConfigComposeScreen.kt#r44ika
+        12: invokestatic  #132                // Method androidx/compose/runtime/ComposerKt.sourceInformation:(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+        15: iload_2
+        16: istore_3
+        17: iload_2
+        18: bipush        6
+        20: iand
+        21: ifne          42
+        24: iload_3
+        25: aload_1
+        26: aload_0
+        27: invokeinterface #136,  2          // InterfaceMethod androidx/compose/runtime/Composer.changedInstance:(Ljava/lang/Object;)Z
+        32: ifeq          39
+        35: iconst_4
+        36: goto          40
+        39: iconst_2
+        40: ior
+        41: istore_3
+        42: aload_1
+        43: iload_3
+        44: iconst_3
+        45: iand
+        46: iconst_2
+        47: if_icmpeq     54
+        50: iconst_1
+        51: goto          55
+        54: iconst_0
+        55: iload_3
+        56: iconst_1
+        57: iand
+        58: invokeinterface #140,  3          // InterfaceMethod androidx/compose/runtime/Composer.shouldExecute:(ZI)Z
+        63: ifeq          121
+        66: invokestatic  #143                // Method androidx/compose/runtime/ComposerKt.isTraceInProgress:()Z
+        69: ifeq          81
+        72: ldc           #116                // int -1381244678
+        74: iload_3
+        75: iconst_m1
+        76: ldc           #145                // String org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen.compose (OneConfigComposeScreen.kt:75)
+        78: invokestatic  #149                // Method androidx/compose/runtime/ComposerKt.traceEventStart:(IIILjava/lang/String;)V
+        81: aconst_null
+        82: iconst_0
+        83: ldc           #150                // int 1160890917
+        85: iconst_1
+        86: aload_0
+        87: invokedynamic #170,  0            // InvokeDynamic #0:invoke:(Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen;)Lkotlin/jvm/functions/Function2;
+        92: aload_1
+        93: bipush        54
+        95: invokestatic  #176                // Method androidx/compose/runtime/internal/ComposableLambdaKt.rememberComposableLambda:(IZLjava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/internal/ComposableLambda;
+        98: checkcast     #178                // class kotlin/jvm/functions/Function2
+       101: aload_1
+       102: sipush        384
+       105: iconst_3
+       106: invokestatic  #184                // Method org/polyfrost/oneconfig/api/ui/v1/theme/OneConfigThemeKt.ProvideOneConfigTheme:(Lorg/polyfrost/oneconfig/api/ui/v1/theme/OneConfigUITheme;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+       109: invokestatic  #143                // Method androidx/compose/runtime/ComposerKt.isTraceInProgress:()Z
+       112: ifeq          127
+       115: invokestatic  #187                // Method androidx/compose/runtime/ComposerKt.traceEventEnd:()V
+       118: goto          127
+       121: aload_1
+       122: invokeinterface #190,  1          // InterfaceMethod androidx/compose/runtime/Composer.skipToGroupEnd:()V
+       127: aload_1
+       128: invokeinterface #194,  1          // InterfaceMethod androidx/compose/runtime/Composer.endRestartGroup:()Landroidx/compose/runtime/ScopeUpdateScope;
+       133: dup
+       134: ifnull        152
+       137: aload_0
+       138: iload_2
+       139: invokedynamic #202,  0            // InvokeDynamic #1:invoke:(Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen;I)Lkotlin/jvm/functions/Function2;
+       144: invokeinterface #208,  2          // InterfaceMethod androidx/compose/runtime/ScopeUpdateScope.updateScope:(Lkotlin/jvm/functions/Function2;)V
+       149: goto          153
+       152: pop
+       153: return
+
+  private final boolean needsScrim();
+    Code:
+         0: aload_0
+         1: invokevirtual #216                // Method getDimBackground:()Z
+         4: ifeq          34
+         7: aload_0
+         8: invokevirtual #220                // Method getClient:()Lnet/minecraft/client/Minecraft;
+        11: getfield      #226                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        14: ifnull        34
+        17: aload_0
+        18: invokevirtual #228                // Method getBlurBackground:()Z
+        21: ifeq          30
+        24: getstatic     #234                // Field org/polyfrost/oneconfig/internal/ThemeConfig.reduceTransparency:Z
+        27: ifeq          34
+        30: iconst_1
+        31: goto          35
+        34: iconst_0
+        35: ireturn
+
+  public boolean isPauseScreen();
+    Code:
+         0: aload_0
+         1: invokevirtual #237                // Method getPausesGame:()Z
+         4: ireturn
+
+  protected float densityScale();
+    Code:
+         0: aload_0
+         1: invokevirtual #240                // Method getUiScale:()F
+         4: freturn
+
+  protected void init();
+    Code:
+         0: aload_0
+         1: getfield      #245                // Field openedAt:J
+         4: lconst_0
+         5: lcmp
+         6: ifne          16
+         9: aload_0
+        10: invokestatic  #251                // Method java/lang/System.currentTimeMillis:()J
+        13: putfield      #245                // Field openedAt:J
+        16: aload_0
+        17: invokespecial #253                // Method org/polyfrost/compose/minecraft/screen/ComposeScreen.init:()V
+        20: return
+
+  protected float blurAlpha();
+    Code:
+         0: aload_0
+         1: invokevirtual #228                // Method getBlurBackground:()Z
+         4: ifeq          23
+         7: aload_0
+         8: invokevirtual #220                // Method getClient:()Lnet/minecraft/client/Minecraft;
+        11: getfield      #226                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        14: ifnull        23
+        17: getstatic     #234                // Field org/polyfrost/oneconfig/internal/ThemeConfig.reduceTransparency:Z
+        20: ifeq          25
+        23: fconst_0
+        24: freturn
+        25: invokestatic  #257                // Method org/polyfrost/oneconfig/api/ui/v1/OneConfigPrefs.getAnimationsEnabled:()Z
+        28: ifne          33
+        31: fconst_1
+        32: freturn
+        33: aload_0
+        34: getfield      #245                // Field openedAt:J
+        37: invokestatic  #263                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+        40: astore_3
+        41: aload_3
+        42: checkcast     #265                // class java/lang/Number
+        45: invokevirtual #268                // Method java/lang/Number.longValue:()J
+        48: lstore        4
+        50: iconst_0
+        51: istore        6
+        53: lload         4
+        55: lconst_0
+        56: lcmp
+        57: ifle          64
+        60: iconst_1
+        61: goto          65
+        64: iconst_0
+        65: ifeq          72
+        68: aload_3
+        69: goto          73
+        72: aconst_null
+        73: dup
+        74: ifnull        83
+        77: invokevirtual #269                // Method java/lang/Long.longValue:()J
+        80: goto          86
+        83: pop
+        84: fconst_0
+        85: freturn
+        86: lstore_1
+        87: invokestatic  #251                // Method java/lang/System.currentTimeMillis:()J
+        90: lload_1
+        91: lsub
+        92: l2f
+        93: ldc2_w        #270                // long 250l
+        96: l2f
+        97: fdiv
+        98: fconst_0
+        99: fconst_1
+       100: invokestatic  #277                // Method kotlin/ranges/RangesKt.coerceIn:(FFF)F
+       103: freturn
+
+  protected boolean drawsPanorama();
+    Code:
+         0: aload_0
+         1: invokevirtual #283                // Method getPanoramaBackground:()Z
+         4: ireturn
+
+  protected boolean handleKeyPressed(int, int);
+    Code:
+         0: iload_1
+         1: sipush        256
+         4: if_icmpeq     9
+         7: iconst_0
+         8: ireturn
+         9: aload_0
+        10: invokevirtual #287                // Method getCloseOnEscape:()Z
+        13: ifeq          20
+        16: aload_0
+        17: invokevirtual #289                // Method dismiss:()V
+        20: iconst_1
+        21: ireturn
+
+  public net.minecraft.network.chat.Component getTitle();
+    Code:
+         0: aload_0
+         1: getfield      #47                 // Field screenTitle:Lnet/minecraft/network/chat/Component;
+         4: areturn
+
+  public boolean shouldCloseOnEsc();
+    Code:
+         0: aload_0
+         1: invokevirtual #287                // Method getCloseOnEscape:()Z
+         4: ireturn
+
+  public void onClose();
+    Code:
+         0: aload_0
+         1: invokevirtual #289                // Method dismiss:()V
+         4: invokestatic  #74                 // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigScreens.current:()Lnet/minecraft/client/gui/screens/Screen;
+         7: aload_0
+         8: if_acmpeq     15
+        11: aload_0
+        12: invokespecial #296                // Method org/polyfrost/compose/minecraft/screen/ComposeScreen.onClose:()V
+        15: return
+
+  public void removed();
+    Code:
+         0: aload_0
+         1: invokespecial #299                // Method org/polyfrost/compose/minecraft/screen/ComposeScreen.removed:()V
+         4: aload_0
+         5: invokevirtual #301                // Method onClosed:()V
+         8: return
+
+  public org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: aconst_null
+         3: aconst_null
+         4: bipush        7
+         6: aconst_null
+         7: invokespecial #303                // Method "<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/screens/Screen;Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$RenderMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+        10: return
+
+  private static final kotlin.Unit compose$lambda$0$2$0(boolean, long, androidx.compose.animation.core.Animatable, androidx.compose.ui.graphics.drawscope.DrawScope);
+    Code:
+         0: aload         4
+         2: ldc_w         #307                // String $this$drawBehind
+         5: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         8: iload_0
+         9: ifeq          36
+        12: aload         4
+        14: lload_1
+        15: lconst_0
+        16: lconst_0
+        17: aload_3
+        18: invokevirtual #313                // Method androidx/compose/animation/core/Animatable.getValue:()Ljava/lang/Object;
+        21: checkcast     #265                // class java/lang/Number
+        24: invokevirtual #316                // Method java/lang/Number.floatValue:()F
+        27: aconst_null
+        28: aconst_null
+        29: iconst_0
+        30: bipush        118
+        32: aconst_null
+        33: invokestatic  #322                // InterfaceMethod androidx/compose/ui/graphics/drawscope/DrawScope."drawRect-n-J9OG0$default":(Landroidx/compose/ui/graphics/drawscope/DrawScope;JJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;IILjava/lang/Object;)V
+        36: getstatic     #327                // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+        39: areturn
+
+  private static final kotlin.Unit compose$lambda$0(org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen, androidx.compose.runtime.Composer, int);
+    Code:
+         0: aload_1
+         1: ldc_w         #336                // String C77@2452L7,79@2529L73,80@2635L60,80@2615L80,82@2763L48,81@2708L200:OneConfigComposeScreen.kt#r44ika
+         4: invokestatic  #132                // Method androidx/compose/runtime/ComposerKt.sourceInformation:(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
+         7: aload_1
+         8: iload_2
+         9: iconst_3
+        10: iand
+        11: iconst_2
+        12: if_icmpeq     19
+        15: iconst_1
+        16: goto          20
+        19: iconst_0
+        20: iload_2
+        21: iconst_1
+        22: iand
+        23: invokeinterface #140,  3          // InterfaceMethod androidx/compose/runtime/Composer.shouldExecute:(ZI)Z
+        28: ifeq          825
+        31: invokestatic  #143                // Method androidx/compose/runtime/ComposerKt.isTraceInProgress:()Z
+        34: ifeq          47
+        37: ldc           #150                // int 1160890917
+        39: iload_2
+        40: iconst_m1
+        41: ldc_w         #338                // String org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen.compose.<anonymous> (OneConfigComposeScreen.kt:77)
+        44: invokestatic  #149                // Method androidx/compose/runtime/ComposerKt.traceEventStart:(IIILjava/lang/String;)V
+        47: getstatic     #343                // Field org/polyfrost/oneconfig/api/ui/v1/theme/OneConfigTheme.INSTANCE:Lorg/polyfrost/oneconfig/api/ui/v1/theme/OneConfigTheme;
+        50: aload_1
+        51: bipush        6
+        53: invokevirtual #347                // Method org/polyfrost/oneconfig/api/ui/v1/theme/OneConfigTheme.getCurrent:(Landroidx/compose/runtime/Composer;I)Lorg/polyfrost/oneconfig/api/ui/v1/theme/OneConfigUITheme;
+        56: invokevirtual #352                // Method org/polyfrost/oneconfig/api/ui/v1/theme/OneConfigUITheme."getScrimColor-0d7_KjU":()J
+        59: lstore_3
+        60: aload_0
+        61: invokespecial #354                // Method needsScrim:()Z
+        64: istore        5
+        66: aload_1
+        67: ldc_w         #355                // int -1075321874
+        70: ldc_w         #357                // String CC(remember):OneConfigComposeScreen.kt#9igjgp
+        73: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+        76: aload_1
+        77: astore        8
+        79: iconst_0
+        80: istore        9
+        82: iconst_0
+        83: istore        10
+        85: aload         8
+        87: invokeinterface #364,  1          // InterfaceMethod androidx/compose/runtime/Composer.rememberedValue:()Ljava/lang/Object;
+        92: astore        11
+        94: iconst_0
+        95: istore        12
+        97: aload         11
+        99: getstatic     #367                // Field androidx/compose/runtime/Composer.Companion:Landroidx/compose/runtime/Composer$Companion;
+       102: invokevirtual #372                // Method androidx/compose/runtime/Composer$Companion.getEmpty:()Ljava/lang/Object;
+       105: if_acmpne     144
+       108: iconst_0
+       109: istore        13
+       111: invokestatic  #257                // Method org/polyfrost/oneconfig/api/ui/v1/OneConfigPrefs.getAnimationsEnabled:()Z
+       114: ifeq          121
+       117: fconst_0
+       118: goto          122
+       121: fconst_1
+       122: fconst_0
+       123: iconst_2
+       124: aconst_null
+       125: invokestatic  #378                // Method androidx/compose/animation/core/AnimatableKt.Animatable$default:(FFILjava/lang/Object;)Landroidx/compose/animation/core/Animatable;
+       128: astore        13
+       130: aload         8
+       132: aload         13
+       134: invokeinterface #382,  2          // InterfaceMethod androidx/compose/runtime/Composer.updateRememberedValue:(Ljava/lang/Object;)V
+       139: aload         13
+       141: goto          146
+       144: aload         11
+       146: nop
+       147: nop
+       148: checkcast     #309                // class androidx/compose/animation/core/Animatable
+       151: astore        7
+       153: aload_1
+       154: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       157: aload         7
+       159: astore        6
+       161: iload         5
+       163: invokestatic  #391                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       166: aload_1
+       167: ldc_w         #392                // int -1075318495
+       170: ldc_w         #357                // String CC(remember):OneConfigComposeScreen.kt#9igjgp
+       173: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       176: aload_1
+       177: astore        8
+       179: aload_1
+       180: iload         5
+       182: invokeinterface #396,  2          // InterfaceMethod androidx/compose/runtime/Composer.changed:(Z)Z
+       187: aload_1
+       188: aload         6
+       190: invokeinterface #136,  2          // InterfaceMethod androidx/compose/runtime/Composer.changedInstance:(Ljava/lang/Object;)Z
+       195: ior
+       196: istore        9
+       198: iconst_0
+       199: istore        10
+       201: aload         8
+       203: invokeinterface #364,  1          // InterfaceMethod androidx/compose/runtime/Composer.rememberedValue:()Ljava/lang/Object;
+       208: astore        11
+       210: iconst_0
+       211: istore        12
+       213: iload         9
+       215: ifne          229
+       218: aload         11
+       220: getstatic     #367                // Field androidx/compose/runtime/Composer.Companion:Landroidx/compose/runtime/Composer$Companion;
+       223: invokevirtual #372                // Method androidx/compose/runtime/Composer$Companion.getEmpty:()Ljava/lang/Object;
+       226: if_acmpne     268
+       229: astore        35
+       231: iconst_0
+       232: istore        13
+       234: new           #398                // class org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$compose$1$1$1
+       237: dup
+       238: iload         5
+       240: aload         6
+       242: aconst_null
+       243: invokespecial #401                // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$compose$1$1$1."<init>":(ZLandroidx/compose/animation/core/Animatable;Lkotlin/coroutines/Continuation;)V
+       246: checkcast     #178                // class kotlin/jvm/functions/Function2
+       249: aload         35
+       251: swap
+       252: astore        14
+       254: aload         8
+       256: aload         14
+       258: invokeinterface #382,  2          // InterfaceMethod androidx/compose/runtime/Composer.updateRememberedValue:(Ljava/lang/Object;)V
+       263: aload         14
+       265: goto          270
+       268: aload         11
+       270: nop
+       271: nop
+       272: checkcast     #178                // class kotlin/jvm/functions/Function2
+       275: astore        7
+       277: aload_1
+       278: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       281: aload         7
+       283: aload_1
+       284: iconst_0
+       285: invokestatic  #407                // Method androidx/compose/runtime/EffectsKt.LaunchedEffect:(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+       288: getstatic     #412                // Field androidx/compose/ui/Modifier.Companion:Landroidx/compose/ui/Modifier$Companion;
+       291: checkcast     #409                // class androidx/compose/ui/Modifier
+       294: fconst_0
+       295: iconst_1
+       296: aconst_null
+       297: invokestatic  #418                // Method androidx/compose/foundation/layout/SizeKt.fillMaxSize$default:(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+       300: aload_1
+       301: ldc_w         #419                // int -1075314411
+       304: ldc_w         #357                // String CC(remember):OneConfigComposeScreen.kt#9igjgp
+       307: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       310: aload_1
+       311: astore        8
+       313: aload_1
+       314: iload         5
+       316: invokeinterface #396,  2          // InterfaceMethod androidx/compose/runtime/Composer.changed:(Z)Z
+       321: aload_1
+       322: lload_3
+       323: invokeinterface #422,  3          // InterfaceMethod androidx/compose/runtime/Composer.changed:(J)Z
+       328: ior
+       329: aload_1
+       330: aload         6
+       332: invokeinterface #136,  2          // InterfaceMethod androidx/compose/runtime/Composer.changedInstance:(Ljava/lang/Object;)Z
+       337: ior
+       338: istore        9
+       340: iconst_0
+       341: istore        10
+       343: aload         8
+       345: invokeinterface #364,  1          // InterfaceMethod androidx/compose/runtime/Composer.rememberedValue:()Ljava/lang/Object;
+       350: astore        11
+       352: iconst_0
+       353: istore        12
+       355: iload         9
+       357: ifne          371
+       360: aload         11
+       362: getstatic     #367                // Field androidx/compose/runtime/Composer.Companion:Landroidx/compose/runtime/Composer$Companion;
+       365: invokevirtual #372                // Method androidx/compose/runtime/Composer$Companion.getEmpty:()Ljava/lang/Object;
+       368: if_acmpne     405
+       371: astore        35
+       373: iconst_0
+       374: istore        13
+       376: iload         5
+       378: lload_3
+       379: aload         6
+       381: invokedynamic #432,  0            // InvokeDynamic #2:invoke:(ZJLandroidx/compose/animation/core/Animatable;)Lkotlin/jvm/functions/Function1;
+       386: aload         35
+       388: swap
+       389: astore        14
+       391: aload         8
+       393: aload         14
+       395: invokeinterface #382,  2          // InterfaceMethod androidx/compose/runtime/Composer.updateRememberedValue:(Ljava/lang/Object;)V
+       400: aload         14
+       402: goto          407
+       405: aload         11
+       407: nop
+       408: nop
+       409: checkcast     #434                // class kotlin/jvm/functions/Function1
+       412: astore        7
+       414: aload_1
+       415: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       418: aload         7
+       420: invokestatic  #440                // Method androidx/compose/ui/draw/DrawModifierKt.drawBehind:(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;)Landroidx/compose/ui/Modifier;
+       423: invokestatic  #446                // Method org/polyfrost/oneconfig/api/ui/v1/components/EscapeClosesKt.handleEscapeStack:(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+       426: astore        7
+       428: iconst_1
+       429: istore        9
+       431: aload_1
+       432: astore        10
+       434: sipush        384
+       437: istore        11
+       439: nop
+       440: iconst_0
+       441: istore        12
+       443: aload         10
+       445: ldc_w         #447                // int 1042775818
+       448: ldc_w         #449                // String CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3431L131:Box.kt#2w3rfo
+       451: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       454: getstatic     #454                // Field androidx/compose/ui/Alignment.Companion:Landroidx/compose/ui/Alignment$Companion;
+       457: invokevirtual #460                // Method androidx/compose/ui/Alignment$Companion.getTopStart:()Landroidx/compose/ui/Alignment;
+       460: astore        8
+       462: aload         8
+       464: iload         9
+       466: invokestatic  #466                // Method androidx/compose/foundation/layout/BoxKt.maybeCachedBoxMeasurePolicy:(Landroidx/compose/ui/Alignment;Z)Landroidx/compose/ui/layout/MeasurePolicy;
+       469: astore        13
+       471: aload         7
+       473: astore        14
+       475: aload         13
+       477: astore        15
+       479: aload         10
+       481: astore        16
+       483: bipush        112
+       485: iload         11
+       487: iconst_3
+       488: ishl
+       489: iand
+       490: istore        17
+       492: nop
+       493: iconst_0
+       494: istore        18
+       496: aload         16
+       498: ldc_w         #467                // int -1159599143
+       501: ldc_w         #469                // String CC(Layout)N(content,modifier,measurePolicy)81@3362L27,84@3528L415:Layout.kt#80mrfh
+       504: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       507: aload         16
+       509: iconst_0
+       510: invokestatic  #475                // Method androidx/compose/runtime/ComposablesKt.getCurrentCompositeKeyHashCode:(Landroidx/compose/runtime/Composer;I)J
+       513: invokestatic  #479                // Method java/lang/Long.hashCode:(J)I
+       516: istore        19
+       518: aload         16
+       520: invokeinterface #483,  1          // InterfaceMethod androidx/compose/runtime/Composer.getCurrentCompositionLocalMap:()Landroidx/compose/runtime/CompositionLocalMap;
+       525: astore        20
+       527: aload         16
+       529: aload         14
+       531: invokestatic  #489                // Method androidx/compose/ui/ComposedModifierKt.materializeModifier:(Landroidx/compose/runtime/Composer;Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+       534: astore        21
+       536: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       539: invokevirtual #500                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getConstructor:()Lkotlin/jvm/functions/Function0;
+       542: astore        22
+       544: aload         16
+       546: astore        23
+       548: sipush        896
+       551: iload         17
+       553: bipush        6
+       555: ishl
+       556: iand
+       557: istore        24
+       559: nop
+       560: iconst_0
+       561: istore        25
+       563: aload         23
+       565: ldc_w         #501                // int -553112988
+       568: ldc_w         #503                // String CC(ReusableComposeNode)N(factory,update,content)410@16216L9:Composables.kt#9igjgp
+       571: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       574: aload         23
+       576: invokeinterface #507,  1          // InterfaceMethod androidx/compose/runtime/Composer.getApplier:()Landroidx/compose/runtime/Applier;
+       581: instanceof    #509                // class androidx/compose/runtime/Applier
+       584: ifne          590
+       587: invokestatic  #512                // Method androidx/compose/runtime/ComposablesKt.invalidApplier:()V
+       590: aload         23
+       592: invokeinterface #515,  1          // InterfaceMethod androidx/compose/runtime/Composer.startReusableNode:()V
+       597: aload         23
+       599: invokeinterface #518,  1          // InterfaceMethod androidx/compose/runtime/Composer.getInserting:()Z
+       604: ifeq          619
+       607: aload         23
+       609: aload         22
+       611: invokeinterface #522,  2          // InterfaceMethod androidx/compose/runtime/Composer.createNode:(Lkotlin/jvm/functions/Function0;)V
+       616: goto          626
+       619: aload         23
+       621: invokeinterface #525,  1          // InterfaceMethod androidx/compose/runtime/Composer.useNode:()V
+       626: aload         23
+       628: invokestatic  #531                // Method androidx/compose/runtime/Updater."constructor-impl":(Landroidx/compose/runtime/Composer;)Landroidx/compose/runtime/Composer;
+       631: astore        26
+       633: iconst_0
+       634: istore        27
+       636: aload         26
+       638: aload         15
+       640: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       643: invokevirtual #535                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getSetMeasurePolicy:()Lkotlin/jvm/functions/Function2;
+       646: invokestatic  #539                // Method androidx/compose/runtime/Updater."set-impl":(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+       649: aload         26
+       651: aload         20
+       653: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       656: invokevirtual #542                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getSetResolvedCompositionLocals:()Lkotlin/jvm/functions/Function2;
+       659: invokestatic  #539                // Method androidx/compose/runtime/Updater."set-impl":(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+       662: aload         26
+       664: iload         19
+       666: invokestatic  #547                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       669: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       672: invokevirtual #550                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getSetCompositeKeyHash:()Lkotlin/jvm/functions/Function2;
+       675: invokestatic  #539                // Method androidx/compose/runtime/Updater."set-impl":(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+       678: aload         26
+       680: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       683: invokevirtual #554                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getApplyOnDeactivatedNodeAssertion:()Lkotlin/jvm/functions/Function1;
+       686: invokestatic  #558                // Method androidx/compose/runtime/Updater."reconcile-impl":(Landroidx/compose/runtime/Composer;Lkotlin/jvm/functions/Function1;)V
+       689: aload         26
+       691: aload         21
+       693: getstatic     #494                // Field androidx/compose/ui/node/ComposeUiNode.Companion:Landroidx/compose/ui/node/ComposeUiNode$Companion;
+       696: invokevirtual #561                // Method androidx/compose/ui/node/ComposeUiNode$Companion.getSetModifier:()Lkotlin/jvm/functions/Function2;
+       699: invokestatic  #539                // Method androidx/compose/runtime/Updater."set-impl":(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+       702: nop
+       703: nop
+       704: aload         23
+       706: bipush        14
+       708: iload         24
+       710: bipush        6
+       712: ishr
+       713: iand
+       714: istore        28
+       716: astore        29
+       718: iconst_0
+       719: istore        30
+       721: aload         29
+       723: ldc_w         #562                // int 1833054614
+       726: ldc_w         #564                // String C72@3476L9:Box.kt#2w3rfo
+       729: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       732: getstatic     #569                // Field androidx/compose/foundation/layout/BoxScopeInstance.INSTANCE:Landroidx/compose/foundation/layout/BoxScopeInstance;
+       735: aload         29
+       737: bipush        6
+       739: bipush        112
+       741: iload         11
+       743: bipush        6
+       745: ishr
+       746: iand
+       747: ior
+       748: istore        31
+       750: astore        32
+       752: checkcast     #571                // class androidx/compose/foundation/layout/BoxScope
+       755: astore        33
+       757: iconst_0
+       758: istore        34
+       760: aload         32
+       762: ldc_w         #572                // int 1462413647
+       765: ldc_w         #574                // String C84@2897L9:OneConfigComposeScreen.kt#r44ika
+       768: invokestatic  #361                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerStart:(Landroidx/compose/runtime/Composer;ILjava/lang/String;)V
+       771: aload_0
+       772: aload         32
+       774: iconst_0
+       775: invokevirtual #576                // Method Content:(Landroidx/compose/runtime/Composer;I)V
+       778: aload         32
+       780: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       783: aload         29
+       785: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       788: aload         23
+       790: invokeinterface #579,  1          // InterfaceMethod androidx/compose/runtime/Composer.endNode:()V
+       795: aload         23
+       797: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       800: nop
+       801: aload         16
+       803: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       806: nop
+       807: aload         10
+       809: invokestatic  #386                // Method androidx/compose/runtime/ComposerKt.sourceInformationMarkerEnd:(Landroidx/compose/runtime/Composer;)V
+       812: nop
+       813: invokestatic  #143                // Method androidx/compose/runtime/ComposerKt.isTraceInProgress:()Z
+       816: ifeq          831
+       819: invokestatic  #187                // Method androidx/compose/runtime/ComposerKt.traceEventEnd:()V
+       822: goto          831
+       825: aload_1
+       826: invokeinterface #190,  1          // InterfaceMethod androidx/compose/runtime/Composer.skipToGroupEnd:()V
+       831: getstatic     #327                // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+       834: areturn
+
+  private static final kotlin.Unit compose$lambda$1(org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigComposeScreen, int, androidx.compose.runtime.Composer, int);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: iload_1
+         3: iconst_1
+         4: ior
+         5: invokestatic  #637                // Method androidx/compose/runtime/RecomposeScopeImplKt.updateChangedFlags:(I)I
+         8: invokevirtual #639                // Method compose:(Landroidx/compose/runtime/Composer;I)V
+        11: getstatic     #327                // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+        14: areturn
+
+  static {};
+    Code:
+         0: new           #24                 // class org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$Companion
+         3: dup
+         4: aconst_null
+         5: invokespecial #646                // Method org/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+         8: putstatic     #22                 // Field Companion:Lorg/polyfrost/oneconfig/api/ui/v1/platform/OneConfigComposeScreen$Companion;
+        11: bipush        8
+        13: putstatic     #649                // Field $stable:I
+        16: return
+}

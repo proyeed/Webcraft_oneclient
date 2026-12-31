@@ -1,0 +1,6 @@
+str renderSun(FLcom/mojang/blaze3d/vertex/PoseStack;)V renderSun(Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+str renderMoon(Lnet/minecraft/world/level/MoonPhase;FLcom/mojang/blaze3d/vertex/PoseStack;)V renderMoon(Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/world/level/MoonPhase;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+str renderStars(FLcom/mojang/blaze3d/vertex/PoseStack;)V renderStars(Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)V
+args skyboxify$toggleSun (Lnet/minecraft/client/renderer/SkyRenderer;Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)Z 0,2,3
+args skyboxify$toggleMoon (Lnet/minecraft/client/renderer/SkyRenderer;Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/world/level/MoonPhase;FLcom/mojang/blaze3d/vertex/PoseStack;)Z 0,2,3,4
+args skyboxify$toggleStars (Lnet/minecraft/client/renderer/SkyRenderer;Lcom/mojang/renderpearl/api/commands/RenderPass;FLcom/mojang/blaze3d/vertex/PoseStack;)Z 0,2,3

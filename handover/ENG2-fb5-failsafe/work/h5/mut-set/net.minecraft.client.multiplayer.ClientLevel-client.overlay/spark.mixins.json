@@ -1,0 +1,8 @@
+{
+ "required": true,
+ "package": "me.lucko.spark.fabric.mixin",
+ "client": [
+  "ClientLevelAccessor"
+ ],
+ "mixins": []
+}

@@ -1,0 +1,1 @@
+str IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V III)V

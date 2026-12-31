@@ -1,0 +1,205 @@
+{
+ "ClientLevel": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V": [
+    214,
+    350
+   ]
+  }
+ },
+ "ParticleGroup": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "<init>(Lnet/minecraft/client/particle/ParticleEngine;)V": [
+    17,
+    22
+   ]
+  }
+ },
+ "LivingEntity": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z": [
+    385,
+    402
+   ]
+  }
+ },
+ "Entity": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;": [
+    236,
+    282
+   ]
+  }
+ },
+ "SectionCompiler": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "compile(Lnet/minecraft/core/SectionPos;Lnet/minecraft/client/renderer/chunk/RenderSectionRegion;Lcom/mojang/blaze3d/vertex/VertexSorting;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;": [
+    300,
+    42
+   ],
+   "lambda$compile$0(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V": [
+    28,
+    0
+   ],
+   "lambda$compile$1(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V": [
+    26,
+    0
+   ],
+   "lambda$compile$2(Ljava/util/Map;Lnet/minecraft/client/renderer/SectionBufferBuilderPack;Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lcom/mojang/blaze3d/vertex/VertexConsumer;": [
+    12,
+    0
+   ]
+  }
+ },
+ "EntityRenderDispatcher": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "onResourceManagerReload(Lnet/minecraft/server/packs/resources/ResourceManager;)V": [
+    46,
+    25
+   ]
+  }
+ },
+ "ModelManager": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "lambda$reload$0()Ljava/util/Map;": [
+    7,
+    0
+   ],
+   "lambda$reload$1(Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/lang/Void;)Lnet/minecraft/client/resources/model/ModelManager$ResolvedModels;": [
+    16,
+    0
+   ],
+   "lambda$reload$2(Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;)Lit/unimi/dsi/fastutil/objects/Object2IntMap;": [
+    9,
+    0
+   ],
+   "lambda$reload$3(Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/lang/Void;)Lnet/minecraft/client/renderer/block/LoadedBlockModels;": [
+    19,
+    0
+   ],
+   "lambda$reload$4(Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/Executor;Ljava/lang/Void;)Ljava/util/concurrent/CompletionStage;": [
+    108,
+    0
+   ],
+   "lambda$reload$5(Lnet/minecraft/resources/Identifier;)Ljava/lang/String;": [
+    12,
+    0
+   ],
+   "reload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;": [
+    245,
+    125
+   ]
+  }
+ },
+ "MinecraftServer": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "runServer()V": [
+    406,
+    136
+   ]
+  }
+ },
+ "ChunkMap": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "lambda$scheduleUnload$0(Lnet/minecraft/server/level/ChunkHolder;Ljava/util/concurrent/CompletableFuture;J)V": [
+    79,
+    138
+   ],
+   "lambda$scheduleUnload$1(Lnet/minecraft/server/level/ChunkHolder;Ljava/lang/Void;Ljava/lang/Throwable;)V": [
+    15,
+    15
+   ],
+   "saveChunkIfNeeded(Lnet/minecraft/server/level/ChunkHolder;J)Z": [
+    80,
+    11
+   ],
+   "scheduleUnload(JLnet/minecraft/server/level/ChunkHolder;)V": [
+    54,
+    52
+   ]
+  }
+ },
+ "ServerLevel": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/util/random/WeightedList;Lnet/minecraft/core/Holder;)V": [
+    180,
+    181
+   ]
+  }
+ },
+ "FolderRepositorySource": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "discoverPacks(Ljava/nio/file/Path;Lnet/minecraft/world/level/validation/DirectoryValidator;Ljava/util/function/BiConsumer;)V": [
+    111,
+    82
+   ]
+  }
+ },
+ "StateDefinition": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "createMultiPropertyStates(Ljava/lang/Object;Lnet/minecraft/world/level/block/state/StateDefinition$Factory;Ljava/util/Map;)Lcom/google/common/collect/ImmutableList;": [
+    135,
+    146
+   ],
+   "createSinglePropertyStates(Ljava/lang/Object;Lnet/minecraft/world/level/block/state/StateDefinition$Factory;Lnet/minecraft/world/level/block/state/properties/Property;)Lcom/google/common/collect/ImmutableList;": [
+    104,
+    99
+   ],
+   "lambda$createMultiPropertyStates$0(Lnet/minecraft/world/level/block/state/StateDefinition$StateCollection;[Lnet/minecraft/world/level/block/state/properties/Property;Ljava/util/List;Lnet/minecraft/world/level/block/state/StateHolder;)V": [
+    13,
+    0
+   ]
+  }
+ },
+ "NoiseBasedChunkGenerator": {
+  "same": true,
+  "browser_only": [],
+  "harness_only": [],
+  "lines": {
+   "buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;": [
+    64,
+    57
+   ],
+   "lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;": [
+    287,
+    294
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "me.wesley1808.servercore.mixin",
+ "compatibilityLevel": "JAVA_16",
+ "mixins": [
+  "features.ender_pearls.ServerPlayerMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "id": "c2-gameconfig-gamedata",
+  "target": "jvm:js_bridge.js",
+  "anchor": "lt(Rm+\"main/GameConfig\",{fields:{location:{get(){return ot._gameConfigFolderData||(ot._gameConfigFolderData=ct(Rm+\"main/GameConfig$FolderData\",{}))}}}})",
+  "replacement": "lt(Rm+\"main/GameConfig$GameData\",{fields:{demo:0,launchVersion:\"26.3\",disableMultiplayer:0,disableChat:0,captureTracyImages:0,renderDebugLabels:0,offlineDeveloperMode:0,vulkanValidation:0,forcedGraphicsApi:null}}),lt(Rm+\"main/GameConfig\",{fields:{location:{get(){return ot._gameConfigFolderData||(ot._gameConfigFolderData=ct(Rm+\"main/GameConfig$FolderData\",{}))}}}})"
+ }
+]

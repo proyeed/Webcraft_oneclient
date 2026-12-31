@@ -1,0 +1,3 @@
+exact moveOrInterpolateTo(Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V moveOrInterpolateTo(Lnet/minecraft/world/entity/PositionPath;FF)V
+args overflowanimations$snapLegacyXpOrb (Lnet/minecraft/world/entity/PositionPath;FFLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V 0,-,-,3
+callpopto java/util/Optional orElse (Ljava/lang/Object;)Ljava/lang/Object; net/minecraft/world/entity/PositionPath endPosition ()Lnet/minecraft/world/phys/Vec3; itf

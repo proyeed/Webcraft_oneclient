@@ -1,0 +1,86 @@
+## CR1 series (harness t, CR1 t, JS heap used/total, wasm MB, step, GL tex live, GL buf live, WebGPU tex/buf live MB, uploads MB, debug.log formatted)
+CR1-OTHER     1.8 info [CR1] crash-safe Console log on: the newest 20000 lines are kept in this browser (IndexedDB webcraft-cr1-log), saved every 0.5 s. Save it with the Save log button on the loading screen, by opening the page with ?crashlog, or with __cr1.save() / __cr1.save("prev") here.
+  163.8 cr1= 162s heap=10/10 wasm=253 step=screen Screen overlay LoadingOverlay GLtex live=0 GLbuf live=0 gpuTex=129MB gpuBuf=3MB up=279574MB dbg=1272
+  241.4 cr1= 240s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=191MB gpuBuf=57MB up=1346272MB dbg=1655
+  266.8 cr1= 265s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=50MB up=1357064MB dbg=4938
+  296.8 cr1= 295s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=12227
+  326.8 cr1= 325s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=20080
+  357.4 cr1= 356s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=27449
+  386.8 cr1= 385s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=31498
+  416.8 cr1= 415s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=41071
+  446.8 cr1= 445s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=47398
+  476.8 cr1= 475s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=54768
+  506.8 cr1= 505s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358334MB dbg=62271
+  536.8 cr1= 535s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=49MB up=1358546MB dbg=74721
+  566.8 cr1= 565s heap=10/10 wasm=365 step=screen Screen GLtex live=0 GLbuf live=0 gpuTex=197MB gpuBuf=48MB up=1358546MB dbg=83687
+CR1-OTHER   572.6 info [CR1] saved 8701 line(s) as webcraft-console-webcraft-v31-preview-b93-21-20261227-1703-now.log (your Downloads folder)
+## B93-19 (1 lines)
+  153.2 info [B93-19] first projection matrix seen: m11/m00 = 1.471 (horizontal FOV ratio), canvas width/height = 1.471 -> same: no squish from this matrix
+## S11 (1 lines)
+  245.0 info [S11] stall summary at the lobby (4:03 after page open, longtask): 43 stall(s) over 200 ms, 221.1 s stalled in all (91% of the time); top 5: 1) 83.3 s at 68.1 s (Loading resources, pass 1), 2) 28.2 s at 4.4 s (Compiling mods), 3) 27.0 s at 34.5 s (Starting Minecraft), 4) 22.0 s at 216.0 s (Loading resources, pass 2), 5) 16.2 s at 162.1 s (Loading resources, pass 2); by step: Compiling mods 30.5 s, Starting Minecraft 27.0 s, Loading resources, pass 1 87.5 s, Building the menu 2.0 s, 
+## S13 (0 lines)
+## S15 (12 lines)
+   31.0 info [S15] long browser task: at least 23.1 s from 6.1 s after page open (2915 loop checks; background threads 0.0 s; sleepers' clock moved ahead 0.0 s); time by looping method: org.objectweb.asm.ClassReader.<init>([BIZ)V (mod mixinrt) 4.1 s, org.spongepowered.asm.util.Bytecode.getMaxLineNumber(Lorg/objectweb/asm/tree/ClassNode;II)I (mod mixinrt) 3.5 s, org.objectweb.asm.ByteVector.encodeUtf8(Ljava/lang/String;II)Lorg/objectweb/asm/ByteVector; (mod mixinrt) 3.1 s, org.objectweb.asm.Symbo
+   63.3 info [S15] long browser task: at least 22.8 s from 38.6 s after page open (771 loop checks; background threads 1.5 s; sleepers' clock moved ahead 1.4 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 8.4 s, net.fabricmc.fabric.impl.base.toposort.NodeSorting.
+   63.9 info [S11] stall 612 ms at 61.5 s (long task), step: Loading resources, pass 1; Console lines during it: 21, first: "[mods] Applied source compatibility port: NBTac: pot decoration suggestions read through the ported DecoratedP", last: "[26.3-web] MILESTONE 4: first client frame presented 32879ms after Play"; line before it: "[S15] long browser task: at least 22.8 s from 38.6 s after page open (771 loop checks; background threads 1.5 "
+  153.2 info [S15] long browser task: at least 82.5 s from 68.3 s after page open (18129 loop checks; background threads 41.2 s; sleepers' clock moved ahead 22.2 s); time by looping method: org.lwjgl.stb.STBTruetype.stbtt_GetGlyphSDF(Lorg/lwjgl/stb/STBTTFontinfo;FIIBF[I[I[I[I)Ljava/nio/ByteBuffer; (mod webcraft_awt_standins) 45.6 s, net.caffeinemc.mods.lithium.common.world.section.RandomTickingSectionDataHelper.naiveInitializeData(Lnet/minecraft/world/level/chunk/PalettedContainer;[B)V (mod lith
+  163.7 info [S15] long browser task: at least 5.0 s from 156.8 s after page open (21 loop checks; background threads 0.1 s; sleepers' clock moved ahead 0.0 s); time by looping method: com.google.common.collect.ImmutableCollection$Builder.addAll(Ljava/lang/Iterable;)Lcom/google/common/collect/ImmutableCollection$Builder; 4.7 s, com.ibm.asyncutil.util.Combinators.collectImpl(Ljava/util/Iterator;Ljava/util/stream/Collector;)Ljava/util/concurrent/CompletionStage; (mod com_ibm_async_asyncutil) 0.3 s
+  180.1 info [S15] long browser task: at least 16.0 s from 162.2 s after page open (2955 loop checks; background threads 11.4 s; sleepers' clock moved ahead 0.0 s); time by looping method: dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage.createFromImageReader(Ljavax/imageio/ImageReader;Ldev/isxander/yacl3/gui/image/impl/AnimatedDynamicTextureImage$AnimFrameProvider;Lnet/minecraft/resources/Identifier;)Ldev/isxander/yacl3/gui/image/ImageRendererFactory$ImageSupplier; (mod yet_another
+  202.2 info [S15] long browser task: at least 10.0 s from 190.4 s after page open (2505 loop checks; background threads 9.0 s; sleepers' clock moved ahead 0.0 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 10.0 s
+  212.9 info [S15] long browser task: at least 10.2 s from 200.9 s after page open (2457 loop checks; background threads 9.1 s; sleepers' clock moved ahead 0.0 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 10.2 s
+  212.9 info [S11] stall 10728 ms at 200.4 s (long task), step: Loading resources, pass 2; Console lines during it: 1, first: "[S15] one browser task has run 5.0 s (from 200.9 s after page open); looping now in net.minecraft.client.gui.f", last: "[S15] one browser task has run 5.0 s (from 200.9 s after page open); looping now in net.minecraft.client.gui.f"; line before it: "[S15] long browser task: at least 10.0 s from 190.4 s after page open (2505 loop checks; background threads 9."
+  214.0 info [S11] stall 1096 ms at 211.1 s (long task), step: Loading resources, pass 2; Console lines during it: 0; line before it: "[S15] long browser task: at least 10.2 s from 200.9 s after page open (2457 loop checks; background threads 9."
+  239.8 info [S15] long browser task: at least 20.6 s from 217.3 s after page open (6059 loop checks; background threads 8.8 s; sleepers' clock moved ahead 38.4 s); time by looping method: net.minecraft.client.gui.font.FontSet.wrapOperation$ige000$quick-pack$fastSelectProviders(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 12.6 s, org.lwjgl.stb.STBTruetype.stbtt_GetGlyphSDF(Lorg/lwjgl/stb/
+  241.4 info [S11] stall 1595 ms at 238.0 s (long task), step: Opening the title screen; Console lines during it: 0; line before it: "[S15] long browser task: at least 20.6 s from 217.3 s after page open (6059 loop checks; background threads 8."
+## GFX (1 lines)
+    1.8 navigated file:///C:/Users/JJ/Desktop/Webcraft/webcraft-v31-preview-b93-21.html
+## OPT1 (1 lines)
+    2.0 info [OPT1] options.txt: 0 lines, 0 empty values (localStorage mc:/options.txt at page open, nothing stored)
+## LAG1 (43 lines, every 6th)
+ ('3.4', '28225')
+ ('2.9', '10729')
+ ('55.5', '174')
+ ('56.7', '34')
+ ('56.5', '33')
+ ('56.3', '112')
+ ('48.6', '1456')
+ ('56.1', '146')
+## B93-12 (41 lines, every 6th)
+ ('26', '0')
+   242.0 info [S11] stall 576 ms at 239.7 s (long task), step: Opening the title screen; Console lines during it: 2, first: "[mods] Applied source compatibility port: PolyCompose: item atlas builds its
+ ('10', '87')
+ ('10', '83')
+ ('10', '59')
+ ('10', '90')
+ ('10', '94')
+## counts
+Ticking entity: 0
+Disconnected: 0
+lost connection: 0
+Render Frame: 0
+JVM loop time budget: 0
+## MEM / FPS lines (stdout)
+  239.8 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  239.8 STARTUP first first-screens(s)={"GenericMessageScreen": 62.1, "Screen": 151.5} peak_tree_MB=7144 peak_renderer_MB=6125
+  302.3 MEM 16:58:40	302	lobby	heapMB=10	totalHeapMB=10	rendererMB=5278	treeMB=6521	raf=3331	screen=Screen	errors=54	pruned=2	leftout=10	
+  302.3 RAF-FPS 55.3 screen Screen
+  332.3 MEM 16:59:10	332	lobby	heapMB=10	totalHeapMB=10	rendererMB=5299	treeMB=6597	raf=5024	screen=Screen	errors=62	pruned=2	leftout=10	
+  332.3 RAF-FPS 56.4 screen Screen
+  362.3 MEM 16:59:40	362	lobby	heapMB=10	totalHeapMB=10	rendererMB=5304	treeMB=6544	raf=6599	screen=Screen	errors=63	pruned=2	leftout=10	
+  362.3 RAF-FPS 52.5 screen Screen
+  392.3 MEM 17:00:10	392	lobby	heapMB=10	totalHeapMB=10	rendererMB=5304	treeMB=6593	raf=8291	screen=Screen	errors=72	pruned=2	leftout=10	
+  392.3 RAF-FPS 56.4 screen Screen
+  422.3 MEM 17:00:40	422	lobby	heapMB=10	totalHeapMB=10	rendererMB=5315	treeMB=6546	raf=9862	screen=Screen	errors=72	pruned=2	leftout=10	
+  422.3 RAF-FPS 52.3 screen Screen
+  452.3 MEM 17:01:10	452	lobby	heapMB=10	totalHeapMB=10	rendererMB=5319	treeMB=6597	raf=11556	screen=Screen	errors=81	pruned=2	leftout=10	
+  452.3 RAF-FPS 56.4 screen Screen
+  482.4 MEM 17:01:40	482	lobby	heapMB=10	totalHeapMB=10	rendererMB=5314	treeMB=6546	raf=13229	screen=Screen	errors=82	pruned=2	leftout=10	
+  482.4 RAF-FPS 55.7 screen Screen
+  512.4 MEM 17:02:10	512	lobby	heapMB=10	totalHeapMB=10	rendererMB=5300	treeMB=6585	raf=14844	screen=Screen	errors=90	pruned=2	leftout=10	
+  512.4 RAF-FPS 53.8 screen Screen
+  542.4 MEM 17:02:40	542	lobby	heapMB=10	totalHeapMB=10	rendererMB=5295	treeMB=6527	raf=16512	screen=Screen	errors=91	pruned=2	leftout=10	
+  542.4 RAF-FPS 55.6 screen Screen
+  572.3 MEM 17:03:10	572	lobby	heapMB=10	totalHeapMB=10	rendererMB=5304	treeMB=6591	raf=18198	screen=Screen	errors=100	pruned=2	leftout=10	
+  572.3 RAF-FPS 56.4 screen Screen
+  572.3 STAY completed screen Screen
+  572.7 DOWNLOAD saved C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T21-b93-21-test\logs\t21b-webcraft-console-webcraft-v31-preview-b93-21-20261227-1703-now.log

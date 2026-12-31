@@ -1,0 +1,32 @@
+ok   traps_stop | engine trace same: true (903 events) | [["before",""],["after 6 traps","Graphics stopped The game hit errors several frames in a row and stopp",true,false],["30 s later","Graphics stopped The game hit errors several frames in a row and stopp"],["reload pressed",1]]
+ok   traps_recover | engine trace same: true (671 events) | [["3 traps then frames",""]]
+ok   java_stop | engine trace same: true (238 events) | [["java stop","Graphics stopped The game hit errors several frames in a row and stopp",true]]
+ok   gpu_lost_held | engine trace same: true (615 events) | [["1 s after device loss","Graphics failed, reloading WebGPU failed, so Webcraft is saving and re",false],["17 s, still held","The reload has not started WebGPU failed and Webcraft asked for a relo",true],["auto reloads",0]]
+ok   gpu_lost_reloads | engine trace same: true (297 events) | [["device loss, normal reload","Graphics failed, reloading WebGPU failed, so Webcraft is saving and re",1]]
+ok   gpu_lost_paused | engine trace same: true (296 events) | [["paused, engine box","",1]]
+ok   paused_no_box | engine trace same: true (178 events) | [["paused line, no engine box","Reload paused Saving before the reload could not be confirmed, so the "]]
+ok   ctx_lost_restored | engine trace same: true (932 events) | [["lost","Graphics paused by Chrome Chrome took the graphics away from this tab "],["restored, frames again",""]]
+ok   ctx_lost_reload_held | engine trace same: true (652 events) | [["lost","Graphics paused by Chrome Chrome took the graphics away from this tab "],["restored, reloading","Reloading graphics Chrome gave the graphics back, and Webcraft is relo"],["17 s, held","The reload has not started Chrome gave the graphics back and Webcraft ",true]]
+ok   ctx_lost_long | engine trace same: true (1112 events) | [["lost 21 s visible","Graphics paused by Chrome Chrome took the graphics away from this tab ",true]]
+ok   normal | engine trace same: true (2972 events) | [["normal play",""]]
+shipped: 11 pass, 0 fail
+mutant drops getCurrentTexture return: 4 pass, 7 fail
+mutant drops getCurrentTexture return: CAUGHT (7 failed)
+mutant counts every canvas: 3 pass, 8 fail
+mutant counts every canvas: CAUGHT (8 failed)
+mutant no STOPPED message: 9 pass, 2 fail
+mutant no STOPPED message: CAUGHT (2 failed)
+mutant reloads by itself after 15 s: 8 pass, 3 fail
+mutant reloads by itself after 15 s: CAUGHT (3 failed)
+mutant never hides: 10 pass, 1 fail
+mutant never hides: CAUGHT (1 failed)
+mutant swallows console lines: 2 pass, 9 fail
+mutant swallows console lines: CAUGHT (9 failed)
+mutant duplicates the engine box: 10 pass, 1 fail
+mutant duplicates the engine box: CAUGHT (1 failed)
+mutant no hint for a held reload: 9 pass, 2 fail
+mutant no hint for a held reload: CAUGHT (2 failed)
+mutant adds a frame request: 2 pass, 9 fail
+mutant adds a frame request: CAUGHT (9 failed)
+mutants caught 9 of 9
+RESULT PASS

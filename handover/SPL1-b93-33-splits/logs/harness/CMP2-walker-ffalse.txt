@@ -1,0 +1,14 @@
+# command: POLY_FILE=C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\CMP2-warm-weave\scratch\eff\org_polyfrost_polydium_mixin_PolydiumMixinPlugin.u8.txt python C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp2\runverdicts.py false   (-> verdicts-b33.py; Polydium effective bytes on b33L and b33P have the same sha256 as CMP2's, see CMP2-effbytes-compare.txt, so CMP2's javap text of them is the walker input)
+argv: ['{"SODIUM_PREFIXED_WRITER": false}', 'verdicts-ffalse.json']
+c2me-fixes-worldgen-threading-issues.mixins.json     mixins  37 inert   0 acts  37
+c2me-opts-allocs.mixins.json                         mixins  12 inert  12 acts   0
+mixins.crashpatch.json                               mixins   6 inert   6 acts   0
+modernfix-fabric.mixins.json                         mixins   6 inert   6 acts   0
+modernfix-common.mixins.json                         mixins 117 inert 117 acts   0
+particle_core.mixins.json                            mixins  21 inert   0 acts  21
+mixins.polycompose.json                              mixins   5 inert   0 acts   5
+mixins.polycompose.optional.json                     mixins   3 inert   0 acts   3
+polycrosshair.mixins.json                            mixins   4 inert   0 acts   4
+mixins.polydium.json                                 mixins 616 inert 576 acts  40
+spark.mixins.json                                    mixins   6 inert   6 acts   0
+# exit: 0

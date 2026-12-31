@@ -1,0 +1,30 @@
+[
+ {
+  "id": "b3-asynclogger-queue",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"error\"===a&&console.error?console.error(\"[mod:\"+e+\"]\",t):\"warn\"===a&&console.warn&&console.warn(\"[mod:\"+e+\"]\",t))}}",
+  "replacement": "globalThis.__webcraftAsyncLog&&globalThis.__webcraftAsyncLog.on&&(\"error\"===a||\"warn\"===a)?globalThis.__webcraftAsyncLog.push(a,\"[mod:\"+e+\"]\",t):\"error\"===a&&console.error?console.error(\"[mod:\"+e+\"]\",t):\"warn\"===a&&console.warn&&console.warn(\"[mod:\"+e+\"]\",t))}}",
+  "note": "Async Logger (B3): mod log calls enqueue when the queue is on; the queue is written once per frame (requestAnimationFrame)."
+ },
+ {
+  "id": "b3-polytone-shims",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(\"net/minecraft/world/entity/LivingEntity\"===A.name){let e=\"getAttackAnim(F)F\",",
+  "replacement": "if(\"com/mojang/renderpearl/api/pipeline/RenderPipeline\"===A.name&&q(M).has(\"getShaders()Ljava/util/Map;\"))for(let[e,t]of[[\"getFragmentShader\",\"FRAGMENT\"],[\"getVertexShader\",\"VERTEX\"]]){let a=e+\"()Lnet/minecraft/resources/Identifier;\";void 0===A.methodDefs[a]&&(A.methodDefs[a]={name:e,descriptor:\"()Lnet/minecraft/resources/Identifier;\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+a,ae(function(e,n){var r=e.invokeVirtual(n,\"getShaders\",\"()Ljava/util/Map;\",[]);return null==r?null:e.invokeVirtual(r,\"get\",\"(Ljava/lang/Object;)Ljava/lang/Object;\",[e.getStatic(\"com/mojang/renderpearl/api/pipeline/ShaderType\",t)])})))}if(\"com/mojang/renderpearl/frontend/FrontendRenderPass\"===A.name&&q(M).has(\"setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V\")){let e=\"bindTexture(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V\";void 0===A.methodDefs[e]&&(A.methodDefs[e]={name:\"bindTexture\",descriptor:\"(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a,n,r){return e.invokeVirtual(t,\"setUniform\",\"(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V\",[a,n,r])})))}if(\"net/minecraft/world/entity/LivingEntity\"===A.name){let e=\"getAttackAnim(F)F\",",
+  "binds": {
+   "q": "q(M).has(\"getSwingAnimation(F)F\")&&(A.methodDefs[e]={name:\"getAttackAnim\",descriptor:\"(F)F\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a){return e.invokeVirtual(t,\"getSwingAnimation\"",
+   "M": "q(M).has(\"getSwingAnimation(F)F\")&&(A.methodDefs[e]={name:\"getAttackAnim\",descriptor:\"(F)F\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a){return e.invokeVirtual(t,\"getSwingAnimation\"",
+   "Ka": "q(M).has(\"getSwingAnimation(F)F\")&&(A.methodDefs[e]={name:\"getAttackAnim\",descriptor:\"(F)F\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a){return e.invokeVirtual(t,\"getSwingAnimation\"",
+   "ne": "q(M).has(\"getSwingAnimation(F)F\")&&(A.methodDefs[e]={name:\"getAttackAnim\",descriptor:\"(F)F\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a){return e.invokeVirtual(t,\"getSwingAnimation\"",
+   "ae": "q(M).has(\"getSwingAnimation(F)F\")&&(A.methodDefs[e]={name:\"getAttackAnim\",descriptor:\"(F)F\",accessFlags:Ka,code:null},ne.set(A.name+\".\"+e,ae(function(e,t,a){return e.invokeVirtual(t,\"getSwingAnimation\""
+  },
+  "note": "Polytone (B3): 26.2 RenderPipeline.getFragmentShader()/getVertexShader() -> 26.3 getShaders().get(ShaderType), RenderPass.bindTexture(name, view, sampler) -> FrontendRenderPass.setUniform(name, view, sampler), next to Webcraft's own legacy shims."
+ },
+ {
+  "id": "b3-cwb-sdl-fullscreen",
+  "target": "jvm:js_bridge.js",
+  "anchor": "SDL_GetWindowFlags(){return ag(ot,0)},SDL_SetWindowTitle:eg,SDL_FlashWindow:$g}}",
+  "replacement": "SDL_GetWindowFlags(){return ag(ot,\"undefined\"!=typeof document&&document.fullscreenElement?1:0)},SDL_SetWindowTitle:eg,SDL_FlashWindow:$g,SDL_SetWindowFullscreen(e,t){try{if(\"undefined\"!=typeof document){var a=!!t&&0!==t,d=document;if(a&&!d.fullscreenElement&&d.documentElement&&d.documentElement.requestFullscreen){var p=d.documentElement.requestFullscreen();p&&p.catch&&p.catch(function(){})}else if(!a&&d.fullscreenElement&&d.exitFullscreen){var q=d.exitFullscreen();q&&q.catch&&q.catch(function(){})}}}catch(x){}return 1},SDL_SetWindowFullscreenMode:$g,SDL_GetWindowFullscreenMode(){return null},SDL_SyncWindow:$g,SDL_RestoreWindow:$g,SDL_SetWindowBordered:$g,SDL_SetWindowPosition:$g,SDL_SetWindowSize:$g}}",
+  "note": "Cubes Without Borders (B3): 26.3 Window.setMode() SDL calls go to the browser Fullscreen API (requestFullscreen / exitFullscreen); SDL_GetWindowFlags reports SDL_WINDOW_FULLSCREEN from document.fullscreenElement; no display modes (exclusive resolves to borderless); window move/resize/border calls succeed with nothing to do, as the page canvas follows the browser viewport."
+ }
+]

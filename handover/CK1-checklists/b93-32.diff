@@ -1,0 +1,44 @@
+﻿diff --git "a/C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B32-b93-32-build\\v31-preview-b93-32-WHAT-TO-TEST.orig.txt" "b/C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B32-b93-32-build\\v31-preview-b93-32-WHAT-TO-TEST.txt"
+index 4257cd2..8a440cd 100644
+--- "a/C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B32-b93-32-build\\v31-preview-b93-32-WHAT-TO-TEST.orig.txt"
++++ "b/C:\\Users\\JJ\\.kiro\\crew\\workspace\\webcraft-goal\\handover\\B32-b93-32-build\\v31-preview-b93-32-WHAT-TO-TEST.txt"
+@@ -21,12 +21,34 @@ What is new since b93-31 (one change only)
+   faster than b93-31). Whether it is faster in the browser is what we need
+   you to see.
+ 
++WARNING: never use "Clear site data" (or clear cookies/storage for files)
++in your normal Chrome profile. All Webcraft files you open from disk share
++one storage, so it can wipe the worlds, settings and proxy key of every
++Webcraft page, including the ones on your Desktop.
++
++How to get a cold start safely (pick one):
++  A. Delete only the weave cache:
++     1. Close every other Webcraft tab.
++     2. Open the Lithium file. Do not start the game yet.
++     3. Press F12. Open the "Application" tab (if you don't see it, click
++        ">>" at the top of DevTools).
++     4. On the left, under "Storage", open "IndexedDB".
++     5. Click "minecraft_web263_mxcache". Click "Delete database" on the
++        right. Delete nothing else.
++     6. Close DevTools (it slows the start), press F5, then start the game.
++  B. Or use a separate Chrome profile: click your profile picture at the
++     top right of Chrome -> "Add" -> "Continue without an account", and
++     open the file in that window. It starts empty.
++
+ Please try
+-1. Cold start: clear site data first (empty storage), then start the Lithium
+-   file. Time it from opening the file to the OneClient lobby.
+-   Write down the time. b93-31's time on your PC, if you have it, is the
+-   one to compare with. It should reach the lobby on WebGPU, with no reload
+-   into WebGL2 and no "Resource reload failed" error.
++1. Cold start: do A or B above, then start the Lithium file. Time it from
++   opening the file to the OneClient lobby. Write down the time. b93-31's
++   time on your PC, if you have it, is the one to compare with. Then press
++   F5 in the lobby and time again until the lobby is back. Write down both
++   times (cold and F5), and copy the "[S14] compile cache" lines from the
++   Console after F5. These are the numbers b93-33 will be compared with.
++   It should reach the lobby on WebGPU, with no reload into WebGL2 and no
++   "Resource reload failed" error.
+ 2. Settings and OneConfig after F5:
+    - In the lobby click Settings; Options must open.
+    - Change FOV, GUI scale and render distance. Press F5. After the game is

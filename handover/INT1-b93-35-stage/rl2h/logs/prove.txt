@@ -1,0 +1,15 @@
+tracker new move : checks 19849, of them unproven (-1) 19541, equal-generation pairs 116, violations 0, mayTouch table 16/16 | RESULT PASS
+tracker new nomove : checks 19822, of them unproven (-1) 0, equal-generation pairs 6499, violations 0, mayTouch table 16/16 | RESULT PASS
+tracker brokenTracker move : checks 19849, of them unproven (-1) 19541, equal-generation pairs 119, violations 2, mayTouch table 16/16 | RESULT FAIL
+tracker brokenTracker nomove : checks 19822, of them unproven (-1) 0, equal-generation pairs 6971, violations 371, mayTouch table 16/16 | RESULT FAIL
+change old : RESULT PASS
+real old : dump sha256 CE154BE10687B183D1CD1AA4F3B1513FC8FCDA49619A8244F8ABF005992611A2 ; reads after the fold 892 ; DEFLATE inflates: 1708 calls, 569991872 bytes out; repeats of an already-inflated slice: 977 calls, 291291557 bytes
+change new : RESULT PASS
+real new : dump sha256 CE154BE10687B183D1CD1AA4F3B1513FC8FCDA49619A8244F8ABF005992611A2 ; reads after the fold 0 ; DEFLATE inflates: 854 calls, 284995936 bytes out; repeats of an already-inflated slice: 123 calls, 6295621 bytes
+change brokenNoWrites : RESULT FAIL (2)
+real brokenNoWrites : dump sha256 CE154BE10687B183D1CD1AA4F3B1513FC8FCDA49619A8244F8ABF005992611A2 ; reads after the fold 0 ; DEFLATE inflates: 854 calls, 284995936 bytes out; repeats of an already-inflated slice: 123 calls, 6295621 bytes
+change brokenNoRecords : RESULT PASS
+real brokenNoRecords : dump sha256 CE154BE10687B183D1CD1AA4F3B1513FC8FCDA49619A8244F8ABF005992611A2 ; reads after the fold 346 ; DEFLATE inflates: 1188 calls, 569619107 bytes out; repeats of an already-inflated slice: 457 calls, 290918792 bytes
+real new dump equals old: True
+real brokenNoWrites dump equals old: True
+real brokenNoRecords dump equals old: True

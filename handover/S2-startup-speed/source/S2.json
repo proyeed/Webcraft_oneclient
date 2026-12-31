@@ -1,0 +1,74 @@
+[
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\050-S2-moddata-persist.json",
+        "id":  "S2-050-moddata-persist-init",
+        "target":  "jvm:js_bridge.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+        "status":  "source-patch",
+        "note":  "globalThis.__s2ModData IIFE added just before `var VFS=createVirtualFs();` (the recipe ran it as part of the minified VFS initializer); same logic in readable form."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\050-S2-moddata-persist.json",
+        "id":  "S2-050-moddata-persist-attach",
+        "target":  "jvm:js_bridge.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-bridge.js",
+        "status":  "source-patch",
+        "note":  "createVirtualFs().attachEngine(ops): after the carryOver/carryPending line, calls __s2ModData.attach(engineFs) in try/catch."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\060-S2-interp-compiled-leaves.json",
+        "id":  "S2-060-interp-leaf-def",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "New function bgIsLeafMethod(rt,cls,method,depth) before stepBgFiber (minified Ft=decodeCodeForBg); same opcode rules, __s2leaf cache, depth\u003e5 cut-off."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\060-S2-interp-compiled-leaves.json",
+        "id":  "S2-060-interp-leaf-use",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "stepBgFiber invoke path: frames.length\u003c96 push condition gains \u0026\u0026!bgIsLeafMethod(rt,targetFn.__clsObj,targetFn.__methodDef,0)."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\060-S2-interp-compiled-leaves.json",
+        "id":  "S2-060-interp-leaf-native-depth",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "stepBgFiber compiled branch: sets rt._bgNativeDepth=1 before rt._callFound when targetFn.__methodDef.__s2leaf===true (the existing finally resets it)."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\070-S2-lazy-stack-trace.json",
+        "id":  "S2-070-lazy-stack-trace",
+        "target":  "js_all:runtime.js",
+        "source_file":  "gradle/web263/wasm-runtime-patch.gradle.kts",
+        "status":  "source-patch",
+        "note":  "runtime.js is TeaVM generated (eagler-teavm c0bac887 core/src/main/js/wasm-gc-runtime/runtime.js, not in repo); added a text replacement of takeStackTrace in patchRuntimeFiles(), same style as the existing ones (throws if the text changed). Checked against upstream c0bac887 + compiler.patch: old text matches once, result passes node --check."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\080-S2-semaphore-blocks.json",
+        "id":  "S2-080-semaphore-blocks-acquire",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "_semAcq (regNew java/util/concurrent/Semaphore) rewritten as waiting(...) fiber-blocking acquire; acquire()V and acquireUninterruptibly()V now use _semAcq too. Minified Z = rt."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\080-S2-semaphore-blocks.json",
+        "id":  "S2-080-semaphore-blocks-release",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "_semRel: IllegalArgumentException on negative, adds permits, rt._bgNotifyObject(this._s2wait,true); release()V uses _semRel."
+    },
+    {
+        "recipe_file":  "C:\\Users\\JJ\\Documents\\Codex\\2026-12-08\\con\\work\\webcraft-S1\\recipes2\\081-S2-onspinwait-yields.json",
+        "id":  "S2-081-onspinwait-yields",
+        "target":  "jvm:js_translator.js",
+        "source_file":  "target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js",
+        "status":  "source-patch",
+        "note":  "Thread staticMethods (regAugment java/lang/Thread): \"onSpinWait()V\":_NOOP -\u003e threadYieldFn (the other onSpinWait()V:_NOOP entry, listed before yield()V in an earlier Thread definition, does not match the anchor order and is unchanged)."
+    }
+]

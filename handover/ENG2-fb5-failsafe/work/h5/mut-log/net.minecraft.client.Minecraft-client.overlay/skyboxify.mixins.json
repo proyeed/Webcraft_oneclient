@@ -1,0 +1,17 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "btw.lowercase.skyboxify.mixins",
+ "compatibilityLevel": "JAVA_21",
+ "client": [
+  "MixinMinecraft_CloseBuffers",
+  "RenderPipelinesAccessor"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": [
+  "MixinMinecraft_CloseBuffers",
+  "RenderPipelinesAccessor"
+ ]
+}

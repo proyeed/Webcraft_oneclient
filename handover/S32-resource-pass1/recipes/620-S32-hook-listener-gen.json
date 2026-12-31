@@ -1,0 +1,32 @@
+[
+ {
+  "id": "S32-620a-gen-vars",
+  "target": "jvm:js_translator.js",
+  "anchor": "let tn=new Map,an=new Map;",
+  "replacement": "let tn=new Map,an=new Map,S32tg=0,S32ag=0;"
+ },
+ {
+  "id": "S32-620b-after-set",
+  "target": "jvm:js_translator.js",
+  "anchor": "function nn(e,t,a){let n=e+\".\"+t,r=an.get(n);r||(r=[],an.set(n,r)),r.push(a);",
+  "replacement": "function nn(e,t,a){let n=e+\".\"+t,r=an.get(n);r||(r=[],an.set(n,r),S32ag++),r.push(a);"
+ },
+ {
+  "id": "S32-620c-before-set",
+  "target": "jvm:js_translator.js",
+  "anchor": "preWatch:function(e,t,a){let n=e+\".\"+t,r=tn.get(n);r||(r=[],tn.set(n,r)),r.push(a);",
+  "replacement": "preWatch:function(e,t,a){let n=e+\".\"+t,r=tn.get(n);r||(r=[],tn.set(n,r),S32tg++),r.push(a);"
+ },
+ {
+  "id": "S32-620d-wrapper-slots",
+  "target": "jvm:js_translator.js",
+  "anchor": "g=null,r=(null!==C&&C.set(f,0),function(t,e,...a){",
+  "replacement": "g=null,S32l=(globalThis.__s32hl||(globalThis.__s32hl=1,console.info(\"[S32] hooked-method wrapper: before/after listener lists are looked up again only after a new listener key is added\")),void 0),S32lv=-1,S32s=void 0,S32sv=-1,r=(null!==C&&C.set(f,0),function(t,e,...a){"
+ },
+ {
+  "id": "S32-620e-wrapper-lookup",
+  "target": "jvm:js_translator.js",
+  "anchor": "var n,r,i,l=0<tn.size?tn.get(f):void 0,s=0<an.size?an.get(f):void 0;",
+  "replacement": "var n,r,i,l=void 0!==S32l?S32l:S32lv===S32tg?void 0:(S32lv=S32tg,S32l=tn.get(f)),s=void 0!==S32s?S32s:S32sv===S32ag?void 0:(S32sv=S32ag,S32s=an.get(f));"
+ }
+]

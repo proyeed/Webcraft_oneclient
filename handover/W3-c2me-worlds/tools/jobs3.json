@@ -1,0 +1,14 @@
+[
+    {
+        "id":  "c2me-flowsched-WorkerThread",
+        "jar":  "c2me-fabric-mc26.2-*.jar",
+        "cls":  "com/ishland/flowsched/executor/WorkerThread.class",
+        "name":  "c2me-flowsched-WorkerThread: C2ME base flowsched worker spin-wait yields the server-realm fiber (Thread.yield) so c2me-sched and the other C2ME threads run"
+    },
+    {
+        "id":  "c2me-natives-ISATarget",
+        "jar":  "c2me-fabric-mc26.2-*.jar",
+        "cls":  "com/ishland/c2me/opts/natives_math/common/ISATarget.class",
+        "name":  "c2me-natives-ISATarget: C2ME natives-math ISA selection knows the browser (os.arch wasm -\u003e GENERIC _generic target)"
+    }
+]

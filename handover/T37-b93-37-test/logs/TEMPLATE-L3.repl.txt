@@ -1,0 +1,31 @@
+sleep:10
+until:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T36-b93-36-test\tools\probe-ready.js:300
+shot:a0
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T36-b93-36-test\tools\probe-screen.js
+eval:(()=>({url:location.href.slice(-80),webgpuFailed:(()=>{try{return sessionStorage.getItem('webgpuFailed')||localStorage.getItem('webgpuFailed')}catch(e){return String(e)}})(),gpu:!!navigator.gpu,canvases:[...document.querySelectorAll('canvas')].map(c=>{let k='?';try{k=c.getContext('webgpu')?'webgpu-ok':(c.getContext('webgl2')?'webgl2':'none')}catch(e){k='busy:'+String(e).slice(0,40)}return k})}))()
+click:666,372
+sleep:8
+shot:a1
+click:310,547
+sleep:8
+shot:a2
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T36-b93-36-test\tools\probe-screen.js
+click:858,641
+sleep:6
+shot:a3
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T36-b93-36-test\tools\probe-screen.js
+key:ShiftRight
+sleep:5
+needscreen:OneConfigUIScreen
+shot:oc1
+key:Escape
+sleep:5
+needscreen:TitleScreen
+stay:60:lobby
+bg:60
+shot:bg0
+stay:120:afterbg
+shot:bg2
+probe:C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T36-b93-36-test\tools\probe-screen.js
+eval:(()=>({url:location.href.slice(-80),webgpuFailed:(()=>{try{return sessionStorage.getItem('webgpuFailed')||localStorage.getItem('webgpuFailed')}catch(e){return String(e)}})(),gpu:!!navigator.gpu,canvases:[...document.querySelectorAll('canvas')].map(c=>{let k='?';try{k=c.getContext('webgpu')?'webgpu-ok':(c.getContext('webgl2')?'webgl2':'none')}catch(e){k='busy:'+String(e).slice(0,40)}return k})}))()
+end

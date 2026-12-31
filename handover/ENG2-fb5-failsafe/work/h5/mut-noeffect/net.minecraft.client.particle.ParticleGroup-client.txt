@@ -1,0 +1,27 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[FB1 culprit] net.minecraft.client.particle.ParticleGroup <- particle_core.mixins.json:ParticleGroupCountMixin :: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+    [FB1 cause] org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Constant modifier method particle_core_modifyParticleMaxCount(I)I in particle_core.mixins.json:ParticleGroupCountMixin from mod particle_core failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.
+[FB1 step] official=true with/without -> true now Mojang's: [<init>(Lnet/minecraft/client/particle/ParticleEngine;)V]
+[log 1] Mixin frame metadata could not be rebuilt for net.minecraft.client.particle.ParticleGroup (java.lang.IllegalStateException: ClassInfo.Method.frames kept its old value); 1 of 1 method(s) put back, and every class now keeps the frame metadata Mixin read first
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] lambdynlights.mixins.json:ParticleGroupMixin from mod lambdynlights->@Inject::lambdynlights$onTick(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] mixins.polydium.json:client.perf.particle_core.MixinParticleGroupVanillaOnly from mod polydium->@Inject::polydium$flagModded(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[result] transformed=true failures=0 restored=[<init>(Lnet/minecraft/client/particle/ParticleEngine;)V]
+
+--- stderr ---

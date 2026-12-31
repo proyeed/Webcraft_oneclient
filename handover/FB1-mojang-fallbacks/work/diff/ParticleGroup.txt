@@ -1,0 +1,85 @@
+class net/minecraft/client/particle/ParticleGroup
+browser restored: ['<init>(Lnet/minecraft/client/particle/ParticleEngine;)V']
+harness restored: ['<init>(Lnet/minecraft/client/particle/ParticleEngine;)V']
+same set: True
+
+====================================================================================================
+### <init>(Lnet/minecraft/client/particle/ParticleEngine;)V
+--- diff Mojang -> port (17 vs 22 lines)
+--- mojang
++++ port
+@@ -1,3 +1,2 @@
+-    // parameter final  engine
+    L0
+     ALOAD 0
+@@ -6,5 +5,11 @@
+     NEW java/util/ArrayDeque
+     DUP
+-    SIPUSH 16384
++    GETSTATIC net/minecraft/client/particle/ParticleGroup.WEB263_LOW_MEM : Z
++    IFEQ L1
++    SIPUSH 256
++    GOTO L2
++   L1
++    SIPUSH 1024
++   L2
+     INVOKESPECIAL java/util/ArrayDeque.<init> (I)V
+     PUTFIELD net/minecraft/client/particle/ParticleGroup.particles : Ljava/util/Queue;
+@@ -13,5 +18,5 @@
+     PUTFIELD net/minecraft/client/particle/ParticleGroup.engine : Lnet/minecraft/client/particle/ParticleEngine;
+     RETURN
+-   L1
+-    LOCALVARIABLE this Lnet/minecraft/client/particle/ParticleGroup; L0 L1 0
+-    LOCALVARIABLE engine Lnet/minecraft/client/particle/ParticleEngine; L0 L1 1
++   L3
++    LOCALVARIABLE this Lnet/minecraft/client/particle/ParticleGroup; L0 L3 0
++    LOCALVARIABLE engine Lnet/minecraft/client/particle/ParticleEngine; L0 L3 1
+====================================================================================================
+### PORT <init>(Lnet/minecraft/client/particle/ParticleEngine;)V
+   L0
+    ALOAD 0
+    INVOKESPECIAL java/lang/Object.<init> ()V
+    ALOAD 0
+    NEW java/util/ArrayDeque
+    DUP
+    GETSTATIC net/minecraft/client/particle/ParticleGroup.WEB263_LOW_MEM : Z
+    IFEQ L1
+    SIPUSH 256
+    GOTO L2
+   L1
+    SIPUSH 1024
+   L2
+    INVOKESPECIAL java/util/ArrayDeque.<init> (I)V
+    PUTFIELD net/minecraft/client/particle/ParticleGroup.particles : Ljava/util/Queue;
+    ALOAD 0
+    ALOAD 1
+    PUTFIELD net/minecraft/client/particle/ParticleGroup.engine : Lnet/minecraft/client/particle/ParticleEngine;
+    RETURN
+   L3
+    LOCALVARIABLE this Lnet/minecraft/client/particle/ParticleGroup; L0 L3 0
+    LOCALVARIABLE engine Lnet/minecraft/client/particle/ParticleEngine; L0 L3 1
+====================================================================================================
+### WOVEN (harness out) <init>(Lnet/minecraft/client/particle/ParticleEngine;)V
+    // parameter final  engine
+   L0
+    ALOAD 0
+    INVOKESPECIAL java/lang/Object.<init> ()V
+    ALOAD 0
+    NEW java/util/ArrayDeque
+    DUP
+    ALOAD 0
+    SIPUSH 16384
+    INVOKEVIRTUAL net/minecraft/client/particle/ParticleGroup.constant$zzd000$particle_core$modifyParticleMaxCount (I)I
+    ISTORE 2
+    ALOAD 0
+    ILOAD 2
+    INVOKEVIRTUAL net/minecraft/client/particle/ParticleGroup.modify$zzg000$polytone$increaseEvictingQueueSize (I)I
+    INVOKESPECIAL java/util/ArrayDeque.<init> (I)V
+    PUTFIELD net/minecraft/client/particle/ParticleGroup.particles : Ljava/util/Queue;
+    ALOAD 0
+    ALOAD 1
+    PUTFIELD net/minecraft/client/particle/ParticleGroup.engine : Lnet/minecraft/client/particle/ParticleEngine;
+    RETURN
+   L1
+    LOCALVARIABLE this Lnet/minecraft/client/particle/ParticleGroup; L0 L1 0
+    LOCALVARIABLE engine Lnet/minecraft/client/particle/ParticleEngine; L0 L1 1

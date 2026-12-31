@@ -1,0 +1,2 @@
+callins net/minecraft/world/level/levelgen/structure/templatesystem/RuleTest test (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)Z (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)Z aload:2,swap
+require 1

@@ -1,0 +1,9 @@
+phase caller method                                             calls     comp bytes   uncomp bytes   repeat
+blockstates extractBlockstatePropertiesRec m0                       2            612            612        1
+blockstates extractBlockstatePropertiesRec m8                     340         104415         236778      338
+inspect inspect m0                                                  1            521            521        0
+inspect inspect m8                                                157          49637         148833      144
+inspect inspectNestedJar m0                                         1            158            158        0
+inspect inspectNestedJar m8                                       514          91066         136563      506
+DEFLATE inflates: 1011 calls, 522174 bytes out; repeats of an already-inflated slice: 988 calls, 466659 bytes
+STORED copies: 4 calls, 1291 bytes

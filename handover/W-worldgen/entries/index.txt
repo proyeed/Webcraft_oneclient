@@ -1,0 +1,19 @@
+c2me-allocs-MixinAllOfBlockPredicate  C2ME opts-allocs: MixinAllOfBlockPredicate ported to 26.3 BlockPredicate.test(LevelAccessor, BlockPos)
+c2me-allocs-MixinAnyOfBlockPredicate  C2ME opts-allocs: MixinAnyOfBlockPredicate ported to 26.3 BlockPredicate.test(LevelAccessor, BlockPos)
+c2me-allocs-MixinOffsetPredicate  C2ME opts-allocs: MixinOffsetPredicate ported to 26.3 StateTestingPredicate.test(LevelAccessor, BlockPos)
+c2me-threading-MixinRandomizedIntBlockStateProvider  C2ME fixes-worldgen-threading: MixinRandomizedIntBlockStateProvider ported to 26.3 (LevelAccessor, Holder source)
+c2me-notickvd-MixinServerChunkManager  C2ME notickvd: MixinServerChunkManager entity filter moved to 26.3 NaturalSpawner.createState ChunkGetter
+modernfix-NoiseChunkMixin  ModernFix: worldgen_allocation NoiseChunkMixin ported to 26.3 DensityFunctionCompiler.preparedCaches
+c2me-base-IRegionBasedStorage  C2ME base: IRegionBasedStorage invoker retargeted to 26.3 RegionFileStorage.getOrCreateRegionFile
+c2me-general-MixinRedirectAtomicSimpleRandomStatic  C2ME opts-worldgen-general: MixinRedirectAtomicSimpleRandomStatic retargeted to 26.3 AbstractSpreadingStructurePlacement
+c2me-chunksystem-MixinNoiseChunkGenerator  C2ME rewrites-chunk-system: MixinNoiseChunkGenerator executor hook retargeted to 26.3 buildTerrain (createBiomes moved to ChunkGenerator, covered by MixinChunkGenerator)
+zfastnoise-OreVeinSamplerMixin  zfastnoise: perf.ore allocation-free ore vein random ported to 26.3 MaterialSystem$CompiledOreVeinRule
+zfastnoise-ChunkMixin  zfastnoise: perf.biome section biome packing ported to 26.3 ChunkAccess.fillBiomesFromNoise(BiomeResolver)
+zfastnoise-NoiseChunkGeneratorMixin  zfastnoise: perf.noise no-lock fill and direct section palette writes ported to 26.3 buildTerrain/doFill
+zfastsurface-NoiseChunkGeneratorMixin  zfastsurface: perf.surface trivial-rule skip ported to 26.3 MaterialSystem.buildSurface call
+c2me-vanilla-MixinStructureWeightSampler  C2ME opts-worldgen-vanilla: structure weight sampler array iteration ported to 26.3 Beardifier.sampleValueUnchecked
+c2me-math-MixinPerlinNoiseSampler  C2ME opts-math: MixinPerlinNoiseSampler flat-gradient sampleAndLerp ported to 26.3 PerlinNoise
+c2me-math-MixinOctavePerlinNoiseSampler  C2ME opts-math: MixinOctavePerlinNoiseSampler array octave loop ported to 26.3 NoiseStack$Perlin.get
+c2me-vanilla-MixinAquiferSamplerImpl  C2ME opts-worldgen-vanilla: aquifer allocation-free grid random ported to 26.3 Aquifer$NoiseBasedAquifer
+zmatcomp-perf-surface-SurfaceBuilderMixin  zmatcomp: perf.surface allocation-free getSurfaceDepth ported to 26.3 MaterialSystem
+c2me-allocs-MixinMaterialRulesSequenceMaterialRule  C2ME opts-allocs: surfacebuilder sequence rule array ported to 26.3 material SequenceRule.compile

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "S1-021-interp-virtual-ic",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(!i){var Ra=l._getClassName(y),M=l._resolveClassNoInit(Ra),T=l.resolveMemberAliasInHierarchy(L.owner||Ra,L.name,L.descriptor);if(M.name!==ln+\"MethodHandle\"||\"invoke\"!==T&&\"invokeExact\"!==T){if(!(n=(n=Ln(l,M,L.owner,L.name,L.descriptor,T,185===u,s.cls.name,null))&&n.fn&&n.fn.__abstractMethodTrap&&(M.isStub||M.isNative||l._hasStubAncestor(M))?null:n))",
+  "replacement": "if(!i){var Ra,M,T,__q=L.__s1v,__e=l._cacheEpoch,__h=void 0!==__q&&null!=y&&\"object\"==typeof y&&y.__cls===__q.c&&__q.e===__e&&__q.k===s.cls.name&&!l._deferInvalidate;__h?(Ra=__q.r,M=__q.M,T=__q.T):(Ra=l._getClassName(y),M=l._resolveClassNoInit(Ra),T=l.resolveMemberAliasInHierarchy(L.owner||Ra,L.name,L.descriptor));if(M.name!==ln+\"MethodHandle\"||\"invoke\"!==T&&\"invokeExact\"!==T){if(!(n=__h?__q.n:((n=(n=Ln(l,M,L.owner,L.name,L.descriptor,T,185===u,s.cls.name,null))&&n.fn&&n.fn.__abstractMethodTrap&&(M.isStub||M.isNative||l._hasStubAncestor(M))?null:n),n&&null!=y&&\"object\"==typeof y&&\"string\"==typeof y.__cls&&!l._deferInvalidate&&__e===l._cacheEpoch&&(L.__s1v={c:y.__cls,e:__e,k:s.cls.name,r:Ra,M:M,T:T,n:n}),n)))"
+ },
+ {
+  "id": "S1-021-interp-desc-cache",
+  "target": "jvm:js_translator.js",
+  "anchor": "case 182:case 183:case 184:case 185:{var L=h[o.idx],b=Jc(L.descriptor),",
+  "replacement": "case 182:case 183:case 184:case 185:{var L=h[o.idx],b=L.__s1jc||(L.__s1jc=Jc(L.descriptor)),"
+ }
+]

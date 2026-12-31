@@ -1,0 +1,22 @@
+Compiled from "PcMixinPlugin.java"
+public class me.fzzyhmstrs.particle_core.plugin.PcMixinPlugin extends me.fallenbreath.conditionalmixin.api.mixin.RestrictiveMixinConfigPlugin {
+  public me.fzzyhmstrs.particle_core.plugin.PcMixinPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method me/fallenbreath/conditionalmixin/api/mixin/RestrictiveMixinConfigPlugin."<init>":()V
+         4: return
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: aconst_null
+         1: areturn
+}

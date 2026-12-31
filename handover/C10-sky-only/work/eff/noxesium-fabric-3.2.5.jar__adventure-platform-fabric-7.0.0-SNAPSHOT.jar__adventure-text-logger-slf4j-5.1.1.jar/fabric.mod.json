@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "net_kyori_adventure-text-logger-slf4j",
+  "version": "5.1.1",
+  "name": "adventure-text-logger-slf4j",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

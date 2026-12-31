@@ -1,0 +1,10 @@
+$J = 'C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B4-b3-leftovers\tools\jp.py'
+function show($cls, $m, $pat) { "== $cls :: $m"; python $J $cls $m -c | Select-String $pat | ForEach-Object { $_.Line.Trim().Substring(0, [Math]::Min(230, $_.Line.Trim().Length)) } | Select-Object -First 14 }
+show 'net.minecraft.client.MouseHandler' 'void grabMouse\(' 'InputConstants|mouseGrabbed|getWindow'
+show 'net.minecraft.client.MouseHandler' 'getScaled' 'double getScaled'
+show 'net.minecraft.client.gui.screens.PauseScreen' 'void createPauseMenu\(' 'openScreenButton|WORLD_OPTIONS'
+show 'net.minecraft.client.renderer.entity.FishingHookRenderer' 'extractRenderState' 'getAttackAnim|extractRenderState|swing'
+show 'net.minecraft.client.renderer.GameRenderer' '.' 'getEffectBlendFactor|setPostEffect|checkEntityPostEffect'
+show 'net.minecraft.client.renderer.SkyRenderer' 'renderSunMoonAndStars|extractRenderState|submit' 'renderSun|renderMoon|renderStars|void '
+show 'net.minecraft.client.renderer.entity.LivingEntityRenderer' 'void submit\(|getRenderType' 'submitModel|renderType\(|void submit|getRenderType'
+show 'net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer' 'renderLayers' 'armorCutoutNoCull|submitModel'

@@ -52,6 +52,21 @@ b93-15's two lines plus `B93-16-squish\recipes` at the end, with `REAPPLY_TAG_MO
 
 Checklist: `C:\Users\JJ\Desktop\Webcraft\v31-preview-b93-16-WHAT-TO-TEST.txt`. It is short: is it still squished, does it still feel like 1 FPS, and (optional) copy the `[B93-16]` lines once.
 
+## 5. Build results (about 3:22 PM PST)
+
+| | b93-16 | b93-16-lithium |
+|---|---|---|
+| file | `C:\Users\JJ\Desktop\Webcraft\webcraft-v31-preview-b93-16.html` | `C:\Users\JJ\Desktop\Webcraft\webcraft-v31-preview-b93-16-lithium.html` |
+| bytes | 135,151,709 | 135,151,709 |
+| sha256 | `128D097482A1F6C8E5DBFB77F5ADA011F02E74689FBA404D701DC1F53B4CF197` | `1BBFBC7A10EE8CF0CB078E2C90660696CCB2AB2A0A0FB299E30BD15F52990AE8` |
+| recipes ok / FAIL / skip | 200 / 0 / 1 (`S1-023`; b93-15's 199 + 310) | 200 / 0 / 1 |
+| `B93-16-size-line` | `exact x1` | `exact x1` |
+| ports | 645, all loaded | 645 |
+| syntax check | `ok 10 scripts` | `ok 10 scripts` |
+| cache tag | `wc-05fae2262c` | `wc-322dbf231b` |
+
+The tag changed from b93-15's, because 310 is a translator recipe, so b93-16's first start is cold. Nothing in b93-16 was tested in a browser.
+
 ## 4. Recommendation for the next round
 
 Trace the all-empty option values (lines 2827-2865), which are the first concrete defect in JJ's log. The squish and 1-FPS fixes should wait for one `[B93-16] size` line and one `[LAG1]` line, or a screenshot pair. The sizing code is shown correct offline, so any further sizing change would be a guess.

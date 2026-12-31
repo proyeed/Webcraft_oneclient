@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "package": "main.walksy.lib.core.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "core.render.preview.PictureInPictureCaptureMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

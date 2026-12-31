@@ -1,0 +1,26 @@
+engineTries fix ready (S1, 22:55 PST Dec 25)
+
+Bug: Webcraft counts a modded start as good (resets localStorage 'minecraft.webmods.engineTries', engineTitle -> As(0))
+only on the MinecraftWeb 'title' event, which boot:4 (minecraft-web-shell.js, onLogLine) fires only for a frame line
+"screen=TitleScreen overlay=-". PolyPlus puts its own menu there (frame lines say screen=Screen), so the event never
+fired: every 4th start came up without mods ("The mods did not start 3 times in a row, so the game started without
+them"), and the other 'title' listeners (integrated-server release, mesh workers, frame pacing, OTA cleanup) waited for
+their fallbacks.
+
+Fix: recipe C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\recipes\040-S1-first-menu-is-title.json
+  target boot:4. titleSeen / mark("title") now also fire on the first frame line that shows a menu: a screen is set,
+  overlay=-, and it is not a loading/connect/progress screen (the shell's existing LOADING regex) and not
+  WebModErrorsScreen. A start that crashes or hangs before any menu still counts as a failed try.
+  Applies exactly on beta.70 (after D 010/020) and by fuzzy rename on beta.84 (E -> _).
+Source patch (beta.84, b6238a8): C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S1-startup-speed\source\S1.patch
+  (minecraft-web-shell.js: FIRST_MENU_RE in onLogLine; the patch also carries the other S1 recipes).
+To add to a build: --recipes <that file>, anywhere after D's recipes.
+
+Proof (harness clearing OFF, NOCLEAR=1), all 140 jars + AWT stand-in, S1-a8 at 4x CPU throttle,
+ C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-S1\logs\t4a8-{0..3}.console.log:
+  start 1 cold : "started with 362 mod(s)", "[minecraft-web] boot: ... title 716.2s" on PolyPlusLobbyScreen
+  start 2 warm : 362 mods, title 607.2s
+  start 3 warm : 362 mods
+  start 4 warm : 362 mods ("started with 362 mod(s)" at 142 s)   <- the start that came up without mods before
+ Before (S1-a6, no 040): logs\a6p-0.console.log, 4th start in a row: "The mods did not start 3 times in a row, so the
+ game started without them", TitleScreen at 8.5 s, 0 mod records.

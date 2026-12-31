@@ -1,0 +1,14 @@
+[
+ {
+  "id": "b4-debug-setprop",
+  "target": "jvm:js_translator.js",
+  "anchor": "c[e]=null==t?\"null\":b(t);",
+  "replacement": "c[e]=null==t?\"null\":b(t);/log4j|asynclogger/.test(e)&&console.error(\"[mods] [b4-diag] setProperty \"+e+\"=\"+c[e]);"
+ },
+ {
+  "id": "b4-debug-entry",
+  "target": "jvm:js_translator.js",
+  "anchor": "try{var u=c(o,a);ee.invokeInterface(u,a,n,\"()V\",uc),l++,s&&s.ran.push(t+\":\"+o.spec)}catch(e){$(o.modId,\"Entrypoint \"+t+\":\"+o.spec,e)}",
+  "replacement": "\"asynclogger\"===o.modId&&console.error(\"[mods] [b4-diag] entrypoint \"+t+\" \"+o.spec);try{var u=c(o,a);ee.invokeInterface(u,a,n,\"()V\",uc),l++,s&&s.ran.push(t+\":\"+o.spec);\"asynclogger\"===o.modId&&console.error(\"[mods] [b4-diag] entrypoint done \"+t)}catch(e){\"asynclogger\"===o.modId&&console.error(\"[mods] [b4-diag] entrypoint error \"+t+\" \"+e+\" \"+(e&&e.detailMessage));$(o.modId,\"Entrypoint \"+t+\":\"+o.spec,e)}"
+ }
+]

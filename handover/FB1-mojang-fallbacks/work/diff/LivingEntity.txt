@@ -1,0 +1,1420 @@
+class net/minecraft/world/entity/LivingEntity
+browser restored: ['hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z']
+harness restored: ['hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z']
+same set: True
+
+====================================================================================================
+### hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+--- diff Mojang -> port (385 vs 402 lines)
+--- mojang
++++ port
+@@ -1,5 +1,2 @@
+-    // parameter final  level
+-    // parameter final  source
+-    // parameter  damage
+    L0
+     ALOAD 0
+@@ -28,10 +25,33 @@
+     IRETURN
+    L3
++    GETSTATIC net/minecraft/world/entity/LivingEntity.webServerDamageHook : Lnet/minecraft/world/entity/LivingEntity$WebServerDamageHook;
++    IFNULL L4
++    GETSTATIC net/minecraft/world/entity/LivingEntity.webServerDamageHook : Lnet/minecraft/world/entity/LivingEntity$WebServerDamageHook;
++    ALOAD 1
++    ALOAD 0
++    ALOAD 2
++    FLOAD 3
++    INVOKEINTERFACE net/minecraft/world/entity/LivingEntity$WebServerDamageHook.onDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)F (itf)
++    FSTORE 4
++   L5
++    FLOAD 4
++    FCONST_0
++    FCMPG
++    IFGE L6
++    ICONST_0
++    IRETURN
++   L6
++    FLOAD 4
++    INVOKESTATIC java/lang/Float.isNaN (F)Z
++    IFNE L4
++    FLOAD 4
++    FSTORE 3
++   L4
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isSleeping ()Z
+-    IFEQ L4
++    IFEQ L7
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.stopSleeping ()V
+-   L4
++   L7
+     ALOAD 0
+     ICONST_0
+@@ -40,15 +60,12 @@
+     FCONST_0
+     FCMPG
+-    IFGE L5
+-    FCONST_0
+-    FSTORE 3
+-   L5
+-    FLOAD 3
+-    FSTORE 4
+-   L6
++    IFGE L8
++    FCONST_0
++    FSTORE 3
++   L8
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getUseItem ()Lnet/minecraft/world/item/ItemStack;
+-    ASTORE 5
+-   L7
++    ASTORE 4
++   L9
+     ALOAD 0
+     ALOAD 1
+@@ -56,43 +73,43 @@
+     FLOAD 3
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.applyItemBlocking (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F
+-    FSTORE 6
+-   L8
+-    FLOAD 3
+-    FLOAD 6
++    FSTORE 5
++   L10
++    FLOAD 3
++    FLOAD 5
+     FSUB
+     FSTORE 3
+-    FLOAD 6
++    FLOAD 5
+     FCONST_0
+     FCMPL
+-    IFLE L9
++    IFLE L11
+     ICONST_1
+-    GOTO L10
+-   L9
+-    ICONST_0
+-   L10
+-    ISTORE 7
++    GOTO L12
+    L11
++    ICONST_0
++   L12
++    ISTORE 6
++   L13
+     ALOAD 2
+     GETSTATIC net/minecraft/tags/DamageTypeTags.IS_FREEZING : Lnet/minecraft/tags/TagKey;
+     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFEQ L12
++    IFEQ L14
+     ALOAD 0
+     GETSTATIC net/minecraft/tags/EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES : Lnet/minecraft/tags/TagKey;
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFEQ L12
++    IFEQ L14
+     FLOAD 3
+     LDC 5.0F
+     FMUL
+     FSTORE 3
+-   L12
++   L14
+     ALOAD 2
+     GETSTATIC net/minecraft/tags/DamageTypeTags.DAMAGES_HELMET : Lnet/minecraft/tags/TagKey;
+     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFEQ L13
++    IFEQ L15
+     ALOAD 0
+     GETSTATIC net/minecraft/world/entity/EquipmentSlot.HEAD : Lnet/minecraft/world/entity/EquipmentSlot;
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getItemBySlot (Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+     INVOKEVIRTUAL net/minecraft/world/item/ItemStack.isEmpty ()Z
+-    IFNE L13
++    IFNE L15
+     ALOAD 0
+     ALOAD 2
+@@ -103,18 +120,18 @@
+     FMUL
+     FSTORE 3
+-   L13
++   L15
+     FLOAD 3
+     INVOKESTATIC java/lang/Float.isNaN (F)Z
+-    IFNE L14
++    IFNE L16
+     FLOAD 3
+     INVOKESTATIC java/lang/Float.isInfinite (F)Z
+-    IFEQ L15
+-   L14
++    IFEQ L17
++   L16
+     LDC 3.4028235E38F
+     FSTORE 3
+-   L15
++   L17
+     ICONST_1
+-    ISTORE 8
+-   L16
++    ISTORE 7
++   L18
+     ALOAD 0
+     GETFIELD net/minecraft/world/entity/LivingEntity.damageCooldownTime : I
+@@ -122,17 +139,17 @@
+     LDC 10.0F
+     FCMPL
+-    IFLE L17
++    IFLE L19
+     ALOAD 2
+     GETSTATIC net/minecraft/tags/DamageTypeTags.BYPASSES_COOLDOWN : Lnet/minecraft/tags/TagKey;
+     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFNE L17
++    IFNE L19
+     FLOAD 3
+     ALOAD 0
+     GETFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+     FCMPG
+-    IFGT L18
+-    ICONST_0
+-    IRETURN
+-   L18
++    IFGT L20
++    ICONST_0
++    IRETURN
++   L20
+     ALOAD 0
+     ALOAD 1
+@@ -147,7 +164,7 @@
+     PUTFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+     ICONST_0
+-    ISTORE 8
+-    GOTO L19
+-   L17
++    ISTORE 7
++    GOTO L21
++   L19
+     ALOAD 0
+     FLOAD 3
+@@ -168,5 +185,5 @@
+     GETFIELD net/minecraft/world/entity/LivingEntity.hurtDuration : I
+     PUTFIELD net/minecraft/world/entity/LivingEntity.hurtTime : I
+-   L19
++   L21
+     ALOAD 0
+     ALOAD 2
+@@ -176,75 +193,75 @@
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.resolvePlayerResponsibleForDamage (Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/world/entity/player/Player;
+     POP
+-    ILOAD 8
+-    IFEQ L20
+-    ALOAD 5
++    ILOAD 7
++    IFEQ L22
++    ALOAD 4
+     GETSTATIC net/minecraft/core/component/DataComponents.BLOCKS_ATTACKS : Lnet/minecraft/core/component/DataComponentType;
+     INVOKEVIRTUAL net/minecraft/world/item/ItemStack.get (Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+     CHECKCAST net/minecraft/world/item/component/BlocksAttacks
+-    ASTORE 9
+-   L21
++    ASTORE 8
++   L23
++    ILOAD 6
++    IFEQ L24
++    ALOAD 8
++    IFNULL L24
++    ALOAD 8
++    ALOAD 1
++    ALOAD 0
++    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.onBlocked (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V
++    GOTO L25
++   L24
++    ALOAD 1
++    ALOAD 0
++    ALOAD 2
++    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.broadcastDamageEvent (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)V
++   L25
++    ALOAD 2
++    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_IMPACT : Lnet/minecraft/tags/TagKey;
++    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
++    IFNE L26
++    ILOAD 6
++    IFEQ L27
++    FLOAD 3
++    FCONST_0
++    FCMPL
++    IFLE L26
++   L27
++    ALOAD 0
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.markHurt ()V
++   L26
++    ILOAD 6
++    IFEQ L28
++    FLOAD 3
++    FCONST_0
++    FCMPG
++    IFGT L28
++    ICONST_1
++    GOTO L29
++   L28
++    ICONST_0
++   L29
++    ISTORE 9
++   L30
++    ALOAD 2
++    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_KNOCKBACK : Lnet/minecraft/tags/TagKey;
++    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
++    IFNE L22
++    ILOAD 9
++    IFNE L22
++    ALOAD 0
++    ALOAD 2
++    FLOAD 3
++    ILOAD 6
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.dealDefaultKnockback (Lnet/minecraft/world/damagesource/DamageSource;FZ)V
++   L22
++    ALOAD 0
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isDeadOrDying ()Z
++    IFEQ L31
++    ALOAD 0
++    ALOAD 2
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.checkTotemDeathProtection (Lnet/minecraft/world/damagesource/DamageSource;)Z
++    IFNE L32
+     ILOAD 7
+-    IFEQ L22
+-    ALOAD 9
+-    IFNULL L22
+-    ALOAD 9
+-    ALOAD 1
+-    ALOAD 0
+-    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.onBlocked (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V
+-    GOTO L23
+-   L22
+-    ALOAD 1
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.broadcastDamageEvent (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)V
+-   L23
+-    ALOAD 2
+-    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_IMPACT : Lnet/minecraft/tags/TagKey;
+-    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFNE L24
+-    ILOAD 7
+-    IFEQ L25
+-    FLOAD 3
+-    FCONST_0
+-    FCMPL
+-    IFLE L24
+-   L25
+-    ALOAD 0
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.markHurt ()V
+-   L24
+-    ILOAD 7
+-    IFEQ L26
+-    FLOAD 3
+-    FCONST_0
+-    FCMPG
+-    IFGT L26
+-    ICONST_1
+-    GOTO L27
+-   L26
+-    ICONST_0
+-   L27
+-    ISTORE 10
+-   L28
+-    ALOAD 2
+-    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_KNOCKBACK : Lnet/minecraft/tags/TagKey;
+-    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+-    IFNE L20
+-    ILOAD 10
+-    IFNE L20
+-    ALOAD 0
+-    ALOAD 2
+-    FLOAD 3
+-    ILOAD 7
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.dealDefaultKnockback (Lnet/minecraft/world/damagesource/DamageSource;FZ)V
+-   L20
+-    ALOAD 0
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isDeadOrDying ()Z
+-    IFEQ L29
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.checkTotemDeathProtection (Lnet/minecraft/world/damagesource/DamageSource;)Z
+-    IFNE L30
+-    ILOAD 8
+-    IFEQ L31
++    IFEQ L33
+     ALOAD 0
+     ALOAD 0
+@@ -254,35 +271,35 @@
+     ALOAD 2
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
++   L33
++    ALOAD 0
++    ALOAD 2
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.die (Lnet/minecraft/world/damagesource/DamageSource;)V
++    GOTO L32
+    L31
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.die (Lnet/minecraft/world/damagesource/DamageSource;)V
+-    GOTO L30
+-   L29
+-    ILOAD 8
+-    IFEQ L30
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+-    ALOAD 0
+-    ALOAD 2
+-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+-   L30
+     ILOAD 7
+     IFEQ L32
++    ALOAD 0
++    ALOAD 2
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
++    ALOAD 0
++    ALOAD 2
++    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
++   L32
++    ILOAD 6
++    IFEQ L34
+     FLOAD 3
+     FCONST_0
+     FCMPL
+-    IFLE L33
+-   L32
++    IFLE L35
++   L34
+     ICONST_1
+-    GOTO L34
+-   L33
+-    ICONST_0
+-   L34
+-    ISTORE 9
++    GOTO L36
+    L35
+-    ILOAD 9
+-    IFEQ L36
++    ICONST_0
++   L36
++    ISTORE 8
++   L37
++    ILOAD 8
++    IFEQ L38
+     ALOAD 0
+     ALOAD 2
+@@ -296,90 +313,90 @@
+     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getActiveEffects ()Ljava/util/Collection;
+     INVOKEINTERFACE java/util/Collection.iterator ()Ljava/util/Iterator; (itf)
+-    ASTORE 10
+-   L37
+-    ALOAD 10
++    ASTORE 9
++   L39
++    ALOAD 9
+     INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+-    IFEQ L36
+-    ALOAD 10
++    IFEQ L38
++    ALOAD 9
+     INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+     CHECKCAST net/minecraft/world/effect/MobEffectInstance
+-    ASTORE 11
++    ASTORE 10
++   L40
++    ALOAD 10
++    ALOAD 1
++    ALOAD 0
++    ALOAD 2
++    FLOAD 3
++    INVOKEVIRTUAL net/minecraft/world/effect/MobEffectInstance.onMobHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V
++   L41
++    GOTO L39
+    L38
+-    ALOAD 11
+-    ALOAD 1
+-    ALOAD 0
+-    ALOAD 2
+-    FLOAD 3
+-    INVOKEVIRTUAL net/minecraft/world/effect/MobEffectInstance.onMobHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V
+-   L39
+-    GOTO L37
+-   L36
+-    ALOAD 0
+-    ASTORE 11
+-    ALOAD 11
++    ALOAD 0
++    ASTORE 10
++    ALOAD 10
+     INSTANCEOF net/minecraft/server/level/ServerPlayer
+-    IFEQ L40
+-    ALOAD 11
++    IFEQ L42
++    ALOAD 10
+     CHECKCAST net/minecraft/server/level/ServerPlayer
+-    ASTORE 10
+-   L41
++    ASTORE 9
++   L43
+     GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.ENTITY_HURT_PLAYER : Lnet/minecraft/advancements/triggers/EntityHurtPlayerTrigger;
+-    ALOAD 10
+-    ALOAD 2
+-    FLOAD 4
+-    FLOAD 3
+-    ILOAD 7
++    ALOAD 9
++    ALOAD 2
++    FLOAD 3
++    FLOAD 3
++    ILOAD 6
+     INVOKEVIRTUAL net/minecraft/advancements/triggers/EntityHurtPlayerTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+-    FLOAD 6
++    FLOAD 5
+     FCONST_0
+     FCMPL
+-    IFLE L40
+-    FLOAD 6
++    IFLE L42
++    FLOAD 5
+     LDC 3.4028235E37F
+     FCMPG
+-    IFGE L40
+-    ALOAD 10
++    IFGE L42
++    ALOAD 9
+     GETSTATIC net/minecraft/stats/Stats.DAMAGE_BLOCKED_BY_SHIELD : Lnet/minecraft/resources/Identifier;
+-    FLOAD 6
++    FLOAD 5
+     LDC 10.0F
+     FMUL
+     INVOKESTATIC java/lang/Math.round (F)I
+     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.awardStat (Lnet/minecraft/resources/Identifier;I)V
+-   L40
++   L42
+     ALOAD 2
+     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getEntity ()Lnet/minecraft/world/entity/Entity;
+-    ASTORE 11
+-    ALOAD 11
++    ASTORE 10
++    ALOAD 10
+     INSTANCEOF net/minecraft/server/level/ServerPlayer
+-    IFEQ L42
+-    ALOAD 11
++    IFEQ L44
++    ALOAD 10
+     CHECKCAST net/minecraft/server/level/ServerPlayer
+-    ASTORE 10
+-   L43
++    ASTORE 9
++   L45
+     GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.PLAYER_HURT_ENTITY : Lnet/minecraft/advancements/triggers/PlayerHurtEntityTrigger;
+-    ALOAD 10
+-    ALOAD 0
+-    ALOAD 2
+-    FLOAD 4
+-    FLOAD 3
+-    ILOAD 7
++    ALOAD 9
++    ALOAD 0
++    ALOAD 2
++    FLOAD 3
++    FLOAD 3
++    ILOAD 6
+     INVOKEVIRTUAL net/minecraft/advancements/triggers/PlayerHurtEntityTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+-   L42
+-    ILOAD 9
+-    IRETURN
+    L44
+-    LOCALVARIABLE blocksAttacks Lnet/minecraft/world/item/component/BlocksAttacks; L21 L20 9
+-    LOCALVARIABLE fullyBlocked Z L28 L20 10
+-    LOCALVARIABLE effect Lnet/minecraft/world/effect/MobEffectInstance; L38 L39 11
+-    LOCALVARIABLE serverPlayer Lnet/minecraft/server/level/ServerPlayer; L41 L40 10
+-    LOCALVARIABLE sourcePlayer Lnet/minecraft/server/level/ServerPlayer; L43 L42 10
+-    LOCALVARIABLE this Lnet/minecraft/world/entity/LivingEntity; L0 L44 0
+-    LOCALVARIABLE level Lnet/minecraft/server/level/ServerLevel; L0 L44 1
+-    LOCALVARIABLE source Lnet/minecraft/world/damagesource/DamageSource; L0 L44 2
+-    LOCALVARIABLE damage F L0 L44 3
+-    LOCALVARIABLE originalDamage F L6 L44 4
+-    LOCALVARIABLE itemInUse Lnet/minecraft/world/item/ItemStack; L7 L44 5
+-    LOCALVARIABLE damageBlocked F L8 L44 6
+-    LOCALVARIABLE blocked Z L11 L44 7
+-    LOCALVARIABLE tookFullDamage Z L16 L44 8
+-    LOCALVARIABLE success Z L35 L44 9
++    ILOAD 8
++    IRETURN
++   L46
++    LOCALVARIABLE modDmg F L5 L4 4
++    LOCALVARIABLE blocksAttacks Lnet/minecraft/world/item/component/BlocksAttacks; L23 L22 8
++    LOCALVARIABLE fullyBlocked Z L30 L22 9
++    LOCALVARIABLE effect Lnet/minecraft/world/effect/MobEffectInstance; L40 L41 10
++    LOCALVARIABLE serverPlayer Lnet/minecraft/server/level/ServerPlayer; L43 L42 9
++    LOCALVARIABLE sourcePlayer Lnet/minecraft/server/level/ServerPlayer; L45 L44 9
++    LOCALVARIABLE itemInUse Lnet/minecraft/world/item/ItemStack; L9 L46 4
++    LOCALVARIABLE damageBlocked F L10 L46 5
++    LOCALVARIABLE blocked Z L13 L46 6
++    LOCALVARIABLE tookFullDamage Z L18 L46 7
++    LOCALVARIABLE success Z L37 L46 8
++    LOCALVARIABLE this Lnet/minecraft/world/entity/LivingEntity; L0 L46 0
++    LOCALVARIABLE level Lnet/minecraft/server/level/ServerLevel; L0 L46 1
++    LOCALVARIABLE source Lnet/minecraft/world/damagesource/DamageSource; L0 L46 2
++    LOCALVARIABLE damage F L0 L46 3
+====================================================================================================
+### PORT hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+   L0
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isInvulnerableTo (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)Z
+    IFEQ L1
+    ICONST_0
+    IRETURN
+   L1
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isDeadOrDying ()Z
+    IFEQ L2
+    ICONST_0
+    IRETURN
+   L2
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.IS_FIRE : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L3
+    ALOAD 0
+    GETSTATIC net/minecraft/world/effect/MobEffects.FIRE_RESISTANCE : Lnet/minecraft/core/Holder;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.hasEffect (Lnet/minecraft/core/Holder;)Z
+    IFEQ L3
+    ICONST_0
+    IRETURN
+   L3
+    GETSTATIC net/minecraft/world/entity/LivingEntity.webServerDamageHook : Lnet/minecraft/world/entity/LivingEntity$WebServerDamageHook;
+    IFNULL L4
+    GETSTATIC net/minecraft/world/entity/LivingEntity.webServerDamageHook : Lnet/minecraft/world/entity/LivingEntity$WebServerDamageHook;
+    ALOAD 1
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    INVOKEINTERFACE net/minecraft/world/entity/LivingEntity$WebServerDamageHook.onDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)F (itf)
+    FSTORE 4
+   L5
+    FLOAD 4
+    FCONST_0
+    FCMPG
+    IFGE L6
+    ICONST_0
+    IRETURN
+   L6
+    FLOAD 4
+    INVOKESTATIC java/lang/Float.isNaN (F)Z
+    IFNE L4
+    FLOAD 4
+    FSTORE 3
+   L4
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isSleeping ()Z
+    IFEQ L7
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.stopSleeping ()V
+   L7
+    ALOAD 0
+    ICONST_0
+    PUTFIELD net/minecraft/world/entity/LivingEntity.noActionTime : I
+    FLOAD 3
+    FCONST_0
+    FCMPG
+    IFGE L8
+    FCONST_0
+    FSTORE 3
+   L8
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getUseItem ()Lnet/minecraft/world/item/ItemStack;
+    ASTORE 4
+   L9
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.applyItemBlocking (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F
+    FSTORE 5
+   L10
+    FLOAD 3
+    FLOAD 5
+    FSUB
+    FSTORE 3
+    FLOAD 5
+    FCONST_0
+    FCMPL
+    IFLE L11
+    ICONST_1
+    GOTO L12
+   L11
+    ICONST_0
+   L12
+    ISTORE 6
+   L13
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.IS_FREEZING : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L14
+    ALOAD 0
+    GETSTATIC net/minecraft/tags/EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L14
+    FLOAD 3
+    LDC 5.0F
+    FMUL
+    FSTORE 3
+   L14
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.DAMAGES_HELMET : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L15
+    ALOAD 0
+    GETSTATIC net/minecraft/world/entity/EquipmentSlot.HEAD : Lnet/minecraft/world/entity/EquipmentSlot;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getItemBySlot (Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+    INVOKEVIRTUAL net/minecraft/world/item/ItemStack.isEmpty ()Z
+    IFNE L15
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.hurtHelmet (Lnet/minecraft/world/damagesource/DamageSource;F)V
+    FLOAD 3
+    LDC 0.75F
+    FMUL
+    FSTORE 3
+   L15
+    FLOAD 3
+    INVOKESTATIC java/lang/Float.isNaN (F)Z
+    IFNE L16
+    FLOAD 3
+    INVOKESTATIC java/lang/Float.isInfinite (F)Z
+    IFEQ L17
+   L16
+    LDC 3.4028235E38F
+    FSTORE 3
+   L17
+    ICONST_1
+    ISTORE 7
+   L18
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.damageCooldownTime : I
+    I2F
+    LDC 10.0F
+    FCMPL
+    IFLE L19
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.BYPASSES_COOLDOWN : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L19
+    FLOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    FCMPG
+    IFGT L20
+    ICONST_0
+    IRETURN
+   L20
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    FSUB
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.actuallyHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V
+    ALOAD 0
+    FLOAD 3
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    ICONST_0
+    ISTORE 7
+    GOTO L21
+   L19
+    ALOAD 0
+    FLOAD 3
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    ALOAD 0
+    BIPUSH 20
+    PUTFIELD net/minecraft/world/entity/LivingEntity.damageCooldownTime : I
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.actuallyHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V
+    ALOAD 0
+    BIPUSH 10
+    PUTFIELD net/minecraft/world/entity/LivingEntity.hurtDuration : I
+    ALOAD 0
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.hurtDuration : I
+    PUTFIELD net/minecraft/world/entity/LivingEntity.hurtTime : I
+   L21
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.resolveMobResponsibleForDamage (Lnet/minecraft/world/damagesource/DamageSource;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.resolvePlayerResponsibleForDamage (Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/world/entity/player/Player;
+    POP
+    ILOAD 7
+    IFEQ L22
+    ALOAD 4
+    GETSTATIC net/minecraft/core/component/DataComponents.BLOCKS_ATTACKS : Lnet/minecraft/core/component/DataComponentType;
+    INVOKEVIRTUAL net/minecraft/world/item/ItemStack.get (Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+    CHECKCAST net/minecraft/world/item/component/BlocksAttacks
+    ASTORE 8
+   L23
+    ILOAD 6
+    IFEQ L24
+    ALOAD 8
+    IFNULL L24
+    ALOAD 8
+    ALOAD 1
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.onBlocked (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V
+    GOTO L25
+   L24
+    ALOAD 1
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.broadcastDamageEvent (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)V
+   L25
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_IMPACT : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L26
+    ILOAD 6
+    IFEQ L27
+    FLOAD 3
+    FCONST_0
+    FCMPL
+    IFLE L26
+   L27
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.markHurt ()V
+   L26
+    ILOAD 6
+    IFEQ L28
+    FLOAD 3
+    FCONST_0
+    FCMPG
+    IFGT L28
+    ICONST_1
+    GOTO L29
+   L28
+    ICONST_0
+   L29
+    ISTORE 9
+   L30
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_KNOCKBACK : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L22
+    ILOAD 9
+    IFNE L22
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    ILOAD 6
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.dealDefaultKnockback (Lnet/minecraft/world/damagesource/DamageSource;FZ)V
+   L22
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isDeadOrDying ()Z
+    IFEQ L31
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.checkTotemDeathProtection (Lnet/minecraft/world/damagesource/DamageSource;)Z
+    IFNE L32
+    ILOAD 7
+    IFEQ L33
+    ALOAD 0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getDeathSound ()Lnet/minecraft/sounds/SoundEvent;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.makeSound (Lnet/minecraft/sounds/SoundEvent;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+   L33
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.die (Lnet/minecraft/world/damagesource/DamageSource;)V
+    GOTO L32
+   L31
+    ILOAD 7
+    IFEQ L32
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+   L32
+    ILOAD 6
+    IFEQ L34
+    FLOAD 3
+    FCONST_0
+    FCMPL
+    IFLE L35
+   L34
+    ICONST_1
+    GOTO L36
+   L35
+    ICONST_0
+   L36
+    ISTORE 8
+   L37
+    ILOAD 8
+    IFEQ L38
+    ALOAD 0
+    ALOAD 2
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastDamageSource : Lnet/minecraft/world/damagesource/DamageSource;
+    ALOAD 0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.level ()Lnet/minecraft/world/level/Level;
+    INVOKEVIRTUAL net/minecraft/world/level/Level.getGameTime ()J
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastDamageStamp : J
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getActiveEffects ()Ljava/util/Collection;
+    INVOKEINTERFACE java/util/Collection.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 9
+   L39
+    ALOAD 9
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L38
+    ALOAD 9
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/effect/MobEffectInstance
+    ASTORE 10
+   L40
+    ALOAD 10
+    ALOAD 1
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/effect/MobEffectInstance.onMobHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V
+   L41
+    GOTO L39
+   L38
+    ALOAD 0
+    ASTORE 10
+    ALOAD 10
+    INSTANCEOF net/minecraft/server/level/ServerPlayer
+    IFEQ L42
+    ALOAD 10
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 9
+   L43
+    GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.ENTITY_HURT_PLAYER : Lnet/minecraft/advancements/triggers/EntityHurtPlayerTrigger;
+    ALOAD 9
+    ALOAD 2
+    FLOAD 3
+    FLOAD 3
+    ILOAD 6
+    INVOKEVIRTUAL net/minecraft/advancements/triggers/EntityHurtPlayerTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+    FLOAD 5
+    FCONST_0
+    FCMPL
+    IFLE L42
+    FLOAD 5
+    LDC 3.4028235E37F
+    FCMPG
+    IFGE L42
+    ALOAD 9
+    GETSTATIC net/minecraft/stats/Stats.DAMAGE_BLOCKED_BY_SHIELD : Lnet/minecraft/resources/Identifier;
+    FLOAD 5
+    LDC 10.0F
+    FMUL
+    INVOKESTATIC java/lang/Math.round (F)I
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.awardStat (Lnet/minecraft/resources/Identifier;I)V
+   L42
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getEntity ()Lnet/minecraft/world/entity/Entity;
+    ASTORE 10
+    ALOAD 10
+    INSTANCEOF net/minecraft/server/level/ServerPlayer
+    IFEQ L44
+    ALOAD 10
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 9
+   L45
+    GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.PLAYER_HURT_ENTITY : Lnet/minecraft/advancements/triggers/PlayerHurtEntityTrigger;
+    ALOAD 9
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    FLOAD 3
+    ILOAD 6
+    INVOKEVIRTUAL net/minecraft/advancements/triggers/PlayerHurtEntityTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+   L44
+    ILOAD 8
+    IRETURN
+   L46
+    LOCALVARIABLE modDmg F L5 L4 4
+    LOCALVARIABLE blocksAttacks Lnet/minecraft/world/item/component/BlocksAttacks; L23 L22 8
+    LOCALVARIABLE fullyBlocked Z L30 L22 9
+    LOCALVARIABLE effect Lnet/minecraft/world/effect/MobEffectInstance; L40 L41 10
+    LOCALVARIABLE serverPlayer Lnet/minecraft/server/level/ServerPlayer; L43 L42 9
+    LOCALVARIABLE sourcePlayer Lnet/minecraft/server/level/ServerPlayer; L45 L44 9
+    LOCALVARIABLE itemInUse Lnet/minecraft/world/item/ItemStack; L9 L46 4
+    LOCALVARIABLE damageBlocked F L10 L46 5
+    LOCALVARIABLE blocked Z L13 L46 6
+    LOCALVARIABLE tookFullDamage Z L18 L46 7
+    LOCALVARIABLE success Z L37 L46 8
+    LOCALVARIABLE this Lnet/minecraft/world/entity/LivingEntity; L0 L46 0
+    LOCALVARIABLE level Lnet/minecraft/server/level/ServerLevel; L0 L46 1
+    LOCALVARIABLE source Lnet/minecraft/world/damagesource/DamageSource; L0 L46 2
+    LOCALVARIABLE damage F L0 L46 3
+====================================================================================================
+### WOVEN (harness out) hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+    // parameter final  level
+    // parameter final  source
+    // parameter  damage
+    NEW org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+    DUP
+    LDC "hurtServer"
+    ICONST_1
+    INVOKESPECIAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.<init> (Ljava/lang/String;Z)V
+    ASTORE 13
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ALOAD 13
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzl000$architectury$hurtServer (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+    ALOAD 13
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.isCancelled ()Z
+    IFEQ L0
+    ALOAD 13
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValueZ ()Z
+    IRETURN
+   L0
+    NEW org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+    DUP
+    LDC "hurtServer"
+    ICONST_1
+    INVOKESPECIAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.<init> (Ljava/lang/String;Z)V
+    ASTORE 14
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ALOAD 14
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzm000$collective$LivingEntity_hurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+    ALOAD 14
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.isCancelled ()Z
+    IFEQ L1
+    ALOAD 14
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValueZ ()Z
+    IRETURN
+   L1
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isInvulnerableTo (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)Z
+    IFEQ L2
+    ICONST_0
+    IRETURN
+   L2
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isDeadOrDying ()Z
+    IFEQ L3
+    ICONST_0
+    IRETURN
+   L3
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.IS_FIRE : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L4
+    ALOAD 0
+    GETSTATIC net/minecraft/world/effect/MobEffects.FIRE_RESISTANCE : Lnet/minecraft/core/Holder;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.hasEffect (Lnet/minecraft/core/Holder;)Z
+    IFEQ L4
+    ICONST_0
+    IRETURN
+   L4
+    ALOAD 0
+    NEW org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable
+    DUP
+    LDC "hurtServer"
+    ICONST_1
+    INVOKESPECIAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.<init> (Ljava/lang/String;Z)V
+    ASTORE 12
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzc000$fabric-entity-events-v1$beforeDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+    ALOAD 12
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.isCancelled ()Z
+    IFEQ L5
+    ALOAD 12
+    INVOKEVIRTUAL org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValueZ ()Z
+    IRETURN
+   L5
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.isSleeping ()Z
+    IFEQ L6
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.stopSleeping ()V
+   L6
+    ALOAD 0
+    ICONST_0
+    PUTFIELD net/minecraft/world/entity/LivingEntity.noActionTime : I
+    FLOAD 3
+    FCONST_0
+    FCMPG
+    IFGE L7
+    FCONST_0
+    FSTORE 3
+   L7
+    FLOAD 3
+    FSTORE 4
+   L8
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getUseItem ()Lnet/minecraft/world/item/ItemStack;
+    ASTORE 5
+   L9
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.applyItemBlocking (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F
+    FSTORE 6
+   L10
+    FLOAD 3
+    FLOAD 6
+    FSUB
+    FSTORE 3
+    FLOAD 6
+    FCONST_0
+    FCMPL
+    IFLE L11
+    ICONST_1
+    GOTO L12
+   L11
+    ICONST_0
+   L12
+    ISTORE 7
+   L13
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.IS_FREEZING : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L14
+    ALOAD 0
+    GETSTATIC net/minecraft/tags/EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L14
+    FLOAD 3
+    LDC 5.0F
+    FMUL
+    FSTORE 3
+   L14
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.DAMAGES_HELMET : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L15
+    ALOAD 0
+    GETSTATIC net/minecraft/world/entity/EquipmentSlot.HEAD : Lnet/minecraft/world/entity/EquipmentSlot;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getItemBySlot (Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;
+    INVOKEVIRTUAL net/minecraft/world/item/ItemStack.isEmpty ()Z
+    IFNE L15
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.hurtHelmet (Lnet/minecraft/world/damagesource/DamageSource;F)V
+    FLOAD 3
+    LDC 0.75F
+    FMUL
+    FSTORE 3
+   L15
+    FLOAD 3
+    INVOKESTATIC java/lang/Float.isNaN (F)Z
+    IFNE L16
+    FLOAD 3
+    INVOKESTATIC java/lang/Float.isInfinite (F)Z
+    IFEQ L17
+   L16
+    LDC 3.4028235E38F
+    FSTORE 3
+   L17
+    ICONST_1
+    ISTORE 8
+   L18
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.damageCooldownTime : I
+    I2F
+    LDC 10.0F
+    FCMPL
+    IFLE L19
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.BYPASSES_COOLDOWN : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L19
+    FLOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    FCMPG
+    IFGT L20
+    ICONST_0
+    IRETURN
+   L20
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    FSUB
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.actuallyHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V
+    ALOAD 0
+    FLOAD 3
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    ICONST_0
+    ISTORE 8
+    GOTO L21
+   L19
+    ALOAD 0
+    FLOAD 3
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastHurt : F
+    ALOAD 0
+    BIPUSH 20
+    PUTFIELD net/minecraft/world/entity/LivingEntity.damageCooldownTime : I
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.actuallyHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V
+    ALOAD 0
+    BIPUSH 10
+    PUTFIELD net/minecraft/world/entity/LivingEntity.hurtDuration : I
+    ALOAD 0
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/LivingEntity.hurtDuration : I
+    PUTFIELD net/minecraft/world/entity/LivingEntity.hurtTime : I
+   L21
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.resolveMobResponsibleForDamage (Lnet/minecraft/world/damagesource/DamageSource;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.resolvePlayerResponsibleForDamage (Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/world/entity/player/Player;
+    POP
+    ILOAD 8
+    IFEQ L22
+    ALOAD 5
+    GETSTATIC net/minecraft/core/component/DataComponents.BLOCKS_ATTACKS : Lnet/minecraft/core/component/DataComponentType;
+    INVOKEVIRTUAL net/minecraft/world/item/ItemStack.get (Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+    CHECKCAST net/minecraft/world/item/component/BlocksAttacks
+    ASTORE 9
+   L23
+    ILOAD 7
+    IFEQ L24
+    ALOAD 9
+    IFNULL L24
+    ALOAD 9
+    ALOAD 1
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.onBlocked (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V
+    GOTO L25
+   L24
+    ALOAD 1
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.broadcastDamageEvent (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)V
+   L25
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_IMPACT : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L26
+    ILOAD 7
+    IFEQ L27
+    FLOAD 3
+    FCONST_0
+    FCMPL
+    IFLE L26
+   L27
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.markHurt ()V
+   L26
+    ILOAD 7
+    IFEQ L28
+    FLOAD 3
+    FCONST_0
+    FCMPG
+    IFGT L28
+    ICONST_1
+    GOTO L29
+   L28
+    ICONST_0
+   L29
+    ISTORE 10
+   L30
+    ALOAD 2
+    GETSTATIC net/minecraft/tags/DamageTypeTags.NO_KNOCKBACK : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
+    IFNE L22
+    ILOAD 10
+    IFNE L22
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    ILOAD 7
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.dealDefaultKnockback (Lnet/minecraft/world/damagesource/DamageSource;FZ)V
+   L22
+    ALOAD 0
+    ASTORE 15
+    ALOAD 0
+    ALOAD 15
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.redirect$zzc000$fabric-entity-events-v1$beforeEntityKilled (Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z
+    IFEQ L31
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.checkTotemDeathProtection (Lnet/minecraft/world/damagesource/DamageSource;)Z
+    IFNE L32
+    ILOAD 8
+    IFEQ L33
+    ALOAD 0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getDeathSound ()Lnet/minecraft/sounds/SoundEvent;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.makeSound (Lnet/minecraft/sounds/SoundEvent;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+   L33
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.die (Lnet/minecraft/world/damagesource/DamageSource;)V
+    GOTO L32
+   L31
+    ILOAD 8
+    IFEQ L32
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+    ALOAD 0
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.playSecondaryHurtSound (Lnet/minecraft/world/damagesource/DamageSource;)V
+   L32
+    ILOAD 7
+    IFEQ L34
+    FLOAD 3
+    FCONST_0
+    FCMPL
+    IFLE L35
+   L34
+    ICONST_1
+    GOTO L36
+   L35
+    ICONST_0
+   L36
+    ISTORE 9
+   L37
+    ILOAD 9
+    IFEQ L38
+    ALOAD 0
+    ALOAD 2
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastDamageSource : Lnet/minecraft/world/damagesource/DamageSource;
+    ALOAD 0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.level ()Lnet/minecraft/world/level/Level;
+    INVOKEVIRTUAL net/minecraft/world/level/Level.getGameTime ()J
+    PUTFIELD net/minecraft/world/entity/LivingEntity.lastDamageStamp : J
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getActiveEffects ()Ljava/util/Collection;
+    INVOKEINTERFACE java/util/Collection.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 10
+   L39
+    ALOAD 10
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L38
+    ALOAD 10
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/effect/MobEffectInstance
+    ASTORE 11
+   L40
+    ALOAD 11
+    ALOAD 1
+    ALOAD 0
+    ALOAD 2
+    FLOAD 3
+    INVOKEVIRTUAL net/minecraft/world/effect/MobEffectInstance.onMobHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;F)V
+   L41
+    GOTO L39
+   L38
+    ALOAD 0
+    ASTORE 11
+    ALOAD 11
+    INSTANCEOF net/minecraft/server/level/ServerPlayer
+    IFEQ L42
+    ALOAD 11
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 10
+   L43
+    GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.ENTITY_HURT_PLAYER : Lnet/minecraft/advancements/triggers/EntityHurtPlayerTrigger;
+    ALOAD 10
+    ALOAD 2
+    FLOAD 4
+    FLOAD 3
+    ILOAD 7
+    INVOKEVIRTUAL net/minecraft/advancements/triggers/EntityHurtPlayerTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+    FLOAD 6
+    FCONST_0
+    FCMPL
+    IFLE L42
+    FLOAD 6
+    LDC 3.4028235E37F
+    FCMPG
+    IFGE L42
+    ALOAD 10
+    GETSTATIC net/minecraft/stats/Stats.DAMAGE_BLOCKED_BY_SHIELD : Lnet/minecraft/resources/Identifier;
+    FLOAD 6
+    LDC 10.0F
+    FMUL
+    INVOKESTATIC java/lang/Math.round (F)I
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.awardStat (Lnet/minecraft/resources/Identifier;I)V
+   L42
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getEntity ()Lnet/minecraft/world/entity/Entity;
+    ASTORE 11
+    ALOAD 11
+    INSTANCEOF net/minecraft/server/level/ServerPlayer
+    IFEQ L44
+    ALOAD 11
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 10
+   L45
+    GETSTATIC net/minecraft/advancements/triggers/CriteriaTriggers.PLAYER_HURT_ENTITY : Lnet/minecraft/advancements/triggers/PlayerHurtEntityTrigger;
+    ALOAD 10
+    ALOAD 0
+    ALOAD 2
+    FLOAD 4
+    FLOAD 3
+    ILOAD 7
+    INVOKEVIRTUAL net/minecraft/advancements/triggers/PlayerHurtEntityTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;FFZ)V
+   L44
+    ILOAD 9
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    FLOAD 3
+    ACONST_NULL
+    FLOAD 4
+    ILOAD 7
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.handler$zzc000$fabric-entity-events-v1$afterDamage (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;FZ)V
+    IRETURN
+   L46
+    LOCALVARIABLE blocksAttacks Lnet/minecraft/world/item/component/BlocksAttacks; L23 L22 9
+    LOCALVARIABLE fullyBlocked Z L30 L22 10
+    LOCALVARIABLE effect Lnet/minecraft/world/effect/MobEffectInstance; L40 L41 11
+    LOCALVARIABLE serverPlayer Lnet/minecraft/server/level/ServerPlayer; L43 L42 10
+    LOCALVARIABLE sourcePlayer Lnet/minecraft/server/level/ServerPlayer; L45 L44 10
+    LOCALVARIABLE this Lnet/minecraft/world/entity/LivingEntity; L1 L46 0
+    LOCALVARIABLE level Lnet/minecraft/server/level/ServerLevel; L1 L46 1
+    LOCALVARIABLE source Lnet/minecraft/world/damagesource/DamageSource; L1 L46 2
+    LOCALVARIABLE damage F L1 L46 3
+    LOCALVARIABLE originalDamage F L8 L46 4
+    LOCALVARIABLE itemInUse Lnet/minecraft/world/item/ItemStack; L9 L46 5
+    LOCALVARIABLE damageBlocked F L10 L46 6
+    LOCALVARIABLE blocked Z L13 L46 7
+    LOCALVARIABLE tookFullDamage Z L18 L46 8
+    LOCALVARIABLE success Z L37 L46 9

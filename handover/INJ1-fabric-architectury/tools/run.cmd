@@ -1,0 +1,3 @@
+@echo off
+rem INJ1 harness runner: run.cmd side target modcp out config=mod ...
+java -cp "%~dp0mixin-classes-mf.jar;%~dp0cls;C:\Users\JJ\AppData\Roaming\PrismLauncher\libraries\org\apache\logging\log4j\log4j-api\2.25.2\log4j-api-2.25.2.jar;C:\Users\JJ\AppData\Roaming\PrismLauncher\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\JJ\AppData\Roaming\PrismLauncher\libraries\net\fabricmc\fabric-loader\0.19.5\fabric-loader-0.19.5.jar" Harness %*

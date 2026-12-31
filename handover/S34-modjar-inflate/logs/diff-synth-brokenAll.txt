@@ -1,0 +1,16 @@
+﻿diff --git "a/logs\\dump-synth-old.txt" "b/logs\\dump-synth-brokenAll.txt"
+index 86f040f..e490332 100644
+--- "a/logs\\dump-synth-old.txt"
++++ "b/logs\\dump-synth-brokenAll.txt"
+@@ -24 +24 @@ registry lookups 0
+-  props 4 {s1:a={age=[1, 2, 3], north=[false, true]}, innerbs:b={facing=[north, south], lit=[false, true]}, deep:c={age=[1, 2, 3], north=[false, true]}, storedbs:s={facing=[north, south], lit=[false, true]}}
++  props 1 {s1:a={age=[1, 2, 3], north=[false, true]}}
+@@ -47 +47 @@ registry lookups 0
+-  props 1 {innerbs:b={facing=[north, south], lit=[false, true]}}
++  props 0 {}
+@@ -93 +93 @@ registry lookups 0
+-  props 1 {innerbs:b={facing=[north, south], lit=[false, true]}}
++  props 0 {}
+@@ -139 +139 @@ registry lookups 0
+-  props 2 {deep:c={age=[1, 2, 3], north=[false, true]}, innerbs:b={facing=[north, south], lit=[false, true]}}
++  props 0 {}

@@ -1,0 +1,10 @@
+[
+ {
+  "id": "OPT1-331-options-line",
+  "target": "boot:4",
+  "count": 1,
+  "_note": "Console line at page open and on each options.txt save. Must apply after S8-213 (anchors on its first text). Values pass through unchanged.",
+  "anchor": "(function(){try{var __s8k=\"mc:/options.txt\"",
+  "replacement": "(function(){try{var k=\"mc:/options.txt\";function say(src,v){if(null==v){console.info(\"[OPT1] options.txt: 0 lines, 0 empty values (\"+src+\", nothing stored)\");return}var ls=String(v).split(/\\r?\\n/).filter(function(x){return x.length>0}),e=[];for(var j=0;j<ls.length;j++){var c=ls[j].indexOf(\":\");c>=0&&c===ls[j].length-1&&e.push(ls[j].slice(0,c))}console.info(\"[OPT1] options.txt: \"+ls.length+\" lines, \"+e.length+\" empty values (\"+src+\")\");e.length&&console.info(\"[OPT1] empty keys: \"+e.slice(0,12).join(\", \")+(e.length>12?\" ... (+\"+(e.length-12)+\")\":\"\"))}say(\"localStorage \"+k+\" at page open\",window.localStorage.getItem(k));var o=Storage.prototype.setItem;Storage.prototype.setItem=function(a,b){var r=o.apply(this,arguments);try{a===k&&this===window.localStorage&&say(\"saved to localStorage \"+k,b)}catch(x){}return r}}catch(x){}})();(function(){try{var __s8k=\"mc:/options.txt\""
+ }
+]

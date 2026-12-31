@@ -1,0 +1,56 @@
+Compiled from "RestrictiveMixinConfigPlugin.java"
+public abstract class me.fallenbreath.conditionalmixin.api.mixin.RestrictiveMixinConfigPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  protected final me.fallenbreath.conditionalmixin.api.checker.RestrictionChecker restrictionChecker;
+
+  private final me.fallenbreath.conditionalmixin.api.mixin.AnnotationCleaner annotationCleaner;
+
+  public me.fallenbreath.conditionalmixin.api.mixin.RestrictiveMixinConfigPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokestatic  #26                 // Method me/fallenbreath/conditionalmixin/api/checker/RestrictionCheckers.memorized:()Lme/fallenbreath/conditionalmixin/api/checker/RestrictionChecker;
+         8: putfield      #28                 // Field restrictionChecker:Lme/fallenbreath/conditionalmixin/api/checker/RestrictionChecker;
+        11: aload_0
+        12: ldc           #30                 // class me/fallenbreath/conditionalmixin/api/annotation/Restriction
+        14: invokestatic  #36                 // InterfaceMethod me/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner.create:(Ljava/lang/Class;)Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+        17: putfield      #38                 // Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+        20: aload_0
+        21: getfield      #28                 // Field restrictionChecker:Lme/fallenbreath/conditionalmixin/api/checker/RestrictionChecker;
+        24: aload_0
+        25: invokedynamic #55,  0             // InvokeDynamic #0:callback:(Lme/fallenbreath/conditionalmixin/api/mixin/RestrictiveMixinConfigPlugin;)Lme/fallenbreath/conditionalmixin/api/mixin/RestrictionCheckFailureCallback;
+        30: invokeinterface #61,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/checker/RestrictionChecker.setFailureCallback:(Lme/fallenbreath/conditionalmixin/api/mixin/RestrictionCheckFailureCallback;)V
+        35: return
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: return
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: aload_0
+         1: getfield      #28                 // Field restrictionChecker:Lme/fallenbreath/conditionalmixin/api/checker/RestrictionChecker;
+         4: aload_2
+         5: invokeinterface #75,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/checker/RestrictionChecker.checkRestriction:(Ljava/lang/String;)Z
+        10: ireturn
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+         4: aload_2
+         5: invokeinterface #83,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner.onPreApply:(Lorg/objectweb/asm/tree/ClassNode;)V
+        10: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field annotationCleaner:Lme/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner;
+         4: aload_2
+         5: invokeinterface #89,  2           // InterfaceMethod me/fallenbreath/conditionalmixin/api/mixin/AnnotationCleaner.onPostApply:(Lorg/objectweb/asm/tree/ClassNode;)V
+        10: return
+
+  protected void onRestrictionCheckFailed(java.lang.String, java.lang.String);
+    Code:
+         0: return
+}

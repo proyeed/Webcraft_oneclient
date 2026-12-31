@@ -1,0 +1,14 @@
+{
+ "required": true,
+ "package": "dev.architectury.mixin.fabric",
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "client": [
+  "client.MixinMinecraft"
+ ],
+ "mixins": [],
+ "injectors": {
+  "maxShiftBy": 5,
+  "defaultRequire": 1
+ }
+}

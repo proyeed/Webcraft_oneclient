@@ -1,0 +1,187 @@
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
+index 9ed88d9..de53a1d 100644
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
+@@ -7,7 +7,9 @@ import java.nio.charset.StandardCharsets;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Collections;
++import java.util.HashMap;
+ import java.util.HashSet;
++import java.util.IdentityHashMap;
+ import java.util.Iterator;
+ import java.util.LinkedHashMap;
+ import java.util.LinkedHashSet;
+@@ -439,7 +441,10 @@ public final class ModJarInspector {
+ 				if (nestedJarCountRef[0] <= MAX_NESTED_JARS) {
+ 					byte[] nestedBytes = readLazyEntry(bytes, entry.getValue());
+ 					if (nestedBytes != null) {
+-						inspectNestedJar(nestedBytes, nestedStats, nestedJarCountRef, 1, false);
++						int scanCount = inspectNestedJar(nestedBytes, nestedStats, nestedJarCountRef, 1, false);
++						if (scanCount >= 0) {
++							rememberBlockstateFreeNestedJar(bytes, entry.getValue(), scanCount);
++						}
+ 					}
+ 				}
+ 			}
+@@ -4765,14 +4770,16 @@ public final class ModJarInspector {
+ 			return;
+ 		}
+ 		int[] nestedCount = new int[]{0};
+-		extractBlockstatePropertiesRec(modArchive, outProps, nestedCount, 0);
++		extractBlockstatePropertiesRec(modArchive, outProps, nestedCount, 0,
++			blockstateFreeNestedJars.remove(modArchive));
+ 	}
+ 
+ 	private static void extractBlockstatePropertiesRec(
+ 			final byte[] jarBytes,
+ 			final Map<String, Map<String, Set<String>>> outProps,
+ 			final int[] nestedCountRef,
+-			final int depth) {
++			final int depth,
++			final Map<Integer, int[]> knownFree) {
+ 		if (jarBytes == null || !isZipMagic(jarBytes) || depth > 2) {
+ 			return;
+ 		}
+@@ -4803,9 +4810,15 @@ public final class ModJarInspector {
+ 				if (isNestedJarPath(pLower)) {
+ 					nestedCountRef[0]++;
+ 					if (nestedCountRef[0] <= MAX_NESTED_JARS) {
+-						byte[] subJar = readLazyEntry(jarBytes, e.getValue());
+-						if (subJar != null) {
+-							extractBlockstatePropertiesRec(subJar, outProps, nestedCountRef, depth + 1);
++						int known = rememberedScanCount(knownFree, e.getValue());
++						if (known >= 0) {
++							// inspect() already found this jar holds no blockstate: the recursion would only count.
++							nestedCountRef[0] += known;
++						} else {
++							byte[] subJar = readLazyEntry(jarBytes, e.getValue());
++							if (subJar != null) {
++								extractBlockstatePropertiesRec(subJar, outProps, nestedCountRef, depth + 1, null);
++							}
+ 						}
+ 					}
+ 				}
+@@ -8285,10 +8298,52 @@ public final class ModJarInspector {
+ 		}
+ 	}
+ 
++	/**
++	 * S34: per mod archive (by identity, like {@link #cachedIndexSource}), the top-level nested jars that
++	 * {@link #inspect} already inflated and in which {@link #extractBlockstatePropertiesRec} would read nothing,
++	 * keyed by the entry's local header offset. Value: {method, compSize, uncompSize, nested jars the scan
++	 * would count inside}. {@link #extractBlockstateProperties} on the same array adds that count instead of
++	 * inflating the jar a second time. The scan takes the record out, and {@link #clearUnzipCache} drops what
++	 * is left. Assumes, like the index cache, that a mod's byte[] is not changed between the two calls.
++	 */
++	private static final IdentityHashMap<byte[], Map<Integer, int[]>> blockstateFreeNestedJars =
++		new IdentityHashMap<>();
++
++	private static void rememberBlockstateFreeNestedJar(final byte[] archive, final LazyZipEntry entry, final int scanCount) {
++		if (archive != null && entry != null && entry.materialized == null) {
++			blockstateFreeNestedJars.computeIfAbsent(archive, k -> new HashMap<>())
++				.put(entry.localHeaderOffset, new int[]{entry.method, entry.compSize, entry.uncompSize, scanCount});
++		}
++	}
++
++	/** The remembered nested-jar count for this entry, or -1 when the scan has to inflate and read it. */
++	private static int rememberedScanCount(final Map<Integer, int[]> known, final LazyZipEntry entry) {
++		if (known == null || entry == null || entry.materialized != null) {
++			return -1;
++		}
++		int[] k = known.get(entry.localHeaderOffset);
++		return k != null && k[0] == entry.method && k[1] == entry.compSize && k[2] == entry.uncompSize ? k[3] : -1;
++	}
++
++	/** Superset of the blockstate path test in {@link #extractBlockstatePropertiesRec}: false means it is never read. */
++	private static boolean mayBeBlockstateJson(final String p) {
++		return p.startsWith("assets/") && p.endsWith(".json") && p.indexOf("/blockstates/", 7) >= 0;
++	}
++
++	private static boolean hasNoBlockstateJson(final Map<String, LazyZipEntry> index) {
++		for (String p : index.keySet()) {
++			if (mayBeBlockstateJson(p)) {
++				return false;
++			}
++		}
++		return true;
++	}
++
+ 	/** Release any cached archive directory index after batch inspection/extraction completes. */
+ 	public static void clearUnzipCache() {
+ 		cachedIndexSource = null;
+ 		cachedIndexEntries = null;
++		blockstateFreeNestedJars.clear();
+ 	}
+ 
+ 	private static int readU16LE(final byte[] data, final int off) {
+@@ -8608,19 +8663,27 @@ public final class ModJarInspector {
+ 		final Set<String> serverEntrypoints = new LinkedHashSet<>();
+ 	}
+ 
+-	private static void inspectNestedJar(
++	/**
++	 * Besides filling {@code stats}, returns what {@link #extractBlockstatePropertiesRec} would do with these
++	 * same bytes at the same depth (1 or 2): -1 when it might read a blockstate (or, at depth 1, when a nested
++	 * jar inside could not be checked here); otherwise it reads nothing, and the value is how many nested jars
++	 * it would count (always 0 at depth 2, where the scan does not look into nested jars).
++	 */
++	private static int inspectNestedJar(
+ 			final byte[] jarBytes,
+ 			final NestedJarStats stats,
+ 			final int[] nestedCountRef,
+ 			final int depth,
+ 			final boolean parentIsClient) {
+ 		if (jarBytes == null || !isZipMagic(jarBytes) || depth > 3) {
+-			return;
++			return 0;
+ 		}
+ 		Map<String, LazyZipEntry> nestedIndex = indexZipSafe(jarBytes);
+ 		if (nestedIndex == null || nestedIndex.isEmpty()) {
+-			return;
++			return 0;
+ 		}
++		boolean scanReadsNothing = true;
++		int scanNestedJars = 0;
+ 		// Resolve nested descriptor environment BEFORE iterating entries so parentIsClient propagation
+ 		// into depth+1 META-INF/jars/*.jar is independent of ZIP central-directory entry order.
+ 		ParsedMeta fabricMeta = null;
+@@ -8680,6 +8743,12 @@ public final class ModJarInspector {
+ 		for (Map.Entry<String, LazyZipEntry> entry : nestedIndex.entrySet()) {
+ 			String p = entry.getKey();
+ 			String pLower = p.toLowerCase(Locale.ROOT);
++			if (mayBeBlockstateJson(p)) {
++				scanReadsNothing = false;
++			}
++			if (isNestedJarPath(pLower)) {
++				scanNestedJars++;
++			}
+ 			if (pLower.endsWith(".class") && !isNonExecutableClass(pLower)) {
+ 				stats.classCount++;
+ 			} else if (p.startsWith("assets/") && p.length() > "assets/".length()) {
+@@ -8691,8 +8760,12 @@ public final class ModJarInspector {
+ 				if (nestedCountRef[0] <= MAX_NESTED_JARS) {
+ 					byte[] subJar = readLazyEntry(jarBytes, entry.getValue());
+ 					if (subJar != null) {
+-						inspectNestedJar(subJar, stats, nestedCountRef, depth + 1, effectiveIsClient);
++						if (inspectNestedJar(subJar, stats, nestedCountRef, depth + 1, effectiveIsClient) < 0) {
++							scanReadsNothing = false;
++						}
+ 					}
++				} else {
++					scanReadsNothing = false;
+ 				}
+ 			}
+ 			if ((pLower.endsWith(".mixins.json") || (pLower.contains("mixins.") && pLower.endsWith(".json")))
+@@ -8724,6 +8797,11 @@ public final class ModJarInspector {
+ 			}
+ 		}
+ 		stats.dataCount += localDataCount;
++		if (depth >= 2) {
++			// The scan reads only blockstates at depth 2; what a nested jar holds below it does not matter.
++			return hasNoBlockstateJson(nestedIndex) ? 0 : -1;
++		}
++		return scanReadsNothing ? scanNestedJars : -1;
+ 	}
+ 
+ 	/** Canonical dependency alias matching {@code minecraft-web-modrinth.js} topological sort. */

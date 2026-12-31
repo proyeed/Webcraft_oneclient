@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S2-070-lazy-stack-trace",
+  "target": "js_all:runtime.js",
+  "anchor": "takeStackTrace(){var e,t=(new Error).stack;let r=[];for(e of t.split(\"\\n\")){var n=u.exec(e);null!==n&&2<=n.length&&(n=parseInt(n[1],16),r.push(n))}return{getStack(){let e;",
+  "replacement": "takeStackTrace(){var __E=new Error,__P=Error.prepareStackTrace,__R=null;function __r(){if(null===__R){__R=[];var e,t,q=Error.prepareStackTrace;try{Error.prepareStackTrace=__P;t=String(__E.stack)}finally{Error.prepareStackTrace=q}for(e of t.split(\"\\n\")){var n=u.exec(e);null!==n&&2<=n.length&&(n=parseInt(n[1],16),__R.push(n))}}return __R}return{getStack(){var r=__r();let e;"
+ }
+]

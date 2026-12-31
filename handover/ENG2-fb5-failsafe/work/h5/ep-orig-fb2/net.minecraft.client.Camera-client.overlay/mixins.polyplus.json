@@ -1,0 +1,20 @@
+{
+ "package": "org.polyfrost.polyplus.mixin",
+ "required": true,
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "conformVisibility": true,
+  "requireAnnotations": true
+ },
+ "minVersion": "0.8",
+ "client": [
+  "client.access.CameraAccessor",
+  "client.lobby.MixinCamera",
+  "client.lobby.MixinLobbyCamera",
+  "client.pause.MixinPauseCamera"
+ ],
+ "mixins": []
+}

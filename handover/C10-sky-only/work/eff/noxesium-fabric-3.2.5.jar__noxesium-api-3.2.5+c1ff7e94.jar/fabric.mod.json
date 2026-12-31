@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "com_noxcrew_noxesium_api",
+  "version": "3.2.5+c1ff7e94",
+  "name": "api",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

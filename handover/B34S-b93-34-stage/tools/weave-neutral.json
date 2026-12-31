@@ -1,0 +1,104 @@
+{
+ "schema": "S35-weave-neutral-1",
+ "note": "jvm:* recipes that cannot change woven class bytes. Default for any recipe not here: in the key.",
+ "recipes": [
+  {
+   "id": "S7-212-log-dynamic-registration-drains",
+   "file": "212-S7-log-mod-registration-drains.json",
+   "sha256": "7e8e0f2126e3284dddea4f6f3442489ab8049a241e719af44e86cd19ff41b350",
+   "class": "log",
+   "reason": "Console line counting registrations handed to the game; runs after the weave; returns its input unchanged"
+  },
+  {
+   "id": "B93-20-320-buffersubdata-guard",
+   "file": "322-B93-20-harden-320.json",
+   "sha256": "29ef9d9ca5353ba2c4203ea42e5e75dbfa4b138eed9517da96f1b31e720efa3b",
+   "class": "gpu",
+   "reason": "try/catch around 320 GPU counters and a Console label; GPU only"
+  },
+  {
+   "id": "B93-20-320-buffersubdata-guard-end",
+   "file": "322-B93-20-harden-320.json",
+   "sha256": "1034fd07ad62c9cb5cb8b5520790ae6d96bbcad49024b14b0cbe13f9b6cd5c60",
+   "class": "gpu",
+   "reason": "try/catch around 320 GPU counters and a Console label; GPU only"
+  },
+  {
+   "id": "B93-20-320-frames-from-submits",
+   "file": "322-B93-20-harden-320.json",
+   "sha256": "375a979978fca86c27a40f5645ba6f68640f25a06c0866eff3df49c99fad2625",
+   "class": "gpu",
+   "reason": "try/catch around 320 GPU counters and a Console label; GPU only"
+  },
+  {
+   "id": "B93-20-320-writebuffer-guard",
+   "file": "322-B93-20-harden-320.json",
+   "sha256": "d1ef690b5275bec8e34c36a79eeb710a14c4fe94cb0682f76d8a8b6e2b944ebe",
+   "class": "gpu",
+   "reason": "try/catch around 320 GPU counters and a Console label; GPU only"
+  },
+  {
+   "id": "B93-20-320-writebuffer-guard-end",
+   "file": "322-B93-20-harden-320.json",
+   "sha256": "e9841c008bbe4d0634ffcaab3302d55c8628e9d02c69ec7e4b821fe8570807ce",
+   "class": "gpu",
+   "reason": "try/catch around 320 GPU counters and a Console label; GPU only"
+  },
+  {
+   "id": "MSA1-340-engine-user",
+   "file": "340-MSA1-account-uuid-for-mods.json",
+   "sha256": "82288f2c180b1cccd8fb905be03f697ea5d309fffbe22b8f6a8770460fbd7b37",
+   "class": "auth",
+   "reason": "profile UUID of the signed-in account for getProfileId/GameProfile; Mixin weave never reads the player profile, and any plugin choice is in the per-class mixin list"
+  },
+  {
+   "id": "MSA1-340-game-profile",
+   "file": "340-MSA1-account-uuid-for-mods.json",
+   "sha256": "ab90102576ff956d83a8f0229c220ce44647adaf1313a51f571c49e70ad6d2a8",
+   "class": "auth",
+   "reason": "profile UUID of the signed-in account for getProfileId/GameProfile; Mixin weave never reads the player profile, and any plugin choice is in the per-class mixin list"
+  },
+  {
+   "id": "MSA1-340-local-player",
+   "file": "340-MSA1-account-uuid-for-mods.json",
+   "sha256": "25d9f474149c07ec54c446dc221f47b3570ff4c55897697af30d815825b9c4bf",
+   "class": "auth",
+   "reason": "profile UUID of the signed-in account for getProfileId/GameProfile; Mixin weave never reads the player profile, and any plugin choice is in the per-class mixin list"
+  },
+  {
+   "id": "MSA1-340-user",
+   "file": "340-MSA1-account-uuid-for-mods.json",
+   "sha256": "77f5220393d6d0a122e73c57c573f6bd33e3cac23b14e70f339a990b56b84d0a",
+   "class": "auth",
+   "reason": "profile UUID of the signed-in account for getProfileId/GameProfile; Mixin weave never reads the player profile, and any plugin choice is in the per-class mixin list"
+  },
+  {
+   "id": "PP2-361-session-join",
+   "file": "361-PP2-bridge-session-join.json",
+   "sha256": "b3b64fdf14f95870999f518d0a4d3a0a7ca2dee1e07572be16a72628a3060e0d",
+   "class": "network",
+   "reason": "MinecraftSessionService.joinServer and session token per account; server join only"
+  },
+  {
+   "id": "PP2-361-token-per-account",
+   "file": "361-PP2-bridge-session-join.json",
+   "sha256": "8abd5a67148daaa407d6cae412f646d2dc25a042af02fc8c91b499152c90bd46",
+   "class": "network",
+   "reason": "MinecraftSessionService.joinServer and session token per account; server join only"
+  },
+  {
+   "id": "PP2-363-polyfrost-forward",
+   "file": "363-PP2-polyfrost-forward.json",
+   "sha256": "c7c5b2b49abd4a9653593e4e88b0bab6ebb9ce6a79021a66eb0295a3c134d62e",
+   "class": "network",
+   "reason": "forwards Polyfrost HTTP requests through the relay; fetch only"
+  },
+  {
+   "id": "CR1-371-debuglog-line-cap",
+   "file": "370-CR1-crash-log.json",
+   "sha256": "8be628fa5ec8b275dccc9da43b4ec0ad23c03ee2d767cc5808d5d02f1f3c18d4",
+   "class": "log",
+   "reason": "jvm entry caps debug.log lines at 2000 chars (log text only); the other entry is inline:, already outside the key"
+  }
+ ]
+}

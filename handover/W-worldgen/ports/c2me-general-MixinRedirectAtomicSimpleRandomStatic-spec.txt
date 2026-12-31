@@ -1,0 +1,1 @@
+type net/minecraft/world/level/levelgen/structure/placement/StructurePlacement net/minecraft/world/level/levelgen/structure/placement/AbstractSpreadingStructurePlacement

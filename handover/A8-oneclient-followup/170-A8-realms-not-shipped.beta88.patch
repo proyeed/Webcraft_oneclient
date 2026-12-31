@@ -1,0 +1,20 @@
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -87254,6 +87254,16 @@ rt._engine.replace(MH,MH_K,function(r,self,win,info,action){
+ if(runMh(r,self,win,info,action,true))return;
+ ownOb(r,self,win,info,action);
+ runMh(r,self,win,info,action,false);});}}}
++// A8 170 (Realms not shipped): Webcraft has no com/mojang/realmsclient classes, so Minecraft.allowsRealms()
++// answers false for engine and mod callers. userProperties(), its flags, allowsMultiplayer() and chat are unchanged.
++{const RLM_C="net/minecraft/client/Minecraft",RLM_K="allowsRealms()Z";let rlmN=0;
++const rlmLog=function(m){if(typeof console!=="undefined"&&console.info)console.info("[mods] A8: "+m);};
++const rlmFalse=function(r,...a){if(rlmN++<1)rlmLog("Minecraft.allowsRealms() answers false: Webcraft ships no Realms client (no com/mojang/realmsclient classes)");return 0;};
++if(typeof rt._engine.replace==="function"){rt._engine.replace(RLM_C,RLM_K,rlmFalse);
++if(typeof rt._engine.answer==="function")rt._engine.answer(RLM_C,RLM_K,rlmFalse);
++else rlmLog("engine has no answer(); translated callers of allowsRealms keep Mojang's body");
++rlmLog("Minecraft.allowsRealms() is Webcraft's: false (Realms not shipped); allowsMultiplayer, chat and user properties unchanged");}
++else rlmLog("engine has no replace(); allowsRealms not changed");}
+ const MC_C="net/minecraft/client/Minecraft",MC_RT="runTick(Z)V";
+ const mcRtHooks=collectDroppedInputMixins(MC_C,"(ZL"+CI+";)V",["runTick","method_1523"],true);
+ if(mcRtHooks.length>0){

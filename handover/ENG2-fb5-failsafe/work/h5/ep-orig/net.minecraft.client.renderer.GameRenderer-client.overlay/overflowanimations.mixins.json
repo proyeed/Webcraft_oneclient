@@ -1,0 +1,20 @@
+{
+ "required": true,
+ "package": "org.polyfrost.overflowanimations.mixins",
+ "compatibilityLevel": "JAVA_21",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixinextras": {
+  "minVersion": "0.5.0"
+ },
+ "client": [
+  "v1.general.camera.view_bobbing.MixinGameRenderer_ModifyViewBobbing",
+  "v1.gui.screen_tweaks.panorama.MixinGameRenderer_CloseLegacyPanorama",
+  "v1.rendering.sky.MixinLevelRenderer_OldSkyRenderingCheck",
+  "v1.rendering.states.MixinGameRenderer",
+  "v1.rendering.fog.MixinGameRenderer_TickDarkness",
+  "v1.rendering.outlines.MixinGameRenderer_PersistentBlockOutline",
+  "accessor.GameRendererAccessor"
+ ]
+}

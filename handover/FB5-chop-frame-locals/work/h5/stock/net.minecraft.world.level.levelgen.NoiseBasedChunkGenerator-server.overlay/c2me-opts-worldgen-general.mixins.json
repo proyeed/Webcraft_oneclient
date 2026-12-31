@@ -1,0 +1,8 @@
+{
+ "parent": "c2me.mixins.json",
+ "required": true,
+ "package": "com.ishland.c2me.opts.worldgen.general.mixin",
+ "mixins": [
+  "random_instances.MixinRedirectAtomicSimpleRandom"
+ ]
+}

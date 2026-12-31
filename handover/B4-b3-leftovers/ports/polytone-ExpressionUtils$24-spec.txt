@@ -1,0 +1,3 @@
+scall net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise getValue (DDZ)D net/mehvahdjukaar/polytone/content/noise/NoiseManager getValue (Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;DDZ)D
+retype net/minecraft/world/level/levelgen/synth/PerlinSimplexNoise java/lang/Object
+require 2

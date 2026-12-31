@@ -1,0 +1,4 @@
+STARTUP A-b36s-cwb501 first-screens(s)={"GenericMessageScreen": 109.8, "Screen": 166.2} peak_tree_MB=6750 peak_renderer_MB=6248
+STARTUP B1-wgp1L-same-tab first-screens(s)={"GenericMessageScreen": 78.4, "Screen": 129.9} peak_tree_MB=7286 peak_renderer_MB=6711
+STARTUP B2-wgp1L-F5 first-screens(s)={"GenericMessageScreen": 68.7, "Screen": 121.7} peak_tree_MB=7160 peak_renderer_MB=6383
+STARTUP C1-wgp1P first-screens(s)={"GenericMessageScreen": 81.5, "Screen": 136.4} peak_tree_MB=9272 peak_renderer_MB=8590

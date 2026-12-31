@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "me.decce.gnetum.mixins",
+ "compatibilityLevel": "JAVA_17",
+ "minVersion": "0.8",
+ "client": [
+  "HudMixin",
+  "compat.effects.GuiMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

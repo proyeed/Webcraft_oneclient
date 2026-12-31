@@ -1,0 +1,21 @@
+--- port263/java/net/minecraft/server/level/ServerLevel.java
++++ FB2/net/minecraft/server/level/ServerLevel.java
+@@ -1272,9 +1272,16 @@
+       int blockCount = explosion.explode();
+       ParticleOptions explosionParticle = explosion.isSmall() ? smallExplosionParticles : largeExplosionParticles;
+ 
+-      for (ServerPlayer player : this.players) {
++      // FB2: the loop variables live in the method scope, so javac writes no CHOP frame between here and the final
++      // RETURN. Mixin 0.8.7 (Locals + compressed ClassInfo frames) resets every local past the parameters at a CHOP
++      // frame, which hid `explosion` from Lithium's @Local at that RETURN and forced Mojang's body back in.
++      java.util.Iterator<ServerPlayer> playerIterator = this.players.iterator();
++      ServerPlayer player = null;
++      Optional<Vec3> playerKnockback = null;
++      while (playerIterator.hasNext()) {
++         player = playerIterator.next();
+          if (player.distanceToSqr(center) < 4096.0) {
+-            Optional<Vec3> playerKnockback = Optional.ofNullable(explosion.getHitPlayers().get(player));
++            playerKnockback = Optional.ofNullable(explosion.getHitPlayers().get(player));
+             player.connection
+                .send(
+                   new ClientboundExplodePacket(

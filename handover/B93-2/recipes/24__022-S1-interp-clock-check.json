@@ -1,0 +1,8 @@
+[
+ {
+  "id": "S1-022-interp-clock-check",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(0==(63&a)&&0<a&&fn()>=V)return a;",
+  "replacement": "if(0==(1023&a)&&0<a&&fn()>=V)return a;"
+ }
+]

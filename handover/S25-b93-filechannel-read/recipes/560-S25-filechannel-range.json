@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S25-560a-fsops-range",
+  "target": "jvm:js_translator.js",
+  "anchor": "},write(e,t,a){return j.x_fsWrite(e,Sa(t),a?1:0)},list(e){",
+  "replacement": "},readRange(e,t,r){e=j.x_fsRead(e);if(null===e)return null;var a=j.x_arrayLength(e),n=t<a?Math.min(r,a-t):0,o=new Uint8Array(n);for(let i=0;i<n;i+=65536){var s=n-i<65536?n-i:65536;be(e,t+i,s),o.set(h().B.subarray(0,s),i)}return{n:a,b:o}},length(e){e=j.x_fsRead(e);return null===e?0:j.x_arrayLength(e)},write(e,t,a){return j.x_fsWrite(e,Sa(t),a?1:0)},list(e){"
+ },
+ {
+  "id": "S25-560b-sg-range",
+  "target": "jvm:js_bridge.js",
+  "anchor": "readBytes(e){var e=Dr(e);return g?M(e)?null:g.read(e):",
+  "replacement": "readRange(e,t,r){var n=Dr(e);if(g&&g.readRange)return M(n)?null:g.readRange(n,t,r);var a=this.readBytes(e);return a?{n:a.length,b:t<a.length?a.subarray(t,t+Math.min(r,a.length-t)):new Uint8Array(0)}:null},fileLength(e){var n=Dr(e);if(g&&g.length)return M(n)?0:g.length(n);var a=this.readBytes(e);return a?a.length:0},readBytes(e){var e=Dr(e);return g?M(e)?null:g.read(e):"
+ },
+ {
+  "id": "S25-560c-channel-size",
+  "target": "jvm:js_bridge.js",
+  "anchor": "size(){return B(this),ag(E,Ne(this).length)}",
+  "replacement": "size(){return B(this),ag(E,void 0!==this._ro?this._ro.length:sg.fileLength(this._path))}"
+ },
+ {
+  "id": "S25-560d-channel-read",
+  "target": "jvm:js_bridge.js",
+  "anchor": "return 0===i?0:t>=(r=Ne(this)).length?-1:(i=Math.min(i,r.length-t),C._buffers.fill(e,r.subarray(t,t+i)),n||(this._pos=t+i),0|i)}",
+  "replacement": "return 0===i?0:void 0!==this._ro?t>=(r=this._ro).length?-1:(i=Math.min(i,r.length-t),C._buffers.fill(e,r.subarray(t,t+i)),n||(this._pos=t+i),0|i):null===(r=sg.readRange(this._path,t,i))||t>=r.n?-1:(i=r.b.length,C._buffers.fill(e,r.b),n||(this._pos=t+i),0|i)}"
+ }
+]

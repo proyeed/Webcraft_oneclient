@@ -1,0 +1,1229 @@
+class net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
+browser restored: ['buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;', 'lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;']
+harness restored: ['buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;', 'lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;']
+same set: True
+
+====================================================================================================
+### buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;
+--- diff Mojang -> port (64 vs 57 lines)
+--- mojang
++++ port
+@@ -1,9 +1,2 @@
+-    // parameter final  chunk
+-    // parameter final  blender
+-    // parameter final  randomState
+-    // parameter final  structureManager
+-    // parameter final  biomeManager
+-    // parameter final  carverBiomeRegion
+-    // parameter final  possibleBiomes
+   @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+    L0
+@@ -24,10 +17,5 @@
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+     INVOKESTATIC net/minecraft/SharedConstants.debugVoidTerrain (Lnet/minecraft/world/level/ChunkPos;)Z
+-    IFEQ L3
+-   L2
+-    ALOAD 1
+-    INVOKESTATIC java/util/concurrent/CompletableFuture.completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+-    ARETURN
+-   L3
++    IFNE L2
+     ALOAD 0
+     ALOAD 1
+@@ -52,4 +40,9 @@
+     INVOKEVIRTUAL net/minecraft/TracingExecutor.forName (Ljava/lang/String;)Ljava/util/concurrent/Executor;
+     INVOKESTATIC java/util/concurrent/CompletableFuture.supplyAsync (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
++    GOTO L3
++   L2
++    ALOAD 1
++    INVOKESTATIC java/util/concurrent/CompletableFuture.completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
++   L3
+     ARETURN
+    L4
+====================================================================================================
+### lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;
+--- diff Mojang -> port (287 vs 294 lines)
+--- mojang
++++ port
+@@ -20,122 +20,123 @@
+     ALOAD 5
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.createNoiseChunk (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;)Lnet/minecraft/world/level/levelgen/NoiseChunk;
+-    ASTORE 10
++    ASTORE 11
+    L22
+-    ALOAD 10
++    ALOAD 11
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.volume ()Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;
+-    ASTORE 11
++    ASTORE 12
+    L30
+     ALOAD 1
+-    ALOAD 11
++    ALOAD 12
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.maxBlockY ()I
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+-    ISTORE 12
++    ISTORE 13
+    L31
+     ALOAD 1
+-    ALOAD 11
++    ALOAD 12
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockY ()I
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+-    ISTORE 13
++    ISTORE 14
+    L32
+-    INVOKESTATIC com/google/common/collect/Sets.newHashSet ()Ljava/util/HashSet;
+-    ASTORE 14
++    ILOAD 13
++    ILOAD 14
++    ISUB
++    ICONST_1
++    IADD
++    ANEWARRAY net/minecraft/world/level/chunk/LevelChunkSection
++    ASTORE 15
+    L33
+-    ILOAD 12
+-    ISTORE 15
++    ICONST_0
++    ISTORE 16
+    L34
+-    ILOAD 15
+     ILOAD 13
++    ISTORE 17
++   L35
++    ILOAD 17
++    ILOAD 14
+     IF_ICMPLT L6
+     ALOAD 1
+-    ILOAD 15
++    ILOAD 17
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSection (I)Lnet/minecraft/world/level/chunk/LevelChunkSection;
+-    ASTORE 16
+-   L35
+-    ALOAD 16
++    ASTORE 18
++   L36
++    ALOAD 18
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.acquire ()V
+-    ALOAD 14
+-    ALOAD 16
+-    INVOKEINTERFACE java/util/Set.add (Ljava/lang/Object;)Z (itf)
+-    POP
+-   L36
+-    IINC 15 -1
+-    GOTO L34
++    ALOAD 15
++    ILOAD 16
++    IINC 16 1
++    ALOAD 18
++    AASTORE
++   L37
++    IINC 17 -1
++    GOTO L35
+    L6
+     ALOAD 9
+     LDC "doFill"
+     INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+-    ASTORE 15
++    ASTORE 17
+    L0
+     ALOAD 0
+-    ALOAD 10
++    ALOAD 11
+     ALOAD 1
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.doFill (Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/chunk/ChunkAccess;)V
+    L1
+-    ALOAD 15
++    ALOAD 17
+     IFNULL L7
+-    ALOAD 15
++    ALOAD 17
+     INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+     GOTO L7
+    L2
+-    ASTORE 16
+-   L37
++    ASTORE 18
++   L38
++    ALOAD 17
++    IFNULL L39
++   L3
++    ALOAD 17
++    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
++   L4
++    GOTO L39
++   L5
++    ASTORE 19
++   L40
++    ALOAD 18
++    ALOAD 19
++    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
++   L39
++    ALOAD 18
++    ATHROW
++   L7
++    ICONST_0
++    ISTORE 17
++   L41
++    ILOAD 17
++    ILOAD 16
++    IF_ICMPGE L42
+     ALOAD 15
+-    IFNULL L38
+-   L3
++    ILOAD 17
++    AALOAD
++    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
++    IINC 17 1
++    GOTO L41
++   L42
++    GOTO L43
++   L8
++    ASTORE 20
++   L9
++    ICONST_0
++    ISTORE 21
++   L44
++    ILOAD 21
++    ILOAD 16
++    IF_ICMPGE L45
+     ALOAD 15
+-    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+-   L4
+-    GOTO L38
+-   L5
+-    ASTORE 17
+-   L39
+-    ALOAD 16
+-    ALOAD 17
+-    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+-   L38
+-    ALOAD 16
+-    ATHROW
+-   L7
+-    ALOAD 14
+-    INVOKEINTERFACE java/util/Set.iterator ()Ljava/util/Iterator; (itf)
+-    ASTORE 15
+-   L40
+-    ALOAD 15
+-    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+-    IFEQ L41
+-    ALOAD 15
+-    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+-    CHECKCAST net/minecraft/world/level/chunk/LevelChunkSection
+-    ASTORE 16
+-   L42
+-    ALOAD 16
++    ILOAD 21
++    AALOAD
+     INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
++    IINC 21 1
++    GOTO L44
++   L45
++    ALOAD 20
++    ATHROW
+    L43
+-    GOTO L40
+-   L41
+-    GOTO L44
+-   L8
+-    ASTORE 18
+-   L9
+-    ALOAD 14
+-    INVOKEINTERFACE java/util/Set.iterator ()Ljava/util/Iterator; (itf)
+-    ASTORE 19
+-   L45
+-    ALOAD 19
+-    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+-    IFEQ L46
+-    ALOAD 19
+-    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+-    CHECKCAST net/minecraft/world/level/chunk/LevelChunkSection
+-    ASTORE 20
+-   L47
+-    ALOAD 20
+-    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+-   L48
+-    GOTO L45
+-   L46
+-    ALOAD 18
+-    ATHROW
+-   L44
+     ALOAD 0
+     GETFIELD net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.settings : Lnet/minecraft/core/Holder;
+@@ -145,143 +146,149 @@
+     INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+     CHECKCAST net/minecraft/world/level/levelgen/material/rule/MaterialRule
+-    ASTORE 15
+-   L49
++    ASTORE 17
++   L46
+     ALOAD 9
+     LDC "buildSurface"
+     INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+-    ASTORE 16
++    ASTORE 18
+    L10
+     ALOAD 0
+     ALOAD 1
+-    ALOAD 10
++    ALOAD 11
+     ALOAD 4
+     ALOAD 6
+     ALOAD 7
+-    ALOAD 15
++    ALOAD 17
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.buildSurface (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
+    L11
+-    ALOAD 16
+-    IFNULL L50
+-    ALOAD 16
+-    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+-    GOTO L50
++    ALOAD 18
++    IFNULL L47
++    ALOAD 18
++    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
++    GOTO L47
+    L12
+-    ASTORE 17
+-   L51
+-    ALOAD 16
+-    IFNULL L52
++    ASTORE 19
++   L48
++    ALOAD 18
++    IFNULL L49
+    L13
+-    ALOAD 16
++    ALOAD 18
+     INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    L14
+-    GOTO L52
++    GOTO L49
+    L15
+-    ASTORE 18
+-   L53
+-    ALOAD 17
+-    ALOAD 18
+-    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+-   L52
+-    ALOAD 17
+-    ATHROW
++    ASTORE 20
+    L50
++    ALOAD 19
++    ALOAD 20
++    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
++   L49
++    ALOAD 19
++    ATHROW
++   L47
+     ALOAD 9
+     LDC "generateCarvers"
+     INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+-    ASTORE 16
++    ASTORE 18
+    L16
+     ALOAD 0
+     ALOAD 1
+     ALOAD 3
+-    ALOAD 10
++    ALOAD 11
+     ALOAD 4
+     ALOAD 6
+     ALOAD 8
+-    ALOAD 15
+-    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.generateCarvers (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
++    ALOAD 17
++    ACONST_NULL
++    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.generateCarvers (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V
+    L17
+-    ALOAD 16
+-    IFNULL L54
+-    ALOAD 16
+-    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+-    GOTO L54
++    ALOAD 18
++    IFNULL L51
++    ALOAD 18
++    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
++    GOTO L51
+    L18
+-    ASTORE 17
+-   L55
+-    ALOAD 16
+-    IFNULL L56
++    ASTORE 19
++   L52
++    ALOAD 18
++    IFNULL L53
+    L19
+-    ALOAD 16
++    ALOAD 18
+     INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    L20
+-    GOTO L56
++    GOTO L53
+    L21
+-    ASTORE 18
+-   L57
+-    ALOAD 17
+-    ALOAD 18
+-    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
++    ASTORE 20
++   L54
++    ALOAD 19
++    ALOAD 20
++    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
++   L53
++    ALOAD 19
++    ATHROW
++   L51
++    ALOAD 1
++    ASTORE 10
++   L23
++    ALOAD 11
++    IFNULL L55
++    ALOAD 11
++    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
++    GOTO L55
++   L24
++    ASTORE 12
+    L56
+-    ALOAD 17
+-    ATHROW
+-   L54
+-    ALOAD 1
+-    ASTORE 16
+-   L23
+-    ALOAD 10
+-    IFNULL L58
+-    ALOAD 10
+-    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+-   L58
+-    ALOAD 16
+-    ARETURN
+-   L24
+-    ASTORE 11
+-   L59
+-    ALOAD 10
+-    IFNULL L60
++    ALOAD 11
++    IFNULL L57
+    L25
+-    ALOAD 10
++    ALOAD 11
+     INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+    L26
+-    GOTO L60
++    GOTO L57
+    L27
+-    ASTORE 12
+-   L61
+-    ALOAD 11
+-    ALOAD 12
+-    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+-   L60
+-    ALOAD 11
+-    ATHROW
+-   L62
+-    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L35 L36 16
+-    LOCALVARIABLE sectionIndex I L34 L6 15
+-    LOCALVARIABLE x2 Ljava/lang/Throwable; L39 L38 17
+-    LOCALVARIABLE t$ Ljava/lang/Throwable; L37 L7 16
+-    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L42 L43 16
+-    LOCALVARIABLE i$ Ljava/util/Iterator; L40 L41 15
+-    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L47 L48 20
+-    LOCALVARIABLE i$ Ljava/util/Iterator; L45 L46 19
+-    LOCALVARIABLE x2 Ljava/lang/Throwable; L53 L52 18
+-    LOCALVARIABLE t$ Ljava/lang/Throwable; L51 L50 17
+-    LOCALVARIABLE x2 Ljava/lang/Throwable; L57 L56 18
+-    LOCALVARIABLE t$ Ljava/lang/Throwable; L55 L54 17
+-    LOCALVARIABLE volume Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume; L30 L24 11
+-    LOCALVARIABLE topSectionIndex I L31 L24 12
+-    LOCALVARIABLE bottomSectionIndex I L32 L24 13
+-    LOCALVARIABLE sections Ljava/util/Set; L33 L24 14
+-    LOCALVARIABLE materialRule Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule; L49 L24 15
+-    LOCALVARIABLE x2 Ljava/lang/Throwable; L61 L60 12
+-    LOCALVARIABLE t$ Ljava/lang/Throwable; L59 L62 11
+-    LOCALVARIABLE noiseChunk Lnet/minecraft/world/level/levelgen/NoiseChunk; L22 L62 10
+-    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L28 L62 0
+-    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L28 L62 1
+-    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L28 L62 2
+-    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L28 L62 3
+-    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L28 L62 4
+-    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L28 L62 5
+-    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L28 L62 6
+-    LOCALVARIABLE possibleBiomes Ljava/util/Set; L28 L62 7
+-    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L28 L62 8
+-    LOCALVARIABLE profiler Lnet/minecraft/util/profiling/ProfilerFiller; L29 L62 9
++    ASTORE 13
++   L58
++    ALOAD 12
++    ALOAD 13
++    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
++   L57
++    ALOAD 12
++    ATHROW
++   L55
++    ALOAD 10
++    ARETURN
++   L59
++    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L36 L37 18
++    LOCALVARIABLE sectionIndex I L35 L6 17
++    LOCALVARIABLE x2 Ljava/lang/Throwable; L40 L39 19
++    LOCALVARIABLE t$ Ljava/lang/Throwable; L38 L7 18
++    LOCALVARIABLE var39 Lnet/minecraft/util/profiling/Zone; L0 L7 17
++    LOCALVARIABLE i I L41 L42 17
++    LOCALVARIABLE i I L44 L45 21
++    LOCALVARIABLE x2 Ljava/lang/Throwable; L50 L49 20
++    LOCALVARIABLE t$ Ljava/lang/Throwable; L48 L47 19
++    LOCALVARIABLE var41 Lnet/minecraft/util/profiling/Zone; L10 L47 18
++    LOCALVARIABLE x2 Ljava/lang/Throwable; L54 L53 20
++    LOCALVARIABLE t$ Ljava/lang/Throwable; L52 L51 19
++    LOCALVARIABLE var42 Lnet/minecraft/util/profiling/Zone; L16 L51 18
++    LOCALVARIABLE volume Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume; L30 L23 12
++    LOCALVARIABLE topSectionIndex I L31 L23 13
++    LOCALVARIABLE bottomSectionIndex I L32 L23 14
++    LOCALVARIABLE sections [Lnet/minecraft/world/level/chunk/LevelChunkSection; L33 L23 15
++    LOCALVARIABLE sectionCount I L34 L23 16
++    LOCALVARIABLE materialRule Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule; L46 L23 17
++    LOCALVARIABLE var43 Lnet/minecraft/world/level/chunk/ChunkAccess; L23 L24 10
++    LOCALVARIABLE x2 Ljava/lang/Throwable; L58 L57 13
++    LOCALVARIABLE t$ Ljava/lang/Throwable; L56 L55 12
++    LOCALVARIABLE noiseChunk Lnet/minecraft/world/level/levelgen/NoiseChunk; L22 L55 11
++    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L28 L59 0
++    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L28 L59 1
++    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L28 L59 2
++    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L28 L59 3
++    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L28 L59 4
++    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L28 L59 5
++    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L28 L59 6
++    LOCALVARIABLE possibleBiomes Ljava/util/Set; L28 L59 7
++    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L28 L59 8
++    LOCALVARIABLE profiler Lnet/minecraft/util/profiling/ProfilerFiller; L29 L59 9
++    LOCALVARIABLE var43 Lnet/minecraft/world/level/chunk/ChunkAccess; L55 L59 10
+====================================================================================================
+### PORT buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+   L0
+    ALOAD 0
+    GETFIELD net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.settings : Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/NoiseGeneratorSettings
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseGeneratorSettings.noiseSettings ()Lnet/minecraft/world/level/levelgen/NoiseSettings;
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getHeightAccessorForGeneration ()Lnet/minecraft/world/level/LevelHeightAccessor;
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseSettings.clampToHeightAccessor (Lnet/minecraft/world/level/LevelHeightAccessor;)Lnet/minecraft/world/level/levelgen/NoiseSettings;
+    ASTORE 8
+   L1
+    ALOAD 8
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseSettings.height ()I
+    IFLE L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKESTATIC net/minecraft/SharedConstants.debugVoidTerrain (Lnet/minecraft/world/level/ChunkPos;)Z
+    IFNE L2
+    ALOAD 0
+    ALOAD 1
+    ALOAD 4
+    ALOAD 2
+    ALOAD 3
+    ALOAD 8
+    ALOAD 5
+    ALOAD 7
+    ALOAD 6
+    INVOKEDYNAMIC get(Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Ljava/util/function/Supplier; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()Ljava/lang/Object;, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;, 
+      ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+    ]
+    INVOKESTATIC net/minecraft/util/Util.backgroundExecutor ()Lnet/minecraft/TracingExecutor;
+    LDC "buildTerrain"
+    INVOKEVIRTUAL net/minecraft/TracingExecutor.forName (Ljava/lang/String;)Ljava/util/concurrent/Executor;
+    INVOKESTATIC java/util/concurrent/CompletableFuture.supplyAsync (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    GOTO L3
+   L2
+    ALOAD 1
+    INVOKESTATIC java/util/concurrent/CompletableFuture.completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+   L3
+    ARETURN
+   L4
+    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L0 L4 0
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L0 L4 1
+    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L0 L4 2
+    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L0 L4 3
+    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L0 L4 4
+    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L0 L4 5
+    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L0 L4 6
+    LOCALVARIABLE possibleBiomes Ljava/util/Set; L0 L4 7
+    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L1 L4 8
+====================================================================================================
+### PORT lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;
+    TRYCATCHBLOCK L0 L1 L2 java/lang/Throwable
+    TRYCATCHBLOCK L3 L4 L5 java/lang/Throwable
+    TRYCATCHBLOCK L6 L7 L8 null
+    TRYCATCHBLOCK L8 L9 L8 null
+    TRYCATCHBLOCK L10 L11 L12 java/lang/Throwable
+    TRYCATCHBLOCK L13 L14 L15 java/lang/Throwable
+    TRYCATCHBLOCK L16 L17 L18 java/lang/Throwable
+    TRYCATCHBLOCK L19 L20 L21 java/lang/Throwable
+    TRYCATCHBLOCK L22 L23 L24 java/lang/Throwable
+    TRYCATCHBLOCK L25 L26 L27 java/lang/Throwable
+   L28
+    INVOKESTATIC net/minecraft/util/profiling/Profiler.get ()Lnet/minecraft/util/profiling/ProfilerFiller;
+    ASTORE 9
+   L29
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 4
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.createNoiseChunk (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;)Lnet/minecraft/world/level/levelgen/NoiseChunk;
+    ASTORE 11
+   L22
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.volume ()Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;
+    ASTORE 12
+   L30
+    ALOAD 1
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.maxBlockY ()I
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+    ISTORE 13
+   L31
+    ALOAD 1
+    ALOAD 12
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockY ()I
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+    ISTORE 14
+   L32
+    ILOAD 13
+    ILOAD 14
+    ISUB
+    ICONST_1
+    IADD
+    ANEWARRAY net/minecraft/world/level/chunk/LevelChunkSection
+    ASTORE 15
+   L33
+    ICONST_0
+    ISTORE 16
+   L34
+    ILOAD 13
+    ISTORE 17
+   L35
+    ILOAD 17
+    ILOAD 14
+    IF_ICMPLT L6
+    ALOAD 1
+    ILOAD 17
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSection (I)Lnet/minecraft/world/level/chunk/LevelChunkSection;
+    ASTORE 18
+   L36
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.acquire ()V
+    ALOAD 15
+    ILOAD 16
+    IINC 16 1
+    ALOAD 18
+    AASTORE
+   L37
+    IINC 17 -1
+    GOTO L35
+   L6
+    ALOAD 9
+    LDC "doFill"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 17
+   L0
+    ALOAD 0
+    ALOAD 11
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.doFill (Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/chunk/ChunkAccess;)V
+   L1
+    ALOAD 17
+    IFNULL L7
+    ALOAD 17
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L7
+   L2
+    ASTORE 18
+   L38
+    ALOAD 17
+    IFNULL L39
+   L3
+    ALOAD 17
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L4
+    GOTO L39
+   L5
+    ASTORE 19
+   L40
+    ALOAD 18
+    ALOAD 19
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L39
+    ALOAD 18
+    ATHROW
+   L7
+    ICONST_0
+    ISTORE 17
+   L41
+    ILOAD 17
+    ILOAD 16
+    IF_ICMPGE L42
+    ALOAD 15
+    ILOAD 17
+    AALOAD
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+    IINC 17 1
+    GOTO L41
+   L42
+    GOTO L43
+   L8
+    ASTORE 20
+   L9
+    ICONST_0
+    ISTORE 21
+   L44
+    ILOAD 21
+    ILOAD 16
+    IF_ICMPGE L45
+    ALOAD 15
+    ILOAD 21
+    AALOAD
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+    IINC 21 1
+    GOTO L44
+   L45
+    ALOAD 20
+    ATHROW
+   L43
+    ALOAD 0
+    GETFIELD net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.settings : Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/NoiseGeneratorSettings
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseGeneratorSettings.materialRule ()Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/material/rule/MaterialRule
+    ASTORE 17
+   L46
+    ALOAD 9
+    LDC "buildSurface"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 18
+   L10
+    ALOAD 0
+    ALOAD 1
+    ALOAD 11
+    ALOAD 4
+    ALOAD 6
+    ALOAD 7
+    ALOAD 17
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.buildSurface (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
+   L11
+    ALOAD 18
+    IFNULL L47
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L47
+   L12
+    ASTORE 19
+   L48
+    ALOAD 18
+    IFNULL L49
+   L13
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L14
+    GOTO L49
+   L15
+    ASTORE 20
+   L50
+    ALOAD 19
+    ALOAD 20
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L49
+    ALOAD 19
+    ATHROW
+   L47
+    ALOAD 9
+    LDC "generateCarvers"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 18
+   L16
+    ALOAD 0
+    ALOAD 1
+    ALOAD 3
+    ALOAD 11
+    ALOAD 4
+    ALOAD 6
+    ALOAD 8
+    ALOAD 17
+    ACONST_NULL
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.generateCarvers (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V
+   L17
+    ALOAD 18
+    IFNULL L51
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L51
+   L18
+    ASTORE 19
+   L52
+    ALOAD 18
+    IFNULL L53
+   L19
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L20
+    GOTO L53
+   L21
+    ASTORE 20
+   L54
+    ALOAD 19
+    ALOAD 20
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L53
+    ALOAD 19
+    ATHROW
+   L51
+    ALOAD 1
+    ASTORE 10
+   L23
+    ALOAD 11
+    IFNULL L55
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+    GOTO L55
+   L24
+    ASTORE 12
+   L56
+    ALOAD 11
+    IFNULL L57
+   L25
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+   L26
+    GOTO L57
+   L27
+    ASTORE 13
+   L58
+    ALOAD 12
+    ALOAD 13
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L57
+    ALOAD 12
+    ATHROW
+   L55
+    ALOAD 10
+    ARETURN
+   L59
+    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L36 L37 18
+    LOCALVARIABLE sectionIndex I L35 L6 17
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L40 L39 19
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L38 L7 18
+    LOCALVARIABLE var39 Lnet/minecraft/util/profiling/Zone; L0 L7 17
+    LOCALVARIABLE i I L41 L42 17
+    LOCALVARIABLE i I L44 L45 21
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L50 L49 20
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L48 L47 19
+    LOCALVARIABLE var41 Lnet/minecraft/util/profiling/Zone; L10 L47 18
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L54 L53 20
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L52 L51 19
+    LOCALVARIABLE var42 Lnet/minecraft/util/profiling/Zone; L16 L51 18
+    LOCALVARIABLE volume Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume; L30 L23 12
+    LOCALVARIABLE topSectionIndex I L31 L23 13
+    LOCALVARIABLE bottomSectionIndex I L32 L23 14
+    LOCALVARIABLE sections [Lnet/minecraft/world/level/chunk/LevelChunkSection; L33 L23 15
+    LOCALVARIABLE sectionCount I L34 L23 16
+    LOCALVARIABLE materialRule Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule; L46 L23 17
+    LOCALVARIABLE var43 Lnet/minecraft/world/level/chunk/ChunkAccess; L23 L24 10
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L58 L57 13
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L56 L55 12
+    LOCALVARIABLE noiseChunk Lnet/minecraft/world/level/levelgen/NoiseChunk; L22 L55 11
+    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L28 L59 0
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L28 L59 1
+    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L28 L59 2
+    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L28 L59 3
+    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L28 L59 4
+    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L28 L59 5
+    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L28 L59 6
+    LOCALVARIABLE possibleBiomes Ljava/util/Set; L28 L59 7
+    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L28 L59 8
+    LOCALVARIABLE profiler Lnet/minecraft/util/profiling/ProfilerFiller; L29 L59 9
+    LOCALVARIABLE var43 Lnet/minecraft/world/level/chunk/ChunkAccess; L55 L59 10
+====================================================================================================
+### WOVEN (harness out) buildTerrain(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Ljava/util/Set;)Ljava/util/concurrent/CompletableFuture;
+    // parameter final  chunk
+    // parameter final  blender
+    // parameter final  randomState
+    // parameter final  structureManager
+    // parameter final  biomeManager
+    // parameter final  carverBiomeRegion
+    // parameter final  possibleBiomes
+  @Lorg/jspecify/annotations/Nullable;() : METHOD_FORMAL_PARAMETER 5, null
+   L0
+    ALOAD 0
+    GETFIELD net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.settings : Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/NoiseGeneratorSettings
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseGeneratorSettings.noiseSettings ()Lnet/minecraft/world/level/levelgen/NoiseSettings;
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getHeightAccessorForGeneration ()Lnet/minecraft/world/level/LevelHeightAccessor;
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseSettings.clampToHeightAccessor (Lnet/minecraft/world/level/LevelHeightAccessor;)Lnet/minecraft/world/level/levelgen/NoiseSettings;
+    ASTORE 8
+   L1
+    ALOAD 8
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseSettings.height ()I
+    IFLE L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getPos ()Lnet/minecraft/world/level/ChunkPos;
+    INVOKESTATIC net/minecraft/SharedConstants.debugVoidTerrain (Lnet/minecraft/world/level/ChunkPos;)Z
+    IFEQ L3
+   L2
+    ALOAD 1
+    INVOKESTATIC java/util/concurrent/CompletableFuture.completedFuture (Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+    ARETURN
+   L3
+    ALOAD 0
+    ALOAD 1
+    ALOAD 4
+    ALOAD 2
+    ALOAD 3
+    ALOAD 8
+    ALOAD 5
+    ALOAD 7
+    ALOAD 6
+    INVOKEDYNAMIC get(Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Ljava/util/function/Supplier; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      ()Ljava/lang/Object;, 
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;, 
+      ()Lnet/minecraft/world/level/chunk/ChunkAccess;
+    ]
+    INVOKESTATIC net/minecraft/util/Util.backgroundExecutor ()Lnet/minecraft/TracingExecutor;
+    LDC "buildTerrain"
+    INVOKEVIRTUAL net/minecraft/TracingExecutor.forName (Ljava/lang/String;)Ljava/util/concurrent/Executor;
+    ASTORE 9
+    ALOAD 0
+    ALOAD 9
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.modify$zzb000$c2me-rewrites-chunk-system$redirectPopulateNoiseExecutor (Ljava/util/concurrent/Executor;)Ljava/util/concurrent/Executor;
+    INVOKESTATIC java/util/concurrent/CompletableFuture.supplyAsync (Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+    ARETURN
+   L4
+    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L0 L4 0
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L0 L4 1
+    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L0 L4 2
+    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L0 L4 3
+    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L0 L4 4
+    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L0 L4 5
+    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L0 L4 6
+    LOCALVARIABLE possibleBiomes Ljava/util/Set; L0 L4 7
+    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L1 L4 8
+====================================================================================================
+### WOVEN (harness out) lambda$buildTerrain$0(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/server/level/WorldGenRegion;)Lnet/minecraft/world/level/chunk/ChunkAccess;
+    TRYCATCHBLOCK L0 L1 L2 java/lang/Throwable
+    TRYCATCHBLOCK L3 L4 L5 java/lang/Throwable
+    TRYCATCHBLOCK L6 L7 L8 null
+    TRYCATCHBLOCK L8 L9 L8 null
+    TRYCATCHBLOCK L10 L11 L12 java/lang/Throwable
+    TRYCATCHBLOCK L13 L14 L15 java/lang/Throwable
+    TRYCATCHBLOCK L16 L17 L18 java/lang/Throwable
+    TRYCATCHBLOCK L19 L20 L21 java/lang/Throwable
+    TRYCATCHBLOCK L22 L23 L24 java/lang/Throwable
+    TRYCATCHBLOCK L25 L26 L27 java/lang/Throwable
+   L28
+    INVOKESTATIC net/minecraft/util/profiling/Profiler.get ()Lnet/minecraft/util/profiling/ProfilerFiller;
+    ASTORE 9
+   L29
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 3
+    ALOAD 4
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.createNoiseChunk (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/NoiseSettings;)Lnet/minecraft/world/level/levelgen/NoiseChunk;
+    ASTORE 10
+   L22
+    ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.volume ()Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;
+    ASTORE 11
+   L30
+    ALOAD 1
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.maxBlockY ()I
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+    ISTORE 12
+   L31
+    ALOAD 1
+    ALOAD 11
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockY ()I
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSectionIndex (I)I
+    ISTORE 13
+   L32
+    INVOKESTATIC com/google/common/collect/Sets.newHashSet ()Ljava/util/HashSet;
+    ASTORE 14
+   L33
+    ILOAD 12
+    ISTORE 15
+   L34
+    ILOAD 15
+    ILOAD 13
+    IF_ICMPLT L6
+    ALOAD 1
+    ILOAD 15
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/ChunkAccess.getSection (I)Lnet/minecraft/world/level/chunk/LevelChunkSection;
+    ASTORE 16
+   L35
+    ALOAD 16
+    ASTORE 21
+    ALOAD 0
+    ALOAD 21
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.redirect$zzc000$zfastnoise$zenxarch$cancelLocking (Lnet/minecraft/world/level/chunk/LevelChunkSection;)V
+    ALOAD 14
+    ALOAD 16
+    ASTORE 23
+    ASTORE 21
+    ALOAD 0
+    ALOAD 21
+    ALOAD 23
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.redirect$zzc000$zfastnoise$zenxarch$cancelSetAdd (Ljava/util/Set;Ljava/lang/Object;)Z
+    POP
+   L36
+    IINC 15 -1
+    GOTO L34
+   L6
+    ALOAD 9
+    LDC "doFill"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 15
+   L0
+    ALOAD 0
+    ALOAD 10
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.doFill (Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/chunk/ChunkAccess;)V
+   L1
+    ALOAD 15
+    IFNULL L7
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L7
+   L2
+    ASTORE 16
+   L37
+    ALOAD 15
+    IFNULL L38
+   L3
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L4
+    GOTO L38
+   L5
+    ASTORE 17
+   L39
+    ALOAD 16
+    ALOAD 17
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L38
+    ALOAD 16
+    ATHROW
+   L7
+    ALOAD 14
+    INVOKEINTERFACE java/util/Set.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 15
+   L40
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L41
+    ALOAD 15
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunkSection
+    ASTORE 16
+   L42
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+   L43
+    GOTO L40
+   L41
+    GOTO L44
+   L8
+    ASTORE 18
+   L9
+    ALOAD 14
+    INVOKEINTERFACE java/util/Set.iterator ()Ljava/util/Iterator; (itf)
+    ASTORE 19
+   L45
+    ALOAD 19
+    INVOKEINTERFACE java/util/Iterator.hasNext ()Z (itf)
+    IFEQ L46
+    ALOAD 19
+    INVOKEINTERFACE java/util/Iterator.next ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/chunk/LevelChunkSection
+    ASTORE 20
+   L47
+    ALOAD 20
+    INVOKEVIRTUAL net/minecraft/world/level/chunk/LevelChunkSection.release ()V
+   L48
+    GOTO L45
+   L46
+    ALOAD 18
+    ATHROW
+   L44
+    ALOAD 0
+    GETFIELD net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.settings : Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/NoiseGeneratorSettings
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseGeneratorSettings.materialRule ()Lnet/minecraft/core/Holder;
+    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
+    CHECKCAST net/minecraft/world/level/levelgen/material/rule/MaterialRule
+    ASTORE 15
+   L49
+    ALOAD 9
+    LDC "buildSurface"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 16
+   L10
+    ALOAD 0
+    ALOAD 1
+    ALOAD 10
+    ALOAD 4
+    ALOAD 6
+    ALOAD 7
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.buildSurface (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
+   L11
+    ALOAD 16
+    IFNULL L50
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L50
+   L12
+    ASTORE 17
+   L51
+    ALOAD 16
+    IFNULL L52
+   L13
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L14
+    GOTO L52
+   L15
+    ASTORE 18
+   L53
+    ALOAD 17
+    ALOAD 18
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L52
+    ALOAD 17
+    ATHROW
+   L50
+    ALOAD 9
+    LDC "generateCarvers"
+    INVOKEINTERFACE net/minecraft/util/profiling/ProfilerFiller.zone (Ljava/lang/String;)Lnet/minecraft/util/profiling/Zone; (itf)
+    ASTORE 16
+   L16
+    ALOAD 0
+    ALOAD 1
+    ALOAD 3
+    ALOAD 10
+    ALOAD 4
+    ALOAD 6
+    ALOAD 8
+    ALOAD 15
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.generateCarvers (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
+   L17
+    ALOAD 16
+    IFNULL L54
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+    GOTO L54
+   L18
+    ASTORE 17
+   L55
+    ALOAD 16
+    IFNULL L56
+   L19
+    ALOAD 16
+    INVOKEVIRTUAL net/minecraft/util/profiling/Zone.close ()V
+   L20
+    GOTO L56
+   L21
+    ASTORE 18
+   L57
+    ALOAD 17
+    ALOAD 18
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L56
+    ALOAD 17
+    ATHROW
+   L54
+    ALOAD 1
+    ASTORE 16
+   L23
+    ALOAD 10
+    IFNULL L58
+    ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+   L58
+    ALOAD 16
+    ARETURN
+   L24
+    ASTORE 11
+   L59
+    ALOAD 10
+    IFNULL L60
+   L25
+    ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseChunk.close ()V
+   L26
+    GOTO L60
+   L27
+    ASTORE 12
+   L61
+    ALOAD 11
+    ALOAD 12
+    INVOKEVIRTUAL java/lang/Throwable.addSuppressed (Ljava/lang/Throwable;)V
+   L60
+    ALOAD 11
+    ATHROW
+   L62
+    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L35 L36 16
+    LOCALVARIABLE sectionIndex I L34 L6 15
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L39 L38 17
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L37 L7 16
+    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L42 L43 16
+    LOCALVARIABLE i$ Ljava/util/Iterator; L40 L41 15
+    LOCALVARIABLE section Lnet/minecraft/world/level/chunk/LevelChunkSection; L47 L48 20
+    LOCALVARIABLE i$ Ljava/util/Iterator; L45 L46 19
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L53 L52 18
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L51 L50 17
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L57 L56 18
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L55 L54 17
+    LOCALVARIABLE volume Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume; L30 L24 11
+    LOCALVARIABLE topSectionIndex I L31 L24 12
+    LOCALVARIABLE bottomSectionIndex I L32 L24 13
+    LOCALVARIABLE sections Ljava/util/Set; L33 L24 14
+    LOCALVARIABLE materialRule Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule; L49 L24 15
+    LOCALVARIABLE x2 Ljava/lang/Throwable; L61 L60 12
+    LOCALVARIABLE t$ Ljava/lang/Throwable; L59 L62 11
+    LOCALVARIABLE noiseChunk Lnet/minecraft/world/level/levelgen/NoiseChunk; L22 L62 10
+    LOCALVARIABLE this Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator; L28 L62 0
+    LOCALVARIABLE chunk Lnet/minecraft/world/level/chunk/ChunkAccess; L28 L62 1
+    LOCALVARIABLE structureManager Lnet/minecraft/world/level/StructureManager; L28 L62 2
+    LOCALVARIABLE blender Lnet/minecraft/world/level/levelgen/blending/Blender; L28 L62 3
+    LOCALVARIABLE randomState Lnet/minecraft/world/level/levelgen/RandomState; L28 L62 4
+    LOCALVARIABLE noiseSettings Lnet/minecraft/world/level/levelgen/NoiseSettings; L28 L62 5
+    LOCALVARIABLE biomeManager Lnet/minecraft/world/level/biome/BiomeManager; L28 L62 6
+    LOCALVARIABLE possibleBiomes Ljava/util/Set; L28 L62 7
+    LOCALVARIABLE carverBiomeRegion Lnet/minecraft/server/level/WorldGenRegion; L28 L62 8
+    LOCALVARIABLE profiler Lnet/minecraft/util/profiling/ProfilerFiller; L29 L62 9

@@ -1,0 +1,2 @@
+fdesc noiseBiomeSource Lnet/minecraft/world/level/biome/BiomeResolver;
+insn net/minecraft/world/level/biome/BiomeManager$NoiseBiomeSource getNoiseBiome (III)Lnet/minecraft/core/Holder; net/minecraft/world/level/biome/BiomeResolver getNoiseBiome (III)Lnet/minecraft/core/Holder;

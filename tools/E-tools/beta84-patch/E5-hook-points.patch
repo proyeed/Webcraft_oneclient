@@ -1,0 +1,43 @@
+--- a/scripts/mod_engine/mixins.txt
++++ b/scripts/mod_engine/mixins.txt
+@@ -797,2 +797,3 @@
+ mixin net/minecraft/client/gui/render/GuiRenderer endFrame
++mixin net/minecraft/client/gui/render/GuiRenderer executeDraw
+ mixin net/minecraft/client/gui/render/GuiRenderer executeDrawRange
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index a43815e..3c26461 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -81068,6 +81068,22 @@ if(from===null||!md.code)continue;
+ const old=had.get(from);
+ if(edits[i+2]===null||!old||!old.code||info.never){whole.push(k);continue;}
+ tries.push({k,from,md,old,text:edits[i+2],info});}
++// The engine's own copy of a split method calls the class's other methods inside the engine. When one of those was
++// changed by a mixin too and the engine cannot reach it through a hook (about(...).never; 26.3 GuiRenderer.executeDraw,
++// PolyCompose's kept-mesh drawKept), the
++// engine copy would skip the change: such a method runs whole, so its calls reach the merged callee (E9).
++{const edited=new Set();
++for(let i=0;i<edits.length;i+=3)edited.add(edits[i]);
++for(let q=tries.length-1;q>=0;q--){
++const t=tries[q],b=t.old.code.bytes,at=insnStarts(b);
++if(at===null)continue;
++let hit=null;
++for(let z=0;z<at.length-1&&hit===null;z++){
++const op=b[at[z]];
++if(op<0xB6||op>0xB9)continue;
++const ref=before.cp[u2At(b,at[z]+1)],key=ref?ref.name+ref.descriptor:null;
++if(ref&&ref.owner===before.name&&ref.name!=="<init>"&&key!==t.from&&key!==t.k&&edited.has(key)&&about(key).never===true)hit=key;}
++if(hit!==null){tries.splice(q,1);if(!whole.includes(t.k))whole.push(t.k);if(typeof console!=="undefined"&&console.info)console.info("[E-095] "+before.name+"."+t.k+" runs whole: its body calls "+hit+", which a mixin changed and the engine has no hook for");}}}
+ for(const k of makers){
+ const i=tries.findIndex(function(t){return t.k===k;});
+ if(i>=0)tries.splice(i,1);
+@@ -83996,6 +84012,9 @@ if(getMixinPack()===null)say("The Mixin library is missing: mods cannot change t
+ else{
+ mixins=createEngineMixins(rt,{configs,side,say,mixinCache:opts.mixinCache});
+ mixins.arm();
++// Webcraft's port of 26.3 GuiRenderer draws through its own executeDrawRange(...,boolean); when mixins change Mojang's
++// executeDrawRange(...,int,int) or executeDraw, that path goes through them (PolyCompose kept meshes, E9 recipe 096).
++((V,q)=>{try{if(!q||q.__e096)return;q.__e096=1;const G="net/minecraft/client/gui/render/GuiRenderer",P="Ljava/util/function/Supplier;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;II",K5="executeDrawRange("+P+")V",K6="executeDrawRange("+P+"Z)V",KD="executeDraw(Lnet/minecraft/client/gui/render/GuiRenderer$Draw;Lcom/mojang/renderpearl/api/commands/RenderPass;)V";const changed=()=>{const M=q._engine&&q._engine.mixins;if(!M)return!1;const s=x=>{try{return JSON.stringify(x)||""}catch(e){return""}},all=s(M.whole)+s(M.bytecodeOnly)+s(M.unhooked)+s(M.dormant);return all.indexOf(G+"."+K5)>=0||all.indexOf(G+"."+KD)>=0};let fn=null,k=0,said=0;const iv=setInterval(()=>{try{if(++k>600){clearInterval(iv);return}if(!changed())return;const d=q._resolveClassNoInit(G);if(!d||!d.methods||typeof d.methods[K6]!=="function")return;if(d.methods[K6]===fn)return;const f5=q._getCompiledOrNativeMethod(d,"executeDrawRange","("+P+")V");if(!f5||typeof f5.fn!=="function")return;fn=function(r,self,sup,tgt,slice,from,to,clear){if(clear){const dt=r.invokeVirtual(tgt,"getDepthTexture","()Lcom/mojang/renderpearl/api/textures/GpuTexture;",[]);if(dt){const dev=r.invokeStatic("com/mojang/blaze3d/systems/RenderSystem","getDevice","()Lcom/mojang/renderpearl/api/device/GpuDevice;",[]),enc=r.invokeInterface(dev,"com/mojang/renderpearl/api/device/GpuDevice","createCommandEncoder","()Lcom/mojang/renderpearl/api/commands/CommandEncoder;",[]);r.invokeInterface(enc,"com/mojang/renderpearl/api/commands/CommandEncoder","clearDepthTexture","(Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V",[dt,0])}}return f5.fn(r,self,sup,tgt,slice,from,to)};fn.__isCompiled=!0;d.methods[K6]=fn;q._invalidateCaches&&q._invalidateCaches(!1);said++||"undefined"!=typeof console&&console.info&&console.info("[E-096] GuiRenderer.executeDrawRange(...,boolean) of the port goes through the mixin-changed executeDrawRange/executeDraw")}catch(x){"undefined"!=typeof console&&console.warn&&console.warn("[E-096] "+x);clearInterval(iv)}},1e3)}catch(__x){console.warn("[E-096] install failed: "+__x)}})(mixins,rt);
+ engineFabricDormant(rt,rt._engine);
+ for(const d of mixins.dropped){
+ const m=byId.get(d.modId);

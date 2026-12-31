@@ -1,0 +1,13 @@
+[
+ {
+  "id": "A8-realms-not-shipped",
+  "_note": "A8 (conductor ruling 15:05): Webcraft ships no Realms client (no com/mojang/realmsclient classes in the engine; a7s2.log 409-411 'RealmsMainScreen was not found'), but Minecraft.allowsRealms() returned true (offline user properties carry REALMS_ALLOWED, and NoChatRestrictions' userProperties RETURN hook adds REALMS_ALLOWED too), so PolyPlus showed Realms buttons whose click soft-stubs RealmsMainScreen and throws ClassCastException (a7x3.log 1835-1836). This makes the engine answer the truth at the one place every caller asks: Minecraft.allowsRealms()Z returns false through Webcraft's engine replace()/answer() (the 092 mechanism), for engine and mod callers. Nothing else changes: userProperties(), its flags (CHAT_ALLOWED, SERVERS_ALLOWED, REALMS_ALLOWED as reported), allowsMultiplayer(), allowsChat(), multiplayerBan() are untouched, and no mod class or injector is changed. Callers: 26.3 engine none besides the method itself (Webcraft's port TitleScreen has no Realms button); in the 140 jars only PolyPlus PolyPlusMainMenuConfig.realmsSupported() (lobby Realms group, server-list Realms icon, main-menu Realms button), which then hides them as on desktop for a player without Realms.",
+  "target": "jvm:js_translator.js",
+  "anchor": "let i=\"net/minecraft/client/Minecraft\",s=\"runTick(Z)V\",h=r(i,",
+  "replacement": "{let __M=\"net/minecraft/client/Minecraft\",__K=\"allowsRealms()Z\",__n=0,__L=function(m){\"undefined\"!=typeof console&&console.info&&console.info(\"[mods] A8: \"+m)},__f=function(e,...A){__n++<1&&__L(\"Minecraft.allowsRealms() answers false: Webcraft ships no Realms client (no com/mojang/realmsclient classes)\");return 0};\"function\"==typeof T._engine.replace?(T._engine.replace(__M,__K,__f),\"function\"==typeof T._engine.answer?T._engine.answer(__M,__K,__f):__L(\"engine has no answer(); translated callers of allowsRealms keep Mojang's body\"),__L(\"Minecraft.allowsRealms() is Webcraft's: false (Realms not shipped); allowsMultiplayer, chat and user properties unchanged\")):__L(\"engine has no replace(); allowsRealms not changed\")}let i=\"net/minecraft/client/Minecraft\",s=\"runTick(Z)V\",h=r(i,",
+  "count": 1,
+  "binds": {
+   "T": "attached\");continue}T._engine.replace"
+  }
+ }
+]

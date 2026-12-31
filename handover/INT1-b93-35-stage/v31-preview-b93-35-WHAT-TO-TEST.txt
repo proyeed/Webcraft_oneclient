@@ -1,0 +1,218 @@
+Webcraft preview b93-35 (stage build) - what to test
+====================================================
+
+This is a stage build. It is not on the Desktop yet. Files:
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\INT1-b93-35-stage\build\webcraft-v31-preview-b93-35s-lithium.html   (try this one first)
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\INT1-b93-35-stage\build\webcraft-v31-preview-b93-35s.html
+
+b93-35 = b93-34 + a fixed loading-screen countdown (recipe 780). Nothing
+else in the page changed. Load your 140 mods plus webcraft-awt-standins.jar
+as usual. Nobody has started this build in a browser yet.
+
+Checks marked [ENGINE BUILD] only apply after the engine build (a separate
+~75-minute build that runs only while you are offline). On this page they
+still show the old result; that is expected, not a finding.
+
+What is new since b93-32 (b93-33 and b93-34 were never delivered, so their
+changes are listed too)
+- Loading-screen countdown (new in b93-35, recipe 780): on a first start
+  the countdown used to show far too much time left (for example 2:57 when
+  only about 1:00 was left) and kept showing a number after the lobby was
+  already on screen. It now uses this build's real step times, and "Start-up
+  took M:SS" matches the moment the lobby appears.
+- Start-up changes (speed not measured yet; your times are the test):
+  nested mod jars unpack in the wasm unzipper (645/646), hooked-method
+  listener lookups are reused (620), String.replace results are remembered
+  (633), fewer re-weaves on a warm start (650 v2), and a new weave-cache key
+  (S35, also covering the unzip kernels: CMP3). This build's first start is
+  cold anyway, so do not expect the first start to be faster.
+- Mods: Fabric model-loading reload hooks (FB4), Fabric protocol-api and
+  Architectury break hooks (INJ1), Lithium/debugify/zfastnoise server mixins
+  (FB2), SectionCompiler/ParticleGroup/ClientLevel render mixins (FB3), and
+  Indigo/gizmo/block-tint hooks now wake as on a PC (710).
+- Particles: Particle Core's "max particles per sheet" setting now also
+  works on low-memory devices (any 4 GB Chromebook), and Polytone's
+  particle mixin is now exactly the one in its jar, as on your PC.
+- Online: mods' plain web requests (OneConfig sounds, CrashData,
+  VanillaHUD) reach the internet (700). PolyPlus can use your own proxy
+  (720/721). OneConfig's start-up downloads, Resourcify's lists and
+  ChatTweaks' image previews run in the background instead of freezing the
+  page (740).
+- Not in this page (needs the engine build): the engine halves of FB2 and
+  FB3 (LivingEntity/ServerLevel/ChunkMap bodies, EntityRenderDispatcher mod
+  boats), FB5, S34's mod-scan unzip fix and RL2's "inspect each mod jar
+  only once" start-up saving (about 1 s).
+
+WARNING: never use "Clear site data" (or clear cookies/storage for files)
+in your normal Chrome profile. All Webcraft files you open from disk share
+one storage, so it can wipe the worlds, settings and proxy key of every
+Webcraft page, including the ones on your Desktop.
+
+How to get a cold start safely (pick one):
+  A. Delete only the weave cache:
+     1. Close every other Webcraft tab.
+     2. Open the Lithium file. Do not start the game yet.
+     3. Press F12. Open the "Application" tab (if you don't see it, click
+        ">>" at the top of DevTools).
+     4. On the left, under "Storage", open "IndexedDB".
+     5. Click "minecraft_web263_mxcache". Click "Delete database" on the
+        right. Delete nothing else.
+     6. Close DevTools (it slows the start), press F5, then start the game.
+  B. Or use a separate Chrome profile: click your profile picture at the
+     top right of Chrome -> "Add" -> "Continue without an account", and
+     open the file in that window. It starts empty.
+
+Keep the Webcraft tab in front while it starts: do not switch tabs, and do
+not cover or minimize the Chrome window, until the OneClient lobby is on
+screen (about 2 minutes). A background tab starts much slower and can go
+black (see "If the screen goes black" below).
+
+Please try
+1. Cold start: do A or B above, close other tabs, keep DevTools closed,
+   then open the Lithium file. Time it from opening the file to the
+   OneClient lobby. It should reach the lobby on WebGPU, with no reload
+   into WebGL2 and no "Resource reload failed". No frame stall at about
+   40 s, when OneConfig downloads its sounds.
+2. Countdown on the loading screen (the small box at the top of the page),
+   during the cold start of step 1:
+   a. For the first ~25 s the box says "Start-up: estimating time left".
+      That is normal.
+   b. After that it shows "about M:SS left" and counts down. Now and then
+      it may freeze for a bit and then jump; that is the game being busy,
+      also normal.
+   c. It should reach 0:00 (or say "almost done") about when the OneClient
+      lobby appears. It should NOT still show a minute or more once the
+      lobby is on screen.
+   d. When the lobby appears, the box says "Start-up took M:SS" for 8 s,
+      then goes away. Tell us that time, and roughly what number the
+      countdown showed when the Mojang loading bar first appeared.
+3. F5 timing and countdown: in the lobby press F5. This time a countdown
+   number shows almost at once, and it should be close (within about
+   10-15 s on a PC) all the way to the lobby. Time it until the lobby is
+   back. Write both times (cold and F5) next to b93-32's. One run can vary
+   by 5-11 s, so two runs of each are better. Also note:
+   - the "[S14] compile cache" lines after F5 (copy them; the reused count
+     should be higher than on b93-32's F5);
+   - the "[CMP2] ... Polydium... analyzed plugin matched
+     (SODIUM_PREFIXED_WRITER=true/false; CMP3: ...)" value on the cold
+     start AND on F5. The two values must be the same. If they differ,
+     copy both lines.
+4. Settings after F5: click Settings; Options must open. Change FOV, GUI
+   scale and render distance. Press F5. After the game is back, check they
+   stayed. Right Shift must open OneConfig. (If the PolyPlus card "Where to
+   change this later" shows after F5, press "Got it" first.)
+5. Server: "All servers" -> "Direct connect" -> localhost:25599. Join and
+   stay 5 minutes. Break a few blocks, look at a boat or a mob, and note any
+   disconnect, crash, "Ticking entity" error, missing textures or sounds.
+   Particles (block breaking, torches, rain) should look normal.
+6. Resourcify and chat images: open Resourcify's resource-pack browser; the
+   lists should load without the page freezing. In chat, post an image
+   link; the preview should show without a freeze.
+7. PolyPlus proxy address (only after your Cloudflare Worker is set up, see
+   PX1-polyplus-proxy\SETUP.md): open the page once with
+   #px1=https://<your-worker>/?key=<your-key> at the end of the address.
+   The address bar should drop the #px1 part straight away. Console must
+   show "[PX1] proxy set to https://<your-worker>/ (key stored, not shown)"
+   and the key must never be printed. After Agree on the ToS card and a
+   Microsoft link, look for "[PX1] WebSocket wss://plus.polyfrost.org/websocket
+   -> 101 through the PX1 proxy" and no "Reconnecting to PolyPlus" loop.
+   After F5 the proxy should still be set (no need to add #px1 again).
+8. Repeat steps 1-5 with the plain file if you have time.
+9. [ENGINE BUILD] Mods screen: it lists the same mods with the same names,
+   versions and on/off states as before. Add one jar through the Mods
+   screen and reload: it must show up. (RL2 reuses each jar's first check
+   only while nothing in the mods folder changed.)
+
+If the screen goes black (three checks, one at a time; nothing gets
+deleted)
+A. Reopen the same page. If a red button at the bottom left says "Last
+   session ended without a clean exit ... Save its log", click it and send
+   the file it saves to Downloads (webcraft-console-...-previous.log). That
+   file holds the Console of the black session, so the Console panel does
+   not need to be open.
+B. Open chrome://gpu in a new tab and tell us what the "WebGPU" line under
+   "Graphics Feature Status" says (only read it; change nothing). Then open
+   the page again with ?webgl=1 added to the end of the address. That uses
+   WebGL2 for that one load and stores nothing. Does it reach the lobby?
+C. Did it go black only after you switched tabs or covered the window?
+   Try one start with the tab kept in front the whole time and say whether
+   it still goes black.
+
+Console lines to look for (F12 -> Console, type the tag in the filter box)
+- [CMP1] zip inflate / [CMP1] wasm inflate   once each
+- [S32] hooked-method wrapper                once per page or worker
+- [S33] String.replace(char,char)            once per page or worker
+- [CMP2] <plugin>: analyzed plugin matched   once per plugin; the Polydium
+                                             line ends "CMP3: mixins under
+                                             its prefix stay live for either
+                                             value)"; any "[CMP2] ... bytes
+                                             differ" line is a finding:
+                                             copy it
+- [net] NET3 ExecutorService.submit -> background fiber
+                                             on the first start, for
+                                             OneConfig's
+                                             ExternalSounds.ensureDownloaded
+- [net] NET4 CompletableFuture.supplyAsync -> background fiber
+                                             when Resourcify lists load
+                                             (getStringAsync) and for
+                                             ChatTweaks' image preview
+- [net] NET2 URLConnection GET ... -> HTTP 200   for OneConfig sounds; these
+                                             should NOT end in "[sync XHR]";
+                                             count those that do
+- "Applied source compatibility port: Particle Core: ... {1024, 256, 16384}"
+                                             once
+- "Polytone: ParticleGroupMixin shipped exactly as in
+   polytone-fabric-26.2-5.10.2.jar"          once
+- "Polytone: 50x particle limit"             0 times
+- "Critical injection failure" or "left out" for ParticleGroupCountMixin or
+  ParticleGroupMixin                         0 times
+- "Offline sandbox"                          0 times
+- "Compose scene"                            0 times
+- "[mods] Mixins into ... fit Mojang's bodies" lines:
+    NoiseBasedChunkGenerator (zfastnoise), SectionCompiler, ParticleGroup,
+    ClientLevel                              0 times
+    LivingEntity, ServerLevel (Lithium no_air_counting), ChunkMap
+    (debugify), EntityRenderDispatcher       still show on this page, as in
+                                             b93-32; [ENGINE BUILD] 0 times
+    any class that shows here but not on b93-32 is a finding
+- [ENGINE BUILD] "Mixin frame metadata could not be rebuilt for ..."
+                                             0 times (one line means FB5's
+                                             safety path ran: copy it)
+- [ENGINE BUILD] "[webmods] installed (N mod(s), ...)" the same line as on
+                                             this page
+- [S29], [S26], [S27], [S28]                 once each (as in b93-32)
+- [S3-leaf] SUSPEND                          0 times
+
+If something fails (stop at the first failure and tell us)
+- No lobby, or a new red error at start that b93-32 did not have: copy
+  the first red error line and the 20 lines above it. Say which file
+  (Lithium or plain) and whether it was the cold start or F5.
+- The countdown still shows a minute or more after the lobby appears, sits
+  at 0:00 / "almost done" for a long time before the lobby, or "Start-up
+  took" is far from your own timing: tell us the numbers you saw and
+  whether it was the cold start or F5.
+- The lobby freezes for more than 2 seconds after it appears, or FPS is
+  clearly lower than b93-32 in the lobby: say how long the freeze was and
+  the FPS you saw on both builds.
+- Start-up seems stuck or much slower: count the Console lines ending in
+  "[sync XHR]" before the lobby and copy them.
+- Something is wrong only after F5 (an error, a missing texture, a mod
+  acting differently) but was fine on the cold start: tell us exactly
+  that. It points at the weave cache. Include the two
+  SODIUM_PREFIXED_WRITER values.
+- Settings or OneConfig fail after F5: say which step failed. It worked on
+  b93-32.
+- On the server: a disconnect or "Ticking entity" error, copy the whole
+  error; also say if breaking blocks, particles or chunks loading looks
+  wrong.
+- Resourcify or a chat image hangs, or shows an error that b93-32 did not:
+  copy the "[net]" lines around it.
+- Proxy (step 7): if joining fails only while the proxy is set, or
+  "Reconnecting to PolyPlus" repeats, copy those lines.
+
+Notes (same as b93-32)
+- If you close the "Prefer vanilla Minecraft?" card with its X, it does not
+  come back after F5.
+- SmartSearch may print "Failed to load native libraries ... OnnxRuntime:
+  Unsupported arch:wasm". That is the mod's own fallback.
+- Without a Microsoft sign-in, PolyPlus friends/chat say "not signed in".

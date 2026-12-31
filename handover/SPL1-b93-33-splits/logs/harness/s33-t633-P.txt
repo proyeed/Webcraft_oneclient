@@ -1,0 +1,17 @@
+﻿cmd: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\s33\t633c.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js   (copy of C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\S33-mixin-setup\tools\t633.js; new text cut from combined translator)
+combined C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33P\jvm_js_translator.js: 633 replacement x1, anchor x0
+[S33] String.replace(char,char): results are remembered per string and char pair (strings up to 256 chars, 32768 entries per page or worker)
+{"strings":98617,"calls":3352978,"new_vs_old":0,"cap64_vs_old":0,"mutK_vs_old":1377626,"mutV_vs_old":40583,"mutR_vs_old":466552,"memo_size_new":1377,"memo_size_cap64":16,"nonStringReceiverSame":true}
+time corpus (98k mostly distinct strings) old 1102.9 ms for 6705956 calls
+time corpus (98k mostly distinct strings) new 912.6 ms for 6705956 calls
+time corpus (98k mostly distinct strings) old 1093.4 ms for 6705956 calls
+time corpus (98k mostly distinct strings) new 1158.8 ms for 6705956 calls
+time corpus (98k mostly distinct strings) old 945.5 ms for 6705956 calls
+time corpus (98k mostly distinct strings) new 830.3 ms for 6705956 calls
+time hot (3000 class names x300) old 243.6 ms 43773900
+time hot (3000 class names x300) new 15.9 ms 43773900
+time hot (3000 class names x300) old 381.3 ms 43773900
+time hot (3000 class names x300) new 13.6 ms 43773900
+time hot (3000 class names x300) old 376.2 ms 43773900
+time hot (3000 class names x300) new 13.6 ms 43773900
+exit 0

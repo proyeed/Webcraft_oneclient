@@ -1,0 +1,958 @@
+class net/minecraft/world/entity/Entity
+browser restored: ['collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;']
+harness restored: ['collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;']
+same set: True
+
+====================================================================================================
+### collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+--- diff Mojang -> port (236 vs 282 lines)
+--- mojang
++++ port
+@@ -1,8 +1,18 @@
+-    // parameter final  movement
+-   L0
++    TRYCATCHBLOCK L0 L1 L2 null
++    TRYCATCHBLOCK L3 L4 L2 null
++    TRYCATCHBLOCK L2 L5 L2 null
++   L6
++    ALOAD 1
++    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.lengthSqr ()D
++    DCONST_0
++    DCMPL
++    IFNE L7
++    ALOAD 1
++    ARETURN
++   L7
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/Entity.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+     ASTORE 2
+-   L1
++   L8
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/Entity.level ()Lnet/minecraft/world/level/Level;
+@@ -19,13 +29,5 @@
+     INVOKEVIRTUAL net/minecraft/world/level/Level.getEntityCollisions (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;
+     ASTORE 3
+-   L2
+-    ALOAD 1
+-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.lengthSqr ()D
+-    DCONST_0
+-    DCMPL
+-    IFNE L3
+-    ALOAD 1
+-    GOTO L4
+-   L3
++   L9
+     ALOAD 0
+     ALOAD 1
+@@ -35,78 +37,77 @@
+     ALOAD 3
+     INVOKESTATIC net/minecraft/world/entity/Entity.collideBoundingBox (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Lnet/minecraft/world/level/Level;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;
+-   L4
+     ASTORE 4
+-   L5
+-    ALOAD 1
+-    GETFIELD net/minecraft/world/phys/Vec3.x : D
+-    ALOAD 4
+-    GETFIELD net/minecraft/world/phys/Vec3.x : D
+-    DCMPL
+-    IFEQ L6
+-    ICONST_1
+-    GOTO L7
+-   L6
+-    ICONST_0
+-   L7
++   L10
++    ALOAD 1
++    GETFIELD net/minecraft/world/phys/Vec3.x : D
++    ALOAD 4
++    GETFIELD net/minecraft/world/phys/Vec3.x : D
++    DCMPL
++    IFEQ L11
++    ICONST_1
++    GOTO L12
++   L11
++    ICONST_0
++   L12
+     ISTORE 5
+-   L8
+-    ALOAD 1
+-    GETFIELD net/minecraft/world/phys/Vec3.y : D
+-    ALOAD 4
+-    GETFIELD net/minecraft/world/phys/Vec3.y : D
+-    DCMPL
+-    IFEQ L9
+-    ICONST_1
+-    GOTO L10
+-   L9
+-    ICONST_0
+-   L10
++   L13
++    ALOAD 1
++    GETFIELD net/minecraft/world/phys/Vec3.y : D
++    ALOAD 4
++    GETFIELD net/minecraft/world/phys/Vec3.y : D
++    DCMPL
++    IFEQ L14
++    ICONST_1
++    GOTO L15
++   L14
++    ICONST_0
++   L15
+     ISTORE 6
+-   L11
+-    ALOAD 1
+-    GETFIELD net/minecraft/world/phys/Vec3.z : D
+-    ALOAD 4
+-    GETFIELD net/minecraft/world/phys/Vec3.z : D
+-    DCMPL
+-    IFEQ L12
+-    ICONST_1
+-    GOTO L13
+-   L12
+-    ICONST_0
+-   L13
++   L16
++    ALOAD 1
++    GETFIELD net/minecraft/world/phys/Vec3.z : D
++    ALOAD 4
++    GETFIELD net/minecraft/world/phys/Vec3.z : D
++    DCMPL
++    IFEQ L17
++    ICONST_1
++    GOTO L18
++   L17
++    ICONST_0
++   L18
+     ISTORE 7
+-   L14
++   L19
+     ILOAD 6
+-    IFEQ L15
++    IFEQ L20
+     ALOAD 1
+     GETFIELD net/minecraft/world/phys/Vec3.y : D
+     DCONST_0
+     DCMPG
+-    IFGE L15
+-    ICONST_1
+-    GOTO L16
+-   L15
+-    ICONST_0
+-   L16
++    IFGE L20
++    ICONST_1
++    GOTO L21
++   L20
++    ICONST_0
++   L21
+     ISTORE 8
+-   L17
++   L22
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+     FCONST_0
+     FCMPL
+-    IFLE L18
++    IFLE L23
+     ILOAD 8
+-    IFNE L19
++    IFNE L24
+     ALOAD 0
+     INVOKEVIRTUAL net/minecraft/world/entity/Entity.onGround ()Z
+-    IFEQ L18
+-   L19
++    IFEQ L23
++   L24
+     ILOAD 5
+-    IFNE L20
++    IFNE L25
+     ILOAD 7
+-    IFEQ L18
+-   L20
++    IFEQ L23
++   L25
+     ILOAD 8
+-    IFEQ L21
++    IFEQ L26
+     ALOAD 2
+     DCONST_0
+@@ -115,10 +116,10 @@
+     DCONST_0
+     INVOKEVIRTUAL net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+-    GOTO L22
+-   L21
+-    ALOAD 2
+-   L22
++    GOTO L27
++   L26
++    ALOAD 2
++   L27
+     ASTORE 9
+-   L23
++   L28
+     ALOAD 9
+     ALOAD 1
+@@ -131,7 +132,7 @@
+     INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+     ASTORE 10
+-   L24
++   L29
+     ILOAD 8
+-    IFNE L25
++    IFNE L30
+     ALOAD 10
+     DCONST_0
+@@ -140,5 +141,26 @@
+     INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+     ASTORE 10
+-   L25
++   L30
++    GETSTATIC net/minecraft/world/entity/Entity.COLLIDER_SCRATCH_IN_USE : Ljava/util/concurrent/atomic/AtomicBoolean;
++    ICONST_0
++    ICONST_1
++    INVOKEVIRTUAL java/util/concurrent/atomic/AtomicBoolean.compareAndSet (ZZ)Z
++    ISTORE 11
++   L31
++    ILOAD 11
++    IFEQ L32
++    GETSTATIC net/minecraft/world/entity/Entity.COLLIDER_SCRATCH : Ljava/util/ArrayList;
++    GOTO L33
++   L32
++    NEW java/util/ArrayList
++    DUP
++    ALOAD 3
++    INVOKEINTERFACE java/util/List.size ()I (itf)
++    BIPUSH 8
++    IADD
++    INVOKESPECIAL java/util/ArrayList.<init> (I)V
++   L33
++    ASTORE 12
++   L0
+     ALOAD 0
+     ALOAD 0
+@@ -146,41 +168,40 @@
+     ALOAD 3
+     ALOAD 10
+-    INVOKESTATIC net/minecraft/world/entity/Entity.collectCollidersIgnoringWorldBorder (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;
+-    ASTORE 11
+-   L26
++    ALOAD 12
++    INVOKESTATIC net/minecraft/world/entity/Entity.collectCollidersInto (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/phys/AABB;Ljava/util/ArrayList;)V
+     ALOAD 4
+     GETFIELD net/minecraft/world/phys/Vec3.y : D
+     D2F
+-    FSTORE 12
+-   L27
+-    ALOAD 9
+-    ALOAD 11
+-    ALOAD 0
+-    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+-    FLOAD 12
++    FSTORE 13
++   L34
++    ALOAD 9
++    ALOAD 12
++    ALOAD 0
++    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
++    FLOAD 13
+     INVOKESTATIC net/minecraft/world/entity/Entity.collectCandidateStepUpHeights (Lnet/minecraft/world/phys/AABB;Ljava/util/List;FF)[F
+-    ASTORE 13
+-   L28
+-    ALOAD 13
+     ASTORE 14
++   L35
+     ALOAD 14
++    ASTORE 15
++    ALOAD 15
+     ARRAYLENGTH
+-    ISTORE 15
+-    ICONST_0
+     ISTORE 16
+-   L29
++    ICONST_0
++    ISTORE 17
++   L36
++    ILOAD 17
+     ILOAD 16
+-    ILOAD 15
+-    IF_ICMPGE L18
+-    ALOAD 14
+-    ILOAD 16
++    IF_ICMPGE L4
++    ALOAD 15
++    ILOAD 17
+     FALOAD
+-    FSTORE 17
+-   L30
++    FSTORE 18
++   L37
+     NEW net/minecraft/world/phys/Vec3
+     DUP
+     ALOAD 1
+     GETFIELD net/minecraft/world/phys/Vec3.x : D
+-    FLOAD 17
++    FLOAD 18
+     F2D
+     ALOAD 1
+@@ -188,14 +209,14 @@
+     INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+     ALOAD 9
+-    ALOAD 11
++    ALOAD 12
+     INVOKESTATIC net/minecraft/world/entity/Entity.collideWithShapes (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;
+-    ASTORE 18
+-   L31
+-    ALOAD 18
++    ASTORE 19
++   L38
++    ALOAD 19
+     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+     ALOAD 4
+     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+     DCMPL
+-    IFLE L32
++    IFLE L3
+     ALOAD 2
+     GETFIELD net/minecraft/world/phys/AABB.minY : D
+@@ -203,34 +224,59 @@
+     GETFIELD net/minecraft/world/phys/AABB.minY : D
+     DSUB
+-    DSTORE 19
+-   L33
+-    ALOAD 18
+-    DCONST_0
+-    DLOAD 19
++    DSTORE 20
++   L39
++    ALOAD 19
++    DCONST_0
++    DLOAD 20
+     DCONST_0
+     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (DDD)Lnet/minecraft/world/phys/Vec3;
++    ASTORE 22
++   L1
++    ILOAD 11
++    IFEQ L40
++    ALOAD 12
++    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
++   L40
++    ALOAD 22
+     ARETURN
+-   L32
+-    IINC 16 1
+-    GOTO L29
+-   L18
++   L3
++    IINC 17 1
++    GOTO L36
++   L4
++    ILOAD 11
++    IFEQ L23
++    ALOAD 12
++    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
++    GOTO L23
++   L2
++    ASTORE 23
++   L5
++    ILOAD 11
++    IFEQ L41
++    ALOAD 12
++    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
++   L41
++    ALOAD 23
++    ATHROW
++   L23
+     ALOAD 4
+     ARETURN
+-   L34
+-    LOCALVARIABLE distanceToGround D L33 L32 19
+-    LOCALVARIABLE stepFromGround Lnet/minecraft/world/phys/Vec3; L31 L32 18
+-    LOCALVARIABLE candidateStepUpHeight F L30 L32 17
+-    LOCALVARIABLE groundedAABB Lnet/minecraft/world/phys/AABB; L23 L18 9
+-    LOCALVARIABLE stepUpAABB Lnet/minecraft/world/phys/AABB; L24 L18 10
+-    LOCALVARIABLE colliders Ljava/util/List; L26 L18 11
+-    LOCALVARIABLE stepHeightToSkip F L27 L18 12
+-    LOCALVARIABLE candidateStepUpHeights [F L28 L18 13
+-    LOCALVARIABLE this Lnet/minecraft/world/entity/Entity; L0 L34 0
+-    LOCALVARIABLE movement Lnet/minecraft/world/phys/Vec3; L0 L34 1
+-    LOCALVARIABLE aabb Lnet/minecraft/world/phys/AABB; L1 L34 2
+-    LOCALVARIABLE entityColliders Ljava/util/List; L2 L34 3
+-    LOCALVARIABLE movementStep Lnet/minecraft/world/phys/Vec3; L5 L34 4
+-    LOCALVARIABLE xCollision Z L8 L34 5
+-    LOCALVARIABLE yCollision Z L11 L34 6
+-    LOCALVARIABLE zCollision Z L14 L34 7
+-    LOCALVARIABLE onGroundAfterCollision Z L17 L34 8
++   L42
++    LOCALVARIABLE distanceToGround D L39 L3 20
++    LOCALVARIABLE stepFromGround Lnet/minecraft/world/phys/Vec3; L38 L3 19
++    LOCALVARIABLE candidateStepUpHeight F L37 L3 18
++    LOCALVARIABLE stepHeightToSkip F L34 L4 13
++    LOCALVARIABLE candidateStepUpHeights [F L35 L4 14
++    LOCALVARIABLE groundedAABB Lnet/minecraft/world/phys/AABB; L28 L23 9
++    LOCALVARIABLE stepUpAABB Lnet/minecraft/world/phys/AABB; L29 L23 10
++    LOCALVARIABLE acquired Z L31 L23 11
++    LOCALVARIABLE colliders Ljava/util/ArrayList; L0 L23 12
++    LOCALVARIABLE this Lnet/minecraft/world/entity/Entity; L6 L42 0
++    LOCALVARIABLE movement Lnet/minecraft/world/phys/Vec3; L6 L42 1
++    LOCALVARIABLE aabb Lnet/minecraft/world/phys/AABB; L8 L42 2
++    LOCALVARIABLE entityColliders Ljava/util/List; L9 L42 3
++    LOCALVARIABLE movementStep Lnet/minecraft/world/phys/Vec3; L10 L42 4
++    LOCALVARIABLE xCollision Z L13 L42 5
++    LOCALVARIABLE yCollision Z L16 L42 6
++    LOCALVARIABLE zCollision Z L19 L42 7
++    LOCALVARIABLE onGroundAfterCollision Z L22 L42 8
+====================================================================================================
+### PORT collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+    TRYCATCHBLOCK L0 L1 L2 null
+    TRYCATCHBLOCK L3 L4 L2 null
+    TRYCATCHBLOCK L2 L5 L2 null
+   L6
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.lengthSqr ()D
+    DCONST_0
+    DCMPL
+    IFNE L7
+    ALOAD 1
+    ARETURN
+   L7
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+    ASTORE 2
+   L8
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.level ()Lnet/minecraft/world/level/Level;
+    ALOAD 0
+    ALOAD 2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;
+    DCONST_0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    F2D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    INVOKEVIRTUAL net/minecraft/world/level/Level.getEntityCollisions (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;
+    ASTORE 3
+   L9
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.level ()Lnet/minecraft/world/level/Level;
+    ALOAD 3
+    INVOKESTATIC net/minecraft/world/entity/Entity.collideBoundingBox (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Lnet/minecraft/world/level/Level;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;
+    ASTORE 4
+   L10
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    DCMPL
+    IFEQ L11
+    ICONST_1
+    GOTO L12
+   L11
+    ICONST_0
+   L12
+    ISTORE 5
+   L13
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCMPL
+    IFEQ L14
+    ICONST_1
+    GOTO L15
+   L14
+    ICONST_0
+   L15
+    ISTORE 6
+   L16
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    DCMPL
+    IFEQ L17
+    ICONST_1
+    GOTO L18
+   L17
+    ICONST_0
+   L18
+    ISTORE 7
+   L19
+    ILOAD 6
+    IFEQ L20
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCONST_0
+    DCMPG
+    IFGE L20
+    ICONST_1
+    GOTO L21
+   L20
+    ICONST_0
+   L21
+    ISTORE 8
+   L22
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    FCONST_0
+    FCMPL
+    IFLE L23
+    ILOAD 8
+    IFNE L24
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.onGround ()Z
+    IFEQ L23
+   L24
+    ILOAD 5
+    IFNE L25
+    ILOAD 7
+    IFEQ L23
+   L25
+    ILOAD 8
+    IFEQ L26
+    ALOAD 2
+    DCONST_0
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+    GOTO L27
+   L26
+    ALOAD 2
+   L27
+    ASTORE 9
+   L28
+    ALOAD 9
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    F2D
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    ASTORE 10
+   L29
+    ILOAD 8
+    IFNE L30
+    ALOAD 10
+    DCONST_0
+    LDC -9.999999747378752E-6D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    ASTORE 10
+   L30
+    GETSTATIC net/minecraft/world/entity/Entity.COLLIDER_SCRATCH_IN_USE : Ljava/util/concurrent/atomic/AtomicBoolean;
+    ICONST_0
+    ICONST_1
+    INVOKEVIRTUAL java/util/concurrent/atomic/AtomicBoolean.compareAndSet (ZZ)Z
+    ISTORE 11
+   L31
+    ILOAD 11
+    IFEQ L32
+    GETSTATIC net/minecraft/world/entity/Entity.COLLIDER_SCRATCH : Ljava/util/ArrayList;
+    GOTO L33
+   L32
+    NEW java/util/ArrayList
+    DUP
+    ALOAD 3
+    INVOKEINTERFACE java/util/List.size ()I (itf)
+    BIPUSH 8
+    IADD
+    INVOKESPECIAL java/util/ArrayList.<init> (I)V
+   L33
+    ASTORE 12
+   L0
+    ALOAD 0
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/Entity.level : Lnet/minecraft/world/level/Level;
+    ALOAD 3
+    ALOAD 10
+    ALOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.collectCollidersInto (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/phys/AABB;Ljava/util/ArrayList;)V
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    D2F
+    FSTORE 13
+   L34
+    ALOAD 9
+    ALOAD 12
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    FLOAD 13
+    INVOKESTATIC net/minecraft/world/entity/Entity.collectCandidateStepUpHeights (Lnet/minecraft/world/phys/AABB;Ljava/util/List;FF)[F
+    ASTORE 14
+   L35
+    ALOAD 14
+    ASTORE 15
+    ALOAD 15
+    ARRAYLENGTH
+    ISTORE 16
+    ICONST_0
+    ISTORE 17
+   L36
+    ILOAD 17
+    ILOAD 16
+    IF_ICMPGE L4
+    ALOAD 15
+    ILOAD 17
+    FALOAD
+    FSTORE 18
+   L37
+    NEW net/minecraft/world/phys/Vec3
+    DUP
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    FLOAD 18
+    F2D
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+    ALOAD 9
+    ALOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.collideWithShapes (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;
+    ASTORE 19
+   L38
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+    DCMPL
+    IFLE L3
+    ALOAD 2
+    GETFIELD net/minecraft/world/phys/AABB.minY : D
+    ALOAD 9
+    GETFIELD net/minecraft/world/phys/AABB.minY : D
+    DSUB
+    DSTORE 20
+   L39
+    ALOAD 19
+    DCONST_0
+    DLOAD 20
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (DDD)Lnet/minecraft/world/phys/Vec3;
+    ASTORE 22
+   L1
+    ILOAD 11
+    IFEQ L40
+    ALOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
+   L40
+    ALOAD 22
+    ARETURN
+   L3
+    IINC 17 1
+    GOTO L36
+   L4
+    ILOAD 11
+    IFEQ L23
+    ALOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
+    GOTO L23
+   L2
+    ASTORE 23
+   L5
+    ILOAD 11
+    IFEQ L41
+    ALOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.releaseColliderScratch (Ljava/util/ArrayList;)V
+   L41
+    ALOAD 23
+    ATHROW
+   L23
+    ALOAD 4
+    ARETURN
+   L42
+    LOCALVARIABLE distanceToGround D L39 L3 20
+    LOCALVARIABLE stepFromGround Lnet/minecraft/world/phys/Vec3; L38 L3 19
+    LOCALVARIABLE candidateStepUpHeight F L37 L3 18
+    LOCALVARIABLE stepHeightToSkip F L34 L4 13
+    LOCALVARIABLE candidateStepUpHeights [F L35 L4 14
+    LOCALVARIABLE groundedAABB Lnet/minecraft/world/phys/AABB; L28 L23 9
+    LOCALVARIABLE stepUpAABB Lnet/minecraft/world/phys/AABB; L29 L23 10
+    LOCALVARIABLE acquired Z L31 L23 11
+    LOCALVARIABLE colliders Ljava/util/ArrayList; L0 L23 12
+    LOCALVARIABLE this Lnet/minecraft/world/entity/Entity; L6 L42 0
+    LOCALVARIABLE movement Lnet/minecraft/world/phys/Vec3; L6 L42 1
+    LOCALVARIABLE aabb Lnet/minecraft/world/phys/AABB; L8 L42 2
+    LOCALVARIABLE entityColliders Ljava/util/List; L9 L42 3
+    LOCALVARIABLE movementStep Lnet/minecraft/world/phys/Vec3; L10 L42 4
+    LOCALVARIABLE xCollision Z L13 L42 5
+    LOCALVARIABLE yCollision Z L16 L42 6
+    LOCALVARIABLE zCollision Z L19 L42 7
+    LOCALVARIABLE onGroundAfterCollision Z L22 L42 8
+====================================================================================================
+### WOVEN (harness out) collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+    // parameter final  movement
+    NEW com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalBooleanRefImpl
+    DUP
+    INVOKESPECIAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalBooleanRefImpl.<init> ()V
+    ASTORE 21
+    ALOAD 21
+    ICONST_0
+    INVOKEVIRTUAL com/llamalad7/mixinextras/sugar/impl/ref/generated/LocalBooleanRefImpl.init (Z)V
+   L0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+    ASTORE 2
+   L1
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.level ()Lnet/minecraft/world/level/Level;
+    ALOAD 0
+    ALOAD 2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/AABB;
+    DCONST_0
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    F2D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    ASTORE 24
+    ASTORE 23
+    ASTORE 22
+    ALOAD 0
+    ALOAD 22
+    ALOAD 23
+    ALOAD 24
+    ALOAD 21
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.redirect$zzp000$lithium$postponeGetEntities (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Ljava/util/List;
+    ASTORE 3
+   L2
+    ALOAD 1
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.lengthSqr ()D
+    DCONST_0
+    DCMPL
+    IFNE L3
+    ALOAD 1
+    GOTO L4
+   L3
+    ALOAD 0
+    ALOAD 1
+    ALOAD 2
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.level ()Lnet/minecraft/world/level/Level;
+    ALOAD 3
+    ASTORE 26
+    ASTORE 25
+    ASTORE 24
+    ASTORE 23
+    ASTORE 22
+    ALOAD 0
+    ALOAD 22
+    ALOAD 23
+    ALOAD 24
+    ALOAD 25
+    ALOAD 26
+    ALOAD 21
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.redirect$zzp000$lithium$collideMovementWithPostponedGetEntities (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Lnet/minecraft/world/level/Level;Ljava/util/List;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Lnet/minecraft/world/phys/Vec3;
+   L4
+    ASTORE 4
+   L5
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    DCMPL
+    IFEQ L6
+    ICONST_1
+    GOTO L7
+   L6
+    ICONST_0
+   L7
+    ISTORE 5
+   L8
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCMPL
+    IFEQ L9
+    ICONST_1
+    GOTO L10
+   L9
+    ICONST_0
+   L10
+    ISTORE 6
+   L11
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    DCMPL
+    IFEQ L12
+    ICONST_1
+    GOTO L13
+   L12
+    ICONST_0
+   L13
+    ISTORE 7
+   L14
+    ILOAD 6
+    IFEQ L15
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCONST_0
+    DCMPG
+    IFGE L15
+    ICONST_1
+    GOTO L16
+   L15
+    ICONST_0
+   L16
+    ISTORE 8
+   L17
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    FCONST_0
+    FCMPL
+    IFLE L18
+    ILOAD 8
+    IFNE L19
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.onGround ()Z
+    IFEQ L18
+   L19
+    ILOAD 5
+    IFNE L20
+    ILOAD 7
+    IFEQ L18
+   L20
+    ILOAD 8
+    IFEQ L21
+    ALOAD 2
+    DCONST_0
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+    GOTO L22
+   L21
+    ALOAD 2
+   L22
+    ASTORE 9
+   L23
+    ALOAD 9
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    F2D
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    ASTORE 10
+   L24
+    ILOAD 8
+    IFNE L25
+    ALOAD 10
+    DCONST_0
+    LDC -9.999999747378752E-6D
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/AABB.expandTowards (DDD)Lnet/minecraft/world/phys/AABB;
+    ASTORE 10
+   L25
+    ALOAD 0
+    ALOAD 0
+    GETFIELD net/minecraft/world/entity/Entity.level : Lnet/minecraft/world/level/Level;
+    ALOAD 3
+    ALOAD 0
+    ALOAD 3
+    ALOAD 21
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.localvar$zzp000$lithium$collectEntities (Ljava/util/List;Lcom/llamalad7/mixinextras/sugar/ref/LocalBooleanRef;)Ljava/util/List;
+    ASTORE 3
+    ALOAD 10
+    INVOKESTATIC net/minecraft/world/entity/Entity.collectCollidersIgnoringWorldBorder (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Ljava/util/List;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;
+    ASTORE 11
+   L26
+    ALOAD 4
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    D2F
+    FSTORE 12
+   L27
+    ALOAD 9
+    ALOAD 11
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.maxUpStep ()F
+    FLOAD 12
+    INVOKESTATIC net/minecraft/world/entity/Entity.collectCandidateStepUpHeights (Lnet/minecraft/world/phys/AABB;Ljava/util/List;FF)[F
+    ASTORE 13
+   L28
+    ALOAD 13
+    ASTORE 14
+    ALOAD 14
+    ARRAYLENGTH
+    ISTORE 15
+    ICONST_0
+    ISTORE 16
+   L29
+    ILOAD 16
+    ILOAD 15
+    IF_ICMPGE L18
+    ALOAD 14
+    ILOAD 16
+    FALOAD
+    FSTORE 17
+   L30
+    NEW net/minecraft/world/phys/Vec3
+    DUP
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    FLOAD 17
+    F2D
+    ALOAD 1
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+    ALOAD 9
+    ALOAD 11
+    INVOKESTATIC net/minecraft/world/entity/Entity.collideWithShapes (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;
+    ASTORE 18
+   L31
+    ALOAD 18
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+    ALOAD 4
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.horizontalDistanceSqr ()D
+    DCMPL
+    IFLE L32
+    ALOAD 2
+    GETFIELD net/minecraft/world/phys/AABB.minY : D
+    ALOAD 9
+    GETFIELD net/minecraft/world/phys/AABB.minY : D
+    DSUB
+    DSTORE 19
+   L33
+    ALOAD 18
+    DCONST_0
+    DLOAD 19
+    DCONST_0
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (DDD)Lnet/minecraft/world/phys/Vec3;
+    ARETURN
+   L32
+    IINC 16 1
+    GOTO L29
+   L18
+    ALOAD 4
+    ARETURN
+   L34
+    LOCALVARIABLE distanceToGround D L33 L32 19
+    LOCALVARIABLE stepFromGround Lnet/minecraft/world/phys/Vec3; L31 L32 18
+    LOCALVARIABLE candidateStepUpHeight F L30 L32 17
+    LOCALVARIABLE groundedAABB Lnet/minecraft/world/phys/AABB; L23 L18 9
+    LOCALVARIABLE stepUpAABB Lnet/minecraft/world/phys/AABB; L24 L18 10
+    LOCALVARIABLE colliders Ljava/util/List; L26 L18 11
+    LOCALVARIABLE stepHeightToSkip F L27 L18 12
+    LOCALVARIABLE candidateStepUpHeights [F L28 L18 13
+    LOCALVARIABLE this Lnet/minecraft/world/entity/Entity; L0 L34 0
+    LOCALVARIABLE movement Lnet/minecraft/world/phys/Vec3; L0 L34 1
+    LOCALVARIABLE aabb Lnet/minecraft/world/phys/AABB; L1 L34 2
+    LOCALVARIABLE entityColliders Ljava/util/List; L2 L34 3
+    LOCALVARIABLE movementStep Lnet/minecraft/world/phys/Vec3; L5 L34 4
+    LOCALVARIABLE xCollision Z L8 L34 5
+    LOCALVARIABLE yCollision Z L11 L34 6
+    LOCALVARIABLE zCollision Z L14 L34 7
+    LOCALVARIABLE onGroundAfterCollision Z L17 L34 8

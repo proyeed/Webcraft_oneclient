@@ -1,0 +1,40 @@
+# command: KiroCrew.exe C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp2\h650-b33.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\B33S-b93-33-stage\src\b33L\jvm_js_translator.js C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp2\effL C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\SPL1-b93-33-splits\harness\cmp2\h650-b33L-out.txt
+rule text from combined translator == recipe 650 rule text: true
+sha256: 54 buffers, 0 differ from Node crypto
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | match: rule ON
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | one byte flipped in org/polyfrost/polydium/mixin/PolydiumMixinPlugin: rule off
+identity org/polyfrost/polydium/mixin/PolydiumMixinPlugin | missing org/polyfrost/polydium/mixin/PolydiumMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | match: rule ON
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/core/ModernFixMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/core/ModernFixMixinPlugin: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/ModernFixPlatformHooks: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/ModernFixPlatformHooks: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/PlatformHookLoader: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/PlatformHookLoader: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | one byte flipped in org/embeddedt/modernfix/platform/fabric/ModernFixPlatformHooksImpl: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | missing org/embeddedt/modernfix/platform/fabric/ModernFixPlatformHooksImpl: rule off
+identity org/embeddedt/modernfix/core/ModernFixMixinPlugin | present org/embeddedt/modernfix/platform/neoforge/ModernFixPlatformHooksImpl: rule off
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | match: rule ON
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | match, Polydium ported-only bytes: rule ON
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | one byte flipped in me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin: rule off
+identity me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin | missing me/lucko/spark/fabric/plugin/FabricSparkMixinPlugin: rule off
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | match: rule ON
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | match, Polydium ported-only bytes: rule ON
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | one byte flipped in org/polyfrost/crashpatch/plugin/MixinPlugin: rule off
+identity org/polyfrost/crashpatch/plugin/MixinPlugin | missing org/polyfrost/crashpatch/plugin/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | match: rule ON
+identity com/ishland/c2me/opts/allocs/MixinPlugin | match, Polydium ported-only bytes: rule ON
+identity com/ishland/c2me/opts/allocs/MixinPlugin | one byte flipped in com/ishland/c2me/opts/allocs/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | missing com/ishland/c2me/opts/allocs/MixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | one byte flipped in com/ishland/c2me/base/common/ModuleMixinPlugin: rule off
+identity com/ishland/c2me/opts/allocs/MixinPlugin | missing com/ishland/c2me/base/common/ModuleMixinPlugin: rule off
+shipped rule flag=false: names 806, rule inert 723, walker inert 723, agree 763, UNSAFE (rule inert where walker found an effect) 0
+shipped rule flag=true: names 807, rule inert 643, walker inert 643, agree 763, UNSAFE (rule inert where walker found an effect) 0
+shipped rule flag=throws: names 807, rule inert 643, walker inert 643, agree 763, UNSAFE (rule inert where walker found an effect) 0
+MUTANT rule (dropped .MixinEtfSubmitDataPool) flag=false: names 806, rule inert 724, walker inert 723, agree 762, UNSAFE (rule inert where walker found an effect) 2 e.g. org.polyfrost.polydium.mixin.client.perf.MixinEtfSubmitDataPool, synthetic .MixinEtfSubmitDataPool
+MUTANT rule (dropped .MixinEtfSubmitDataPool) flag=true: names 807, rule inert 644, walker inert 643, agree 762, UNSAFE (rule inert where walker found an effect) 2 e.g. org.polyfrost.polydium.mixin.client.perf.MixinEtfSubmitDataPool, synthetic .MixinEtfSubmitDataPool
+result: shipped unsafe 0; mutant unsafe 4 (caught)
+console lines from the rule: 59; first: [CMP2] org/polyfrost/polydium/mixin/PolydiumMixinPlugin: analyzed plugin matched (SODIUM_PREFIXED_WRITER=false); mixins whose preApply/postApply do nothing no longer force a live re-weave of their targets
+# exit: 0

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "S31-610a-fns",
+  "target": "jvm:js_translator.js",
+  "anchor": "function __s29Sig(l,o){",
+  "replacement": "var __s31P={\"java/util/LinkedHashMap.values()Ljava/util/Collection;\":\"function(){for(var e=Nr(this),t=[],r=0;r<e.length;r++)t.push(sp(e[r]));return _(t)}\",\"java/util/ArrayList.iterator()Ljava/util/Iterator;\":\"function(){return U(this.__cls===$m+\\\"ArrayList\\\"&&this._arr?this._arr:o(this))}\",\"java/util/Iterator.hasNext()Z\":\"function(){var e=arguments.length;return 0===e?t.call(this)?1:0:1===e?t.call(this,arguments[0])?1:0:2===e?t.call(this,arguments[0],arguments[1])?1:0:t.apply(this,arguments)?1:0}\",\"java/util/Iterator.next()Ljava/lang/Object;\":\"next(){return r(this)[this._idx++]}\"},__s31T={\"java/util/LinkedHashMap.values()Ljava/util/Collection;\":[\"java/util/ArrayList\",\"v\"],\"java/util/ArrayList.iterator()Ljava/util/Iterator;#v\":[\"java/util/Iterator\",\"i\"]},__s31N={\"java/util/LinkedHashMap.values()Ljava/util/Collection;\":1,\"java/util/ArrayList.iterator()Ljava/util/Iterator;#v\":1,\"java/util/Iterator.hasNext()Z#i\":1,\"java/util/Iterator.next()Ljava/lang/Object;#i\":1},__s31o={};function __s31B(k){var b=k.indexOf(\"#\");return b<0?k:k.slice(0,b)}function __s31X(l){var W=l.__bridgeCtx,A=W&&W.aliases;return!W||\"object\"!=typeof W||A&&(A[\"java/util/ArrayList\"]||A[\"java/util/Iterator\"])?-1:1+(globalThis.__wcMxInitVer|0)}function __s31Mx(l,W,n){if(!W._hasMixinFieldInits)return!0;var M=W._mixinInitChainCache,i=M&&M[n],a,s,o,c,u;if(null===i)return!0;if(void 0!==i||!M)return!1;a=l.nativeClasses;if(!a||\"function\"!=typeof a.get)return!0;for(s=n,o={},c=0;s&&c++<16;){u=a.get(s);if(!u)break;if(u._mixinFieldInits&&u._mixinFieldInits.length)return!1;if(!u.superName||u.superName===s||\"java/lang/Object\"===u.superName)break;if(o[s])break;o[s]=1;s=u.superName}return!0}function __s31On(l,k,F,st){st.x=1;var q=__s31B(k),P=__s31P[q],W=l.__bridgeCtx;if(void 0===P||!F)return!1;if(Function.prototype.toString.call(F)!==P){__s31o[q]||(__s31o[q]=1,console.warn(\"[S31] pinned native body changed, typed return off: \"+q));return!1}if(__s31X(l)<1||!__s31Mx(l,W,\"java/util/ArrayList\")||!__s31Mx(l,W,\"java/util/Iterator\"))return!1;globalThis.__s31l||(globalThis.__s31l=1,console.info(\"[S31] background compiled leaves: typed returns of 4 pinned natives (LinkedHashMap.values, ArrayList.iterator, Iterator.hasNext/next)\"));return!0}function __s31R(l,k,F,st){var r=__s31T[k];return __s31On(l,k,F,st)?{k:1,C:[r[0]],t:r[1]}:null}function __s29Sig(l,o){"
+ },
+ {
+  "id": "S31-610b-tag",
+  "target": "jvm:js_translator.js",
+  "anchor": "T.push([f,1===rv.C.length?rv:{k:1,C:[X.name]},!1,X.name+\".\"+w+e.descriptor])",
+  "replacement": "T.push([f,1===rv.C.length?rv:{k:1,C:[X.name]},!1,X.name+\".\"+w+e.descriptor+(1===rv.C.length&&rv.t?\"#\"+rv.t:\"\")])"
+ },
+ {
+  "id": "S31-610c-ret",
+  "target": "jvm:js_translator.js",
+  "anchor": "F=T[i][0].fn;if(!F||!F.__isCompiled||!(md=F.__methodDef)||!md.code)return null;",
+  "replacement": "F=T[i][0].fn;if(F&&!F.__isCompiled&&T[i][3]&&void 0!==__s31T[T[i][3]]){w=__s31R(l,T[i][3],F,st);if(!w)return null;v=void 0===v?w:__s29U(v,w);if(!v)return null;continue}if(!F||!F.__isCompiled||!(md=F.__methodDef)||!md.code)return null;"
+ },
+ {
+  "id": "S31-610d-key",
+  "target": "jvm:js_translator.js",
+  "anchor": "\"C\"+v.C.join(\",\")+\";\"",
+  "replacement": "\"C\"+v.C.join(\",\")+(v.t?\"#\"+v.t:\"\")+\";\""
+ },
+ {
+  "id": "S31-610e-nat",
+  "target": "jvm:js_translator.js",
+  "anchor": "st.nat.add(t[3]||e.owner+\".\"+e.name+e.descriptor);return __s3NatOk(F,e.descriptor)}",
+  "replacement": "st.nat.add(t[3]&&void 0!==__s31P[__s31B(t[3])]?__s31On(l,t[3],F,st)?t[3]:\"#off\":t[3]||e.owner+\".\"+e.name+e.descriptor);return __s3NatOk(F,e.descriptor)}"
+ },
+ {
+  "id": "S31-610f-wl",
+  "target": "jvm:js_translator.js",
+  "anchor": "for(q of st.nat)if(1!==__s29N[q]){ok=!1;break}",
+  "replacement": "for(q of st.nat)if(1!==__s29N[q]&&1!==__s31N[q]){ok=!1;break}"
+ },
+ {
+  "id": "S31-610g-entry",
+  "target": "jvm:js_translator.js",
+  "anchor": "E.push({G:q,ok:ok});",
+  "replacement": "E.push({G:q,ok:ok,x:st.x?__s31X(l):0});"
+ },
+ {
+  "id": "S31-610h-front",
+  "target": "jvm:js_translator.js",
+  "anchor": "for(j=0;j<E.length;j++)if(__s29Gq(l,E[j].G,y,I,S))return",
+  "replacement": "for(j=0;j<E.length;j++)if((0===E[j].x||E[j].x===__s31X(l))&&__s29Gq(l,E[j].G,y,I,S))return"
+ },
+ {
+  "id": "S31-610i-scan",
+  "target": "jvm:js_translator.js",
+  "anchor": "for(j=0;j<E.length;j++)if(__s29Gm(l,E[j].G,R))return",
+  "replacement": "for(j=0;j<E.length;j++)if((0===E[j].x||E[j].x===__s31X(l))&&__s29Gm(l,E[j].G,R))return"
+ }
+]

@@ -1,0 +1,79 @@
+phase caller method                                             calls     comp bytes   uncomp bytes   repeat
+blockstates extractBlockstatePropertiesRec m0                      12        1087556        1087556       12
+blockstates extractBlockstatePropertiesRec m8                     334      109035149      284623171      334
+inspect countBuiltinDataPackEntries m8                              7            811           1122        0
+inspect inspect m8                                                485      107398871      282828510       44
+inspect inspectNestedJar m0                                        38        1111322        1111322        0
+inspect inspectNestedJar m8                                       362        1804181        2166304       79
+DEFLATE inflates: 1188 calls, 569619107 bytes out; repeats of an already-inflated slice: 457 calls, 290918792 bytes
+big      1205392       266548 inspect      inspect                          OneConfig-26.2-fabric-1.9.5.jar               off=1783266 archiveLen=13731095
+big      1148654       925271 inspect      inspect                          OneConfig-26.2-fabric-1.9.5.jar               off=2058771 archiveLen=13731095
+big      9489807      2783138 inspect      inspect                          OneConfig-26.2-fabric-1.9.5.jar               off=4730437 archiveLen=13731095
+big      3734021      1270726 inspect      inspect                          OneConfig-26.2-fabric-1.9.5.jar               off=7513661 archiveLen=13731095
+big     13906743      4320810 inspect      inspect                          OneConfig-26.2-fabric-1.9.5.jar               off=9275894 archiveLen=13731095
+big      1953521      1915322 inspect      inspect                          WindowsPriorityBoost-1.0.0.jar                off=5293 archiveLen=3130093
+big      1438421      1208061 inspect      inspect                          WindowsPriorityBoost-1.0.0.jar                off=1920698 archiveLen=3130093
+big      2674471       860581 inspect      inspect                          c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=635799 archiveLen=4107184
+big      2206823       307235 inspect      inspect                          c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=1790890 archiveLen=4107184
+big      1124730       269379 inspect      inspect                          c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=2250700 archiveLen=4107184
+big      6515002      1406494 inspect      inspect                          c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=2591244 archiveLen=4107184
+big      1239454      1124574 inspect      inspect                          entityculling-fabric-1.12.2-mc26.2.jar        off=1052 archiveLen=1522911
+big      3849139      3340639 inspect      inspect                          fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=77352 archiveLen=8142878
+big      1870504      1733180 inspect      inspect                          fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=3418075 archiveLen=8142878
+big      1591688      1447357 inspect      inspect                          fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=5152999 archiveLen=8142878
+big      3548577      1192461 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=2493476 archiveLen=15796059
+big      1029509       268339 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=3686038 archiveLen=15796059
+big      1348909       376211 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=3954473 archiveLen=15796059
+big      2263286       763366 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=4348605 archiveLen=15796059
+big     13093497      3312739 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=5118878 archiveLen=15796059
+big      1657610       426121 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=8431721 archiveLen=15796059
+big      3860654      1077881 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=9174695 archiveLen=15796059
+big      5071716      1429343 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=10705075 archiveLen=15796059
+big      9063707      2461696 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=12339374 archiveLen=15796059
+big      1481434       440245 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=14847718 archiveLen=15796059
+big      1420536       370298 inspect      inspect                          polycompose-26.2-fabric-3.0.10.jar            off=15288057 archiveLen=15796059
+big      4454226      1271304 inspect      inspect                          polyplus-2.4.1+26.2.jar                       off=72986891 archiveLen=75296102
+big      1242411      1127464 inspect      inspect                          skinlayers3d-fabric-1.11.4-mc26.2.jar         off=1038 archiveLen=1892420
+big      2118783       640352 inspect      inspect                          smartsearch-1.2.2.jar                         off=16599407 archiveLen=61227218
+big      1452273       312757 inspect      inspect                          smartsearch-1.2.2.jar                         off=17239846 archiveLen=61227218
+big      4110452      1326150 inspect      inspect                          smartsearch-1.2.2.jar                         off=17885557 archiveLen=61227218
+big     10059639      3058573 inspect      inspect                          smartsearch-1.2.2.jar                         off=19211789 archiveLen=61227218
+big     78233154     24930748 inspect      inspect                          smartsearch-1.2.2.jar                         off=22270444 archiveLen=61227218
+big     40859856     14017473 inspect      inspect                          smartsearch-1.2.2.jar                         off=47201273 archiveLen=61227218
+big      1242411      1127464 inspect      inspect                          waveycapes-fabric-1.11.3-mc26.2.jar           off=1038 archiveLen=1765020
+big      1205392       266548 blockstates  extractBlockstatePropertiesRec   OneConfig-26.2-fabric-1.9.5.jar               off=1783266 archiveLen=13731095
+big      1148654       925271 blockstates  extractBlockstatePropertiesRec   OneConfig-26.2-fabric-1.9.5.jar               off=2058771 archiveLen=13731095
+big      9489807      2783138 blockstates  extractBlockstatePropertiesRec   OneConfig-26.2-fabric-1.9.5.jar               off=4730437 archiveLen=13731095
+big      3734021      1270726 blockstates  extractBlockstatePropertiesRec   OneConfig-26.2-fabric-1.9.5.jar               off=7513661 archiveLen=13731095
+big     13906743      4320810 blockstates  extractBlockstatePropertiesRec   OneConfig-26.2-fabric-1.9.5.jar               off=9275894 archiveLen=13731095
+big      1953521      1915322 blockstates  extractBlockstatePropertiesRec   WindowsPriorityBoost-1.0.0.jar                off=5293 archiveLen=3130093
+big      1438421      1208061 blockstates  extractBlockstatePropertiesRec   WindowsPriorityBoost-1.0.0.jar                off=1920698 archiveLen=3130093
+big      2674471       860581 blockstates  extractBlockstatePropertiesRec   c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=635799 archiveLen=4107184
+big      2206823       307235 blockstates  extractBlockstatePropertiesRec   c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=1790890 archiveLen=4107184
+big      1124730       269379 blockstates  extractBlockstatePropertiesRec   c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=2250700 archiveLen=4107184
+big      6515002      1406494 blockstates  extractBlockstatePropertiesRec   c2me-fabric-mc26.2-0.4.2-alpha.0.73.jar       off=2591244 archiveLen=4107184
+big      1239454      1124574 blockstates  extractBlockstatePropertiesRec   entityculling-fabric-1.12.2-mc26.2.jar        off=1052 archiveLen=1522911
+big      3849139      3340639 blockstates  extractBlockstatePropertiesRec   fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=77352 archiveLen=8142878
+big      1870504      1733180 blockstates  extractBlockstatePropertiesRec   fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=3418075 archiveLen=8142878
+big      1591688      1447357 blockstates  extractBlockstatePropertiesRec   fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar off=5152999 archiveLen=8142878
+big      3548577      1192461 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=2493476 archiveLen=15796059
+big      1029509       268339 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=3686038 archiveLen=15796059
+big      1348909       376211 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=3954473 archiveLen=15796059
+big      2263286       763366 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=4348605 archiveLen=15796059
+big     13093497      3312739 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=5118878 archiveLen=15796059
+big      1657610       426121 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=8431721 archiveLen=15796059
+big      3860654      1077881 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=9174695 archiveLen=15796059
+big      5071716      1429343 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=10705075 archiveLen=15796059
+big      9063707      2461696 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=12339374 archiveLen=15796059
+big      1481434       440245 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=14847718 archiveLen=15796059
+big      1420536       370298 blockstates  extractBlockstatePropertiesRec   polycompose-26.2-fabric-3.0.10.jar            off=15288057 archiveLen=15796059
+big      4454226      1271304 blockstates  extractBlockstatePropertiesRec   polyplus-2.4.1+26.2.jar                       off=72986891 archiveLen=75296102
+big      1242411      1127464 blockstates  extractBlockstatePropertiesRec   skinlayers3d-fabric-1.11.4-mc26.2.jar         off=1038 archiveLen=1892420
+big      2118783       640352 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=16599407 archiveLen=61227218
+big      1452273       312757 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=17239846 archiveLen=61227218
+big      4110452      1326150 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=17885557 archiveLen=61227218
+big     10059639      3058573 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=19211789 archiveLen=61227218
+big     78233154     24930748 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=22270444 archiveLen=61227218
+big     40859856     14017473 blockstates  extractBlockstatePropertiesRec   smartsearch-1.2.2.jar                         off=47201273 archiveLen=61227218
+big      1242411      1127464 blockstates  extractBlockstatePropertiesRec   waveycapes-fabric-1.11.3-mc26.2.jar           off=1038 archiveLen=1765020
+STORED copies: 50 calls, 2198878 bytes

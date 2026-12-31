@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "net_kyori_adventure-text-serializer-plain",
+  "version": "5.1.1",
+  "name": "adventure-text-serializer-plain",
+  "custom": {
+    "fabric-loom:generated": true
+  }
+}

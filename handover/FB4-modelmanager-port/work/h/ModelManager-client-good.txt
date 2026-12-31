@@ -1,0 +1,98 @@
+[log 3] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/INJ1-fabric-architectury/tools/mixin-classes-mf.jar Service=Knot/Fabric Env=CLIENT
+[log 4] Initialising Mixin Platform Manager
+[log 4] Adding mixin platform agents for container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Instancing new MixinPlatformAgentDefault for ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] MixinPlatformAgentDefault accepted container ContainerHandleVirtual(minecraft-web:69659b34)
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleVirtual(minecraft-web:69659b34)]
+[log 4] Compatibility level JAVA_25 specified by fabric-model-loading-api-v1.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level set to JAVA_25
+[log 4] Mixin config fabric-model-loading-api-v1.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Mixin config fabric-resource-loader-v1.client.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Compatibility level JAVA_21 specified by modernfix-common.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Mixin config obe.client.mixins.json does not specify "minVersion" or "requiredFeatures" property
+[log 4] Compatibility level JAVA_21 specified by mixins.polydium.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] Compatibility level JAVA_21 specified by polytone-common.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[log 4] com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5) is taking over from null
+[log 4] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[log 4] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[log 4] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[log 4] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[log 4] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[log 4] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[log 4] Preparing mixins for MixinEnvironment[DEFAULT]
+[log 4] Selecting config fabric-model-loading-api-v1.mixins.json
+[log 4] Selecting config fabric-resource-loader-v1.client.mixins.json
+[log 4] Selecting config nbtac.mixins.json
+[log 4] Selecting config modernfix-common.mixins.json
+[log 4] Selecting config obe.client.mixins.json
+[log 4] Selecting config mixins.polydium.json
+[log 4] Selecting config polytone-common.mixins.json
+[log 4] Preparing fabric-model-loading-api-v1.mixins.json (1)
+[log 5] Added class metadata for net/minecraft/client/resources/model/ModelManager to metadata cache
+[log 4] Preparing fabric-resource-loader-v1.client.mixins.json (1)
+[log 5] Added class metadata for net/minecraft/client/resources/model/sprite/AtlasManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/CloudRenderer to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/model/EquipmentAssetManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/entity/EntityRenderDispatcher to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/DryFoliageColorReloadListener to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/FoliageColorReloadListener to metadata cache
+[log 5] Added class metadata for net/minecraft/client/gui/font/FontManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/GrassColorReloadListener to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/language/LanguageManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/palette/PalettedTextureManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/particle/ParticleResources to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/ShaderManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/SplashManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/sounds/SoundManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/texture/TextureManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/resources/WaypointStyleManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/extract/LevelExtractor to metadata cache
+[log 5] Added class metadata for net/minecraft/client/renderer/GpuWarnlistManager to metadata cache
+[log 5] Added class metadata for net/minecraft/client/PeriodicNotificationManager to metadata cache
+[log 4] Preparing nbtac.mixins.json (1)
+[log 4] Preparing modernfix-common.mixins.json (1)
+[log 4] Preparing obe.client.mixins.json (1)
+[log 4] Preparing mixins.polydium.json (1)
+[log 4] Preparing polytone-common.mixins.json (1)
+[log 3] Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[log 4] Registering new injector for @SugarWrapper with com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo
+[log 4] Registering new injector for @FactoryRedirectWrapper with com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo
+[log 4] Registering new injector for @ExpressionInjectorWrapper with com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo
+[log 4] Mixing perf.dynamic_resources.MixinModelManager from modernfix-common.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 4] modernfix-common.mixins.json:perf.dynamic_resources.MixinModelManager from mod modernfix: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[log 4] Renaming synthetic method lambda$skipAOTUnbakedModelLoad$0(Ljava/util/Map;)Ljava/util/concurrent/CompletionStage; to md8a5fef$modernfix$lambda$skipAOTUnbakedModelLoad$0$0 in modernfix-common.mixins.json:perf.dynamic_resources.MixinModelManager from mod modernfix
+[log 4] Mixing ModelManagerMixin from fabric-model-loading-api-v1.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 5] Added class metadata for net/fabricmc/fabric/api/client/model/loading/v1/FabricModelManager to metadata cache
+[log 4] Renaming synthetic method lambda$withModelDispatcher$0(Ljava/util/concurrent/CompletableFuture;Ljava/util/function/Function;Ljava/lang/Object;)Ljava/lang/Object; to md8a5fef$fabric-model-loading-api-v1$lambda$withModelDispatcher$0$1 in fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1
+[log 4] Renaming synthetic method lambda$hookItemModels$0(Lnet/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos;Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;)Lnet/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos; to md8a5fef$fabric-model-loading-api-v1$lambda$hookItemModels$0$2 in fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1
+[log 4] Renaming synthetic method lambda$hookBlockStateModels$0(Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;)Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels; to md8a5fef$fabric-model-loading-api-v1$lambda$hookBlockStateModels$0$3 in fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1
+[log 4] Renaming synthetic method lambda$hookModels$0(Ljava/util/Map;Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;)Ljava/util/Map; to md8a5fef$fabric-model-loading-api-v1$lambda$hookModels$0$4 in fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1
+[log 4] Renaming synthetic method lambda$resetEventDispatcherFuture$0(Ljava/lang/Void;)Ljava/lang/Void; to md8a5fef$fabric-model-loading-api-v1$lambda$resetEventDispatcherFuture$0$5 in fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1
+[log 4] Mixing KeyedClientResourceReloadListenerMixin from fabric-resource-loader-v1.client.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 5] Added class metadata for net/fabricmc/fabric/impl/resource/FabricResourceReloader to metadata cache
+[log 4] Mixing fields.ModelManagerFields from nbtac.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 4] Mixing resources.ModelManagerMixin from obe.client.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 4] Mixing client.perf.MixinModelWarningsBackground from mixins.polydium.json into net.minecraft.client.resources.model.ModelManager
+[log 4] mixins.polydium.json:client.perf.MixinModelWarningsBackground from mod polydium: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[log 4] Renaming synthetic method lambda$polydium$logMissingTexturesInBackground$0(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/client/resources/model/sprite/MaterialBaker;)V to md8a5fef$polydium$lambda$polydium$logMissingTexturesInBackground$0$6 in mixins.polydium.json:client.perf.MixinModelWarningsBackground from mod polydium
+[log 4] Mixing ModelManagerMixin from polytone-common.mixins.json into net.minecraft.client.resources.model.ModelManager
+[log 4] polytone-common.mixins.json:ModelManagerMixin from mod polytone: Class version 69 required is higher than the class version supported by the current version of Mixin (JAVA_21 supports class version 65)
+[log 4] modernfix-common.mixins.json:perf.dynamic_resources.MixinModelManager from mod modernfix->@Inject::mfix$discoverModelDependencies(Ljava/util/Map;Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;Lnet/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V does use it's CallbackInfoReturnable
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onHeadReload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onHeadReload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V has 0 override(s) in child classes
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onHeadReload(Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V won't be passed a CallbackInfoReturnable as a result
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::resolveExtraModels(Ljava/util/Map;Lnet/minecraft/client/resources/model/BlockStateModelLoader$LoadedModels;Lnet/minecraft/client/resources/model/ClientItemInfoLoader$LoadedClientInfos;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onReturnUpload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onReturnUpload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] fabric-model-loading-api-v1.mixins.json:ModelManagerMixin from mod fabric-model-loading-api-v1->@Inject::onReturnUpload(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] obe.client.mixins.json:resources.ModelManagerMixin from mod obe->@Inject::obe$onTextureReloadComplete(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[log 4] obe.client.mixins.json:resources.ModelManagerMixin from mod obe->@Inject::obe$onTextureReloadComplete(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[log 4] obe.client.mixins.json:resources.ModelManagerMixin from mod obe->@Inject::obe$onTextureReloadComplete(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[log 4] polytone-common.mixins.json:ModelManagerMixin from mod polytone->@Inject::polytone$loadCustomItemModels(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V doesn't use it's CallbackInfoReturnable
+[result] transformed=true failures=0 restored=null
+
+--- stderr ---

@@ -1,0 +1,1 @@
+str IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V IIILnet/minecraft/client/renderer/texture/UvMapping;I)V

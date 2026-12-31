@@ -1,0 +1,40 @@
+﻿diff --git a/patches/manifest.json b/patches/manifest.json
+index 0357bcb..73d7754 100644
+--- a/patches/manifest.json
++++ b/patches/manifest.json
+@@ -1581,7 +1581,7 @@
+         {
+           "path": "port263/java/net/minecraft/client/renderer/entity/EntityRenderDispatcher.java",
+           "edits": "port263/net/minecraft/client/renderer/entity/EntityRenderDispatcher.json",
+-          "sha256": "aeab2b51906a715ebf7edc726e833876de0126a0d4c1642e0d981b1eca5502e8"
++          "sha256": "746b3899371612d062b50e5b50f6e150b4938633dab9b0c94d83b28749f6a0e8"
+         }
+       ]
+     },
+@@ -2111,7 +2111,7 @@
+         {
+           "path": "port263/java/net/minecraft/server/level/ChunkMap.java",
+           "edits": "port263/net/minecraft/server/level/ChunkMap.json",
+-          "sha256": "65f64b159c81968980c743b0b7ce37ce87457dca1ecdafa005ab327162e58ece"
++          "sha256": "e19dedbc3da2d8c937d58d8109def73c832c8117138a6c1a865f3094516424b5"
+         }
+       ]
+     },
+@@ -2156,7 +2156,7 @@
+         {
+           "path": "port263/java/net/minecraft/server/level/ServerLevel.java",
+           "edits": "port263/net/minecraft/server/level/ServerLevel.json",
+-          "sha256": "405c644ddf0a278b41ba7a09d0fce170c0e11dcfcfc9de33efb6c18892d47748"
++          "sha256": "adda238ee0f481f54192acecf7f4ef002b8e45c6c813bc0bede2efbd1e8239a0"
+         }
+       ]
+     },
+@@ -2629,7 +2629,7 @@
+         {
+           "path": "port263/java/net/minecraft/world/entity/LivingEntity.java",
+           "edits": "port263/net/minecraft/world/entity/LivingEntity.json",
+-          "sha256": "a9bfbddca9bc3834427e54170b02d6c6b9191c0649b3b38c0824f9e25e8e8113"
++          "sha256": "5c4c646a86ca39e27965c5f763bf1f29e641fd76113603262a161004d47d22bf"
+         }
+       ]
+     },

@@ -1,0 +1,16 @@
+{
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "required": true,
+ "package": "org.polyfrost.overflowparticles.mixin",
+ "refmap": "mixins.overflowparticles.refmap.json",
+ "verbose": true,
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "client": [
+  "client.Mixin_CancelBreakingParticles",
+  "client.Mixin_CancelDiggingParticles",
+  "client.Mixin_CustomParticleSpawner"
+ ]
+}

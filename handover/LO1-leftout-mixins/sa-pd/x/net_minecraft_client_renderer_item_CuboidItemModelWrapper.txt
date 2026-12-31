@@ -1,0 +1,254 @@
+﻿public class net.minecraft.client.renderer.item.CuboidItemModelWrapper implements net.minecraft.client.renderer.item.ItemModel {
+  private final java.util.List<net.minecraft.client.color.item.ItemTintSource> tints;
+
+  private final boolean animated;
+
+  private final net.minecraft.client.resources.model.geometry.ItemQuads itemQuads;
+
+  private final java.util.function.Supplier<org.joml.Vector3fc[]> extents;
+
+  private final net.minecraft.client.renderer.item.ModelRenderProperties properties;
+
+  private final org.joml.Matrix4fc transformation;
+
+  private net.minecraft.client.renderer.item.CuboidItemModelWrapper(java.util.List<net.minecraft.client.color.item.ItemTintSource>, net.minecraft.client.resources.model.geometry.QuadCollection, net.minecraft.client.renderer.item.ModelRenderProperties, org.joml.Matrix4fc);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field tints:Ljava/util/List;
+         9: aload_0
+        10: aload_2
+        11: iconst_2
+        12: invokevirtual #15                 // Method net/minecraft/client/resources/model/geometry/QuadCollection.hasMaterialFlag:(I)Z
+        15: putfield      #21                 // Field animated:Z
+        18: aload_0
+        19: aload_2
+        20: invokevirtual #25                 // Method net/minecraft/client/resources/model/geometry/QuadCollection.getAll:()Ljava/util/List;
+        23: invokestatic  #29                 // Method net/minecraft/client/resources/model/geometry/ItemQuads.split:(Ljava/util/List;)Lnet/minecraft/client/resources/model/geometry/ItemQuads;
+        26: putfield      #35                 // Field itemQuads:Lnet/minecraft/client/resources/model/geometry/ItemQuads;
+        29: aload_0
+        30: aload_3
+        31: putfield      #39                 // Field properties:Lnet/minecraft/client/renderer/item/ModelRenderProperties;
+        34: aload_0
+        35: aload         4
+        37: putfield      #43                 // Field transformation:Lorg/joml/Matrix4fc;
+        40: aload_0
+        41: aload_2
+        42: invokedynamic #47,  0             // InvokeDynamic #0:get:(Lnet/minecraft/client/resources/model/geometry/QuadCollection;)Lcom/google/common/base/Supplier;
+        47: invokestatic  #51                 // Method com/google/common/base/Suppliers.memoize:(Lcom/google/common/base/Supplier;)Lcom/google/common/base/Supplier;
+        50: putfield      #57                 // Field extents:Ljava/util/function/Supplier;
+        53: return
+
+  public static org.joml.Vector3fc[] computeExtents(java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad>);
+    Code:
+         0: new           #61                 // class java/util/HashSet
+         3: dup
+         4: invokespecial #63                 // Method java/util/HashSet."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: invokeinterface #64,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        14: astore_2
+        15: aload_2
+        16: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        21: ifeq          65
+        24: aload_2
+        25: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        30: checkcast     #13                 // class net/minecraft/client/resources/model/geometry/BakedQuad
+        33: astore_3
+        34: iconst_0
+        35: istore        4
+        37: iload         4
+        39: iconst_4
+        40: if_icmpge     62
+        43: aload_1
+        44: aload_3
+        45: iload         4
+        47: invokevirtual #80                 // Method net/minecraft/client/resources/model/geometry/BakedQuad.position:(I)Lorg/joml/Vector3fc;
+        50: invokeinterface #84,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        55: pop
+        56: iinc          4, 1
+        59: goto          37
+        62: goto          15
+        65: aload_1
+        66: invokedynamic #90,  0             // InvokeDynamic #1:apply:()Ljava/util/function/IntFunction;
+        71: invokeinterface #94,  2           // InterfaceMethod java/util/Set.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+        76: checkcast     #98                 // class "[Lorg/joml/Vector3fc;"
+        79: areturn
+
+  public void update(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.client.renderer.item.ItemModelResolver, net.minecraft.world.item.ItemDisplayContext, net.minecraft.client.multiplayer.ClientLevel, net.minecraft.world.entity.ItemOwner, int);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokevirtual #100                // Method net/minecraft/client/renderer/item/ItemStackRenderState.appendModelIdentityElement:(Ljava/lang/Object;)V
+         5: aload_1
+         6: invokevirtual #106                // Method net/minecraft/client/renderer/item/ItemStackRenderState.newLayer:()Lnet/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState;
+         9: astore        8
+        11: aload_2
+        12: invokevirtual #110                // Method net/minecraft/world/item/ItemStack.hasFoil:()Z
+        15: ifeq          53
+        18: aload_2
+        19: invokestatic  #115                // Method hasSpecialAnimatedTexture:(Lnet/minecraft/world/item/ItemStack;)Z
+        22: ifeq          31
+        25: getstatic     #119                // Field net/minecraft/client/renderer/item/ItemStackRenderState$FoilType.SPECIAL:Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;
+        28: goto          34
+        31: getstatic     #125                // Field net/minecraft/client/renderer/item/ItemStackRenderState$FoilType.STANDARD:Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;
+        34: astore        9
+        36: aload         8
+        38: aload         9
+        40: invokevirtual #128                // Method net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState.setFoilType:(Lnet/minecraft/client/renderer/item/ItemStackRenderState$FoilType;)V
+        43: aload_1
+        44: invokevirtual #134                // Method net/minecraft/client/renderer/item/ItemStackRenderState.setAnimated:()V
+        47: aload_1
+        48: aload         9
+        50: invokevirtual #100                // Method net/minecraft/client/renderer/item/ItemStackRenderState.appendModelIdentityElement:(Ljava/lang/Object;)V
+        53: aload_0
+        54: getfield      #7                  // Field tints:Ljava/util/List;
+        57: invokeinterface #137,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        62: ifne          155
+        65: aload         8
+        67: invokevirtual #140                // Method net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState.tintLayers:()Lit/unimi/dsi/fastutil/ints/IntList;
+        70: astore        9
+        72: aload_0
+        73: getfield      #7                  // Field tints:Ljava/util/List;
+        76: invokeinterface #64,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        81: astore        10
+        83: aload         10
+        85: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        90: ifeq          155
+        93: aload         10
+        95: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       100: checkcast     #144                // class net/minecraft/client/color/item/ItemTintSource
+       103: astore        11
+       105: aload         11
+       107: aload_2
+       108: aload         5
+       110: aload         6
+       112: ifnonnull     119
+       115: aconst_null
+       116: goto          126
+       119: aload         6
+       121: invokeinterface #146,  1          // InterfaceMethod net/minecraft/world/entity/ItemOwner.asLivingEntity:()Lnet/minecraft/world/entity/LivingEntity;
+       126: invokeinterface #152,  4          // InterfaceMethod net/minecraft/client/color/item/ItemTintSource.calculate:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/world/entity/LivingEntity;)I
+       131: istore        12
+       133: aload         9
+       135: iload         12
+       137: invokeinterface #156,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+       142: pop
+       143: aload_1
+       144: iload         12
+       146: invokestatic  #160                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       149: invokevirtual #100                // Method net/minecraft/client/renderer/item/ItemStackRenderState.appendModelIdentityElement:(Ljava/lang/Object;)V
+       152: goto          83
+       155: aload         8
+       157: aload_0
+       158: getfield      #57                 // Field extents:Ljava/util/function/Supplier;
+       161: invokevirtual #166                // Method net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState.setExtents:(Ljava/util/function/Supplier;)V
+       164: aload         8
+       166: aload_0
+       167: getfield      #43                 // Field transformation:Lorg/joml/Matrix4fc;
+       170: invokevirtual #170                // Method net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState.setLocalTransform:(Lorg/joml/Matrix4fc;)V
+       173: aload_0
+       174: getfield      #39                 // Field properties:Lnet/minecraft/client/renderer/item/ModelRenderProperties;
+       177: aload         8
+       179: aload         4
+       181: invokevirtual #174                // Method net/minecraft/client/renderer/item/ModelRenderProperties.applyToLayer:(Lnet/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState;Lnet/minecraft/world/item/ItemDisplayContext;)V
+       184: aload         8
+       186: aload_0
+       187: getfield      #35                 // Field itemQuads:Lnet/minecraft/client/resources/model/geometry/ItemQuads;
+       190: invokevirtual #180                // Method net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState.setQuads:(Lnet/minecraft/client/resources/model/geometry/ItemQuads;)V
+       193: aload_0
+       194: getfield      #21                 // Field animated:Z
+       197: ifeq          204
+       200: aload_1
+       201: invokevirtual #134                // Method net/minecraft/client/renderer/item/ItemStackRenderState.setAnimated:()V
+       204: return
+
+  private static void validateAtlasUsage(java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad>);
+    Code:
+         0: aload_0
+         1: invokeinterface #64,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         6: astore_1
+         7: aload_1
+         8: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        13: ifne          17
+        16: return
+        17: aload_1
+        18: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        23: checkcast     #13                 // class net/minecraft/client/resources/model/geometry/BakedQuad
+        26: invokevirtual #184                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+        29: invokevirtual #188                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        32: invokevirtual #194                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.atlasLocation:()Lnet/minecraft/resources/Identifier;
+        35: astore_2
+        36: aload_1
+        37: invokeinterface #70,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        42: ifeq          101
+        45: aload_1
+        46: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        51: checkcast     #13                 // class net/minecraft/client/resources/model/geometry/BakedQuad
+        54: astore_3
+        55: aload_3
+        56: invokevirtual #184                // Method net/minecraft/client/resources/model/geometry/BakedQuad.materialInfo:()Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;
+        59: invokevirtual #188                // Method net/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo.sprite:()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+        62: invokevirtual #194                // Method net/minecraft/client/renderer/texture/TextureAtlasSprite.atlasLocation:()Lnet/minecraft/resources/Identifier;
+        65: astore        4
+        67: aload         4
+        69: aload_2
+        70: invokevirtual #200                // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+        73: ifne          98
+        76: new           #205                // class java/lang/IllegalStateException
+        79: dup
+        80: aload_2
+        81: invokestatic  #207                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        84: aload         4
+        86: invokestatic  #207                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        89: invokedynamic #212,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        94: invokespecial #216                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        97: athrow
+        98: goto          36
+       101: aload_2
+       102: getstatic     #219                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_ITEMS:Lnet/minecraft/resources/Identifier;
+       105: invokevirtual #200                // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+       108: ifne          138
+       111: aload_2
+       112: getstatic     #225                // Field net/minecraft/client/renderer/texture/TextureAtlas.LOCATION_BLOCKS:Lnet/minecraft/resources/Identifier;
+       115: invokevirtual #200                // Method net/minecraft/resources/Identifier.equals:(Ljava/lang/Object;)Z
+       118: ifne          138
+       121: new           #228                // class java/lang/IllegalArgumentException
+       124: dup
+       125: aload_2
+       126: invokestatic  #207                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       129: invokedynamic #230,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       134: invokespecial #233                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+       137: athrow
+       138: return
+
+  private static boolean hasSpecialAnimatedTexture(net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_0
+         1: getstatic     #234                // Field net/minecraft/tags/ItemTags.COMPASSES:Lnet/minecraft/tags/TagKey;
+         4: invokevirtual #240                // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/tags/TagKey;)Z
+         7: ifne          20
+        10: aload_0
+        11: getstatic     #244                // Field net/minecraft/world/item/Items.CLOCK:Lnet/minecraft/world/item/Item;
+        14: invokevirtual #250                // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+        17: ifeq          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: ireturn
+
+  private static org.joml.Vector3fc[] lambda$computeExtents$0(int);
+    Code:
+         0: iload_0
+         1: anewarray     #252                // class org/joml/Vector3fc
+         4: areturn
+
+  private static org.joml.Vector3fc[] lambda$new$0(net.minecraft.client.resources.model.geometry.QuadCollection);
+    Code:
+         0: aload_0
+         1: invokevirtual #25                 // Method net/minecraft/client/resources/model/geometry/QuadCollection.getAll:()Ljava/util/List;
+         4: invokestatic  #254                // Method computeExtents:(Ljava/util/List;)[Lorg/joml/Vector3fc;
+         7: areturn
+}

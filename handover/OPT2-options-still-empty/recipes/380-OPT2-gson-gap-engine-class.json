@@ -1,0 +1,18 @@
+[
+ {
+  "id": "OPT2-380a-gson-gap-engine-class",
+  "target": "jvm:js_translator.js",
+  "count": 1,
+  "_note": "OPT1 330b's _wcGsonGap matched only by the resolved class name, which for the engine Gson is a generated wrapper (Other$N). Match by the wrapper's _engName (com.google.gson.Gson) or the call's owner. Must apply after OPT1-330b.",
+  "anchor": "_wcGsonGap(n,c,sig){if(\"toJson(Lcom/google/gson/JsonElement;)Ljava/lang/String;\"!==sig||null==n||\"object\"!=typeof n||void 0===n.__e||\"com/google/gson/Gson\"!==c&&\"com.google.gson.Gson\"!==c)return null;",
+  "replacement": "_wcGsonGap(n,c,sig,o){if(\"toJson(Lcom/google/gson/JsonElement;)Ljava/lang/String;\"!==sig||null==n||\"object\"!=typeof n||void 0===n.__e)return null;if(\"com/google/gson/Gson\"!==c&&\"com.google.gson.Gson\"!==c&&\"com/google/gson/Gson\"!==o){var en=null;try{var k=this._resolveClassNoInit(this._getClassName(n));en=k&&k._engName}catch(x){en=null}if(\"com.google.gson.Gson\"!==en&&\"com/google/gson/Gson\"!==en)return null}"
+ },
+ {
+  "id": "OPT2-380b-resolver-pass-owner",
+  "target": "jvm:js_translator.js",
+  "count": 1,
+  "_note": "Resolver passes the call's bytecode owner (a.o) to _wcGsonGap. Must apply after OPT1-330a.",
+  "anchor": "var gv=t._wcGsonGap(n,r.name,i+a.d);",
+  "replacement": "var gv=t._wcGsonGap(n,r.name,i+a.d,a.o);"
+ }
+]

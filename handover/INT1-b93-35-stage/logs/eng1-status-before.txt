@@ -1,0 +1,9 @@
+ M patches/manifest.json
+ M patches/port263/net/minecraft/client/renderer/entity/EntityRenderDispatcher.json
+ M patches/port263/net/minecraft/server/level/ChunkMap.json
+ M patches/port263/net/minecraft/server/level/ServerLevel.json
+ M patches/port263/net/minecraft/world/entity/LivingEntity.json
+ M scripts/mod_engine/mixin/WebMixin.java
+ M target_teavm_263/src/main/java/net/minecraft/client/web/WebMain.java
+ M target_teavm_263/src/main/java/net/minecraft/client/web/mods/ModJarInspector.java
+ M target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java

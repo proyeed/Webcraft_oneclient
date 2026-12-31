@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S17-D1-expose-fn-map",
+  "target": "jvm:js_translator.js",
+  "anchor": "Ln=new Map,kt=\"bg__fiber\";",
+  "replacement": "Ln=globalThis.__s17Ln=new Map,kt=\"bg__fiber\";"
+ },
+ {
+  "id": "S17-D2b-time-X",
+  "target": "jvm:js_translator.js",
+  "anchor": "function X(e){var t;return e instanceof WebAssembly.Exception&&e.is(s)?(m.onThrow&&m.onThrow(e),!(t=j.x_js(e.getArg(s,0)))||\"object\"!=typeof t||t.stack||t._jsError||(t._jsError=new Error),t)",
+  "replacement": "function X(e){var __q=globalThis.__s17q||(globalThis.__s17q={}),__t0=performance.now();try{return X0(e)}finally{__q.X=(__q.X||0)+performance.now()-__t0;__q.Xn=(__q.Xn||0)+1}}function X0(e){var t;return e instanceof WebAssembly.Exception&&e.is(s)?(m.onThrow&&m.onThrow(e),(function(){var q=globalThis.__s17q||(globalThis.__s17q={}),a=performance.now();t=j.x_js(e.getArg(s,0));q.xjs=(q.xjs||0)+performance.now()-a;q[\"t_\"+(t instanceof Error?\"Error\":typeof t)]=(q[\"t_\"+(t instanceof Error?\"Error\":typeof t)]||0)+1;if(t&&\"object\"==typeof t){a=performance.now();var h=t.stack;q.stk=(q.stk||0)+performance.now()-a;if(!h&&!t._jsError){a=performance.now();t._jsError=new Error;q.ne=(q.ne||0)+performance.now()-a;q.nen=(q.nen||0)+1}}})(),t)"
+ },
+ {
+  "id": "S17-D3b-time-takeStackTrace",
+  "target": "js_all:runtime.js",
+  "anchor": "takeStackTrace(__J){var __E=new Error;",
+  "replacement": "takeStackTrace(__J){var __q=globalThis.__s17q||(globalThis.__s17q={}),__a=performance.now();var __E=new Error;__q.T=(__q.T||0)+performance.now()-__a;__q.Tn=(__q.Tn||0)+1;__q.lim=Error.stackTraceLimit;"
+ },
+ {
+  "id": "S17-D4b-time-decorate",
+  "target": "js_all:runtime.js",
+  "anchor": "decorateException(e){var __s=null!=e&&o.__s6p===e?o.__s6e:null;o.__s6p=o.__s6e=null,new F(o,e,__s)}",
+  "replacement": "decorateException(e){var __q=globalThis.__s17q||(globalThis.__s17q={}),__a=performance.now();var __s=null!=e&&o.__s6p===e?o.__s6e:null;o.__s6p=o.__s6e=null,new F(o,e,__s);__q.D=(__q.D||0)+performance.now()-__a;__q.Dn=(__q.Dn||0)+1;null==__s&&(__q.Dfull=(__q.Dfull||0)+1)}"
+ }
+]

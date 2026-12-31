@@ -1,0 +1,219 @@
+﻿Compiled from "OneConfigUIBridgeImpl.kt"
+public final class org.polyfrost.oneconfig.api.ui.v1.internal.OneConfigUIBridgeImpl implements org.polyfrost.oneconfig.api.ui.v1.OneConfigUIBridge {
+  private final java.util.concurrent.atomic.AtomicBoolean startupChecked;
+
+  public static final int $stable;
+
+  public org.polyfrost.oneconfig.api.ui.v1.internal.OneConfigUIBridgeImpl();
+    Code:
+         0: aload_0
+         1: invokespecial #10                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #12                 // class java/util/concurrent/atomic/AtomicBoolean
+         8: dup
+         9: iconst_0
+        10: invokespecial #15                 // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+        13: putfield      #19                 // Field startupChecked:Ljava/util/concurrent/atomic/AtomicBoolean;
+        16: return
+
+  public java.lang.Object createScreen(java.lang.Object);
+    Code:
+         0: aload_1
+         1: invokestatic  #30                 // Method org/polyfrost/oneconfig/internal/ui/navigation/PagesKt.resolveOpenTarget:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: astore_2
+         5: aload_0
+         6: aload_2
+         7: invokespecial #34                 // Method clearArgument:(Ljava/lang/Object;)V
+        10: getstatic     #40                 // Field org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen.Companion:Lorg/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion;
+        13: aload_2
+        14: invokevirtual #46                 // Method org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion.forRoute:(Ljava/lang/Object;)Lorg/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen;
+        17: areturn
+
+  public void open(java.lang.Object);
+    Code:
+         0: aload_1
+         1: invokestatic  #30                 // Method org/polyfrost/oneconfig/internal/ui/navigation/PagesKt.resolveOpenTarget:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: astore_2
+         5: aload_0
+         6: aload_2
+         7: invokespecial #34                 // Method clearArgument:(Ljava/lang/Object;)V
+        10: aload_0
+        11: aload_2
+        12: invokespecial #53                 // Method show:(Ljava/lang/Object;)V
+        15: return
+
+  private final void clearArgument(java.lang.Object);
+    Code:
+         0: aload_1
+         1: instanceof    #55                 // class org/polyfrost/oneconfig/internal/ui/navigation/PageRoute
+         4: ifeq          20
+         7: getstatic     #61                 // Field org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.INSTANCE:Lorg/polyfrost/oneconfig/internal/ui/navigation/PageArguments;
+        10: aload_1
+        11: checkcast     #55                 // class org/polyfrost/oneconfig/internal/ui/navigation/PageRoute
+        14: invokevirtual #65                 // Method org/polyfrost/oneconfig/internal/ui/navigation/PageRoute.getPageId:()Ljava/lang/String;
+        17: invokevirtual #69                 // Method org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.clear:(Ljava/lang/String;)V
+        20: return
+
+  private final void show(java.lang.Object);
+    Code:
+         0: aload_1
+         1: ifnonnull     11
+         4: getstatic     #40                 // Field org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen.Companion:Lorg/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion;
+         7: invokevirtual #74                 // Method org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion.openLastSession:()V
+        10: return
+        11: getstatic     #79                 // Field org/polyfrost/oneconfig/internal/ui/shell/ShellController.Companion:Lorg/polyfrost/oneconfig/internal/ui/shell/ShellController$Companion;
+        14: invokevirtual #85                 // Method org/polyfrost/oneconfig/internal/ui/shell/ShellController$Companion.getShared:()Lorg/polyfrost/oneconfig/internal/ui/shell/ShellController;
+        17: invokevirtual #89                 // Method org/polyfrost/oneconfig/internal/ui/shell/ShellController.getNavigation:()Lorg/polyfrost/oneconfig/internal/ui/shell/ShellNavigation;
+        20: astore_2
+        21: aload_2
+        22: invokevirtual #95                 // Method org/polyfrost/oneconfig/internal/ui/shell/ShellNavigation.isReady:()Z
+        25: ifeq          84
+        28: invokestatic  #101                // Method org/polyfrost/oneconfig/api/platform/v1/Platform.screen:()Lorg/polyfrost/oneconfig/api/platform/v1/ScreenPlatform;
+        31: invokeinterface #107,  1          // InterfaceMethod org/polyfrost/oneconfig/api/platform/v1/ScreenPlatform.current:()Ljava/lang/Object;
+        36: instanceof    #36                 // class org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen
+        39: ifeq          84
+        42: nop
+        43: aload_2
+        44: aload_1
+        45: iconst_0
+        46: iconst_0
+        47: bipush        6
+        49: aconst_null
+        50: invokestatic  #111                // Method org/polyfrost/oneconfig/internal/ui/shell/ShellNavigation.navigate$default:(Lorg/polyfrost/oneconfig/internal/ui/shell/ShellNavigation;Ljava/lang/Object;ZZILjava/lang/Object;)V
+        53: goto          99
+        56: astore_3
+        57: invokestatic  #117                // Method org/polyfrost/oneconfig/api/ui/v1/internal/OneConfigUIBridgeImplKt.access$getLOGGER$p:()Lorg/apache/logging/log4j/Logger;
+        60: ldc           #119                // String Cannot open {} in the OneConfig UI, opening the mods page instead
+        62: aload_1
+        63: aload_3
+        64: invokeinterface #125,  4          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        69: aload_2
+        70: getstatic     #130                // Field org/polyfrost/oneconfig/internal/ui/navigation/graph/ModsGraph.INSTANCE:Lorg/polyfrost/oneconfig/internal/ui/navigation/graph/ModsGraph;
+        73: iconst_0
+        74: iconst_0
+        75: bipush        6
+        77: aconst_null
+        78: invokestatic  #111                // Method org/polyfrost/oneconfig/internal/ui/shell/ShellNavigation.navigate$default:(Lorg/polyfrost/oneconfig/internal/ui/shell/ShellNavigation;Ljava/lang/Object;ZZILjava/lang/Object;)V
+        81: goto          99
+        84: invokestatic  #101                // Method org/polyfrost/oneconfig/api/platform/v1/Platform.screen:()Lorg/polyfrost/oneconfig/api/platform/v1/ScreenPlatform;
+        87: getstatic     #40                 // Field org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen.Companion:Lorg/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion;
+        90: aload_1
+        91: invokevirtual #46                 // Method org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen$Companion.forRoute:(Ljava/lang/Object;)Lorg/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen;
+        94: invokeinterface #133,  2          // InterfaceMethod org/polyfrost/oneconfig/api/platform/v1/ScreenPlatform.display:(Ljava/lang/Object;)V
+        99: return
+      Exception table:
+         from    to  target type
+            42    53    56   Class java/lang/Throwable
+
+  public void openPage(org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPage, java.lang.Object);
+    Code:
+         0: aload_1
+         1: ldc           #141                // String page
+         3: invokestatic  #147                // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_1
+         7: invokestatic  #30                 // Method org/polyfrost/oneconfig/internal/ui/navigation/PagesKt.resolveOpenTarget:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: astore_3
+        11: aload_2
+        12: ifnull        47
+        15: aload_3
+        16: new           #55                 // class org/polyfrost/oneconfig/internal/ui/navigation/PageRoute
+        19: dup
+        20: aload_1
+        21: invokevirtual #152                // Method org/polyfrost/oneconfig/api/ui/v1/page/OneConfigPage.getId:()Ljava/lang/String;
+        24: invokespecial #154                // Method org/polyfrost/oneconfig/internal/ui/navigation/PageRoute."<init>":(Ljava/lang/String;)V
+        27: invokestatic  #158                // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z
+        30: ifeq          47
+        33: getstatic     #61                 // Field org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.INSTANCE:Lorg/polyfrost/oneconfig/internal/ui/navigation/PageArguments;
+        36: aload_1
+        37: invokevirtual #152                // Method org/polyfrost/oneconfig/api/ui/v1/page/OneConfigPage.getId:()Ljava/lang/String;
+        40: aload_2
+        41: invokevirtual #162                // Method org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.offer:(Ljava/lang/String;Ljava/lang/Object;)V
+        44: goto          52
+        47: aload_0
+        48: aload_3
+        49: invokespecial #34                 // Method clearArgument:(Ljava/lang/Object;)V
+        52: aload_0
+        53: aload_3
+        54: invokespecial #53                 // Method show:(Ljava/lang/Object;)V
+        57: return
+
+  public java.lang.Object takePageArgument();
+    Code:
+         0: getstatic     #61                 // Field org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.INSTANCE:Lorg/polyfrost/oneconfig/internal/ui/navigation/PageArguments;
+         3: invokevirtual #168                // Method org/polyfrost/oneconfig/internal/ui/navigation/PageArguments.take:()Ljava/lang/Object;
+         6: areturn
+
+  public boolean isOneConfigScreen(java.lang.Object);
+    Code:
+         0: aload_1
+         1: instanceof    #36                 // class org/polyfrost/oneconfig/internal/ui/compose/impls/OneConfigUIScreen
+         4: ireturn
+
+  public void ensureInitialized();
+    Code:
+         0: invokestatic  #177                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: ifnull        18
+         6: aload_0
+         7: getfield      #19                 // Field startupChecked:Ljava/util/concurrent/atomic/AtomicBoolean;
+        10: iconst_0
+        11: iconst_1
+        12: invokevirtual #181                // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+        15: ifne          19
+        18: return
+        19: nop
+        20: ldc           #183                // class org/polyfrost/compose/minecraft/screen/ComposeScreen
+        22: invokevirtual #188                // Method java/lang/Class.getName:()Ljava/lang/String;
+        25: iconst_1
+        26: ldc           #183                // class org/polyfrost/compose/minecraft/screen/ComposeScreen
+        28: invokevirtual #192                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+        31: invokestatic  #196                // Method java/lang/Class.forName:(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+        34: pop
+        35: goto          50
+        38: astore_1
+        39: invokestatic  #117                // Method org/polyfrost/oneconfig/api/ui/v1/internal/OneConfigUIBridgeImplKt.access$getLOGGER$p:()Lorg/apache/logging/log4j/Logger;
+        42: ldc           #198                // String Failed to arm the OneConfig screen input handlers
+        44: aload_1
+        45: invokeinterface #202,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        50: invokestatic  #177                // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+        53: aload_0
+        54: invokedynamic #219,  0            // InvokeDynamic #0:run:(Lorg/polyfrost/oneconfig/api/ui/v1/internal/OneConfigUIBridgeImpl;)Ljava/lang/Runnable;
+        59: invokevirtual #223                // Method net/minecraft/client/Minecraft.schedule:(Ljava/lang/Runnable;)V
+        62: return
+      Exception table:
+         from    to  target type
+            19    35    38   Class java/lang/Throwable
+
+  private final void finishSkippedStartup();
+    Code:
+         0: invokestatic  #229                // Method org/polyfrost/oneconfig/internal/OneConfig.isInitialized:()Z
+         3: ifeq          7
+         6: return
+         7: invokestatic  #117                // Method org/polyfrost/oneconfig/api/ui/v1/internal/OneConfigUIBridgeImplKt.access$getLOGGER$p:()Lorg/apache/logging/log4j/Logger;
+        10: ldc           #231                // String OneConfig did not start with the game; starting it now so its screens work
+        12: invokeinterface #233,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        17: nop
+        18: getstatic     #236                // Field org/polyfrost/oneconfig/internal/OneConfig.INSTANCE:Lorg/polyfrost/oneconfig/internal/OneConfig;
+        21: invokevirtual #239                // Method org/polyfrost/oneconfig/internal/OneConfig.onInitializeClient:()V
+        24: goto          39
+        27: astore_1
+        28: invokestatic  #117                // Method org/polyfrost/oneconfig/api/ui/v1/internal/OneConfigUIBridgeImplKt.access$getLOGGER$p:()Lorg/apache/logging/log4j/Logger;
+        31: ldc           #241                // String OneConfig failed to start late
+        33: aload_1
+        34: invokeinterface #243,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        39: return
+      Exception table:
+         from    to  target type
+            17    24    27   Class java/lang/Throwable
+
+  private static final void ensureInitialized$lambda$0(org.polyfrost.oneconfig.api.ui.v1.internal.OneConfigUIBridgeImpl);
+    Code:
+         0: aload_0
+         1: invokespecial #245                // Method finishSkippedStartup:()V
+         4: return
+
+  static {};
+    Code:
+         0: bipush        8
+         2: putstatic     #251                // Field $stable:I
+         5: return
+}

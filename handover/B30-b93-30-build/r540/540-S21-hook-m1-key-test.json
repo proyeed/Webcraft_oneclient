@@ -1,0 +1,14 @@
+[
+ {
+  "id": "S21-540a-hook-key-flag",
+  "target": "jvm:js_translator.js",
+  "anchor": "f=s+\".\"+m,g=null,r=(null!==C&&C.set(f,0),function(t,e,...a){",
+  "replacement": "f=s+\".\"+m,S21k=(globalThis.__s21hk||(globalThis.__s21hk=1,console.info(\"[S21] hooked-method wrapper: the per-call method-def lookup for Immutable* args runs only for methods whose key names an Immutable* type\")),0<=m.indexOf(\"Lcom/google/common/collect/Immutable\")),g=null,r=(null!==C&&C.set(f,0),function(t,e,...a){"
+ },
+ {
+  "id": "S21-540b-hook-m1-skip",
+  "target": "jvm:js_translator.js",
+  "anchor": "{var M1m=\"<clinit>()V\"===m?d._engInit:d.methodDefs[m],M1x=M1m?M1m._m1ImmArgs:null;",
+  "replacement": "{var M1m=S21k?\"<clinit>()V\"===m?d._engInit:d.methodDefs[m]:void 0,M1x=M1m?M1m._m1ImmArgs:null;"
+ }
+]

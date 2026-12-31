@@ -1,0 +1,242 @@
+## CR1 series (harness t, CR1 t, JS heap used/total, wasm MB, step, GL tex live, GL buf live, WebGPU tex/buf live MB, uploads MB, debug.log formatted)
+CR1-OTHER     2.8 info [CR1] crash-safe Console log on: the newest 20000 lines are kept in this browser (IndexedDB webcraft-cr1-log), saved every 0.5 s. Save it with the Save log button on the loading screen, by opening the page with ?crashlog, or with __cr1.save() / __cr1.save("prev") here.
+CR1-OTHER   127.3 info [CR1] crash-safe Console log on: the newest 20000 lines are kept in this browser (IndexedDB webcraft-cr1-log), saved every 0.5 s. Save it with the Save log button on the loading screen, by opening the page with ?crashlog, or with __cr1.save() / __cr1.save("prev") here.
+  277.9 cr1= 151s heap=10/10 wasm=159 step=screen Screen overlay LoadingOverlay GLtex live=282 GLbuf live=329 gpuTex=0MB gpuBuf=0MB up=337MB dbg=1275
+  335.3 cr1= 208s heap=10/10 wasm=246 step=screen Screen GLtex live=241 GLbuf live=316 gpuTex=0MB gpuBuf=0MB up=598MB dbg=1598
+  362.3 cr1= 235s heap=10/10 wasm=246 step=screen Screen GLtex live=270 GLbuf live=345 gpuTex=0MB gpuBuf=0MB up=598MB dbg=6094
+  392.3 cr1= 265s heap=10/10 wasm=246 step=screen Screen GLtex live=270 GLbuf live=345 gpuTex=0MB gpuBuf=0MB up=598MB dbg=11256
+  422.3 cr1= 295s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=348 gpuTex=0MB gpuBuf=0MB up=605MB dbg=15627
+  452.3 cr1= 325s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=21015
+  482.3 cr1= 355s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=26293
+  512.3 cr1= 385s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=31689
+  542.3 cr1= 415s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=36979
+  572.3 cr1= 445s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=42373
+  602.3 cr1= 475s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=47689
+  632.3 cr1= 505s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=53074
+  662.3 cr1= 535s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=58465
+  692.3 cr1= 565s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=63732
+  722.3 cr1= 595s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=68915
+  752.3 cr1= 625s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=73924
+  782.3 cr1= 655s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=79024
+  812.3 cr1= 685s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=84098
+  842.3 cr1= 715s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=89099
+  872.3 cr1= 745s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=94193
+  902.3 cr1= 775s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=99221
+  932.3 cr1= 805s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=104305
+  962.3 cr1= 835s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=109321
+  992.3 cr1= 865s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=114409
+ 1022.3 cr1= 895s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=349 gpuTex=0MB gpuBuf=0MB up=605MB dbg=119504
+CR1-OTHER  1039.0 info [CR1] saved 9014 line(s) as webcraft-console-webcraft-v31-preview-b93-21-lithium-20261227-1633-now.log (your Downloads folder)
+ 1052.3 cr1= 925s heap=10/10 wasm=246 step=screen Screen GLtex live=282 GLbuf live=350 gpuTex=0MB gpuBuf=0MB up=605MB dbg=124502
+ 1082.3 cr1= 955s heap=10/10 wasm=246 step=screen OptionsScreen GLtex live=271 GLbuf live=407 gpuTex=0MB gpuBuf=0MB up=609MB dbg=129444
+ 1112.3 cr1= 985s heap=10/10 wasm=255 step=screen VideoSettingsScreen GLtex live=273 GLbuf live=407 gpuTex=0MB gpuBuf=0MB up=609MB dbg=134441
+ 1142.3 cr1=1015s heap=10/10 wasm=255 step=screen VideoSettingsScreen GLtex live=273 GLbuf live=407 gpuTex=0MB gpuBuf=0MB up=609MB dbg=139516
+ 1172.3 cr1=1045s heap=10/10 wasm=255 step=screen Screen GLtex live=293 GLbuf live=410 gpuTex=0MB gpuBuf=0MB up=627MB dbg=143855
+CR1-OTHER  1195.5 info [CR1] crash-safe Console log on: the newest 20000 lines are kept in this browser (IndexedDB webcraft-cr1-log), saved every 0.5 s. Save it with the Save log button on the loading screen, by opening the page with ?crashlog, or with __cr1.save() / __cr1.save("prev") here.
+ 1326.3 cr1= 131s heap=1545/2222 wasm=171 step=screen Screen GLtex live=306 GLbuf live=342 gpuTex=0MB gpuBuf=0MB up=343MB dbg=998
+ 1355.5 cr1= 160s heap=1545/2222 wasm=191 step=screen Screen GLtex live=325 GLbuf live=346 gpuTex=0MB gpuBuf=0MB up=343MB dbg=3730
+ 1385.5 cr1= 190s heap=1545/2222 wasm=191 step=screen Screen GLtex live=325 GLbuf live=346 gpuTex=0MB gpuBuf=0MB up=343MB dbg=7873
+ 1415.5 cr1= 220s heap=1545/2222 wasm=202 step=screen Screen GLtex live=313 GLbuf live=407 gpuTex=0MB gpuBuf=0MB up=354MB dbg=12505
+ 1445.5 cr1= 250s heap=1545/2222 wasm=202 step=screen JoinMultiplayerScreen GLtex live=314 GLbuf live=399 gpuTex=0MB gpuBuf=0MB up=360MB dbg=17570
+ 1476.0 cr1= 281s heap=1545/2222 wasm=203 step=screen - GLtex live=335 GLbuf live=413 gpuTex=0MB gpuBuf=0MB up=386MB dbg=19977
+ 1505.5 cr1= 310s heap=1545/2222 wasm=203 step=screen - GLtex live=396 GLbuf live=414 gpuTex=0MB gpuBuf=0MB up=387MB dbg=22070
+ 1535.5 cr1= 340s heap=1545/2222 wasm=203 step=screen - GLtex live=396 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=23244
+ 1565.5 cr1= 370s heap=1545/2222 wasm=208 step=screen - GLtex live=396 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=24373
+ 1595.5 cr1= 400s heap=1545/2222 wasm=208 step=screen - GLtex live=396 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=25553
+ 1626.0 cr1= 431s heap=1545/2222 wasm=208 step=screen - GLtex live=396 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=26685
+ 1655.5 cr1= 460s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=33390
+ 1685.5 cr1= 490s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=35042
+ 1716.0 cr1= 521s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=36208
+ 1745.5 cr1= 550s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=37383
+ 1775.5 cr1= 580s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=38538
+ 1805.5 cr1= 610s heap=1545/2222 wasm=208 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=39792
+ 1835.5 cr1= 640s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=40930
+ 1865.5 cr1= 670s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=47691
+ 1895.5 cr1= 700s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=49050
+ 1925.5 cr1= 730s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=50190
+ 1955.5 cr1= 760s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=52741
+ 1985.6 cr1= 790s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=55338
+ 2015.5 cr1= 820s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=57833
+ 2046.0 cr1= 851s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=60494
+ 2075.5 cr1= 880s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=63324
+ 2105.5 cr1= 910s heap=1545/2222 wasm=209 step=screen - GLtex live=394 GLbuf live=418 gpuTex=0MB gpuBuf=0MB up=387MB dbg=66039
+CR1-OTHER  2111.5 info [CR1] saved 6328 line(s) as webcraft-console-webcraft-v31-preview-b93-21-lithium-20261227-1651-now.log (your Downloads folder)
+## B93-19 (2 lines)
+  254.6 info [B93-19] first projection matrix seen: m11/m00 = 0.000 (horizontal FOV ratio), canvas width/height = 1.471 -> DIFFERENT: the picture is squished by 0.000
+ 1301.1 info [B93-19] first projection matrix seen: m11/m00 = 0.000 (horizontal FOV ratio), canvas width/height = 1.471 -> DIFFERENT: the picture is squished by 0.000
+## S11 (2 lines)
+  335.3 info [S11] stall summary at the lobby (3:28 after page open, longtask): 30 stall(s) over 200 ms, 187.7 s stalled in all (90% of the time); top 5: 1) 78.3 s at 49.1 s (Loading resources, pass 1), 2) 23.1 s at 22.2 s (Starting Minecraft), 3) 19.6 s at 182.0 s (Loading resources, pass 2), 4) 16.3 s at 4.0 s (Compiling mods), 5) 14.7 s at 135.9 s (Loading resources, pass 2); by step: Compiling mods 17.8 s, Starting Minecraft 23.1 s, Loading resources, pass 1 80.0 s, Building the menu 2.2 s, 
+ 1320.6 info [S11] stall summary at the lobby (2:05 after page open, longtask): 15 stall(s) over 200 ms, 117.6 s stalled in all (94% of the time); top 5: 1) 54.9 s at 50.8 s (Loading resources, pass 1), 2) 24.0 s at 22.5 s (Starting Minecraft), 3) 17.1 s at 3.7 s (Compiling mods), 4) 15.7 s at 108.6 s (Building the menu), 5) 1.7 s at 105.7 s (Building the menu); by step: Compiling mods 18.6 s, Starting Minecraft 24.0 s, Loading resources, pass 1 57.2 s, Building the menu 17.8 s
+## S13 (0 lines)
+## S15 (25 lines)
+   27.1 info [S15] long browser task: at least 18.1 s from 6.2 s after page open (2927 loop checks; background threads 0.0 s; sleepers' clock moved ahead 0.0 s); time by looping method: org.objectweb.asm.ClassReader.<init>([BIZ)V (mod mixinrt) 3.2 s, org.spongepowered.asm.util.Bytecode.getMaxLineNumber(Lorg/objectweb/asm/tree/ClassNode;II)I (mod mixinrt) 2.7 s, org.objectweb.asm.ByteVector.encodeUtf8(Ljava/lang/String;II)Lorg/objectweb/asm/ByteVector; (mod mixinrt) 2.4 s, org.objectweb.asm.Symbo
+   67.1 info [S15] long browser task: at least 31.3 s from 32.9 s after page open (4486 loop checks; background threads 12.8 s; sleepers' clock moved ahead 0.0 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 18.4 s, net.fabricmc.fabric.impl.base.toposort.NodeSorti
+   67.7 info [S11] stall 588 ms at 64.3 s (long task), step: Loading resources, pass 1; Console lines during it: 21, first: "[mods] Applied source compatibility port: NBTac: pot decoration suggestions read through the ported DecoratedP", last: "[26.3-web] MILESTONE 4: first client frame presented 40584ms after Play"; line before it: "[S15] long browser task: at least 31.3 s from 32.9 s after page open (4486 loop checks; background threads 12."
+  101.8 info [S15] long browser task: at least 28.3 s from 70.1 s after page open (5635 loop checks; background threads 14.6 s; sleepers' clock moved ahead 0.0 s); time by looping method: net.minecraft.client.gui.font.FontSet.wrapOperation$ige000$quick-pack$fastSelectProviders(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 13.2 s, kotlinx.coroutines.scheduling.CoroutineScheduler.parkedWorke
+  124.7 info [S15] long browser task: at least 11.9 s from 110.0 s after page open (2994 loop checks; background threads 7.7 s; sleepers' clock moved ahead 0.0 s); time by looping method: dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage.createFromImageReader(Ljavax/imageio/ImageReader;Ldev/isxander/yacl3/gui/image/impl/AnimatedDynamicTextureImage$AnimFrameProvider;Lnet/minecraft/resources/Identifier;)Ldev/isxander/yacl3/gui/image/ImageRendererFactory$ImageSupplier; (mod yet_another_
+  145.5 info [S15] long browser task: at least 12.9 s from 5.4 s after page open (1724 loop checks; background threads 0.0 s; sleepers' clock moved ahead 0.0 s); time by looping method: org.objectweb.asm.ClassReader.<init>([BIZ)V (mod mixinrt) 3.4 s, org.objectweb.asm.ByteVector.encodeUtf8(Ljava/lang/String;II)Lorg/objectweb/asm/ByteVector; (mod mixinrt) 1.4 s, org.objectweb.asm.ClassReader.readCode(Lorg/objectweb/asm/MethodVisitor;Lorg/objectweb/asm/Context;I)V (mod mixinrt) 1.3 s, org.spongepo
+  172.5 info [S15] long browser task: at least 21.1 s from 24.2 s after page open (770 loop checks; background threads 1.4 s; sleepers' clock moved ahead 1.2 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 7.7 s, net.fabricmc.fabric.impl.base.toposort.NodeSorting.
+  172.9 info [S11] stall 387 ms at 45.3 s (long task), step: Loading resources, pass 1; Console lines during it: 8, first: "[S15] long browser task: at least 21.1 s from 24.2 s after page open (770 loop checks; background threads 1.4 ", last: "[26.3-web] MILESTONE 4: first client frame presented 27363ms after Play"; line before it: "[26.3-web] start of the game loop failed: java.lang.Error: Native library (com/sun/jna/linux-wasm/libjnidispat"
+  254.6 info [S15] long browser task: at least 75.5 s from 49.9 s after page open (17743 loop checks; background threads 35.5 s; sleepers' clock moved ahead 23.7 s); time by looping method: org.lwjgl.stb.STBTruetype.stbtt_GetGlyphSDF(Lorg/lwjgl/stb/STBTTFontinfo;FIIBF[I[I[I[I)Ljava/nio/ByteBuffer; (mod webcraft_awt_standins) 40.0 s, net.caffeinemc.mods.lithium.common.world.section.RandomTickingSectionDataHelper.naiveInitializeData(Lnet/minecraft/world/level/chunk/PalettedContainer;[B)V (mod lith
+  277.8 info [S15] long browser task: at least 14.5 s from 136.0 s after page open (2955 loop checks; background threads 10.5 s; sleepers' clock moved ahead 0.0 s); time by looping method: dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage.createFromImageReader(Ljavax/imageio/ImageReader;Ldev/isxander/yacl3/gui/image/impl/AnimatedDynamicTextureImage$AnimFrameProvider;Lnet/minecraft/resources/Identifier;)Ldev/isxander/yacl3/gui/image/ImageRendererFactory$ImageSupplier; (mod yet_another
+  277.9 info [S11] stall 14727 ms at 135.9 s (long task), step: Loading resources, pass 2; Console lines during it: 7, first: "[mod:OneConfig/Search] Rebuilt corpus from 3/4 sources, took 7824ms, added 4, removed 0", last: "[S15] long browser task: at least 14.5 s from 136.0 s after page open (2955 loop checks; background threads 10"; line before it: "[E-032] engine view of jerozgen/languagereload/config/ConfigScreen runs 2 mixin field init(s)"
+  297.6 info [S15] long browser task: at least 9.4 s from 160.9 s after page open (2505 loop checks; background threads 8.5 s; sleepers' clock moved ahead 0.0 s); time by looping method: net.minecraft.client.gui.font.FontManager.wrapOperation$igd000$quick-pack$fastFinalizeProviderLoading(Lit/unimi/dsi/fastutil/ints/IntSet;Lit/unimi/dsi/fastutil/ints/IntConsumer;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Ljava/util/List;)V 9.4 s
+...
+ 1301.1 info [S15] long browser task: at least 53.5 s from 51.8 s after page open (9225 loop checks; background threads 16.2 s; sleepers' clock moved ahead 25.9 s); time by looping method: net.caffeinemc.mods.lithium.common.world.section.RandomTickingSectionDataHelper.naiveInitializeData(Lnet/minecraft/world/level/chunk/PalettedContainer;[B)V (mod lithium) 25.5 s, org.lwjgl.stb.STBTruetype.stbtt_GetGlyphSDF(Lorg/lwjgl/stb/STBTTFontinfo;FIIBF[I[I[I[I)Ljava/nio/ByteBuffer; (mod webcraft_awt_standi
+ 1301.1 info [S11] stall 54925 ms at 50.8 s (long task), step: Loading resources, pass 1; Console lines during it: 3508, first: "[E-032] engine view of net/minecraft/client/model/object/bell/BellModel runs 2 mixin field init(s)", last: "[S15] long browser task: at least 53.5 s from 51.8 s after page open (9225 loop checks; background threads 16."; line before it: "[E-032] engine view of net/minecraft/client/model/object/projectile/TridentModel runs 2 mixin field init(s)"
+ 1319.7 info [S15] long browser task: at least 15.6 s from 108.6 s after page open (2955 loop checks; background threads 11.6 s; sleepers' clock moved ahead 0.0 s); time by looping method: dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage.createFromImageReader(Ljavax/imageio/ImageReader;Ldev/isxander/yacl3/gui/image/impl/AnimatedDynamicTextureImage$AnimFrameProvider;Lnet/minecraft/resources/Identifier;)Ldev/isxander/yacl3/gui/image/ImageRendererFactory$ImageSupplier; (mod yet_another
+## GFX (5 lines)
+    2.8 navigated file:///C:/Users/JJ/Desktop/Webcraft/webcraft-v31-preview-b93-21-lithium.html
+  127.2 log [26.3-web] graphics: WebGPU failed after start (frames failing: net.minecraft.ReportedException: Render Frame); reloading with WebGL2
+  127.2 info [S11] stall 261 ms at 124.1 s (long task), step: Loading resources, pass 2; Console lines during it: 24, first: "[mod:OneConfig/YACL-Compat] Creating config wrapper for debugify", last: "[26.3-web] graphics: WebGPU failed after start (frames failing: net.minecraft.ReportedException: Render Frame)"; line before it: "[26.3-web] frame attempt 41 failed (2 in a row, 5 in 10s; presented frames stuck at 32): net.minecraft.Reporte"
+  127.3 navigated file:///C:/Users/JJ/Desktop/Webcraft/webcraft-v31-preview-b93-21-lithium.html
+ 1195.4 navigated file:///C:/Users/JJ/Desktop/Webcraft/webcraft-v31-preview-b93-21-lithium.html
+## OPT1 (5 lines)
+    3.0 info [OPT1] options.txt: 0 lines, 0 empty values (localStorage mc:/options.txt at page open, nothing stored)
+  127.5 info [OPT1] options.txt: 251 lines, 110 empty values (localStorage mc:/options.txt at page open)
+  127.5 info [OPT1] empty keys: ao, biomeBlendRadius, chunkSectionFadeInTime, cutoutLeaves, enableVsync, entityDistanceScaling, entityShadows, forceUnicodeFont, japaneseGlyphVariants, fov, fovEffectScale, darknessEffectScale ... (+98)
+ 1195.7 info [OPT1] options.txt: 251 lines, 110 empty values (localStorage mc:/options.txt at page open)
+ 1195.7 info [OPT1] empty keys: ao, biomeBlendRadius, chunkSectionFadeInTime, cutoutLeaves, enableVsync, entityDistanceScaling, entityShadows, forceUnicodeFont, japaneseGlyphVariants, fov, fovEffectScale, darknessEffectScale ... (+98)
+## LAG1 (186 lines, every 6th)
+ ('4.4', '22811')
+ ('3.5', '23126')
+ ('3', '523')
+ ('60', '20')
+ ('59.9', '28')
+ ('60', '27')
+ ('60', '20')
+ ('60', '19')
+ ('60', '19')
+ ('56', '131')
+ ('56.5', '25')
+ ('56.7', '23')
+ ('56.6', '27')
+ ('54.1', '403')
+ ('54.2', '437')
+ ('55.8', '113')
+ ('56.3', '21')
+ ('3', '24038')
+ ('36.7', '42')
+ ('46.3', '1041')
+ ('17.5', '4768')
+ ('27.7', '802')
+ ('30.1', '609')
+ ('30.8', '574')
+ ('28.5', '545')
+ ('27.5', '657')
+ ('34.4', '349')
+ ('34.8', '242')
+ ('43.3', '563')
+ ('37.9', '618')
+ ('44.8', '331')
+## B93-12 (123 lines, every 6th)
+ ('22', '0')
+ ('24', '0')
+ ('10', '54')
+ ('10', '60')
+ ('10', '60')
+ ('10', '60')
+ ('10', '60')
+ ('10', '60')
+ ('10', '57')
+ ('10', '57')
+ ('10', '56')
+ ('10', '38')
+ ('10', '56')
+ ('11', '0')
+ ('10', '30')
+ ('10', '36')
+ ('10', '36')
+ ('10', '34')
+ ('10', '40')
+ ('10', '39')
+ ('10', '40')
+## counts
+Ticking entity: 0
+Disconnected: 0
+lost connection: 0
+Render Frame: 19
+JVM loop time budget: 31
+## MEM / FPS lines (stdout)
+  328.8 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+  328.8 STARTUP first first-screens(s)={"GenericMessageScreen": 64.9, "Screen": 99.0} peak_tree_MB=6443 peak_renderer_MB=5830
+  338.5 MEM 16:21:41	339	idle	heapMB=10	totalHeapMB=10	rendererMB=5348	treeMB=6459	raf=449	screen=Screen	errors=2716	pruned=4	leftout=18	
+  368.7 MEM 16:22:11	369	idle	heapMB=10	totalHeapMB=10	rendererMB=5415	treeMB=6427	raf=2236	screen=Screen	errors=2716	pruned=4	leftout=18	
+  410.4 MEM 16:22:52	410	idle	heapMB=10	totalHeapMB=10	rendererMB=5113	treeMB=6116	raf=4296	screen=Screen	errors=2735	pruned=4	leftout=18	
+  468.5 MEM 16:23:51	469	lobby	heapMB=10	totalHeapMB=10	rendererMB=5124	treeMB=6088	raf=7760	screen=Screen	errors=2744	pruned=4	leftout=18	
+  468.5 RAF-FPS 59.6 screen Screen
+  498.5 MEM 16:24:21	499	lobby	heapMB=10	totalHeapMB=10	rendererMB=5119	treeMB=6082	raf=9521	screen=Screen	errors=2745	pruned=4	leftout=18	
+  498.5 RAF-FPS 58.7 screen Screen
+  528.6 MEM 16:24:51	529	lobby	heapMB=10	totalHeapMB=10	rendererMB=5124	treeMB=6088	raf=11310	screen=Screen	errors=2754	pruned=4	leftout=18	
+  528.6 RAF-FPS 59.6 screen Screen
+  558.6 MEM 16:25:21	559	lobby	heapMB=10	totalHeapMB=10	rendererMB=5080	treeMB=6045	raf=13078	screen=Screen	errors=2755	pruned=4	leftout=18	
+  558.6 RAF-FPS 58.9 screen Screen
+  588.6 MEM 16:25:51	589	lobby	heapMB=10	totalHeapMB=10	rendererMB=5077	treeMB=6042	raf=14868	screen=Screen	errors=2763	pruned=4	leftout=18	
+  588.6 RAF-FPS 59.7 screen Screen
+  618.6 MEM 16:26:21	619	lobby	heapMB=10	totalHeapMB=10	rendererMB=5061	treeMB=6026	raf=16639	screen=Screen	errors=2764	pruned=4	leftout=18	
+  618.6 RAF-FPS 59.0 screen Screen
+  648.6 MEM 16:26:51	649	lobby	heapMB=10	totalHeapMB=10	rendererMB=5067	treeMB=6032	raf=18429	screen=Screen	errors=2772	pruned=4	leftout=18	
+  648.6 RAF-FPS 59.6 screen Screen
+  678.6 MEM 16:27:21	679	lobby	heapMB=10	totalHeapMB=10	rendererMB=5091	treeMB=6057	raf=20186	screen=Screen	errors=2773	pruned=4	leftout=18	
+  678.6 RAF-FPS 58.5 screen Screen
+  708.6 MEM 16:27:51	709	lobby	heapMB=10	totalHeapMB=10	rendererMB=5080	treeMB=6045	raf=21953	screen=Screen	errors=2782	pruned=4	leftout=18	
+  708.6 RAF-FPS 58.9 screen Screen
+  738.5 MEM 16:28:21	739	lobby	heapMB=10	totalHeapMB=10	rendererMB=5087	treeMB=6055	raf=23638	screen=Screen	errors=2783	pruned=4	leftout=18	
+  738.5 RAF-FPS 56.4 screen Screen
+  738.5 STAY completed screen Screen
+  768.7 MEM 16:28:51	769	lobby	heapMB=10	totalHeapMB=10	rendererMB=5057	treeMB=6024	raf=25317	screen=Screen	errors=2791	pruned=4	leftout=18	
+  768.7 RAF-FPS 55.6 screen Screen
+  798.7 MEM 16:29:21	799	lobby	heapMB=10	totalHeapMB=10	rendererMB=5058	treeMB=6025	raf=27010	screen=Screen	errors=2792	pruned=4	leftout=18	
+  798.7 RAF-FPS 56.4 screen Screen
+  828.8 MEM 16:29:51	829	lobby	heapMB=10	totalHeapMB=10	rendererMB=5093	treeMB=6061	raf=28699	screen=Screen	errors=2800	pruned=4	leftout=18	
+  828.8 RAF-FPS 56.3 screen Screen
+  858.8 MEM 16:30:21	859	lobby	heapMB=10	totalHeapMB=10	rendererMB=5091	treeMB=6057	raf=30369	screen=Screen	errors=2801	pruned=4	leftout=18	
+  858.8 RAF-FPS 55.6 screen Screen
+  888.8 MEM 16:30:51	889	lobby	heapMB=10	totalHeapMB=10	rendererMB=5093	treeMB=6058	raf=32063	screen=Screen	errors=2810	pruned=4	leftout=18	
+  888.8 RAF-FPS 56.4 screen Screen
+  918.8 MEM 16:31:21	919	lobby	heapMB=10	totalHeapMB=10	rendererMB=5068	treeMB=6033	raf=33735	screen=Screen	errors=2810	pruned=4	leftout=18	
+  918.8 RAF-FPS 55.7 screen Screen
+  948.8 MEM 16:31:51	949	lobby	heapMB=10	totalHeapMB=10	rendererMB=5070	treeMB=6036	raf=35425	screen=Screen	errors=2819	pruned=4	leftout=18	
+  948.8 RAF-FPS 56.3 screen Screen
+  978.8 MEM 16:32:21	979	lobby	heapMB=10	totalHeapMB=10	rendererMB=5061	treeMB=6026	raf=37099	screen=Screen	errors=2820	pruned=4	leftout=18	
+  978.8 RAF-FPS 55.8 screen Screen
+ 1008.8 MEM 16:32:51	1009	lobby	heapMB=10	totalHeapMB=10	rendererMB=5063	treeMB=6028	raf=38786	screen=Screen	errors=2829	pruned=4	leftout=18	
+ 1008.8 RAF-FPS 56.2 screen Screen
+ 1038.7 MEM 16:33:21	1039	lobby	heapMB=10	totalHeapMB=10	rendererMB=5064	treeMB=6029	raf=40453	screen=Screen	errors=2829	pruned=4	leftout=18	
+ 1038.7 RAF-FPS 55.8 screen Screen
+ 1038.7 STAY completed screen Screen
+ 1039.2 DOWNLOAD saved C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T21-b93-21-test\logs\t21a-webcraft-console-webcraft-v31-preview-b93-21-lithium-20261227-1633-now.log
+ 1048.9 MEM 16:33:31	1049	idle	heapMB=10	totalHeapMB=10	rendererMB=5068	treeMB=6053	raf=41023	screen=Screen	errors=2829	pruned=4	leftout=18	
+ 1079.9 MEM 16:34:02	1080	idle	heapMB=10	totalHeapMB=10	rendererMB=5086	treeMB=6066	raf=42719	screen=OptionsScreen	errors=2838	pruned=4	leftout=18	
+ 1110.7 MEM 16:34:33	1111	idle	heapMB=10	totalHeapMB=10	rendererMB=5093	treeMB=6063	raf=44425	screen=VideoSettingsScreen	errors=2839	pruned=4	leftout=18	
+ 1141.3 MEM 16:35:03	1141	idle	heapMB=10	totalHeapMB=10	rendererMB=5121	treeMB=6093	raf=46150	screen=VideoSettingsScreen	errors=2840	pruned=4	leftout=18	
+ 1171.3 MEM 16:35:33	1171	idle	heapMB=10	totalHeapMB=10	rendererMB=5095	treeMB=6102	raf=47596	screen=Screen	errors=2841	pruned=4	leftout=18	
+ 1319.7 UNTIL {"ready": true, "screen": "org/polyfrost/polyplus/client/gui/PolyPlusLobbyScreen", "overlay": null, "showing": 1}
+ 1319.7 STARTUP reload first-screens(s)={"GenericMessageScreen": 47.3, "Screen": 105.7} peak_tree_MB=6760 peak_renderer_MB=6159
+ 1330.8 MEM 16:38:13	1331	idle	heapMB=1545	totalHeapMB=2222	rendererMB=5355	treeMB=6416	raf=250	screen=Screen	errors=3023	pruned=6	leftout=27	
+ 1360.9 MEM 16:38:43	1361	idle	heapMB=1545	totalHeapMB=2222	rendererMB=5436	treeMB=6460	raf=1359	screen=Screen	errors=3026	pruned=6	leftout=27	
+ 1391.1 MEM 16:39:13	1391	idle	heapMB=1545	totalHeapMB=2222	rendererMB=5386	treeMB=6410	raf=2828	screen=Screen	errors=3034	pruned=6	leftout=28	
+ 1422.1 MEM 16:39:44	1422	idle	heapMB=1545	totalHeapMB=2222	rendererMB=5192	treeMB=6161	raf=4422	screen=Screen	errors=3035	pruned=6	leftout=28	
+ 1490.2 MEM 16:40:52	1490	idle	heapMB=1545	totalHeapMB=2222	rendererMB=5204	treeMB=6225	raf=7092	screen=-	errors=3042	pruned=6	leftout=28	
+ 1508.4 MEM 16:41:10	1508	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5225	treeMB=6222	raf=7818	screen=-	errors=3042	pruned=6	leftout=28	
+ 1508.4 FPS 59.9
+ 1570.2 MEM 16:42:12	1570	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5240	treeMB=6280	raf=9632	screen=-	errors=3044	pruned=6	leftout=28	
+ 1570.2 FPS 29.3
+ 1632.9 MEM 16:43:15	1633	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5302	treeMB=6325	raf=11597	screen=-	errors=3045	pruned=6	leftout=28	
+ 1632.9 FPS 31.3
+ 1690.1 MEM 16:44:12	1690	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5307	treeMB=6337	raf=13457	screen=-	errors=3047	pruned=6	leftout=28	
+ 1690.1 FPS 32.5
+ 1748.7 MEM 16:45:11	1749	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5264	treeMB=6302	raf=15378	screen=-	errors=3048	pruned=6	leftout=28	
+ 1748.7 FPS 32.8
+ 1808.6 MEM 16:46:11	1809	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5284	treeMB=6305	raf=17342	screen=-	errors=3049	pruned=6	leftout=28	
+ 1808.6 FPS 32.8
+ 1869.6 MEM 16:47:12	1870	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5313	treeMB=6345	raf=19361	screen=-	errors=3050	pruned=6	leftout=28	
+ 1869.6 FPS 33.1
+ 1929.6 MEM 16:48:12	1930	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5282	treeMB=6323	raf=21309	screen=-	errors=3052	pruned=6	leftout=28	
+ 1929.6 FPS 32.5
+ 1991.0 MEM 16:49:13	1991	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5292	treeMB=6303	raf=24032	screen=-	errors=3053	pruned=6	leftout=28	
+ 1991.0 FPS 44.3
+ 2048.8 MEM 16:50:11	2049	soak	heapMB=1545	totalHeapMB=2222	rendererMB=5267	treeMB=6256	raf=26421	screen=-	errors=3055	pruned=6	leftout=28	
+ 2048.8 FPS 41.3
+ 2111.0 SOAK completed screen -
+ 2111.5 DOWNLOAD saved C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\T21-b93-21-test\logs\t21a-webcraft-console-webcraft-v31-preview-b93-21-lithium-20261227-1651-now.log

@@ -1,0 +1,32 @@
+A2 resource-reload and Resource Packs fixes, ready 2026-12-25 19:46 PST (conductor 18:45 items 1 and 2). Read-only for other tasks.
+
+Apply all of these together. The ports are reapply.py --ports entries; the recipe is in D's format.
+- Stand-in jar: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A\standins\webcraft-awt-standins.jar
+  (73286 bytes, sha256 6A948D7874DDB5A154A9FE29E2EAF8FD180B69DBAE1800BF059DD35CE4CA5A0F). New since the STB-overload jar:
+  webcraft/compat/PolyPlusStatics and webcraft/compat/statics/* (static-field holders). Nothing else changed.
+- Ports (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\ports\):
+  A2-MixinClientLanguage.json, A2-MixinClientLanguageServerPacks.json, A2-MixinSystemReport.json,
+  A2-MixinMinecraftSystemReport.json, A2-MixinGameNarrator.json, A2-PackFolderRepositorySourceMixin.json,
+  A2-MixinPauseRenderer.json
+  (simplest: pass the whole webcraft-A2\ports folder, which is my current port set)
+- Recipe: C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\recipes\080-A2-collections-sequenced.json
+
+Item 1, resource reload: PolyPlus mixins on classes Webcraft defines before mixins arm (ClientLanguage and others)
+had null static fields, because a mixin's static initializer is merged into a <clinit> that has already run.
+During LanguageManager.onResourceManagerReload, ClientLanguage.loadFrom threw an NPE on ThreadLocal.set
+(polyplus$collectUnblockedTranslations, then polyplus$collectClientTranslations). The ports move those
+fields to holder classes in the stand-in jar.
+Evidence: diagnostic build A2-all13 (test-only recipe webcraft-A2\recipes-diag\099-A2-diag-npe-stack.json, which logs
+"[A2-npe]" with the Java frames). On A2-all15 (140 jars): no ThreadLocal NPE, and 0 "Resource reload failed"
+lines at startup or after Minecraft.reloadResourcePacks(), the call F3+T makes (logs\all15.log). My builds since
+all7 show no startup "Resource reload failed"; C2-r3 carries few of my A2 ports.
+
+Item 2, Options > Resource Packs (Suspected Mods: PolyPlus): the NPE was SequencedCollection.size() in packed_packs'
+PackListState.with. Webcraft's java/util/Collections lacked Java 21 unmodifiableSequencedSet/Collection/Map
+and returned null. Recipe 080 adds them. On A2-all15 the Packed Packs screen lists both columns
+(shots\all15-packs.png).
+Still failing, not my mod: the next click (Apply Packs at 654,647) crashes with "Suspected Mods: quick-pack":
+ClassCastException web/engine/Other$682 cannot be cast to java/util/zip/ZipFile.
+
+Build used: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\A2-all15.html. It includes the test-only recipe 099;
+leave 099 out of real builds. Steps: webcraft-A2\steps-all14.json; log: webcraft-A2\logs\all15.log.

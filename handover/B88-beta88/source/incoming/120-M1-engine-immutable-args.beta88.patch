@@ -1,0 +1,35 @@
+diff --git a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+index fe6cc79..9b86cef 100644
+--- a/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
++++ b/target_teavm_263/wasm-gc/minecraft-web-jvm-translator.js
+@@ -80248,6 +80248,17 @@ const e=s;
+ s=compiledFn(function(r,self,...a){return self!=null&&self.__e!==undefined&&self.__ev===undefined?e.__direct(r,self,...a):r._callFound(had,self,a,m.desc);});}
+ Object.defineProperty(c.methods,k,{value:s,writable:true,configurable:true,enumerable:true});
+ return s;},set(v){Object.defineProperty(c.methods,k,{value:v,writable:true,configurable:true,enumerable:true});}});}}}
++/** For each parameter a method declares as ImmutableList, ImmutableCollection or ImmutableSet: its index, the class to
++    make and the copyOf that makes it. null when there is none; kept on the method. */
++const ENGINE_IMMUTABLE_ARGS={["L"+_GCI0+"List;"]:[_GCI0+"List","(Ljava/util/Collection;)L"+_GCI0+"List;"],
++["L"+_GCI0+"Collection;"]:[_GCI0+"List","(Ljava/util/Collection;)L"+_GCI0+"List;"],
++["L"+_GCI0+"Set;"]:[_GCI0+"Set","(Ljava/util/Collection;)L"+_GCI0+"Set;"]};
++function engineImmutableArgs(md){
++if(!md)return null;
++if(md._immArgs!==undefined)return md._immArgs;
++const ps=parseMethodDescriptor(md.descriptor).params,out=[];
++for(let i=0;i<ps.length;i++){const w=ENGINE_IMMUTABLE_ARGS[ps[i]];if(w!==undefined)out.push([i,w[0],w[1]]);}
++return md._immArgs=out.length>0?out:null;}
+ // ---- Methods mixins changed: JavaScript runs them, for its own calls and for the engine's.
+ const flagged=new Set();
+ function replaceMethod(ci,id,fn){
+@@ -80565,6 +80576,12 @@ if(md._callSites)f=wrapCallSites(c,md._callSites,f);}
+ const pws=preWatched.size>0?preWatched.get(fullK):undefined;
+ const pews=postWatched.size>0?postWatched.get(fullK):undefined;
+ if(pws){const aa=isStatic?a:[self].concat(a);for(let pi=0;pi<pws.length;pi++)pws[pi](r,aa);}
++// An engine collection passed for a parameter declared as a Guava immutable type is the engine's own object of a
++// class outside the table (web/engine/List$N), which the method's checkcast refuses (Lithium's Brain.addActivity
++// mixins on a villager spawn). Give the method the runtime's collection of that type with the same elements, the
++// reverse of ENGINE_COLLECT/x_collect. shortcut: ImmutableMap is left as it is (its stand-in has no copyOf).
++const immArgs=engineImmutableArgs(k==="<clinit>()V"?c._engInit:c.methodDefs[k]);
++if(immArgs!==null)for(let ii=0;ii<immArgs.length;ii++){const q=immArgs[ii],v=a[q[0]];if(v!=null&&v.__e!==undefined&&!r.isInstanceOf(v,q[1]))a[q[0]]=r.invokeStatic(q[1],"copyOf",q[2],[v]);}
+ const res=isStatic?f(r,...a):f(r,self,...a);
+ if(pews){const aa=isStatic?a:[self].concat(a);for(let pi=0;pi<pews.length;pi++)pews[pi](r,aa,res);}
+ return res;};

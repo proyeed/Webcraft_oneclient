@@ -1,0 +1,1 @@
+args Minecraft_createUserApiService (Lcom/mojang/authlib/services/MinecraftServicesDiscoveryService;Lnet/minecraft/client/main/GameConfig;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V 0,1,2

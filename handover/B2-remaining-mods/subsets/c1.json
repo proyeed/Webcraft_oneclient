@@ -1,0 +1,11 @@
+[
+ "servercore-fabric-1.5.19+26.2.jar",
+ "overflowanimations-5.1.13+26.2-fabric.jar",
+ "libjf-26.2.2.jar",
+ "lithium-fabric-0.25.3+mc26.2.jar",
+ "respackopts-26.2.2.jar",
+ "fabric-api-0.161.0+26.2.jar",
+ "OneConfig-26.2-fabric-1.9.5.jar",
+ "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+ "polycompose-26.2-fabric-3.0.10.jar"
+]

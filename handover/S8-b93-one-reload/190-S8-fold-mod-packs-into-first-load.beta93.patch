@@ -1,0 +1,127 @@
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/WebMain.java b/target_teavm_263/src/main/java/net/minecraft/client/web/WebMain.java
+index 248231d..321f01d 100644
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/WebMain.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/WebMain.java
+@@ -283,6 +283,9 @@ public class WebMain {
+ 			if (firstRun) {
+ 				net.minecraft.client.OptionsStorage.write(optionsFile, seedFastOptions());
+ 			}
++			// A11 (fold): the mods' extracted resource packs are written and listed in options.txt before the first
++			// resource load, so that load already has them and a first start loads once (no second reload at the title).
++			net.minecraft.client.web.mods.WebMods.foldExtractedPacksIntoFirstLoad(optionsFile);
+ 			Minecraft.allowOfflineProfileKeys = true;
+ 			Minecraft.web263MaxTicksPerFrame = Math.max(1, Math.min(10, queryInt("maxticks", 4)));
+ 			Minecraft.web263TickBudgetNanos = queryInt("maxticks", -1) >= 0 ? 0L : (cachedLowEnd ? 12_000_000L : 18_000_000L);
+diff --git a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
+index 5be601a..af3ac4a 100644
+--- a/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
++++ b/target_teavm_263/src/main/java/net/minecraft/client/web/mods/WebMods.java
+@@ -6254,6 +6254,108 @@ public final class WebMods {
+ 			|| ModJarInspector.isPlaceholderPack(existing) != engineLoadsPacksOf(mod);
+ 	}
+ 
++	/**
++	 * A11 (fold, cause A of the b88-2 report): before Minecraft's first resource load, extract the resource packs of
++	 * the enabled mods that {@link #activateEnabledMods} would extract right after it (same rules: data/asset mods,
++	 * and translated mods whose packs are not deferred and not loaded by the engine), and list them in
++	 * {@code options.txt}'s {@code resourcePacks}. The first load then selects them, {@code install()} finds them
++	 * present and selected, and {@link #syncExtractedResourcePacksInRepo} schedules no second reload. Before this,
++	 * a first start ran a second full reload at the title under Minecraft's own loading screen (PolyPlus covers a
++	 * later reload only on its shell screens, and its first-start card is not one).
++	 * Nothing is skipped: the same packs, built by the same code, are loaded, only in the first load.
++	 * shortcut: this scans the mod folder once more before install() does (ModJarInspector.inspect per stored jar,
++	 * the jar bytes are dropped right after); upgrade by handing the scan to install() if it shows in start-up time.
++	 */
++	public static void foldExtractedPacksIntoFirstLoad(final File optionsFile) {
++		try {
++			if (bootedProfile == null || bootedProfile.isEmpty()) {
++				bootedProfile = readBootedProfile();
++			}
++			loadPersistedState();
++			scanStorage(null);
++			List<String> ids = new ArrayList<>();
++			for (InstalledMod mod : topoSortInstalledMods(mods.values())) {
++				if (!mod.enabled || mod.info == null || mod.info.isJavaScript() || isNativeLodMod(mod)) {
++					continue;
++				}
++				// Extraction: the same rules activateEnabledMods applies right after the constructor.
++				boolean dataAsset = mod.info.kind == ModJarInspector.ModKind.DATA_ASSET_MOD;
++				boolean translated = !dataAsset && mod.canRunViaTranslator() && !shouldDeferExtractedPacks(mod)
++					&& !engineLoadsPacksOf(mod);
++				if ((dataAsset || translated) && (needsResourcePackRefresh(mod) || needsDataPackRefresh(mod))) {
++					byte[] bytes = WebSaves.readFile(DIR + "/" + mod.file);
++					if (bytes != null && bytes.length > 0) {
++						extractModPacksInternal(mod, bytes, false);
++					}
++				}
++				// Selection: the same rule syncExtractedResourcePacksInRepo uses (S8, beta.93): every enabled mod whose
++				// pack is extracted and not loaded by the engine. In the 140-jar pack these are the 4 packs pass 2 adds
++				// (Iris, Sodium, Sodium Extra, Sodium Shadowy Path Blocks: chk1 Console, pass 1 vs pass 2 pack lists).
++				if (mod.extractedResourcePack != null && !engineLoadsPacksOf(mod)) {
++					ids.add("file/" + mod.extractedResourcePack);
++				}
++			}
++			if (ids.isEmpty()) {
++				return;
++			}
++			String text = net.minecraft.client.OptionsStorage.read(optionsFile);
++			String[] lines = (text == null ? "" : text).split("\n", -1);
++			StringBuilder out = new StringBuilder();
++			boolean found = false;
++			int added = 0;
++			for (String line : lines) {
++				if (!found && line.startsWith("resourcePacks:")) {
++					found = true;
++					JsonArray list;
++					try {
++						JsonElement el = JsonParser.parseString(line.substring("resourcePacks:".length()));
++						list = el.isJsonArray() ? el.getAsJsonArray() : new JsonArray();
++					} catch (Throwable bad) {
++						list = new JsonArray();
++					}
++					Set<String> have = new HashSet<>();
++					for (JsonElement e : list) {
++						if (e != null && e.isJsonPrimitive()) {
++							have.add(e.getAsString());
++						}
++					}
++					for (String id : ids) {
++						if (have.add(id)) {
++							list.add(id);
++							added++;
++						}
++					}
++					line = "resourcePacks:" + list;
++				}
++				if (out.length() > 0) {
++					out.append('\n');
++				}
++				out.append(line);
++			}
++			if (!found) {
++				JsonArray list = new JsonArray();
++				for (String id : ids) {
++					list.add(id);
++				}
++				added = ids.size();
++				if (out.length() > 0 && out.charAt(out.length() - 1) != '\n') {
++					out.append('\n');
++				}
++				out.append("resourcePacks:").append(list).append('\n');
++			}
++			if (added > 0) {
++				net.minecraft.client.OptionsStorage.write(optionsFile, out.toString());
++			}
++			System.out.println("[webmods] A11/S8: " + ids.size() + " extracted resource pack(s) in the first resource load ("
++				+ added + " added to options.txt)");
++		} catch (Throwable e) {
++			// install() still extracts and selects them as before (with its later reload).
++			System.out.println("[webmods] A11/S8: could not fold the extracted resource packs into the first load: " + e);
++		} finally {
++			ModJarInspector.clearUnzipCache();
++		}
++	}
++
+ 	private static void activateEnabledMods(final boolean reloadResourcesIfChanged) {
+ 		activateEnabledMods(reloadResourcesIfChanged, null);
+ 	}

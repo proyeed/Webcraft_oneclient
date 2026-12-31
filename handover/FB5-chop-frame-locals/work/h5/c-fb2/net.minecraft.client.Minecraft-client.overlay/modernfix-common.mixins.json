@@ -1,0 +1,20 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "org.embeddedt.modernfix.common.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [],
+ "client": [
+  "bugfix.concurrency.MinecraftMixin",
+  "bugfix.world_leaks.MinecraftMixin",
+  "devenv.MinecraftMixin",
+  "feature.measure_time.MinecraftMixin",
+  "feature.remove_telemetry.MinecraftMixin_Telemetry",
+  "feature.spark_profile_world_join.MinecraftMixin",
+  "perf.dedicated_reload_executor.MinecraftMixin",
+  "perf.encoder_cache_leak.MinecraftMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

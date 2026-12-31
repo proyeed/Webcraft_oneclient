@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "packed_packs_api",
+  "version": "2.4.0+26.2",
+  "name": "Packed Packs API",
+  "environment": "client",
+  "authors": [
+    "fishstiz"
+  ],
+  "contact": {
+    "sources": "https://github.com/fishstiz/packed_packs",
+    "issues": "https://github.com/fishstiz/packed_packs/issues"
+  },
+  "custom": {
+    "modmenu": {
+      "parent": "packed_packs",
+      "badges": [
+        "library"
+      ]
+    }
+  }
+}

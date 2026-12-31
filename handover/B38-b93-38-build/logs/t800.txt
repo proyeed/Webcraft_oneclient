@@ -1,0 +1,23 @@
+PASS shipped abstract row mods cannot call does not open the override
+PASS shipped createWindow on WebGpuBackend runs GpuBackend.createWindow entry
+PASS shipped logged once
+PASS shipped static port-only method still refused
+PASS shipped port interface does not open a port class (vault token refused)
+PASS shipped concrete Mojang method override in a port class refused
+PASS shipped callable row untouched
+PASS shipped private method refused
+PASS shipped mark from a page before WGP1 removed
+PASS shipped mark from another build removed
+PASS shipped mark from this build kept
+PASS shipped no mark: nothing written at load
+PASS shipped mark written during this load is tied to this build on pagehide
+PASS shipped pagehide without a mark writes nothing
+shipped: 14 pass, 0 fail
+mutant no abstract check: caught
+mutant no port-package skip: caught
+mutant no callable check: NOT caught
+mutant no private/static check: caught
+mutant keeps every mark: caught
+mutant no pagehide tie: caught
+mutants caught 5 of 6
+RESULT PASS

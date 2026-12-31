@@ -1,0 +1,550 @@
+public abstract class net.minecraft.client.particle.ParticleGroup<P extends net.minecraft.client.particle.Particle> implements me.fzzyhmstrs.particle_core.mixins.ParticleGroupAccessor, org.polyfrost.polydium.client.perf.ParticleTickOverlap$VanillaOnly {
+  private static final int MAX_PARTICLES;
+
+  private static final int RESERVOIR_SIZE;
+
+  private static final int RESERVOIR_START;
+
+  protected final net.minecraft.client.particle.ParticleEngine engine;
+
+  protected final java.util.Queue<P> particles;
+
+  private static final boolean WEB263_LOW_MEM;
+
+  private static final int WEB263_MAX_PARTICLES;
+
+  private static final int WEB263_RESERVOIR_SIZE;
+
+  private static final int WEB263_RESERVOIR_START;
+
+  private boolean polydium$mayHaveModded;
+
+  public net.minecraft.client.particle.ParticleGroup(net.minecraft.client.particle.ParticleEngine);
+    Code:
+         0: aload_0
+         1: invokespecial #58                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #60                 // class java/util/ArrayDeque
+         8: dup
+         9: aload_0
+        10: sipush        16384
+        13: invokevirtual #64                 // Method constant$zzd000$particle_core$modifyParticleMaxCount:(I)I
+        16: istore_2
+        17: aload_0
+        18: iload_2
+        19: invokevirtual #67                 // Method modify$zzg000$polytone$increaseEvictingQueueSize:(I)I
+        22: invokespecial #70                 // Method java/util/ArrayDeque."<init>":(I)V
+        25: putfield      #72                 // Field particles:Ljava/util/Queue;
+        28: aload_0
+        29: aload_1
+        30: putfield      #74                 // Field engine:Lnet/minecraft/client/particle/ParticleEngine;
+        33: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      34     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      34     1 engine   Lnet/minecraft/client/particle/ParticleEngine;
+
+  public boolean isEmpty();
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field particles:Ljava/util/Queue;
+         4: invokeinterface #82,  1           // InterfaceMethod java/util/Queue.isEmpty:()Z
+         9: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+
+  public void tickParticles();
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field particles:Ljava/util/Queue;
+         4: invokeinterface #82,  1           // InterfaceMethod java/util/Queue.isEmpty:()Z
+         9: ifne          81
+        12: aload_0
+        13: getfield      #72                 // Field particles:Ljava/util/Queue;
+        16: astore_3
+        17: aload_0
+        18: aload_3
+        19: invokedynamic #102,  0            // InvokeDynamic #0:call:()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        24: invokevirtual #106                // Method wrapOperation$zze000$polydium$cycleQueue:(Ljava/util/Queue;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Ljava/util/Iterator;
+        27: astore_1
+        28: aload_1
+        29: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        34: ifeq          81
+        37: aload_1
+        38: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        43: checkcast     #117                // class net/minecraft/client/particle/Particle
+        46: astore_2
+        47: aload_0
+        48: aload_2
+        49: invokevirtual #121                // Method tickParticle:(Lnet/minecraft/client/particle/Particle;)V
+        52: aload_2
+        53: invokevirtual #124                // Method net/minecraft/client/particle/Particle.isAlive:()Z
+        56: ifne          78
+        59: aload_2
+        60: invokevirtual #128                // Method net/minecraft/client/particle/Particle.getParticleLimit:()Ljava/util/Optional;
+        63: aload_0
+        64: invokedynamic #140,  0            // InvokeDynamic #1:accept:(Lnet/minecraft/client/particle/ParticleGroup;)Ljava/util/function/Consumer;
+        69: invokevirtual #146                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        72: aload_1
+        73: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.remove:()V
+        78: goto          28
+        81: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           47      31     2 particle   Lnet/minecraft/client/particle/Particle;
+           28      53     1 iterator   Ljava/util/Iterator;
+            0      82     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+
+  private void lambda$tickParticles$0(net.minecraft.core.particles.ParticleLimit);
+    Code:
+         0: aload_0
+         1: getfield      #74                 // Field engine:Lnet/minecraft/client/particle/ParticleEngine;
+         4: aload_1
+         5: iconst_m1
+         6: invokevirtual #159                // Method net/minecraft/client/particle/ParticleEngine.updateCount:(Lnet/minecraft/core/particles/ParticleLimit;I)V
+         9: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      10     1 options   Lnet/minecraft/core/particles/ParticleLimit;
+
+  private void tickParticle(net.minecraft.client.particle.Particle);
+    Code:
+         0: aload_1
+         1: astore        5
+         3: aload_0
+         4: aload         5
+         6: invokedynamic #170,  0            // InvokeDynamic #2:call:()Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        11: astore        6
+        13: astore        5
+        15: pop
+        16: aload_0
+        17: aload         5
+        19: aload_0
+        20: aload         6
+        22: invokedynamic #178,  0            // InvokeDynamic #3:call:(Lnet/minecraft/client/particle/ParticleGroup;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+        27: invokevirtual #182                // Method wrapOperation$zzc000$particle_core$tickParticlePositions:(Lnet/minecraft/client/particle/Particle;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+        30: aload_0
+        31: aload_1
+        32: aconst_null
+        33: invokevirtual #186                // Method handler$zza000$lambdynlights$onTick:(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V
+        36: goto          92
+        39: astore_2
+        40: aload_2
+        41: ldc           #188                // String Ticking Particle
+        43: invokestatic  #194                // Method net/minecraft/CrashReport.forThrowable:(Ljava/lang/Throwable;Ljava/lang/String;)Lnet/minecraft/CrashReport;
+        46: astore_3
+        47: aload_3
+        48: ldc           #196                // String Particle being ticked
+        50: invokevirtual #200                // Method net/minecraft/CrashReport.addCategory:(Ljava/lang/String;)Lnet/minecraft/CrashReportCategory;
+        53: astore        4
+        55: aload         4
+        57: ldc           #202                // String Particle
+        59: aload_1
+        60: invokedynamic #213,  0            // InvokeDynamic #4:call:(Lnet/minecraft/client/particle/Particle;)Lnet/minecraft/CrashReportDetail;
+        65: invokevirtual #219                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Lnet/minecraft/CrashReportDetail;)Lnet/minecraft/CrashReportCategory;
+        68: pop
+        69: aload         4
+        71: ldc           #221                // String Particle Type
+        73: aload_1
+        74: invokedynamic #226,  0            // InvokeDynamic #5:call:(Lnet/minecraft/client/particle/Particle;)Lnet/minecraft/CrashReportDetail;
+        79: invokevirtual #219                // Method net/minecraft/CrashReportCategory.setDetail:(Ljava/lang/String;Lnet/minecraft/CrashReportDetail;)Lnet/minecraft/CrashReportCategory;
+        82: pop
+        83: new           #228                // class net/minecraft/ReportedException
+        86: dup
+        87: aload_3
+        88: invokespecial #231                // Method net/minecraft/ReportedException."<init>":(Lnet/minecraft/CrashReport;)V
+        91: athrow
+        92: return
+      Exception table:
+         from    to  target type
+             0    36    39   Class java/lang/Throwable
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           47      45     3 report   Lnet/minecraft/CrashReport;
+           55      37     4 category   Lnet/minecraft/CrashReportCategory;
+           40      52     2  var5   Ljava/lang/Throwable;
+            0      93     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      93     1 particle   Lnet/minecraft/client/particle/Particle;
+
+  private static java.lang.String lambda$tickParticle$0(net.minecraft.client.particle.Particle) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: invokestatic  #245                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+         4: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0 particle   Lnet/minecraft/client/particle/Particle;
+
+  private static java.lang.String lambda$tickParticle$1(net.minecraft.client.particle.Particle) throws java.lang.Exception;
+    Code:
+         0: aload_0
+         1: invokevirtual #249                // Method net/minecraft/client/particle/Particle.getGroup:()Lnet/minecraft/client/particle/ParticleRenderType;
+         4: invokestatic  #245                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+         7: areturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0 particle   Lnet/minecraft/client/particle/Particle;
+
+  public boolean add(net.minecraft.client.particle.Particle);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokevirtual #255                // Method handler$zzf000$polydium$flagModded:(Lnet/minecraft/client/particle/Particle;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V
+         6: aload_0
+         7: getfield      #72                 // Field particles:Ljava/util/Queue;
+        10: invokeinterface #259,  1          // InterfaceMethod java/util/Queue.size:()I
+        15: istore_2
+        16: iload_2
+        17: getstatic     #261                // Field WEB263_MAX_PARTICLES:I
+        20: if_icmplt     25
+        23: iconst_0
+        24: ireturn
+        25: iload_2
+        26: getstatic     #263                // Field WEB263_RESERVOIR_START:I
+        29: if_icmplt     65
+        32: getstatic     #261                // Field WEB263_MAX_PARTICLES:I
+        35: iload_2
+        36: isub
+        37: i2f
+        38: getstatic     #265                // Field WEB263_RESERVOIR_SIZE:I
+        41: i2f
+        42: fdiv
+        43: fstore_3
+        44: aload_0
+        45: getfield      #74                 // Field engine:Lnet/minecraft/client/particle/ParticleEngine;
+        48: invokevirtual #269                // Method net/minecraft/client/particle/ParticleEngine.getRandom:()Lnet/minecraft/util/RandomSource;
+        51: invokeinterface #275,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        56: fload_3
+        57: fload_3
+        58: fmul
+        59: fcmpl
+        60: iflt          65
+        63: iconst_0
+        64: ireturn
+        65: aload_0
+        66: getfield      #72                 // Field particles:Ljava/util/Queue;
+        69: aload_1
+        70: invokeinterface #278,  2          // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+        75: pop
+        76: iconst_1
+        77: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           44      21     3 freeSpace   F
+            6      72     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            6      72     1 particle   Lnet/minecraft/client/particle/Particle;
+           16      62     2 currentSize   I
+
+  public int size();
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field particles:Ljava/util/Queue;
+         4: invokeinterface #259,  1          // InterfaceMethod java/util/Queue.size:()I
+         9: ireturn
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+
+  public abstract net.minecraft.client.renderer.state.level.ParticleGroupRenderState extractRenderState(net.minecraft.client.renderer.culling.Frustum, net.minecraft.client.Camera, float);
+
+  static {};
+    Code:
+         0: ldc_w         #289                // String minecraft.lowmem
+         3: invokestatic  #295                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+         6: ifne          18
+         9: ldc_w         #297                // String web263.lowmemCull
+        12: invokestatic  #295                // Method java/lang/Boolean.getBoolean:(Ljava/lang/String;)Z
+        15: ifeq          22
+        18: iconst_1
+        19: goto          23
+        22: iconst_0
+        23: putstatic     #299                // Field WEB263_LOW_MEM:Z
+        26: getstatic     #299                // Field WEB263_LOW_MEM:Z
+        29: ifeq          38
+        32: sipush        1024
+        35: goto          41
+        38: sipush        16384
+        41: putstatic     #261                // Field WEB263_MAX_PARTICLES:I
+        44: getstatic     #299                // Field WEB263_LOW_MEM:Z
+        47: ifeq          56
+        50: sipush        256
+        53: goto          59
+        56: sipush        4096
+        59: putstatic     #265                // Field WEB263_RESERVOIR_SIZE:I
+        62: getstatic     #261                // Field WEB263_MAX_PARTICLES:I
+        65: getstatic     #265                // Field WEB263_RESERVOIR_SIZE:I
+        68: isub
+        69: putstatic     #263                // Field WEB263_RESERVOIR_START:I
+        72: return
+
+  private void handler$zza000$lambdynlights$onTick(net.minecraft.client.particle.Particle, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+         0: aload_1
+         1: invokestatic  #303                // Method dev/lambdaurora/lambdynlights/engine/source/ParticleLightSourceBehavior.tickParticle:(Lnet/minecraft/client/particle/Particle;)V
+         4: return
+      LineNumberTable:
+        line 530: 0
+        line 531: 4
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0       5     1 particle   Lnet/minecraft/client/particle/Particle;
+            0       5     2    ci   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;
+
+  private void wrapOperation$zzb000$particle_core$tickParticleLightUpdates(net.minecraft.client.particle.Particle, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: aload_1
+         1: checkcast     #309                // class me/fzzyhmstrs/particle_core/interfaces/CachedLightPreparer
+         4: invokeinterface #312,  1          // InterfaceMethod me/fzzyhmstrs/particle_core/interfaces/CachedLightPreparer.particle_core_tickLightUpdate:()V
+         9: aload_2
+        10: iconst_1
+        11: anewarray     #5                  // class java/lang/Object
+        14: dup
+        15: iconst_0
+        16: aload_1
+        17: aastore
+        18: invokeinterface #316,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        23: pop
+        24: return
+      LineNumberTable:
+        line 1516: 0
+        line 1517: 9
+        line 1518: 24
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      25     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      25     1 instance   Lnet/minecraft/client/particle/Particle;
+            0      25     2 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+
+  private void wrapOperation$zzc000$particle_core$tickParticlePositions(net.minecraft.client.particle.Particle, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: aload_1
+         1: checkcast     #322                // class me/fzzyhmstrs/particle_core/interfaces/BlockPosStorer
+         4: invokeinterface #325,  1          // InterfaceMethod me/fzzyhmstrs/particle_core/interfaces/BlockPosStorer.particle_core_tickCachedPos:()V
+         9: aload_2
+        10: iconst_1
+        11: anewarray     #5                  // class java/lang/Object
+        14: dup
+        15: iconst_0
+        16: aload_1
+        17: aastore
+        18: invokeinterface #316,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        23: pop
+        24: return
+      LineNumberTable:
+        line 2027: 0
+        line 2028: 9
+        line 2029: 24
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      25     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      25     1 instance   Lnet/minecraft/client/particle/Particle;
+            0      25     2 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+
+  private java.util.Iterator wrapOperation$zze000$polydium$cycleQueue(java.util.Queue, com.llamalad7.mixinextras.injector.wrapoperation.Operation);
+    Code:
+         0: aload_1
+         1: invokestatic  #332                // Method org/polyfrost/polydium/client/perf/CyclingParticleIterator.of:(Ljava/lang/Iterable;)Ljava/util/Iterator;
+         4: astore_3
+         5: aload_3
+         6: ifnull        13
+         9: aload_3
+        10: goto          30
+        13: aload_2
+        14: iconst_1
+        15: anewarray     #5                  // class java/lang/Object
+        18: dup
+        19: iconst_0
+        20: aload_1
+        21: aastore
+        22: invokeinterface #316,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+        27: checkcast     #108                // class java/util/Iterator
+        30: areturn
+      LineNumberTable:
+        line 2530: 0
+        line 2531: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      31     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      31     1 particles   Ljava/util/Queue;
+            0      31     2 original   Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;
+            5      26     3 cycling   Ljava/util/Iterator;
+
+  private void handler$zzf000$polydium$flagModded(net.minecraft.client.particle.Particle, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable);
+    Code:
+         0: aload_0
+         1: getfield      #335                // Field polydium$mayHaveModded:Z
+         4: ifne          19
+         7: aload_1
+         8: invokestatic  #340                // Method org/polyfrost/polydium/client/perf/ParticleTickOverlap.vanilla:(Lnet/minecraft/client/particle/Particle;)Z
+        11: ifne          19
+        14: aload_0
+        15: iconst_1
+        16: putfield      #335                // Field polydium$mayHaveModded:Z
+        19: return
+      LineNumberTable:
+        line 3031: 0
+        line 3032: 14
+        line 3033: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      20     1 particle   Lnet/minecraft/client/particle/Particle;
+            0      20     2   cir   Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;
+
+  public boolean polydium$vanillaOnly();
+    Code:
+         0: aload_0
+         1: getfield      #335                // Field polydium$mayHaveModded:Z
+         4: ifne          9
+         7: iconst_1
+         8: ireturn
+         9: aload_0
+        10: getfield      #72                 // Field particles:Ljava/util/Queue;
+        13: invokeinterface #346,  1          // InterfaceMethod java/util/Queue.iterator:()Ljava/util/Iterator;
+        18: astore_1
+        19: aload_1
+        20: invokeinterface #111,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        25: ifeq          50
+        28: aload_1
+        29: invokeinterface #115,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        34: checkcast     #117                // class net/minecraft/client/particle/Particle
+        37: astore_2
+        38: aload_2
+        39: invokestatic  #340                // Method org/polyfrost/polydium/client/perf/ParticleTickOverlap.vanilla:(Lnet/minecraft/client/particle/Particle;)Z
+        42: ifne          47
+        45: iconst_0
+        46: ireturn
+        47: goto          19
+        50: aload_0
+        51: iconst_0
+        52: putfield      #335                // Field polydium$mayHaveModded:Z
+        55: iconst_1
+        56: ireturn
+      LineNumberTable:
+        line 3037: 0
+        line 3038: 7
+        line 3039: 9
+        line 3040: 38
+        line 3041: 45
+        line 3040: 47
+        line 3042: 50
+        line 3043: 55
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           38       9     2 particle   Lnet/minecraft/client/particle/Particle;
+            0      57     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+
+  private int modify$zzg000$polytone$increaseEvictingQueueSize(int);
+    Code:
+         0: iload_1
+         1: bipush        50
+         3: imul
+         4: ireturn
+      LineNumberTable:
+        line 3518: 0
+
+  private int constant$zzg000$polytone$increaseParticleLimit(int);
+    Code:
+         0: iload_1
+         1: bipush        50
+         3: imul
+         4: ireturn
+      LineNumberTable:
+        line 3523: 0
+
+  private float constant$zzg000$polytone$increaseParticleBand(float);
+    Code:
+         0: fload_1
+         1: ldc_w         #351                // float 50.0f
+         4: fmul
+         5: freturn
+      LineNumberTable:
+        line 3529: 0
+
+  private int constant$zzd000$particle_core$modifyParticleMaxCount(int);
+    Code:
+         0: getstatic     #359                // Field me/fzzyhmstrs/particle_core/PcConfig.INSTANCE:Lme/fzzyhmstrs/particle_core/PcConfig;
+         3: invokevirtual #363                // Method me/fzzyhmstrs/particle_core/PcConfig.getImpl:()Lme/fzzyhmstrs/particle_core/PcConfigImpl;
+         6: invokevirtual #369                // Method me/fzzyhmstrs/particle_core/PcConfigImpl.getMaxParticlesPerSheet:()Lme/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt;
+         9: invokevirtual #374                // Method me/fzzyhmstrs/fzzy_config/validation/number/ValidatedInt.get:()Ljava/lang/Object;
+        12: checkcast     #376                // class java/lang/Integer
+        15: invokevirtual #379                // Method java/lang/Integer.intValue:()I
+        18: ireturn
+      LineNumberTable:
+        line 4025: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lnet/minecraft/client/particle/ParticleGroup;
+            0      19     1 original   I
+
+  public void callTickParticle(net.minecraft.client.particle.Particle);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #121                // Method tickParticle:(Lnet/minecraft/client/particle/Particle;)V
+         5: return
+
+  public java.util.Queue getParticles();
+    Code:
+         0: aload_0
+         1: getfield      #72                 // Field particles:Ljava/util/Queue;
+         4: areturn
+
+  private static java.lang.Void mixinextras$bridge$tick$23(java.lang.Object[]);
+    Code:
+         0: aload_0
+         1: bipush        1
+         3: ldc_w         #390                // String [net.minecraft.client.particle.Particle]
+         6: invokestatic  #396                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: dup
+        11: bipush        0
+        13: aaload
+        14: checkcast     #117                // class net/minecraft/client/particle/Particle
+        17: swap
+        18: pop
+        19: invokevirtual #399                // Method net/minecraft/client/particle/Particle.tick:()V
+        22: aconst_null
+        23: checkcast     #401                // class java/lang/Void
+        26: areturn
+
+  private java.lang.Void mixinextras$bridge$wrapOperation$zzb000$particle_core$tickParticleLightUpdates$24(com.llamalad7.mixinextras.injector.wrapoperation.Operation, java.lang.Object[]);
+    Code:
+         0: aload_2
+         1: bipush        1
+         3: ldc_w         #390                // String [net.minecraft.client.particle.Particle]
+         6: invokestatic  #396                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: aload_2
+        11: dup
+        12: bipush        0
+        14: aaload
+        15: checkcast     #117                // class net/minecraft/client/particle/Particle
+        18: swap
+        19: pop
+        20: aload_1
+        21: invokevirtual #403                // Method wrapOperation$zzb000$particle_core$tickParticleLightUpdates:(Lnet/minecraft/client/particle/Particle;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V
+        24: aconst_null
+        25: checkcast     #401                // class java/lang/Void
+        28: areturn
+
+  private static java.util.Iterator mixinextras$bridge$iterator$25(java.lang.Object[]);
+    Code:
+         0: aload_0
+         1: bipush        1
+         3: ldc_w         #405                // String [java.util.Queue]
+         6: invokestatic  #396                // Method com/llamalad7/mixinextras/injector/wrapoperation/WrapOperationRuntime.checkArgumentCount:([Ljava/lang/Object;ILjava/lang/String;)V
+         9: aload_0
+        10: dup
+        11: bipush        0
+        13: aaload
+        14: checkcast     #80                 // class java/util/Queue
+        17: swap
+        18: pop
+        19: invokeinterface #346,  1          // InterfaceMethod java/util/Queue.iterator:()Ljava/util/Iterator;
+        24: areturn
+}

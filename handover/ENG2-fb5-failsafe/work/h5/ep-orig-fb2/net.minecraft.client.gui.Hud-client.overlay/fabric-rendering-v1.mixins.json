@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "package": "net.fabricmc.fabric.mixin.client.rendering",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "HudAccessor",
+  "HudMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "overwrites": {
+  "requireAnnotations": true
+ }
+}

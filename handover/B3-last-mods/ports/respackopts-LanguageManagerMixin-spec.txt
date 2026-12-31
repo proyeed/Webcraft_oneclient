@@ -1,0 +1,1 @@
+atset rpo$appendTranslations INVOKE Lnet/minecraft/locale/Language;inject(Lnet/minecraft/locale/Language;)V

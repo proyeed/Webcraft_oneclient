@@ -1,0 +1,72 @@
+﻿OK   com/ishland/c2me/opts/natives_math/mixin/MixinDoublePerlinNoiseSampler -> net/minecraft/world/level/levelgen/synth/NoiseStack$Perlin [port] 29 resolve
+      ok   shadow perms:[[B
+      ok   shadow offsetX:[D
+      ok   shadow offsetY:[D
+      ok   shadow offsetZ:[D
+      ok   shadow frequencies:[D
+      ok   shadow amplitudes:[F
+      ok   inject <init>([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V
+      ok   overwrite get(DDD)F
+      ok   inject addToVolume(Lnet/minecraft/world/level/levelgen/densityfunction/DensityBuffer;Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;DDF)V
+      ok   wrap addToVolume -> evalVolume x1
+      ok   wrap fillVolumeSimd -> evalVolume x1
+      ok   body net/minecraft/SharedConstants.DEBUG_ENABLE_FARLANDS:Z
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Perlin.layers:[Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack.simdPerlinStackHook:Lnet/minecraft/world/level/levelgen/synth/NoiseStack$SimdPerlinStackHook;
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.fill(F)V
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/SamplerContext.web263RawValues(Lnet/minecraft/world/level/levelgen/densityfunction/DensityBuffer;)[F
+      ok   body net/minecraft/world/level/levelgen/synth/Noise.get(DDD)F
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.amplitude()F
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.frequency()D
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.noise()Lnet/minecraft/world/level/levelgen/synth/Noise;
+OK   com/ishland/c2me/opts/natives_math/mixin/MixinInterpolatedNoiseSampler -> net/minecraft/world/level/levelgen/synth/NoiseStack$SmearedPerlin [port] 31 resolve
+      ok   shadow perms:[[B
+      ok   shadow offsetX:[D
+      ok   shadow offsetY:[D
+      ok   shadow offsetZ:[D
+      ok   shadow fudgeYScales:[D
+      ok   shadow frequencies:[D
+      ok   shadow amplitudes:[F
+      ok   shadow allSimdValid:Z
+      ok   inject <init>([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V
+      ok   overwrite get(DDD)F
+      ok   inject addToVolume(Lnet/minecraft/world/level/levelgen/densityfunction/DensityBuffer;Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;DDF)V
+      ok   wrap addToVolume -> evalVolume x1
+      ok   wrap fillVolumeSimd -> evalVolume x1
+      ok   body net/minecraft/SharedConstants.DEBUG_ENABLE_FARLANDS:Z
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$SmearedPerlin.layers:[Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack.simdSmearedPerlinStackHook:Lnet/minecraft/world/level/levelgen/synth/NoiseStack$SimdSmearedPerlinStackHook;
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityBuffer.fill(F)V
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.minBlockZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.sizeZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockX()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockY()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/DensityVolume.stepBlockZ()I
+      ok   body net/minecraft/world/level/levelgen/densityfunction/SamplerContext.web263RawValues(Lnet/minecraft/world/level/levelgen/densityfunction/DensityBuffer;)[F
+      ok   body net/minecraft/world/level/levelgen/synth/Noise.get(DDD)F
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.amplitude()F
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.frequency()D
+      ok   body net/minecraft/world/level/levelgen/synth/NoiseStack$Layer.noise()Lnet/minecraft/world/level/levelgen/synth/Noise;
+OK   com/ishland/c2me/opts/natives_math/mixin/MixinDFTypesEndIslands -> net/minecraft/world/level/levelgen/densityfunction/generator/EndIslandFunction$Sampler [mojang] 3 resolve
+      ok   shadow islandNoise:Lnet/minecraft/world/level/levelgen/synth/SimplexNoise;
+      ok   inject <init>(Lnet/minecraft/world/level/levelgen/synth/SimplexNoise;)V
+      ok   inject sampleValue(Lnet/minecraft/world/level/levelgen/densityfunction/SamplerContext;III)F
+OK   com/ishland/c2me/base/mixin/access/ISimplexNoiseSampler -> net/minecraft/world/level/levelgen/synth/GradientNoise [mojang] 4 resolve
+      ok   accessor perms:[B
+      ok   accessor offsetX:D
+      ok   accessor offsetY:D
+      ok   accessor offsetZ:D
+missing total 0

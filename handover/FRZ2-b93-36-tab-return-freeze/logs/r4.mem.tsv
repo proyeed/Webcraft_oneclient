@@ -1,0 +1,4 @@
+15:52:15	213	idle	heapMB=10	totalHeapMB=10	rendererMB=5396	treeMB=6071	raf=893	screen=Screen	errors=87	pruned=2	leftout=10	
+15:52:46	243	idle	heapMB=10	totalHeapMB=10	rendererMB=5337	treeMB=6013	raf=1183	screen=Screen	errors=87	pruned=2	leftout=10	
+15:57:55	552	idle	heapMB=10	totalHeapMB=10	rendererMB=4795	treeMB=5494	raf=3489	screen=Screen	errors=183	pruned=4	leftout=20	
+15:58:25	583	idle	heapMB=10	totalHeapMB=10	rendererMB=4828	treeMB=5524	raf=3786	screen=Screen	errors=183	pruned=4	leftout=20	

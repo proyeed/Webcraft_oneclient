@@ -1,0 +1,10 @@
+﻿old: stubs [] moved 0
+== translator-b33P-740.js
+ok   chains equal old (values, thenCompose results, barrier wait)
+ok   3 network tasks moved to fibers and answered
+FAIL gate created no new class stub (old [], this [java/util/concurrent/AbstractExecutorService])
+== translator-b33P-740b.js
+ok   chains equal old (values, thenCompose results, barrier wait)
+ok   3 network tasks moved to fibers and answered
+ok   gate created no new class stub (old [], this [])
+RESULT: 1 failed check(s)

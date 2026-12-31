@@ -1,0 +1,2 @@
+exact sprite mapping
+callarg traben/entity_model_features/mixin/mixins/accessor/SpriteCoordinateExpanderAccessor emf$getSprite ()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite; ()Lnet/minecraft/client/renderer/texture/UvMapping;

@@ -1,0 +1,12 @@
+### FitCheck ported
+OK       decce/ixeris/mixins/MinecraftMixin net/minecraft/client/Minecraft [port] | 
+OK       polyfrost/compose/minecraft/mixin/Mixin_HostFrame net/minecraft/client/Minecraft [port] | 
+OK       polyfrost/compose/minecraft/mixin/render/Mixin_FramePresentHooks net/minecraft/client/Minecraft [port] | 
+OK       walksy/lib/core/mixin/core/render/toast/PresentMixin net/minecraft/client/Minecraft [port] | 
+### FitCheck orig
+NEITHER  decce/ixeris/mixins/MinecraftMixin net/minecraft/client/Minecraft [port] | Inject ixeris$pollEvents -> [renderFrame] (no target insn); Inject ixeris$updateTextInputArea -> [renderFrame] (no target insn); Inject ixeris$replayQueue -> [run] (no target insn); ModifyExpressionValue ixeris$reconfigureSurfaceWhenNeeded -> [renderFrame] (no target insn); Inject ixeris$postSurfaceConfiguration -> [renderFrame] (no target insn)
+NEITHER  decce/ixeris/mixins/macos/MinecraftMixin net/minecraft/client/Minecraft [port] | Inject ixeris$afterRender -> [renderFrame] (no target insn)
+OK       polyfrost/compose/minecraft/mixin/Mixin_HostFrame net/minecraft/client/Minecraft [port] | 
+OK       polyfrost/compose/minecraft/mixin/render/Mixin_FramePresentHooks net/minecraft/client/Minecraft [port] | 
+OK       polyfrost/polydium/mixin/client/perf/gpuprofile/MixinGpuProfileFrame net/minecraft/client/Minecraft [port] | 
+OK       walksy/lib/core/mixin/core/render/toast/PresentMixin net/minecraft/client/Minecraft [port] | 

@@ -1,0 +1,114 @@
+[
+{
+"id": "oneconfig",
+"filename": "OneConfig-26.2-fabric-1.9.5.jar",
+"status": "inactive",
+"errors": 0,
+"first": null
+},
+{
+"id": "asynclogger",
+"filename": "asynclogger-2.2.3+26.1.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "betterscreens",
+"filename": "betterscreens-4.0.4+26.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "cwb",
+"filename": "cwb-5.0.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "debugify",
+"filename": "debugify-26.2.0.1.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "entity_texture_features",
+"filename": "entity_texture_features-7.2.8-26.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api-0.161.0+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-language-kotlin",
+"filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "modernfix",
+"filename": "modernfix-5.27.19-build.2.jar",
+"status": "partial",
+"errors": 2,
+"first": "Mixin modernfix-common.mixins.json:org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor.CreateWorldScreenMixin into net.minecraft.client.gui.screens.worldselection.CreateWorldScreen left out: InjectionError: Critical injection failure: Argument modifier method getReloadExecutorService(Ljava/util/concurrent/Executor;)Ljava/util/concurrent/Executor; in modernfix-common.mixins.json:perf.dedicated_reload_executor.CreateWorldScreenMixin from mod modernfix failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded."
+},
+{
+"id": "overflowanimations",
+"filename": "overflowanimations-5.1.13+26.2-fabric.jar",
+"status": "inactive",
+"errors": 0,
+"first": null
+},
+{
+"id": "polytone",
+"filename": "polytone-fabric-26.2-5.10.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "quick-pack",
+"filename": "quick-pack-fabric-1.5.2+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "smoothskies",
+"filename": "smoothskies-2.12.2+26.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "ukulib",
+"filename": "ukulib-fabric-2.1.1+26.2.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "yet_another_config_lib_v3",
+"filename": "yet_another_config_lib_v3-3.9.7+26.2-fabric.jar",
+"status": "active",
+"errors": 0,
+"first": null
+},
+{
+"id": "fabric-api",
+"filename": "fabric-api.jar",
+"status": "active",
+"errors": 0,
+"first": null
+}
+]

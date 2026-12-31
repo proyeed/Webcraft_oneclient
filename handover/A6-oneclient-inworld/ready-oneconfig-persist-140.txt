@@ -1,0 +1,11 @@
+A6 part 4: a changed OneConfig setting survives a page reload with all 140 jars (2026-12-26 08:03 PST)
+Build: C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\A2-a6p1.html = a6j1 set (C6 + E030/032 + A2 + A3 092 + A4 093 + A6 094, ports A6-*, EntityCulling 26.3) + S3's 033-bg-threads-progress, 130-S3-bg-fair-least-used-first, 131-S3-bg-idle-time-steps (a4-build-c6.py a6p1 --s3)
+Run a6p2 (140 jars, RELOADS=1). Steps C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-a6p2a.json then C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\steps-a6p1b.json. Log C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\logs\a6p2.log
+Before reload: lobby > Right Shift > OneConfig > Screens (OneClient) > Settings toggled Off -> On (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6p2-oc-card.png Off, C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6p2-oc-toggled2.png On), Escape x2.
+Stored file /config/polyplus-screens.json (IndexedDB + Java side, probe-ocfile.js) after close:
+  +10 s  log line 16982  "customSettings": false   (S3 probe: save fiber not yet listed; 3 RUNNABLE, 36 PARKED)
+  +30 s  log line 17685  "customSettings": true
+  +60 s  18766 true, +120 s 20783 true, +180 s 22892 true
+After the reload ([b1] from log line 22893): file read 37717 true; lobby (PolyPlusLobbyScreen) > Right Shift > OneConfig > Screens: Settings shows On (C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2\shots\a6p2-r-oc-card.png), file read 39050 true.
+Counts: 'is not for mods' 0, 'modded game failed' 0.
+Note: a6p1 (same build) reloaded 30 s after close and the save had not landed by then (false at +5/+15/+30 s); on this run it landed between +10 s and +30 s. OneConfig's own start-up class preload (78-154 s) and glyph prerasterize (25 s) were still using background time at the toggle. S3 measured about 10 s on S1-f3.

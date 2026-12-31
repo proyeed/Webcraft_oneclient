@@ -1,0 +1,116 @@
+Compiled from "CompatPlugin.java"
+public class org.polyfrost.crosshair.CompatPlugin implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin {
+  public org.polyfrost.crosshair.CompatPlugin();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public void postApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: aload_2
+         1: getfield      #7                  // Field org/objectweb/asm/tree/ClassNode.methods:Ljava/util/List;
+         4: invokeinterface #13,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+         9: astore        5
+        11: aload         5
+        13: invokeinterface #19,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        18: ifeq          195
+        21: aload         5
+        23: invokeinterface #25,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        28: checkcast     #29                 // class org/objectweb/asm/tree/MethodNode
+        31: astore        6
+        33: aload         6
+        35: getfield      #31                 // Field org/objectweb/asm/tree/MethodNode.name:Ljava/lang/String;
+        38: ldc           #35                 // String $entitycrosshair$
+        40: invokevirtual #37                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+        43: ifeq          11
+        46: aload         6
+        48: getfield      #43                 // Field org/objectweb/asm/tree/MethodNode.desc:Ljava/lang/String;
+        51: ldc           #46                 // String )V
+        53: invokevirtual #48                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        56: ifne          62
+        59: goto          11
+        62: aload         6
+        64: getfield      #52                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+        67: invokevirtual #56                 // Method org/objectweb/asm/tree/InsnList.getFirst:()Lorg/objectweb/asm/tree/AbstractInsnNode;
+        70: astore        8
+        72: aload         8
+        74: instanceof    #62                 // class org/objectweb/asm/tree/MethodInsnNode
+        77: ifeq          103
+        80: aload         8
+        82: checkcast     #62                 // class org/objectweb/asm/tree/MethodInsnNode
+        85: astore        7
+        87: aload         7
+        89: getfield      #64                 // Field org/objectweb/asm/tree/MethodInsnNode.name:Ljava/lang/String;
+        92: ldc           #65                 // String overriding
+        94: invokevirtual #67                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        97: ifeq          103
+       100: goto          11
+       103: new           #57                 // class org/objectweb/asm/tree/InsnList
+       106: dup
+       107: invokespecial #71                 // Method org/objectweb/asm/tree/InsnList."<init>":()V
+       110: astore        7
+       112: new           #72                 // class org/objectweb/asm/tree/LabelNode
+       115: dup
+       116: invokespecial #74                 // Method org/objectweb/asm/tree/LabelNode."<init>":()V
+       119: astore        8
+       121: aload         7
+       123: new           #62                 // class org/objectweb/asm/tree/MethodInsnNode
+       126: dup
+       127: sipush        184
+       130: ldc           #77                 // String org/polyfrost/crosshair/Compat
+       132: ldc           #65                 // String overriding
+       134: ldc           #79                 // String ()Z
+       136: iconst_0
+       137: invokespecial #80                 // Method org/objectweb/asm/tree/MethodInsnNode."<init>":(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       140: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       143: aload         7
+       145: new           #87                 // class org/objectweb/asm/tree/JumpInsnNode
+       148: dup
+       149: sipush        153
+       152: aload         8
+       154: invokespecial #89                 // Method org/objectweb/asm/tree/JumpInsnNode."<init>":(ILorg/objectweb/asm/tree/LabelNode;)V
+       157: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       160: aload         7
+       162: new           #92                 // class org/objectweb/asm/tree/InsnNode
+       165: dup
+       166: sipush        177
+       169: invokespecial #94                 // Method org/objectweb/asm/tree/InsnNode."<init>":(I)V
+       172: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       175: aload         7
+       177: aload         8
+       179: invokevirtual #83                 // Method org/objectweb/asm/tree/InsnList.add:(Lorg/objectweb/asm/tree/AbstractInsnNode;)V
+       182: aload         6
+       184: getfield      #52                 // Field org/objectweb/asm/tree/MethodNode.instructions:Lorg/objectweb/asm/tree/InsnList;
+       187: aload         7
+       189: invokevirtual #97                 // Method org/objectweb/asm/tree/InsnList.insert:(Lorg/objectweb/asm/tree/InsnList;)V
+       192: goto          11
+       195: return
+
+  public void onLoad(java.lang.String);
+    Code:
+         0: return
+
+  public java.lang.String getRefMapperConfig();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public boolean shouldApplyMixin(java.lang.String, java.lang.String);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public void acceptTargets(java.util.Set<java.lang.String>, java.util.Set<java.lang.String>);
+    Code:
+         0: return
+
+  public java.util.List<java.lang.String> getMixins();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void preApply(java.lang.String, org.objectweb.asm.tree.ClassNode, java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinInfo);
+    Code:
+         0: return
+}

@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "minVersion": "0.8",
+ "package": "ca.spottedleaf.starlight.mixin",
+ "compatibilityLevel": "JAVA_17",
+ "mixins": [
+  "common.world.SerializableChunkDataMixin"
+ ],
+ "client": [],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

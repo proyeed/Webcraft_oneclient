@@ -1,0 +1,2 @@
+resourcePacks:["vanilla","file/b4-zip-pack.zip"]
+incompatibleResourcePacks:["file/b4-zip-pack.zip"]

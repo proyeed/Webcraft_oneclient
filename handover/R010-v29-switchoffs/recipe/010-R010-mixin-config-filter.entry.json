@@ -1,0 +1,12 @@
+[
+ {
+  "id": "tr-mixin-config-filter",
+  "target": "jvm:js_translator.js",
+  "anchor": "((s,a,o)=>{try{let e=JSON.parse(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1,t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e],r=(",
+  "replacement": "((s,a,o)=>{try{let e=At(Hc(a)),i=String(e.package||\"\").replace(/\\./g,\"/\"),l=!1;let t=function(t){if(!Pu(t))return t;var a=[];for(let e=0;e<t.length;e++){var n=t[e];var r=(",
+  "binds": {
+   "At": "function At(e){if(!e)return null;let i=String(e);65279===i.charCodeAt(0)"
+  },
+  "_note_R010": "R010 2026-12-27: v29 BOM-tolerant parse (At) kept; no mixin dropped. Ixeris ixeris.mixins.json (all 11) and ixeris.core.mixins.json (plugin + getMixins kept), RSLS access.ISoundExecutor / MixinSoundExecutor, ImmediatelyFast font_atlas_resizing.MixinFontTexture all reach Mixin."
+ }
+]

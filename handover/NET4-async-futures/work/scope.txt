@@ -1,0 +1,12 @@
+end depth 0
+== function net3Settle(e,t) @12819870 depth 1
+   {@5  "(sn=>{"
+== function C(t,e,a){function n(){ @13252092 depth 4
+   {@5  "(sn=>{"
+   {@12921457  "va/lang/Object;Ljava/util/Comparator;)I\":g,compare:g}}function en(E,y){"
+   {@13086125  "methods:w,staticMethods:w})},E._installImmutableCollections(),((p,F)=>{"
+   {@13245256  "lable\"],__samMethodMap:{\"call()Ljava/lang/Object;\":a,call:a}}}}})}(l=>{"
+== function ja(a,n,r,i,e,l){ @12820089 depth 1
+   {@5  "(sn=>{"
+anchor 1 sees anchor 0's scope: true (common 1/1)
+anchor 2 sees anchor 0's scope: true (common 1/1)

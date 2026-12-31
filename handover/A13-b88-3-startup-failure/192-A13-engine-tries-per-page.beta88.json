@@ -1,0 +1,18 @@
+[
+ {
+  "id": "A13-192-engine-tries-per-page",
+  "target": "jvm:js_translator.js",
+  "anchor": "if(void 0===e)return Number(t.getItem(ys))||0;0===e?t.removeItem(ys):t.setItem(ys,String(e))",
+  "replacement": "var k=ys+\":\"+(nn.location&&nn.location.pathname||\"\");if(void 0===e)return Number(t.getItem(k))||0;0===e?(t.removeItem(k),t.removeItem(ys)):t.setItem(k,String(e))",
+  "count": 1,
+  "note": "A13: Webcraft's 'mods did not start N times in a row' count (localStorage minecraft.webmods.engineTries) is kept per page file, key minecraft.webmods.engineTries:<page path>. Every Webcraft HTML opened from the Desktop shares one file:// localStorage, so unfinished starts of one preview (b88-2's blank starts) counted against the next (b88-3), which then started without mods on its first open. A reset also clears the old shared key. The 3-try guard itself is unchanged."
+ },
+ {
+  "id": "A13-192-boot-clear-tries-per-page",
+  "target": "js_all:js_boot_main.js",
+  "anchor": "localStorage.removeItem(\"minecraft.webmods.engineTries\");}}catch(e){console.warn(\"[26.3-offline] could not clear obsolete asset recovery\"",
+  "replacement": "localStorage.removeItem(\"minecraft.webmods.engineTries\");localStorage.removeItem(\"minecraft.webmods.engineTries:\"+location.pathname);}}catch(e){console.warn(\"[26.3-offline] could not clear obsolete asset recovery\"",
+  "count": 1,
+  "note": "A13: the boot script's obsolete-asset recovery clears this page's own tries key as well as the old shared one."
+ }
+]

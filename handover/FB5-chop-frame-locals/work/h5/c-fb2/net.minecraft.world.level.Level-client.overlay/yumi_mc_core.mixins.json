@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "dev.yumi.mc.core.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "mixins": [
+  "crash.LevelMixin"
+ ],
+ "client": [],
+ "server": []
+}

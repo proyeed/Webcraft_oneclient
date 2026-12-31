@@ -1,0 +1,3 @@
+﻿Preview 3 kept reloading for you. The fix for that is NOT in this copy of
+b90-1 yet: another task is still writing it. If this copy also keeps
+reloading, that is expected; Kiro will rebuild b90-1 with the fix.

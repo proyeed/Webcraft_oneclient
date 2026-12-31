@@ -1,0 +1,23 @@
+[
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449f-diag-thread-fiber",
+        "anchor":  "var n={id:Number(a._id),threadObj:a,modId:this.currentModId||null,frames:[e],",
+        "replacement":  "\"function\"==typeof globalThis.__fps1T\u0026\u0026globalThis.__fps1T(\"fiber\",a,this);var n={id:Number(a._id),threadObj:a,modId:this.currentModId||null,frames:[e],"
+    },
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449f-diag-thread-inline",
+        "anchor":  "}else{a._alive=!0;try{this.invokeInterface(t,lc+\"Runnable\",\"run\",\"()V\",xc)}",
+        "replacement":  "}else{\"function\"==typeof globalThis.__fps1T\u0026\u0026globalThis.__fps1T(\"INLINE\",a,this);a._alive=!0;try{this.invokeInterface(t,lc+\"Runnable\",\"run\",\"()V\",xc)}"
+    },
+    {
+        "count":  1,
+        "target":  "jvm:js_translator.js",
+        "id":  "FPS1-449f-diag-thread-end",
+        "anchor":  "t._conditionWait=null),t.done=!0,t.state=\"TERMINATED\",t.frames.length=0;",
+        "replacement":  "t._conditionWait=null),\"function\"==typeof globalThis.__fps1T\u0026\u0026globalThis.__fps1T(\"end\",t.threadObj,e),t.done=!0,t.state=\"TERMINATED\",t.frames.length=0;"
+    }
+]

@@ -1,0 +1,196 @@
+Classfile /C:/Users/JJ/.kiro/crew/workspace/webcraft-goal/handover/FB3-render-fallback-ports/classes/polydium-MixinEnclosedFluid-b93port.class
+  Last modified Dec 28, 2026; size 3457 bytes
+  SHA-256 checksum fddda4e42aa58afe418cf07b18b00649321527d19e40d1eeeea9a4b96e8404a0
+  Compiled from "MixinEnclosedFluid.java"
+public abstract class org.polyfrost.polydium.mixin.client.perf.MixinEnclosedFluid
+  minor version: 0
+  major version: 69
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // org/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 3
+Constant pool:
+   #1 = Utf8               org/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid
+   #2 = Class              #1             // org/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               MixinEnclosedFluid.java
+   #6 = Utf8               Lorg/spongepowered/asm/mixin/Mixin;
+   #7 = Utf8               value
+   #8 = Utf8               Lnet/minecraft/client/renderer/chunk/SectionCompiler;
+   #9 = Utf8               net/minecraft/core/BlockPos$MutableBlockPos
+  #10 = Class              #9             // net/minecraft/core/BlockPos$MutableBlockPos
+  #11 = Utf8               net/minecraft/core/BlockPos
+  #12 = Class              #11            // net/minecraft/core/BlockPos
+  #13 = Utf8               MutableBlockPos
+  #14 = Utf8               net/minecraft/client/renderer/block/FluidRenderer$Output
+  #15 = Class              #14            // net/minecraft/client/renderer/block/FluidRenderer$Output
+  #16 = Utf8               net/minecraft/client/renderer/block/FluidRenderer
+  #17 = Class              #16            // net/minecraft/client/renderer/block/FluidRenderer
+  #18 = Utf8               Output
+  #19 = Utf8               <init>
+  #20 = Utf8               ()V
+  #21 = NameAndType        #19:#20        // "<init>":()V
+  #22 = Methodref          #4.#21         // java/lang/Object."<init>":()V
+  #23 = Utf8               this
+  #24 = Utf8               Lorg/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid;
+  #25 = Utf8               polydium$skipEnclosedFluid
+  #26 = Utf8               (Lnet/minecraft/client/renderer/block/FluidRenderer;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Z
+  #27 = Utf8               (Lnet/minecraft/client/renderer/block/FluidRenderer;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/minecraft/core/BlockPos$MutableBlockPos;>;)Z
+  #28 = Utf8               Lcom/llamalad7/mixinextras/injector/v2/WrapWithCondition;
+  #29 = Utf8               method
+  #30 = Utf8               web263Compile
+  #31 = Utf8               at
+  #32 = Utf8               Lorg/spongepowered/asm/mixin/injection/At;
+  #33 = Utf8               INVOKE
+  #34 = Utf8               target
+  #35 = Utf8               Lnet/minecraft/client/renderer/block/FluidRenderer;tesselate(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;)V
+  #36 = Utf8               Lcom/llamalad7/mixinextras/sugar/Share;
+  #37 = Utf8               fluidNeighbor
+  #38 = Utf8               com/llamalad7/mixinextras/sugar/ref/LocalRef
+  #39 = Class              #38            // com/llamalad7/mixinextras/sugar/ref/LocalRef
+  #40 = Utf8               get
+  #41 = Utf8               ()Ljava/lang/Object;
+  #42 = NameAndType        #40:#41        // get:()Ljava/lang/Object;
+  #43 = InterfaceMethodref #39.#42        // com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+  #44 = Methodref          #10.#21        // net/minecraft/core/BlockPos$MutableBlockPos."<init>":()V
+  #45 = Utf8               set
+  #46 = Utf8               (Ljava/lang/Object;)V
+  #47 = NameAndType        #45:#46        // set:(Ljava/lang/Object;)V
+  #48 = InterfaceMethodref #39.#47        // com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+  #49 = Utf8               org/polyfrost/polydium/client/perf/EnclosedFluid
+  #50 = Class              #49            // org/polyfrost/polydium/client/perf/EnclosedFluid
+  #51 = Utf8               enclosed
+  #52 = Utf8               (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/core/BlockPos$MutableBlockPos;)Z
+  #53 = NameAndType        #51:#52        // enclosed:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/core/BlockPos$MutableBlockPos;)Z
+  #54 = Methodref          #50.#53        // org/polyfrost/polydium/client/perf/EnclosedFluid.enclosed:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/core/BlockPos$MutableBlockPos;)Z
+  #55 = Utf8               renderer
+  #56 = Utf8               Lnet/minecraft/client/renderer/block/FluidRenderer;
+  #57 = Utf8               level
+  #58 = Utf8               Lnet/minecraft/client/renderer/block/BlockAndTintGetter;
+  #59 = Utf8               pos
+  #60 = Utf8               Lnet/minecraft/core/BlockPos;
+  #61 = Utf8               output
+  #62 = Utf8               Lnet/minecraft/client/renderer/block/FluidRenderer$Output;
+  #63 = Utf8               blockState
+  #64 = Utf8               Lnet/minecraft/world/level/block/state/BlockState;
+  #65 = Utf8               fluidState
+  #66 = Utf8               Lnet/minecraft/world/level/material/FluidState;
+  #67 = Utf8               neighborRef
+  #68 = Utf8               Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/minecraft/core/BlockPos$MutableBlockPos;>;
+  #69 = Utf8               Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+  #70 = Utf8               neighbor
+  #71 = Utf8               Lnet/minecraft/core/BlockPos$MutableBlockPos;
+  #72 = Utf8               Code
+  #73 = Utf8               LineNumberTable
+  #74 = Utf8               LocalVariableTable
+  #75 = Utf8               StackMapTable
+  #76 = Utf8               LocalVariableTypeTable
+  #77 = Utf8               Signature
+  #78 = Utf8               RuntimeVisibleAnnotations
+  #79 = Utf8               RuntimeInvisibleParameterAnnotations
+  #80 = Utf8               InnerClasses
+  #81 = Utf8               SourceFile
+  #82 = Utf8               RuntimeInvisibleAnnotations
+{
+  public org.polyfrost.polydium.mixin.client.perf.MixinEnclosedFluid();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 23: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid;
+
+  private boolean polydium$skipEnclosedFluid(net.minecraft.client.renderer.block.FluidRenderer, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.client.renderer.block.FluidRenderer$Output, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.material.FluidState, com.llamalad7.mixinextras.sugar.ref.LocalRef<net.minecraft.core.BlockPos$MutableBlockPos>);
+    descriptor: (Lnet/minecraft/client/renderer/block/FluidRenderer;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Z
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=9, args_size=8
+         0: aload         7
+         2: invokeinterface #43,  1           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.get:()Ljava/lang/Object;
+         7: checkcast     #10                 // class net/minecraft/core/BlockPos$MutableBlockPos
+        10: astore        8
+        12: aload         8
+        14: ifnonnull     35
+        17: new           #10                 // class net/minecraft/core/BlockPos$MutableBlockPos
+        20: dup
+        21: invokespecial #44                 // Method net/minecraft/core/BlockPos$MutableBlockPos."<init>":()V
+        24: astore        8
+        26: aload         7
+        28: aload         8
+        30: invokeinterface #48,  2           // InterfaceMethod com/llamalad7/mixinextras/sugar/ref/LocalRef.set:(Ljava/lang/Object;)V
+        35: aload_2
+        36: aload_3
+        37: aload         6
+        39: aload         8
+        41: invokestatic  #54                 // Method org/polyfrost/polydium/client/perf/EnclosedFluid.enclosed:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/core/BlockPos$MutableBlockPos;)Z
+        44: ifne          51
+        47: iconst_1
+        48: goto          52
+        51: iconst_0
+        52: ireturn
+      StackMapTable: number_of_entries = 3
+        frame_type = 252 /* append */
+          offset_delta = 35
+          locals = [ class net/minecraft/core/BlockPos$MutableBlockPos ]
+        frame_type = 15 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+      LineNumberTable:
+        line 31: 0
+        line 33: 12
+        line 34: 17
+        line 35: 26
+        line 38: 35
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      53     0  this   Lorg/polyfrost/polydium/mixin/client/perf/MixinEnclosedFluid;
+            0      53     1 renderer   Lnet/minecraft/client/renderer/block/FluidRenderer;
+            0      53     2 level   Lnet/minecraft/client/renderer/block/BlockAndTintGetter;
+            0      53     3   pos   Lnet/minecraft/core/BlockPos;
+            0      53     4 output   Lnet/minecraft/client/renderer/block/FluidRenderer$Output;
+            0      53     5 blockState   Lnet/minecraft/world/level/block/state/BlockState;
+            0      53     6 fluidState   Lnet/minecraft/world/level/material/FluidState;
+            0      53     7 neighborRef   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;
+           12      41     8 neighbor   Lnet/minecraft/core/BlockPos$MutableBlockPos;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      53     7 neighborRef   Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/minecraft/core/BlockPos$MutableBlockPos;>;
+    Signature: #27                          // (Lnet/minecraft/client/renderer/block/FluidRenderer;Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/minecraft/core/BlockPos$MutableBlockPos;>;)Z
+    RuntimeVisibleAnnotations:
+      0: #28(#29=[s#30],#31=[@#32(#7=s#33,#34=s#35)])
+        com.llamalad7.mixinextras.injector.v2.WrapWithCondition(
+          method=["web263Compile"]
+          at=[@org.spongepowered.asm.mixin.injection.At(
+            value="INVOKE"
+            target="Lnet/minecraft/client/renderer/block/FluidRenderer;tesselate(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/client/renderer/block/FluidRenderer$Output;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;)V"
+          )]
+        )
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+      parameter 2:
+      parameter 3:
+      parameter 4:
+      parameter 5:
+      parameter 6:
+        0: #36(#7=s#37)
+          com.llamalad7.mixinextras.sugar.Share(
+            value="fluidNeighbor"
+          )
+}
+InnerClasses:
+  public static #13= #10 of #12;          // MutableBlockPos=class net/minecraft/core/BlockPos$MutableBlockPos of class net/minecraft/core/BlockPos
+  public static #18= #15 of #17;          // Output=class net/minecraft/client/renderer/block/FluidRenderer$Output of class net/minecraft/client/renderer/block/FluidRenderer
+SourceFile: "MixinEnclosedFluid.java"
+RuntimeInvisibleAnnotations:
+  0: #6(#7=[c#8])
+    org.spongepowered.asm.mixin.Mixin(
+      value=[class Lnet/minecraft/client/renderer/chunk/SectionCompiler;]
+    )

@@ -1,0 +1,213 @@
+[
+ {
+  "n": 13,
+  "status": "CONFLICT",
+  "ctx": 80,
+  "anchor": "ct(\"epc = \"+s+\";\"),it?(ze=vt(),ft[ht]=null,We=\"s\"+ht,ht++,mt(),ct(\"if (\"+ze+\" == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); \"+We+\" = \"+ze+\".length | 0;\")):ct(\"t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); S[sp",
+  "replacement": "ct(\"epc = \"+s+\";\"),it?(ze=vt(),ft[ht]=null,We=\"s\"+ht,ht++,mt(),ct(\"if (\"+ze+\" == null) throw rt.makeException('java/lang/NullPointerException', \"+JSON.stringify(\"arraylength on null at \"+Dt.name+\".\"+Ft.name+\" pc \"+s)+\"); \"+We+\" = \"+ze+\".length | 0;\")):ct(\"t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); S[sp",
+  "renamed": {
+   "ut": "ct",
+   "o": "s",
+   "rt": "it",
+   "Je": "ze",
+   "dt": "vt",
+   "ht": "ft",
+   "ct": "ht",
+   "ze": "We",
+   "gt": "mt"
+  },
+  "unmapped": [
+   "Dt",
+   "Ft",
+   "at",
+   "pc"
+  ],
+  "conflicts": [
+   [
+    "rt",
+    "it",
+    "rt"
+   ],
+   [
+    "rt",
+    "it",
+    "rt"
+   ]
+  ],
+  "count": 1
+ },
+ {
+  "n": 14,
+  "status": "CONFLICT",
+  "ctx": 80,
+  "anchor": "lang/NullPointerException', 'arraylength on null'); \"+We+\" = \"+ze+\".length | 0;\")):ct(\"t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', 'arraylength on null'); S[sp++] = t0.length | 0;\");break;case 191:i&&ct(\"epc = \"+s+\";\"),it?(Ge=vt(),Mt(),ct(\"if (\"+Ge+\" == null) throw ",
+  "replacement": "lang/NullPointerException', 'arraylength on null'); \"+We+\" = \"+ze+\".length | 0;\")):ct(\"t0 = S[--sp]; if (t0 == null) throw rt.makeException('java/lang/NullPointerException', \"+JSON.stringify(\"arraylength on null at \"+Dt.name+\".\"+Ft.name+\" pc \"+s)+\"); S[sp++] = t0.length | 0;\");break;case 191:i&&ct(\"epc = \"+s+\";\"),it?(Ge=vt(),Mt(),ct(\"if (\"+Ge+\" == null) throw ",
+  "renamed": {
+   "ze": "We",
+   "Je": "ze",
+   "ut": "ct",
+   "o": "s",
+   "We": "Ge",
+   "dt": "vt",
+   "At": "Mt"
+  },
+  "unmapped": [
+   "Dt",
+   "Ft",
+   "at",
+   "pc"
+  ],
+  "conflicts": [
+   [
+    "rt",
+    "rt",
+    "it"
+   ]
+  ],
+  "count": 1
+ },
+ {
+  "n": 17,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "(n of a.calls.keys())a.calls.set(n,ua(_(n)))}return a})();let t=z._resolveClassNoInit(z._getClassName(i));var e=y.get(t.name);if(void 0===e){if(!t.isNative)return na(t);e={ref:j.x_peerClass(16),calls:new Map,cls:t,late:function(e){e=z._lookupMethodHierarchy(t,e.name,e.desc,!0);return!(!e||e.isAbstract||e.fn&&e.fn.__engine)}",
+  "replacement": "(n of a.calls.keys())a.calls.set(n,ua(_(n)))}return a})();let t=z._resolveClassNoInit(z._getClassName(i));var e=y.get(t.name);if(void 0===e){if(!t.isNative&&!t.isInterface)return na(t);e={ref:j.x_peerClass(16),calls:new Map,cls:t,late:function(e){e=z._lookupMethodHierarchy(t,e.name,e.desc,!0);return!(!e||e.isAbstract||e.fn&&e.fn.__engine)}",
+  "renamed": {
+   "R": "z"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 18,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": "._enumName),0|e._ordinal,t.ref);return e.__e=a,e.__ev=t.calls,a})(e):null===(t=void 0===e.__samMethodMap&&void 0===e.__proxyHandler?z._resolveClassNoInit(z._getClassName(e)):null)||t.isNative||void 0===Qt(t)?(a=oa(e),n=j.x_peer(e,a.ref),e.__e=n,e.__ev=a.calls,U.set(e,a),n):(!0===e.__only?(e,a)=>{let t=\"\u0002\"+a.name,",
+  "replacement": "._enumName),0|e._ordinal,t.ref);return e.__e=a,e.__ev=t.calls,a})(e):null===(t=void 0===e.__samMethodMap&&void 0===e.__proxyHandler?z._resolveClassNoInit(z._getClassName(e)):null)||t.isNative||t.isInterface||void 0===Qt(t)?(a=oa(e),n=j.x_peer(e,a.ref),e.__e=n,e.__ev=a.calls,U.set(e,a),n):(!0===e.__only?(e,a)=>{let t=\"\u0002\"+a.name,",
+  "renamed": {
+   "R": "z",
+   "sa": "oa",
+   "re": "U"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 19,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": ".ci)||(Aa.add(n.ci),j.x_flag(n.ci,1)),Vt(n.c,n.k),I.woken.push(n.key),a++}}return 0<a&&z._invalidateCaches(!1),a}function Za(m,e){var l=$.get(m);if(void 0===l)return 0;let d=yt(l),s=0,o=p.get(d);void 0===o&&p.set(d,o=new Set);for(let g of e){",
+  "replacement": ".ci)||(Aa.add(n.ci),j.x_flag(n.ci,1)),Vt(n.c,n.k),I.woken.push(n.key),a++}}return 0<a&&z._invalidateCaches(!1),a}function Za(m,e){if(m.startsWith(\"net/minecraft/world/level/block/Blocks\")||m===\"net/minecraft/server/Bootstrap\"||m.startsWith(\"net/minecraft/world/level/block/state/BlockBehaviour\")||m===\"net/minecraft/world/level/block/FireBlock\")console.info(\"[mods] bootstrap redirect \"+m+\" \"+Array.from(e).join(\",\"));var l=$.get(m);if(void 0===l)return 0;let d=yt(l),s=0,o=p.get(d);void 0===o&&p.set(d,o=new Set);for(let g of e){",
+  "renamed": {
+   "R": "z",
+   "U": "$",
+   "o": "s",
+   "s": "o"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 20,
+  "status": "NOMATCH",
+  "old": "",
+  "new": "A.name===\"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder\"){\n const oldSampler=\"(Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;\", newSampler=\"(Ljava/lang/"
+ },
+ {
+  "n": 21,
+  "status": "NOMATCH",
+  "old": "[0|t,0|a,",
+  "new": "[webcraftLegacyScancode(t),0,"
+ },
+ {
+  "n": 22,
+  "status": "NOMATCH",
+  "old": "return e.invokeStatic(",
+  "new": "return webcraftLegacyKeyDown(e,"
+ },
+ {
+  "n": 23,
+  "status": "NOMATCH",
+  "old": "\"isKeyDown\",\"(I)Z\",[0|a])?1:0}",
+  "new": "a)}"
+ },
+ {
+  "n": 24,
+  "status": "NOMATCH",
+  "old": "",
+  "new": ";const windowKey=\"(Lcom/mojang/blaze3d/platform/Window;I)Z\";if(void 0===A.methodDefs[\"isKeyDown\"+windowKey]&&J(M).has(\"isKeyDown(I)Z\")){A.methodDefs[\"isKeyDown\"+windowKey]={name:\"isKeyDown\",descriptor"
+ },
+ {
+  "n": 25,
+  "status": "NOMATCH",
+  "old": "",
+  "new": "A.name===\"com/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder\"){\n const oldSampler=\"(Ljava/lang/String;)Lcom/mojang/renderpearl/api/pipeline/BindGroupLayout$Builder;\", newSampler=\"(Ljava/lang/"
+ },
+ {
+  "n": 26,
+  "status": "NOMATCH",
+  "old": "[0|t,0|a,",
+  "new": "[webcraftLegacyScancode(t),0,"
+ },
+ {
+  "n": 27,
+  "status": "NOMATCH",
+  "old": "return e.invokeStatic(",
+  "new": "return webcraftLegacyKeyDown(e,"
+ },
+ {
+  "n": 28,
+  "status": "NOMATCH",
+  "old": "\"isKeyDown\",\"(I)Z\",[0|a])?1:0}",
+  "new": "a)}"
+ },
+ {
+  "n": 29,
+  "status": "NOMATCH",
+  "old": "",
+  "new": ";const windowKey=\"(Lcom/mojang/blaze3d/platform/Window;I)Z\";if(void 0===A.methodDefs[\"isKeyDown\"+windowKey]&&J(M).has(\"isKeyDown(I)Z\")){A.methodDefs[\"isKeyDown\"+windowKey]={name:\"isKeyDown\",descriptor"
+ },
+ {
+  "n": 30,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": ",t,a,n,r,i){n=null!=n?n:e.getStatic(\"com/mojang/blaze3d/platform/InputConstants$Type\",\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\");return e.invokeSpecial(t,A.name,\"<init>\",s,[a,n,r,l(e,i)])})))}if(\"net/minecraft/client/gui/GuiGraphicsExtractor\"===A.name){let e=\"(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)I\",o=\"(Lnet/minecraft/client/gui/Font;Ljava/lang/String",
+  "replacement": ",t,a,n,r,i){n=null!=n?n:e.getStatic(\"com/mojang/blaze3d/platform/InputConstants$Type\",\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\");return e.invokeSpecial(t,A.name,\"<init>\",s,[a,n,n===e.getStatic(\"com/mojang/blaze3d/platform/InputConstants$Type\",\"KEYBOARD\",\"Lcom/mojang/blaze3d/platform/InputConstants$Type;\")?webcraftLegacyScancode(r):r,l(e,i)])})))}if(\"net/minecraft/client/gui/GuiGraphicsExtractor\"===A.name){let e=\"(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)I\",o=\"(Lnet/minecraft/client/gui/Font;Ljava/lang/String",
+  "renamed": {
+   "o": "s",
+   "s": "o"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ },
+ {
+  "n": 42,
+  "status": "NOMATCH",
+  "old": "var f=\"v11:\"+n+\":\"+h,g=\"v12:\"+n+\":\"+u[0]+\":\"+u[1]+\":\"+u[2],",
+  "new": "var f=\"v63-beta54-nec-async:\"+n+\":\"+h,g=\"v64-beta54-nec-async:\"+n+\":\"+u[0]+\":\"+u[1]+\":\"+u[2],"
+ },
+ {
+  "n": 43,
+  "status": "OK",
+  "ctx": 80,
+  "anchor": ",u,e[5]||null));return!b&&T&&a?L.__minecraftWorkerEngineData={translator:T.translator,bridge:T.bridge,table:T.table,classes:T.classes,mixins:T.mixins,fabric:C.fabric?T.fabric:null,intermediary:v?T.intermediary:null,jars:o,configs:e[3],digests:n.digests}:b&&L.__minecraftWorkerEngineData&&(L.__minecraftWorkerEngineData=null),Ds(L,b,1),y(\"parts are here, \"+u.length+\" mod file(s)\"+(null!==e[4]?\", Fabric ",
+  "replacement": ",u,e[5]||null));return!b&&T&&a?L.__minecraftWorkerEngineData={translator:T.translator,bridge:T.bridge,table:T.table,classes:T.classes,mixins:T.mixins,fabric:C.fabric?T.fabric:null,intermediary:v?T.intermediary:null,jars:webcraftServerJars(u,o),configs:e[3],digests:n.digests}:b&&L.__minecraftWorkerEngineData&&(L.__minecraftWorkerEngineData=null),Ds(L,b,1),y(\"parts are here, \"+u.length+\" mod file(s)\"+(null!==e[4]?\", Fabric ",
+  "renamed": {
+   "r": "u",
+   "j": "b",
+   "C": "T",
+   "p": "L",
+   "y": "C",
+   "m": "v",
+   "ys": "Ds",
+   "S": "y"
+  },
+  "unmapped": [],
+  "conflicts": [],
+  "count": 1
+ }
+]

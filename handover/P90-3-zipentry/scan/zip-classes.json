@@ -1,0 +1,63 @@
+{
+ "ChatBlock-1.8.0-26.2+_fabric.jar": [
+  "tomeko/chatblock/plugins/MixinPlugin.class"
+ ],
+ "OneConfig-26.2-fabric-1.9.5.jar!META-INF/jars/config-impl-1.9.5.jar": [
+  "org/polyfrost/oneconfig/api/config/v1/ConfigManager.class"
+ ],
+ "UniLib-1.2.1+26.2-fabric.jar": [
+  "unilib/external/net/lenni0451/reflect/Agents.class"
+ ],
+ "WalksyLib-2.0.7+26.2.jar": [
+  "main/walksy/lib/core/mods/remote/SupersededJars.class"
+ ],
+ "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar!META-INF/jars/kotlinx-coroutines-core-jvm-1.11.0.jar": [
+  "kotlinx/coroutines/internal/FastServiceLoader.class"
+ ],
+ "modernfix-5.27.19-build.2.jar": [
+  "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/FilePackResourcesMixin.class",
+  "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/SharedZipFileAccessAccessor.class",
+  "org/embeddedt/modernfix/resources/ZipPackIndex.class"
+ ],
+ "modmenu-20.0.3.jar": [
+  "com/terraformersmc/modmenu/gui/ModsScreen.class"
+ ],
+ "polycompose-26.2-fabric-3.0.10.jar": [
+  "org/polyfrost/compose/minecraft/font/McResourceFont.class"
+ ],
+ "polydium-1.4.25+26.2.jar": [
+  "org/polyfrost/polydium/client/perf/ZipPackIndex.class",
+  "org/polyfrost/polydium/mixin/client/perf/MixinZipPackIndex.class"
+ ],
+ "polyplus-2.4.1+26.2.jar": [
+  "org/polyfrost/polyplus/client/cosmetics/assets/AssetArchive.class",
+  "org/polyfrost/polyplus/client/gui/panorama/CustomPanorama.class",
+  "org/polyfrost/polyplus/client/lobby/LobbyPacks.class",
+  "org/polyfrost/polyplus/client/resourcepack/SharedResourcePack.class",
+  "org/polyfrost/polyplus/compat/replay/FlashbackReplays.class",
+  "org/polyfrost/polyplus/compat/replay/ReplayModReplays.class",
+  "org/polyfrost/polyplus/libs/coroutines/internal/FastServiceLoader.class"
+ ],
+ "quick-pack-fabric-1.5.2+26.2.jar": [
+  "me/drex/quickpack/QuickPack.class",
+  "me/drex/quickpack/mixin/FilePackResourcesMixin.class",
+  "me/drex/quickpack/mixin/FileResourcesSupplierMixin.class",
+  "me/drex/quickpack/mixin/SharedZipFileAccessAccessor.class"
+ ],
+ "smartsearch-1.2.2.jar!META-INF/jars/api-0.36.0.jar": [
+  "ai/djl/ndarray/NDList.class",
+  "ai/djl/repository/AbstractRepository.class",
+  "ai/djl/util/ClassLoaderUtils.class",
+  "ai/djl/util/ZipUtils.class"
+ ],
+ "smartsearch-1.2.2.jar!META-INF/jars/lucene-analysis-common-10.5.0.jar": [
+  "org/apache/lucene/analysis/synonym/word2vec/Dl4jModelReader.class"
+ ],
+ "spark-1.10.187-fabric.jar": [
+  "me/lucko/spark/lib/bytebuddy/agent/ByteBuddyAgent$AgentProvider$ForByteBuddyAgent.class",
+  "me/lucko/spark/lib/bytebuddy/agent/ByteBuddyAgent.class"
+ ],
+ "wWaypoints 0.9.1 Fabric 26.2.jar": [
+  "com/wwaypoints/client/FullBackupArchive.class"
+ ]
+}

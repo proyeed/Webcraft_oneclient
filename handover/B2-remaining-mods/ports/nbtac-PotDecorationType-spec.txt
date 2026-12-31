@@ -1,0 +1,1 @@
+callnull net/mt1006/nbtac/mixin/fields/DecoratedPotRendererFields getDECORATED_POT_SPRITES ()Ljava/util/Map;

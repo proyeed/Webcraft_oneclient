@@ -1,0 +1,38 @@
+[
+ {
+  "id": "HOOK2-710-a-wake-helper",
+  "target": "jvm:js_translator.js",
+  "anchor": "0!==g.mixins.dormant.length){let r=function(e){g.wakeDormant(e)},",
+  "replacement": "0!==g.mixins.dormant.length){let __h2w=0,__h2q=0,r=function(e){g.wakeDormant(e),\"renderer_api\"===e&&g.wakeDormant(\"renderer_api_mesh\"),\"level_render_events\"===e&&(__h2w=1)},__h2f=function(){__h2q&&!__h2w&&(__h2q=0,r(\"level_render_events\"))},"
+ },
+ {
+  "id": "HOOK2-710-b-smw-rule",
+  "target": "jvm:js_translator.js",
+  "anchor": "[\"net/minecraft/client/resources/model/SimpleModelWrapper.bake(Lnet/minecraft/client/resources/model/ModelBaker;Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/renderer/block/dispatch/ModelState;)Lnet/minecraft/client/renderer/block/dispatch/BlockStateModelPart;\",{g:\"renderer_api\",",
+  "replacement": "[\"net/minecraft/client/resources/model/SimpleModelWrapper.bake(Lnet/minecraft/client/resources/model/ModelBaker;Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/renderer/block/dispatch/ModelState;)Lnet/minecraft/client/renderer/block/dispatch/BlockStateModelPart;\",{g:\"renderer_api_mesh\","
+ },
+ {
+  "id": "HOOK2-710-c-smw-site",
+  "target": "jvm:js_translator.js",
+  "anchor": "[\"net/minecraft/client/resources/model/SimpleModelWrapper\",{g:\"renderer_api\",",
+  "replacement": "[\"net/minecraft/client/resources/model/SimpleModelWrapper\",{g:\"renderer_api_mesh\","
+ },
+ {
+  "id": "HOOK2-710-d-indigo-wakes",
+  "target": "jvm:js_translator.js",
+  "anchor": "function(e,t){t=t[0];return null!=t&&\"net/fabricmc/fabric/impl/client/indigo/renderer/IndigoRenderer\"!==t.__cls&&(r(\"renderer_api\"),!0)}",
+  "replacement": "function(e,t){t=t[0];return null!=t&&(\"net/fabricmc/fabric/impl/client/indigo/renderer/IndigoRenderer\"===t.__cls?g.wakeDormant(\"renderer_api\"):r(\"renderer_api\"),!0)}"
+ },
+ {
+  "id": "HOOK2-710-e-gizmo-wake",
+  "target": "jvm:js_translator.js",
+  "anchor": "e(\"net/fabricmc/fabric/api/client/rendering/v1/SubmitRenderPhases\",\"lambda$static$13(Lnet/minecraft/client/renderer/SubmitNodeCollection;)Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;\",\"level_render_events\"),",
+  "replacement": "i(\"net/fabricmc/fabric/api/client/rendering/v1/SubmitRenderPhases\",\"lambda$static$13(Lnet/minecraft/client/renderer/SubmitNodeCollection;)Lnet/minecraft/client/renderer/feature/phase/FeatureRenderPhase;\",function(){return __h2q=1,!0},!0),i(\"net/minecraft/client/renderer/SubmitNodeCollection\",\"submitGizmoPrimitives(Lnet/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Z)V\",function(e,t){return!!__h2w||!!t[3]&&(__h2q=1,!0)},!1),i(\"net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives\",\"submit(Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Z)V\",function(e,t){return!!__h2w||!(!t[3]||null==t[0]||e.getField(t[0],\"net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives\",\"isEmpty\",\"Z\"))&&(__h2q=1,!0)},!1),f._classExists(\"net/minecraft/client/Minecraft\")&&(\"function\"==typeof g.preWatch&&(g.preWatch(\"net/minecraft/client/Minecraft\",\"runTick(Z)V\",__h2f),g.preWatch(\"net/minecraft/client/Minecraft\",\"tick()V\",__h2f)),\"function\"==typeof g.postWatch&&g.postWatch(\"net/minecraft/client/Minecraft\",\"runTick(Z)V\",__h2f)),"
+ },
+ {
+  "id": "HOOK2-710-f-blocktint-impl",
+  "target": "jvm:js_translator.js",
+  "anchor": "e(u,\"register(Lnet/fabricmc/fabric/api/client/rendering/v1/BlockTintsFactory;[Lnet/minecraft/world/level/block/Block;)V\",\"block_tint\"),",
+  "replacement": "e(u,\"register(Lnet/fabricmc/fabric/api/client/rendering/v1/BlockTintsFactory;[Lnet/minecraft/world/level/block/Block;)V\",\"block_tint\"),e(\"net/fabricmc/fabric/impl/client/rendering/BlockColorRegistryImpl\",\"register(Ljava/util/List;[Lnet/minecraft/world/level/block/Block;)V\",\"block_tint\"),e(\"net/fabricmc/fabric/impl/client/rendering/BlockColorRegistryImpl\",\"register(Lnet/fabricmc/fabric/api/client/rendering/v1/BlockTintsFactory;[Lnet/minecraft/world/level/block/Block;)V\",\"block_tint\"),"
+ }
+]

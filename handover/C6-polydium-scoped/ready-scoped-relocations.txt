@@ -1,0 +1,48 @@
+ready-scoped-relocations (Polydium task, C6), 2026-12-26 03:05 PST. Read-only for other tasks.
+
+PASSED at 140 jars with full Polydium: run c6a (OUT\C2-c6a.html; log webcraft-C\logs\C2-c6a-all-s2.log;
+shot OUT\C2-c6a-all-s2-t3.png = "Welcome to ONECLIENT" card with Decline/Agree). Polydium: no switch-off (D's v29 entries
+kept 65 = the non-Polydium ones), records polydium partial (its agreed left-outs CuboidItemSharedQuads, EntityOutlineGate,
+ItemLayerSharedQuads, ScissorRenderAreaY and the 17 agreed Pruned lines, C2/C3 lists), 0 construction failures,
+0 getRefreshRate lines, probe PolyPlusLobbyScreen ready (showing 1). Records 142: 96 active, 42 partial, 4 error.
+
+What changed: the global GPU relocation table is back to D's file
+  C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover\D-beta70\gpu-relocations.json   (56 names; reapply.py --gpu)
+and do NOT use webcraft-C\gpu-relocations-C.json any more. Polydium's own classes name the 26.3 renderpearl GL/Vulkan
+classes through port entries instead:
+  C6-polydium-scoped\ports\C6-polydium-relocated.json   97 Polydium classes, constant pool rewritten (tools\scope-reloc.py)
+  C6-polydium-scoped\ports\C6-C-entries.json            Polydium task's C entries (38), same scoping applied in place
+  C6-polydium-scoped\ports\C6-D-entries-scoped.json     D's "26.3 RenderPearl calls: DhLodDepth" with the same scoping
+                                                        (must come before D's ports, which carry the unscoped one)
+  C5-polydium-140\ports\C5-renderthreadstack.json       (RenderThreadStack/Capture as shipped; supersede D's switch-offs)
+
+Exact set of c6a (all paths absolute under these roots; WC = C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-C,
+A2 = C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A2, HO = C:\Users\JJ\.kiro\crew\workspace\webcraft-goal\handover):
+ base   C:\Users\JJ\Documents\Codex\2026-12-08\con\outputs\D-webcraft-26.3.3-beta.70.html (v30)
+ --recipes, in this order:
+   1  D's 010-v29-hooks.json with the Polydium clauses of HO\C-polydium\recipes\filter-clauses-removed.json removed
+      from tr-mixin-config-filter (copy: WC\recipes\010-v29-hooks-C.json)
+   2  HO\D-beta70\recipes\020-updater-off.json
+   3  HO\C2-polydium-rest\recipes\040-ctor-wrapop.json, 041-gameconfig-gamedata.json, 042-gameconfig-game-field.json
+   4  A2\pinned\030-accessor-ifaces.E4-1838.json (world-loading task's, pinned; read-only copy WC\recipes-extra\)
+   5  A2\recipes\040-A2-queue-iterator-remove.json, 050-A2-narrator-speech.json, 060-A2-native-nbt-alloc-mixins.json,
+      071-A2-plugin-accessors-hold-keptmesh.json
+   6  WC\recipes-extra\b3-zip-only.json (B3's four b3-zip-* recipes)
+   7  HO\C3-polydium-leftovers\recipes\047-c3-zip-engine.json (replaces B4's 047)
+   8  A2\recipes\080-A2-collections-sequenced.json
+   9  A2\recipes\092-A3-connectscreen-native-hooks.json
+ --ports, in this order (first entry for a class wins):
+   1  A2\ports  (whole folder, the OneClient task's current set)
+   2  HO\C6-polydium-scoped\ports\C6-C-entries.json
+   3  HO\B5-b4-rows\entries\b5-entries.json (only that file)
+   4  HO\C5-polydium-140\ports\C5-renderthreadstack.json
+   5  HO\C6-polydium-scoped\ports\C6-polydium-relocated.json and C6-D-entries-scoped.json
+   6  D's v29 ports HO\D-beta70\ports\000-v29-ports.json WITHOUT its 373 "Polydium: ... left out (" entries
+ --gpu  HO\D-beta70\gpu-relocations.json
+ stand-in jar (seeded with the mods): C:\Users\JJ\Documents\Codex\2026-12-08\con\work\webcraft-A\standins\webcraft-awt-standins.jar
+   (73592 bytes, SHA-256 2DEB14B3029B80999A48E4AFF92242579CECD7426FE9DAF98408D686C4B760BF)
+
+PolyCompose's GlDeviceAccessor / kept-mesh mixins (world-loading task's): with D's table they resolve as in D's builds
+and all21 (their 26.2 com.mojang.blaze3d.opengl/vulkan names are no longer relocated, as they were under C2-C5's file).
+
+04:45 update: after the C6 Java ports (GlDrawSetupDedup, GpuProfileFrontendPass, LazyPipelines + PipelineCacheAccessor) the relocation-only file ports\C6-polydium-relocated.json has 94 entries and ports\C6-C-entries.json 42 (regenerate with tools\scope-reloc.py after any new C entry). Build of record: OUT\C2-c6f.html (c6f, 04:08).

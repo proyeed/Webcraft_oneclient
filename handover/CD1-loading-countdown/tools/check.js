@@ -1,0 +1,1 @@
+const fs=require('fs'),vm=require('vm');for(const f of process.argv.slice(2)){try{new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});console.log('syntax ok',f)}catch(e){console.log('SYNTAX FAIL',f,e.message);process.exitCode=1}}

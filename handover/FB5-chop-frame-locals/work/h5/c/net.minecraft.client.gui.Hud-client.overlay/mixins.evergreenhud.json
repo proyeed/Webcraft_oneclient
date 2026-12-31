@@ -1,0 +1,15 @@
+{
+ "required": true,
+ "compatibilityLevel": "JAVA_25",
+ "minVersion": "0.8",
+ "package": "org.polyfrost.evergreenhud.mixins",
+ "injectors": {
+  "maxShiftBy": 5,
+  "defaultRequire": 1
+ },
+ "verbose": true,
+ "client": [
+  "client.Mixin_InGameHud_SmuggleDrawContext"
+ ],
+ "mixins": []
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "c2me.mixins.json",
+ "required": true,
+ "package": "com.ishland.c2me.fixes.worldgen.threading_issues.mixin",
+ "mixins": [
+  "threading.MixinServerWorld"
+ ]
+}
