@@ -1,6 +1,6 @@
 ﻿# Webcraft OneClient
 
-Webcraft OneClient is JJ's browser build of Minecraft 26.3 with the OneClient 140-mod Fabric pack. It is [Webcraft](https://github.com/chiikabu/webcraft) 26.3.3-beta.93 with our own patches (recipes and ports) applied on top, so the real mods run in the browser and the game looks like OneClient (PolyPlus menus).
+Webcraft OneClient is our browser build of Minecraft 26.3 with the OneClient 140-mod Fabric pack. It is [Webcraft](https://github.com/chiikabu/webcraft) 26.3.3-beta.93 with our own patches (recipes and ports) applied on top, so the real mods run in the browser and the game looks like OneClient (PolyPlus menus).
 
 ## Newest build: b93-41 (pushed 2026-12-31)
 
